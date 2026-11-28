@@ -761,6 +761,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
 #areaChips button.on,.fxc button.on,.wch button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 .fxc.ai button:not(.on),.ai button:not(.on):not(.primary){border-color:var(--line2)!important}
 .wfree{font:500 12px var(--ui);color:var(--muted);margin-left:6px}
+.dupm{position:fixed;z-index:400;display:flex;gap:6px;padding:6px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.dupm[hidden]{display:none}.dupm button{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;font:600 13px var(--ui);color:var(--ink);white-space:nowrap}.dupm .i{width:18px;height:18px}
 /* Wolf paneli sıkı düzen (2026-11-28): ürün sahnesi daha büyük görünsün */
 #sheet.sheet.tall{height:auto!important;max-height:min(380px,46%)}
 .panel[data-p="wolf"]{position:relative;padding:6px 12px 10px!important;height:auto!important;max-height:min(380px,46vh)}
@@ -845,7 +846,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
     <div class="ctxbar" id="ctxBar">
       <button type="button" id="fyadjBtn" class="aibtn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span>Fotoğrafı ayarla</span></button>
       <button type="button" id="fyputBtn" class="aibtn" hidden><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/><path d="M17 2v6M14 5h6"/></svg><span>Fotoğraf koy</span></button>
-      <button data-c="fyac" id="fyacBtn" class="aibtn" hidden><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="8" width="10" height="8" rx="1" stroke-dasharray="2 1.6"/></svg><span>Fotoğraf yeri aç</span></button>
+      <button data-c="fyac" id="fyacBtn" class="aibtn" hidden><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="8" width="10" height="8" rx="1" stroke-dasharray="2 1.6"/></svg><span>Foto yeri aç</span></button>
       <button data-c="giydir" data-t="image" id="gyReBtn" class="aibtn" hidden><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>Deseni değiştir</button>
       <button data-c="tsedit" data-t="image" id="tsEditBtn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Yazıyı düzenle</button>
       <button data-c="tsadj" data-t="image" id="tsAdjBtn" class="aibtn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg><span id="tsAdjL">Fotoğrafı kaydır</span></button>
@@ -867,13 +868,12 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
       <button data-c="stroke" data-t="text"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" stroke-dasharray="3 2.4"/></svg>Kontur</button>
       <button data-c="giydir" data-t="text" class="aibtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 6V4h16v2M12 4v16M9 20h6"/><path d="M15.5 9.5l2-2 3 3-2 2" /><circle cx="18.5" cy="16.5" r="2.5"/></svg>Yazıyı giydir</button>
       <button data-c="giydir" data-t="clip" class="aibtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2"/></svg>Şekli giydir</button>
-      <button data-c="swap" data-t="clip image"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Değiştir</button>
       <button data-c="crop" data-t="image"><svg class="i" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/></svg>Kırp</button>
       <button data-c="fx" data-t="image" id="fxBtn"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" stroke-dasharray="3 2.4"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg>Kenar</button>
       <button data-c="wout" data-t="image" id="woutBtn"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg>Kontur</button>
       <button data-c="nobg" data-t="image" id="nobgBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l10-10"/><path d="M15 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="M19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/></svg>Arka planı sil</button>
       <button data-c="intext" data-t="image" class="aibtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 6V4h16v2M12 4v16M9 20h6"/><rect x="2.5" y="9" width="7" height="7" rx="1" stroke-dasharray="2 1.6"/></svg>İçine giydir</button>
-      <button data-c="holes" data-t="image"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="6" y="8" width="5" height="8" rx="1" stroke-dasharray="2 1.6"/><rect x="13" y="8" width="5" height="8" rx="1" stroke-dasharray="2 1.6"/></svg>Fotoğraf yerlerini aç</button>
+      <button data-c="holes" data-t="image"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="6" y="8" width="5" height="8" rx="1" stroke-dasharray="2 1.6"/><rect x="13" y="8" width="5" height="8" rx="1" stroke-dasharray="2 1.6"/></svg>Foto yeri aç</button>
       <button data-c="zout" data-t="text clip image" class="zbtn" aria-label="Küçült (%5)">−</button>
       <button data-c="zin" data-t="text clip image" class="zbtn" aria-label="Büyüt (%5)">+</button>
       <button data-c="center" data-t="text clip image"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>Ortala</button>
@@ -881,8 +881,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
       <button data-c="fwd" data-t="text clip image"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Öne</button>
       <button data-c="bwd" data-t="text clip image"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Arkaya</button>
       <button data-c="flip" data-t="text clip image"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M9 6L3 18h6zM15 6l6 12h-6z"/></svg>Ayna çevir</button>
-      <button data-c="mirr" data-t="text clip image"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M4 8h5v8H4zM15 8h5v8h-5z"/></svg>Karşıya kopyala</button>
-      <button data-c="dup" data-t="text clip image"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Kopyala</button>
+      <button data-c="dupm" data-t="text clip image"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Kopyala</button>
       <button data-c="lock" data-t="text clip image" id="lockBtn"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Kilitle</span></button>
       <button data-c="all" data-t="text clip image"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2.4"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>Tümünü seç</button>
       <button data-c="del" data-t="text clip image" class="danger"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Sil</button>
@@ -5935,9 +5934,16 @@ $('#tplQx').addEventListener('click',function(){$('#tplQ').value='';renderTpl();
 $('#tplKj').addEventListener('click',function(e){if(e.target.closest('[data-kj]')){openTab('wolf',true);var w=$('#kolajIn');if(w&&w.hidden)$('#kolajBtn').click();}});
 $('#tplGrid').addEventListener('click',function(e){var b=e.target.closest('[data-tpl]');if(b)applyTemplate(TPLS[+b.dataset.tpl]);});
 $('#apCats').addEventListener('click',function(e){var b=e.target.closest('[data-ap]');if(b)apShow(b.dataset.ap);});
+/* Kopyala: basınca küçük seçenek açılır — Kopyala ya da Karşıya kopyala (2026-11-29) */
+function dupMenu(btn){var m=$('#dupMenu');if(!m){m=document.createElement('div');m.id='dupMenu';m.className='dupm';m.innerHTML='<button type="button" data-c="dup"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Kopyala</button><button type="button" data-c="mirr"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M4 8h5v8H4zM15 8h5v8h-5z"/></svg>Karşıya kopyala</button>';document.body.appendChild(m);
+    m.addEventListener('click',function(e){if(!e.target.closest('[data-c]'))return;m.hidden=true;ctxClick(e);});
+    document.addEventListener('pointerdown',function(e){if(!m.hidden&&!m.contains(e.target)&&!e.target.closest('[data-c="dupm"]'))m.hidden=true;},true);}
+  if(!m.hidden&&m.dataset.open==='1'){m.hidden=true;m.dataset.open='';return;}
+  var r=btn.getBoundingClientRect();m.hidden=false;m.dataset.open='1';var w=m.offsetWidth||190;m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';m.style.top=Math.max(8,r.top-m.offsetHeight-8)+'px';}
 function ctxClick(e){
   var b=e.target.closest('[data-c]');if(!b)return;
   var c=b.dataset.c;
+  if(c==='dupm'){var dm=$('#dupMenu');if(dm&&!dm.hidden){dm.hidden=true;dm.dataset.open='';return;}dupMenu(b);return;}
   if(c.indexOf('mug-vehicle-')===0){editMugVehicleText(c.slice(12));return;}
   if(c.indexOf('tee-text-')===0){editTeePhotoText(c.slice(9));return;}
   if(c==='zem'){AP.on='zem';if(view.tab!=='tpl')openTab('clip');else apShow('zem');return;}
