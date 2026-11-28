@@ -178,7 +178,7 @@ await adim('Stüdyo · giydir, kontur, kaydet, aç', async () => {
   // LANO: ayır, gevşek deseni sil, yazıyı yeniden giydir
   O = await objs(); await sec(O[1].id); await btn('tsplit').click(); await page.waitForTimeout(800);
   O = await objs(); if (O.length !== 3) throw new Error('Ayır çalışmadı (' + O.length + ' parça)');
-  await btn('del').click(); await page.waitForTimeout(500);
+  await page.locator('#stDel:visible').click(); await page.waitForTimeout(500);
   O = await objs(); const lt = O.find((o) => o.text); if (!lt) throw new Error('Ayırınca yazı geri gelmedi'); await sec(lt.id);
   await btn('giydir', 'text').click(); await page.waitForTimeout(400); await desen(50, 'LANO (yeniden)');
   // LANO: Kontur çok ince beyaz, sonra kare kırp
