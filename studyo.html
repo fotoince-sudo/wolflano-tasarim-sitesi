@@ -280,7 +280,7 @@ body.nolines #areaBox::before,body.nolines #areaLabel,body.nolines #areaHint,bod
 .lprice{position:absolute;left:10px;top:10px;z-index:4;pointer-events:none;font:800 14px var(--ui);color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:6px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(16,26,20,.08)}
 .lprice small{font:600 11px var(--ui);color:var(--muted);margin-left:3px}
 .toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font:600 13px var(--ui);padding:8px 14px;border-radius:999px;pointer-events:none;max-width:90%;text-align:center;z-index:5}
-.ad-warn{margin:0 0 10px;color:var(--warn);font:600 13px/1.45 var(--ui)}
+.ad-tk{margin:0 0 10px;font-size:12.5px;line-height:1.4;color:#2f7a45;font-weight:600}.ad-warn{margin:0 0 10px;color:var(--warn);font:600 13px/1.45 var(--ui)}
 .toast.top{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:80}
 .toast.long{border-radius:14px;width:min(320px,90%);line-height:1.4;font-weight:600}
 
@@ -1033,6 +1033,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
   <div class="ad-card" role="dialog" aria-modal="true" aria-labelledby="adT">
     <div class="ad-h"><span class="ad-ok" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b id="adT">Sepete eklendi</b><small id="adS"></small></div></div>
     <p class="ad-warn" id="adW" hidden></p>
+    <p class="ad-tk">✓ Basmadan önce tasarımını kontrol ediyoruz; bir sorun görürsek seni arayıp birlikte düzeltiriz.</p>
     <button class="primary ad-b" id="adNew">Yeni tasarıma başla</button>
     <button class="ghost ad-b" id="adSame">Bu tasarımı başka ürüne de ekle</button>
     <button class="ghost ad-b" id="adPay">Sepete git</button>
