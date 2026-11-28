@@ -36,7 +36,7 @@ if(L.filter(o=>o.slot).length!==1||L.length!==2)throw Error(t.n+': layered remna
 for(const o of L)if(o.x-o.w/2<A.l-.01||o.x+o.w/2>A.r+.01||o.y-o.h/2<A.t-.01||o.y+o.h/2>A.b+.01)throw Error(t.n+': art cropped');
 if(ph.x-ph.w/2<bg.x-bg.w/2||ph.x+ph.w/2>bg.x+bg.w/2)throw Error('Photo leaves artwork');
 if(T.grpObjs().some(o=>o.oilSlot||o.oilBg))throw Error('Fixed slot can move in a group');
-T.select(ph.id);const before=JSON.stringify([ph.x,ph.y,ph.w,ph.h,ph.rot]);for(const c of ['center','zin','zout','fwd','bwd','dup','lock']){const el=document.querySelector('[data-c="'+c+'"]');T.ctxClick({target:el});}if(JSON.stringify([ph.x,ph.y,ph.w,ph.h,ph.rot])!==before||L.length!==2)throw Error('Fixed slot can transform');
+T.select(ph.id);const before=JSON.stringify([ph.x,ph.y,ph.w,ph.h,ph.rot]);for(const c of ['center','zin','zout','fwd','bwd','dupm','lock']){const el=document.querySelector('[data-c="'+c+'"]');T.ctxClick({target:el});}if(JSON.stringify([ph.x,ph.y,ph.w,ph.h,ph.rot])!==before||L.length!==2)throw Error('Fixed slot can transform');
 }
 await T.zemPick('oil:kizil-guller');if(T.cur().objs.find(o=>o.oilSlot).base!==original)throw Error('Background switch lost photo');
 const c=document.createElement('canvas');c.width=1200;c.height=600;const ctx=c.getContext('2d'),L=T.cur().objs,bg=L.find(o=>o.oilBg);for(const o of L)await T.drawObj(ctx,o,1200/bg.w,bg.x-bg.w/2,bg.y-bg.h/2,false);if(!ctx.getImageData(600,300,1,1).data[3])throw Error('Export blank');
