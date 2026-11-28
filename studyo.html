@@ -5253,6 +5253,8 @@ async function inkCompute(o){
 /* Parmak hareket ederken (taşıma/büyütme) hesaplanmaz; parmak kalkınca yapılır, böylece sürükleme takılmaz */
 function inkEnsure(o){if(!o||inkOf(o)||INKQ[o.id]||g)return;INKQ[o.id]=1;inkCompute(o).catch(function(){}).then(function(){delete INKQ[o.id];var so=selObj();if(so&&so.id===o.id)updateSel();});}
 function inkCenter(o){var r=inkOf(o);if(!r)return {x:o.x,y:o.y};var a=o.rot*PI/180,c=Math.cos(a),s2=Math.sin(a);return {x:o.x+r.dx*c-r.dy*s2,y:o.y+r.dx*s2+r.dy*c};}
+/* Ek alan açıksa nesneler baskı alanıyla ek alanın birleşiminde serbestçe taşınır (2026-11-29) */
+function moveArea(){var A=areaBox(view.side,cur().area),E=null;try{E=extBox(view.side);}catch(_){}if(!E)return A;var l=Math.min(A.l,E.l),t=Math.min(A.t,E.t),r=Math.max(A.r,E.r),b=Math.max(A.b,E.b);return {l:l,t:t,r:r,b:b,w:r-l,h:b-t,cx:(l+r)/2,cy:(t+b)/2};}
 function moveBounds(o,A){var m=Math.min(o.w,o.h)*0.45;return {l:A.l-m,r:A.r+m,t:A.t-m,b:A.b+m};}
 function slotDown(o,p){slotFix(o);
   /* Boş fotoğraf yeri: seçme ekranı parmak kalkınca açılır (iPhone, parmak basılırken dosya seçtirmiyor) */
@@ -5261,7 +5263,7 @@ function slotDown(o,p){slotFix(o);
 }
 function startMove(id,p){
   var o=objById(id);if(!o||o.oilBg||o.oilSlot)return;
-  g={kind:'move',id:id,sx:o.x,sy:o.y,px:p.x,py:p.y,moved:false,was:view.sel===id&&!view.grp,box:moveBounds(o,areaBox(view.side,cur().area))};
+  g={kind:'move',id:id,sx:o.x,sy:o.y,px:p.x,py:p.y,moved:false,was:view.sel===id&&!view.grp,box:moveBounds(o,moveArea())};
 }
 function onMove(e){
   if(ptrs[e.pointerId]){ptrs[e.pointerId].x=e.clientX;ptrs[e.pointerId].y=e.clientY;}
