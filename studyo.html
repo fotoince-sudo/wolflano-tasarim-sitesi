@@ -492,7 +492,7 @@ body.odak .sidebar{display:none!important}
 .cl button{border:0;background:none;color:var(--muted);font:600 13px var(--ui);padding:6px}
 #sum{width:100%;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:12px;padding:12px;font:500 14px/1.5 var(--ui);resize:none}
 .o-foot .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 12px var(--ui);margin-left:4px}
-#added,#soldDlg{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}#soldDlg[hidden]{display:none}#soldDlg .ad-ok{font-size:20px}
+#added,#soldDlg,#stAuth{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}#stAuth[hidden]{display:none}#stAuth .fld{display:flex;flex-direction:column;gap:4px;margin:0 0 10px}#stAuth input[type=email],#stAuth input[type=password],#stAuth input[type=text]{height:46px;border:1.5px solid var(--line,#dfe5e1);border-radius:12px;padding:0 12px;font:500 16px var(--ui)}#stAuth .sa-msg{margin:0 0 10px;font:600 13px/1.45 var(--ui)}#stAuth .sa-msg.err{color:var(--warn,#c42f36)}#stAuth .sa-msg.ok{color:#1d7f48}#stAuth .sa-row{display:flex;justify-content:space-between;gap:10px;margin:2px 0 8px;font:600 13px var(--ui)}#stAuth .sa-row button{background:none;border:0;padding:0;color:var(--accent);font:700 13px var(--ui);text-decoration:underline}#stAuth .sa-kv{display:flex;gap:8px;align-items:flex-start;font:500 12.5px/1.4 var(--ui);color:var(--muted);margin:0 0 10px}#soldDlg[hidden]{display:none}#soldDlg .ad-ok{font-size:20px}
 .ad-scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
 .ad-card{position:relative;width:100%;max-width:520px;background:var(--panel);border-radius:20px 20px 0 0;padding:18px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 30px rgba(0,0,0,.2);animation:adUp .22s ease-out}
 @keyframes adUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
@@ -4385,7 +4385,58 @@ var WOLF_EXTRA={free:3,price:50};
 function aiPaywall(){var t=toastEl();t.classList.add('long','tap');t.style.pointerEvents='auto';
   t.innerHTML='<b>Bugünkü '+WOLF_EXTRA.free+' ücretsiz Wolf hakkını kullandın.</b><br>'+WOLF_EXTRA.free+'\'ten sonraki her tasarım '+WOLF_EXTRA.price+' ₺\'dir, ücret peşin alınır. Ödeyerek mevcut tasarımına istediğin kadar yeni çizim ekleyebilirsin.<div style="margin-top:10px"><button type="button" disabled style="opacity:.6;border:1px solid #000;background:#30703f;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px var(--ui)">'+WOLF_EXTRA.price+' ₺ öde ve çiz</button></div><small style="display:block;margin-top:8px">Kartla ödeme sistemimiz yapım aşamasındadır, çok yakında hizmete girecektir.</small>';
   t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true;},14000);}
-function aiLogin(){var t=toastEl();t.classList.add('long','tap');t.style.pointerEvents='auto';t.innerHTML='Wolf\'un çizmesi için üye girişi gerekiyor. <a href="index.html#hesabim" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">Giriş yap / üye ol</a>, sonra buraya dönüp yeniden dokun.';t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true;},9000);}
+/* Giriş stüdyonun içinde (2026-11-28): yeni sekme açılmaz, tasarım ekranda kalır.
+   Şifre yenileme ve üyelik doğrulama bağlantıları stüdyoya döner (studyo.html?devam=1), yarım tasarım kaldığı yerden açılır. */
+var SA={mode:'login',busy:false,msg:'',ok:false,email:''};
+function saErr(j){var m=String((j&&(j.error_description||j.msg||j.message||j.error))||'');
+  if(/invalid login|invalid_credentials/i.test(m))return 'E-posta ya da şifre yanlış. Şifreni hatırlamıyorsan "Şifremi unuttum"a dokun.';if(/not confirmed/i.test(m))return 'Önce e-postandaki doğrulama bağlantısına dokun.';if(/already|registered/i.test(m))return 'Bu e-postayla zaten bir hesap var. Giriş yapmayı dene.';
+  if(/password/i.test(m)&&/(short|least|weak)/i.test(m))return 'Şifre en az 6 karakter olmalı.';if(/rate|too many|seconds/i.test(m))return 'Çok sık denedin, biraz bekleyip tekrar dene.';if(/valid email|invalid.*email/i.test(m))return 'Geçerli bir e-posta yaz.';return m||'İşlem yapılamadı, tekrar dene.';}
+function saBack(){return location.origin+location.pathname+'?devam=1';}
+async function saReq(path,body,tok){var r=await fetch(SB.url+path,{method:body?'POST':'GET',headers:Object.assign({apikey:SB.key,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:body?JSON.stringify(body):undefined});var j={};try{j=await r.json();}catch(_){}return {ok:r.ok,j:j};}
+function saStore(j){var n={access:j.access_token,refresh:j.refresh_token,exp:Date.now()+((+j.expires_in||3600)-60)*1000,user:j.user||null,adm:null};try{localStorage.setItem('wf_sb',JSON.stringify(n));}catch(_){}return n;}
+function saRender(){var w=document.getElementById('stAuth');if(!w){w=document.createElement('div');w.id='stAuth';w.hidden=true;document.body.appendChild(w);
+    w.addEventListener('click',saClick);w.addEventListener('submit',function(e){e.preventDefault();saSubmit();});}
+  var m=SA.mode,t={login:'Giriş yap',register:'Üye ol',forgot:'Şifremi unuttum',newpw:'Yeni şifreni belirle'}[m],
+    sub={login:'Wolf\'un çizmesi için üye girişi gerekiyor. Tasarımın ekranda kalır.',register:'Üye olunca Wolf ile çizim yapabilir, tasarımlarını kaydedebilirsin.',forgot:'E-postana şifre yenileme bağlantısı gönderelim. Bağlantı seni bu stüdyoya geri getirir.',newpw:'Yeni şifreni yaz; sonra kaldığın yerden devam edersin.'}[m];
+  var f='';
+  if(m==='register')f+='<label class="fld"><span>Ad soyad</span><input type="text" id="saAd" autocomplete="name"></label>';
+  if(m!=='newpw')f+='<label class="fld"><span>E-posta</span><input type="email" id="saMail" autocomplete="email" inputmode="email" value="'+escX(SA.email||'')+'"></label>';
+  if(m!=='forgot')f+='<label class="fld"><span>'+(m==='newpw'?'Yeni şifre':'Şifre')+'</span><input type="password" id="saPw" autocomplete="'+(m==='login'?'current-password':'new-password')+'" minlength="6"></label>';
+  if(m==='register')f+='<label class="sa-kv"><input type="checkbox" id="saKv"> <span><a href="index.html#kvkk" target="_blank" rel="noopener">KVKK aydınlatma metnini</a> okudum, kişisel verilerimin üyelik için işlenmesini onaylıyorum.</span></label>';
+  w.innerHTML='<div class="ad-scrim" data-sax></div><form class="ad-card" role="dialog" aria-modal="true" aria-labelledby="saT" novalidate><div class="ad-h"><div><b id="saT">'+t+'</b><small>'+sub+'</small></div></div>'+
+    (SA.msg?'<p class="sa-msg '+(SA.ok?'ok':'err')+'" role="status">'+escX(SA.msg)+'</p>':'')+f+
+    (m==='login'?'<div class="sa-row"><button type="button" data-sam="forgot">Şifremi unuttum</button><button type="button" data-sam="register">Üye değilim, üye ol</button></div>':m==='newpw'?'':'<div class="sa-row"><button type="button" data-sam="login">Giriş yap</button></div>')+
+    '<button class="primary ad-b" type="submit"'+(SA.busy?' disabled':'')+'>'+(SA.busy?'Bekle…':{login:'Giriş yap',register:'Üye ol',forgot:'Bağlantı gönder',newpw:'Şifreyi kaydet'}[m])+'</button>'+
+    (m==='newpw'?'':'<button class="ad-link" type="button" data-sax>Vazgeç, tasarıma dön</button>')+'</form>';}
+function saOpen(mode,msg,ok){SA.mode=mode||'login';SA.msg=msg||'';SA.ok=!!ok;saRender();var w=document.getElementById('stAuth');w.hidden=false;setTimeout(function(){var i=w.querySelector('input');if(i&&!i.value)i.focus();},80);}
+function saClose(){var w=document.getElementById('stAuth');if(w)w.hidden=true;}
+function saClick(e){if(e.target.closest('[data-sax]')){if(SA.mode!=='newpw')saClose();return;}var b=e.target.closest('[data-sam]');if(b){var mi=document.getElementById('saMail');if(mi)SA.email=mi.value.trim();saOpen(b.dataset.sam);}}
+async function saSubmit(){if(SA.busy)return;var g=function(i){var e=document.getElementById(i);return e?String(e.value||'').trim():'';},m=SA.mode,mail=g('saMail').toLowerCase(),pw=(document.getElementById('saPw')||{}).value||'';
+  if(m!=='newpw'){SA.email=mail;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return saOpen(m,'Geçerli bir e-posta yaz.');}
+  if(m!=='forgot'&&pw.length<6)return saOpen(m,'Şifre en az 6 karakter olmalı.');
+  if(m==='register'&&!(document.getElementById('saKv')||{}).checked)return saOpen(m,'Devam etmek için KVKK onay kutusunu işaretle.');
+  SA.busy=true;saRender();var r;
+  try{
+    if(m==='login'){r=await saReq('/auth/v1/token?grant_type=password',{email:mail,password:pw});SA.busy=false;if(!r.ok)return saOpen('login',saErr(r.j));saStore(r.j);saClose();longToast('Giriş yapıldı. Wolf\'a tekrar dokun, çizime başlasın.');return;}
+    if(m==='register'){r=await saReq('/auth/v1/signup?redirect_to='+encodeURIComponent(saBack()),{email:mail,password:pw,data:{name:g('saAd')}});SA.busy=false;if(!r.ok)return saOpen('register',saErr(r.j));
+      if(r.j.access_token){saStore(r.j);saClose();longToast('Üye oldun. Wolf\'a tekrar dokun, çizime başlasın.');return;}
+      if(r.j.user&&r.j.user.identities&&r.j.user.identities.length===0)return saOpen('login','Bu e-postayla zaten bir hesap var. Giriş yap.');
+      return saOpen('login','E-postana doğrulama bağlantısı gönderdik. Bağlantıya dokununca bu stüdyoya, tasarımına geri dönersin.',true);}
+    if(m==='forgot'){r=await saReq('/auth/v1/recover?redirect_to='+encodeURIComponent(saBack()),{email:mail,redirect_to:saBack()});SA.busy=false;if(!r.ok)return saOpen('forgot',saErr(r.j));
+      return saOpen('login','Şifre yenileme bağlantısını e-postana gönderdik. Bağlantı seni bu stüdyoya, tasarımına geri getirir. En iyisi bağlantıyı şu an kullandığın tarayıcıda açmak.',true);}
+    if(m==='newpw'){var tk=await aiTok();r=tk?await fetch(SB.url+'/auth/v1/user',{method:'PUT',headers:{apikey:SB.key,'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({password:pw})}):null;SA.busy=false;
+      if(!r||!r.ok){var jj={};try{jj=r?await r.json():{};}catch(_){}return saOpen('newpw',r?saErr(jj):'Bağlantının süresi dolmuş. Yeniden "Şifremi unuttum" de.');}
+      saClose();longToast(SA.noDraft?'Şifren yenilendi ve giriş yaptın. Tasarımına başka bir tarayıcıda başladıysan (ör. Safari) oraya dön ve yeni şifrenle giriş yap; tasarımın orada duruyor.':'Şifren yenilendi, giriş yaptın. Kaldığın yerden devam edebilirsin.');return;}
+  }catch(_){SA.busy=false;saOpen(m,'Bağlantı kurulamadı, tekrar dene.');}}
+/* E-posta bağlantısından stüdyoya dönüş: oturum kaydedilir, şifre yenilemede yeni şifre sorulur */
+(function(){var h=location.hash||'';if(h.indexOf('access_token=')<0&&h.indexOf('error_code=')<0)return;var q={};h.slice(1).split('&').forEach(function(x){var k=x.split('=');q[k[0]]=decodeURIComponent(k[1]||'');});
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}
+  if(q.error_code){setTimeout(function(){saOpen('forgot','Bağlantının süresi dolmuş ya da daha önce kullanılmış. Yenisini gönderelim.');},600);return;}
+  var n=saStore({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:q.expires_in});
+  setTimeout(function(){saReq('/auth/v1/user',null,q.access_token).then(function(r){if(r.ok){n.user=r.j;try{localStorage.setItem('wf_sb',JSON.stringify(n));}catch(_){}}}).catch(function(){});},0);
+  setTimeout(function(){SA.noDraft=!(state&&sidesOf().some(function(sd){return state[sd]&&state[sd].objs&&state[sd].objs.length;}));
+    if(q.type==='recovery')saOpen('newpw');else longToast('E-postan doğrulandı, giriş yaptın. Wolf\'a dokunarak çizime başlayabilirsin.');},1500);})();
+function aiLogin(){saOpen('login');}
 async function aiPhotoData(assetId){var a=assets[assetId],im=await loadImg(a.url),M=1536,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));
   var c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.88);}
 async function aiCall(body){
@@ -6601,7 +6652,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   var q=new URLSearchParams(location.search),block=['duzenle','ad','fav','depo','sablon','vitrin','wolf','tasarim','hazir'].some(function(k){return q.get(k);});
   /* Ürün seçip gelen (urun=) boş başlar; taslak yalnız sayfa yenilenince ya da ürünsüz açılışta geri gelir */
   var nav='';try{nav=(performance.getEntriesByType('navigation')[0]||{}).type||'';}catch(_){}
-  if(q.get('urun')&&nav!=='reload'&&nav!=='back_forward')block=true;
+  if(q.get('urun')&&nav!=='reload'&&nav!=='back_forward'&&!q.get('devam'))block=true;
   var d=block?null:await draftIO('get');
   if(d&&d.state&&Date.now()-(d.at||0)<7*864e5){var st=JSON.parse(d.state),u=q.get('urun');
     if(st&&PRODUCTS[st.product]&&(!u||u===st.product)){
