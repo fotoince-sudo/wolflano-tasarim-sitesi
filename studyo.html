@@ -371,6 +371,7 @@ body.nolines #areaBox::before,body.nolines #areaLabel,body.nolines #areaHint,bod
 .fxrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;margin:0 -2px 6px;scrollbar-width:none}
 .fxrow::-webkit-scrollbar{display:none}
 .fxrow.off{opacity:.45}
+.rstog{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 8px;font:600 12px var(--disp);color:var(--muted)}.rstog button{height:30px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line,#dfe5e1);background:#fff;font:700 12px var(--disp);color:var(--ink,#111)}.rstog button.on{border-color:#2f7a45;background:#2f7a45;color:#fff}
 .fx{flex:none;width:78px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink)}
 .fx .pv{height:40px;width:100%;display:grid;place-items:center;overflow:hidden}
 .fx .pv svg{max-width:66px;max-height:38px;width:auto;height:auto;overflow:visible}
@@ -869,6 +870,9 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
     <div class="panel" data-p="text" hidden>
       <!-- Sıra: yazıyı yaz/ekle → yazı tipi → hazır stiller → şekil → görünüm → ince ayarlar -->
       <div class="txtop"><label class="fld txin"><span>Yazıyı düzenle</span><textarea id="textIn" rows="1" maxlength="200" placeholder="Yazını buraya yaz" autocomplete="off" enterkeyhint="enter"></textarea></label><button type="button" id="bigTxBtn" aria-label="Büyük kutuda yaz" title="Büyük kutuda yaz (yazıya çift dokunarak da açılır)"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button class="primary" id="addText">+ Yeni yazı</button></div>
+      <div class="mini-title">İsim ve numara <em>her ürüne ayrı basılır</em></div>
+      <div class="fxrow" id="rsRow"></div>
+      <div class="rstog" id="rsTog" hidden></div>
       <div class="mini-title">Yazı tipi</div>
       <div class="fonts" id="fontGrid"></div>
       <div class="mini-title">Hazır yazı stilleri</div>
@@ -5200,13 +5204,42 @@ function buildPanels(){
   $('#clipCats').innerHTML=cc;
   renderClipGrid();renderTpl();syncTeeUI();
 }
+/* ===== İsim ve numara (2026-11-28): forma tarzı kalıplar; isim/numara yazıları her ürüne ayrı basılır (takım listesi "Siparişini tamamla"da) ===== */
+var RS_K=[
+  {n:'Forma',items:[TX('İSİM','Oswald','ink',30,-74,0,0,{rs:'name'}),TX('10','Anton','ink',120,12,0,0,{rs:'num'})],pv:['10','Anton']},
+  {n:'Kemerli',items:[TX('İSİM','Anton','ink',30,-70,0,0,{w:'arc',a:30,rs:'name'}),TX('10','Bebas Neue','ink',130,16,0,0,{rs:'num'})],pv:['İSİM','Anton','arc']},
+  {n:'Kolej',items:[TX('İSİM','Alfa Slab One','ink',24,-72,0,0,{w:'arc',a:25,rs:'name'}),TX('10','Alfa Slab One','ink',110,14,0,0,{l:'pop',rs:'num'})],pv:['10','Alfa Slab One','','pop']},
+  {n:'İçi boş',items:[TX('İSİM','Bebas Neue','ink',34,-74,0,0,{rs:'name'}),TX('10','Anton','ink',130,14,0,0,{l:'hollow',rs:'num'})],pv:['10','Anton','','hollow']},
+  {n:'Lakap',items:[TX('Lakap','Pacifico','ink',40,-40,0,0,{rs:'name'}),TX('01','Bebas Neue','ink',70,30,0,0,{rs:'num'})],pv:['01','Bebas Neue'],pv2:'Pacifico'},
+  {n:'Numara',items:[TX('10','Anton','ink',140,0,0,0,{rs:'num'})],pv:['10','Anton']},
+  {n:'İsim',items:[TX('İSİM','Oswald','ink',34,-60,0,0,{rs:'name'})],pv:['İSİM','Oswald']}
+];
+function rsRender(){var r=$('#rsRow');if(!r)return;
+  if(!r.dataset.ok){r.dataset.ok='1';r.innerHTML=RS_K.map(function(k,i){return '<button class="fx" data-rsk="'+i+'" aria-label="İsim ve numara kalıbı: '+k.n+'"><span class="pv">'+warpSVG({value:k.pv[0],font:k.pv[1],size:30,color:'currentColor',warp:k.pv[2]||'none',wamt:60,look:k.pv[3]||'fill'})+'</span><small>'+k.n+'</small></button>';}).join('');}
+  var o=selObj(),t=$('#rsTog');if(!t)return;
+  if(!(o&&o.type==='text')){t.hidden=true;return;}
+  var v=o.roster||'';t.hidden=false;
+  t.innerHTML='<span>Bu yazı her üründe:</span>'+[['','Aynı kalsın'],['name','İsim olsun'],['num','Numara olsun']].map(function(x){return '<button type="button" data-rst="'+x[0]+'"'+(x[0]===v?' class="on"':'')+' aria-pressed="'+(x[0]===v)+'">'+x[1]+'</button>';}).join('');}
+function addRoster(i){var k=RS_K[i];if(!k)return;
+  if(sidesOf().indexOf('back')>=0&&view.side!=='back')switchSide('back');
+  cur().objs=cur().objs.filter(function(o){return !o.roster;});
+  var A=areaBox(view.side,cur().area),sc=Math.min(A.w/REF_W,A.h/REF_H),nb=tplObjects({items:k.items},A,sc,autoInk());
+  nb.forEach(function(o){delete o.tpl;});cur().objs=cur().objs.concat(nb);
+  view.sel=null;view.grp=false;if(innerWidth<700&&typeof closeTab==='function')closeTab();renderAll();
+  /* Kalıp baskı alanına sığdırılır (genişliğin ve yüksekliğin en çok %86'sı) ve alanın üst kısmına, ense altına yerleşir */
+  try{nb.forEach(function(o){measureText(o);});var bb=function(){var l=1e9,t=1e9,r=-1e9,b=-1e9;nb.forEach(function(o){l=Math.min(l,o.x-o.w/2);r=Math.max(r,o.x+o.w/2);t=Math.min(t,o.y-o.h/2);b=Math.max(b,o.y+o.h/2);});return {l:l,t:t,r:r,b:b};},B=bb(),
+    f=Math.min(1,0.86*A.w/Math.max(1,B.r-B.l),0.86*A.h/Math.max(1,B.b-B.t));
+    nb.forEach(function(o){o.size*=f;o.x=A.cx+(o.x-A.cx)*f;o.y=A.cy+(o.y-A.cy)*f;});renderAll();nb.forEach(function(o){measureText(o);});
+    B=bb();var dy=(A.t+A.h*0.06)-B.t,dx=A.cx-(B.l+B.r)/2;nb.forEach(function(o){o.x+=dx;o.y+=dy;});renderAll();}catch(_){}
+  pushHist();select(nb[0].id);
+  longToast((view.side==='back'?'Arka yüze ':'')+'isim ve numara eklendi. Her ürünün ismini ve numarasını "Bitti" deyince listeye yazarsın.');}
 function renderFxRows(){
   var o=selObj(),isT=!!(o&&o.type==='text'),f=isT?o.font:view.font,wv=isT?(o.warp||'none'):'none',lv=isT?lookOf(o):'fill',h='';
   WARPS.forEach(function(w){h+='<button class="fx'+(w[0]===wv?' on':'')+'" data-warp="'+w[0]+'" aria-label="Şekil: '+w[1]+'" aria-pressed="'+(w[0]===wv)+'"><span class="pv">'+warpSVG({value:w[0]==='dikey'?'ABC':'ABCDE',font:f,size:30,color:'currentColor',warp:w[0],wamt:w[0]==='rise'?60:w[0]==='dikey'?10:75,look:'fill'})+'</span><small>'+w[1]+'</small></button>';});
   $('#warpRow').innerHTML=h;h='';
   LOOKS.forEach(function(l){h+='<button class="fx'+(l[0]===lv?' on':'')+'" data-look="'+l[0]+'" aria-label="Görünüm: '+l[1]+'" aria-pressed="'+(l[0]===lv)+'"><span class="pv">'+warpSVG({value:'Ag',font:f,size:30,color:'currentColor',stroke:l[0]==='shadow'?'#159b91':l[0]==='sticker'?'#2f63e6':l[0]==='pop'?'#e2477a':l[0]==='grad'?'#6a2cf0':null,color:l[0]==='grad'?'#16c1d6':'currentColor',warp:'none',look:l[0]})+'</span><small>'+l[1]+'</small></button>';});
   $('#lookRow').innerHTML=h;
-  $('#warpRow').classList.toggle('off',!isT);$('#lookRow').classList.toggle('off',!isT);
+  $('#warpRow').classList.toggle('off',!isT);$('#lookRow').classList.toggle('off',!isT);try{rsRender();}catch(_){}
   $('#warpAmtWrap').hidden=!(isT&&o.warp&&o.warp!=='none');
   $('#syWrap').hidden=!isT;if(isT){var sv=Math.round((o.sy||1)*100);$('#syAmt').value=sv;$('#syOut').textContent=sv===100?'normal':'%'+sv;}
   $('#lsWrap').hidden=!isT||o.warp==='dikey';if(isT){var lv2=Math.round((+o.ls||0)*100);$('#lsAmt').value=lv2;$('#lsOut').textContent=lv2?'%'+lv2:'normal';}
@@ -5567,6 +5600,10 @@ function openBigTx(){var o=selObj();if(!o||o.type!=='text'||tsText(o))return fal
   $('#bigTxIn').value=String(o.value||'').replace(/^\s+$/,'');b.hidden=false;setTimeout(function(){var t=$('#bigTxIn');t.focus();try{t.setSelectionRange(t.value.length,t.value.length);}catch(_){}},30);return true;}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#bigTxBtn')){if(!openBigTx())toast('Önce bir yazı ekle veya seç');}});
 function closeBigTx(){var b=$('#bigTx');if(!b||b.hidden)return;b.hidden=true;try{$('#bigTxIn').blur();}catch(_){}pushHist();syncTextInput();txGrow();}
+$('#rsRow').addEventListener('click',function(e){var b=e.target.closest('[data-rsk]');if(b)addRoster(+b.dataset.rsk);});
+$('#rsTog').addEventListener('click',function(e){var b=e.target.closest('[data-rst]'),o=selObj();if(!b||!o||o.type!=='text')return;
+  if(b.dataset.rst)o.roster=b.dataset.rst;else delete o.roster;rsRender();pushHist();
+  toast(o.roster?(o.roster==='name'?'Bu yazı her üründe o kişinin ismi olacak.':'Bu yazı her üründe o kişinin numarası olacak.')+' Listeyi "Bitti" deyince doldurursun.':'Bu yazı her üründe aynı basılacak.');});
 $('#warpRow').addEventListener('click',function(e){
   var b=e.target.closest('[data-warp]');if(!b)return;var o=fxTarget();if(!o)return;
   o.warp=b.dataset.warp;if(o.wamt==null)o.wamt=50;refreshText(o);pushHist();
@@ -6234,6 +6271,16 @@ async function addToCart(silent){
     /* Baskı dosyaları (300 dpi PNG): sepete eklenirken hazırlanır, sipariş verilince Wolflano'ya gönderilir (Yönetim → Siparişler → Baskı dosyaları) */
     var prints=[];try{var sdp=sidesOf().filter(function(x){return state[x]&&state[x].objs&&state[x].objs.length;});for(var pi=0;pi<sdp.length;pi++){var sx=sdp[pi],pr=await renderPrintFile(sx),pbl=pr.blob;
       if(pbl)prints.push({side:sx,blob:pbl,meta:{yuz:SIDE_NAME[sx]||sx,alan:areaTitle(sx),cm:cmText(state[sx].area,isLand(sx)),dpi:pr.dpi,renkler:usedColors().map(colLabel).join(', ')}});}}catch(_){throw new Error('print');}
+    /* İsim ve numara: listedeki her ürün için isim/numara yazılı ayrı baskı dosyası (en çok 80 ürün; fazlası için tek dosya ve liste) */
+    var rrw=rosterRows(),rsd=sidesOf().filter(function(x){return state[x]&&state[x].objs&&state[x].objs.some(function(o){return o.roster;});});
+    if(rrw&&rrw.length&&rsd.length&&rrw.length<=80){prints=prints.filter(function(q){return rsd.indexOf(q.side)<0;});
+      var ros=[],mc=document.createElement('canvas').getContext('2d');rsd.forEach(function(x){state[x].objs.forEach(function(o){if(o.roster)ros.push([o,o.value,o.size,x]);});});
+      /* Uzun isim baskı alanına sığmazsa yalnız o ürünün dosyasında küçültülür (alan genişliğinin en çok %90'ı) */
+      var fitW=function(z){var o=z[0];o.size=z[2];if(!o.value)return;try{mc.font=fw(o.font)+' '+o.size+'px '+fontStack(o.font);var tw=mc.measureText(o.value).width*(1+Math.max(0,+o.ls||0)),aw=areaBox(z[3],state[z[3]].area).w*0.9;if(tw>aw)o.size=z[2]*aw/tw;}catch(_){}};
+      try{for(var ri=0;ri<rrw.length;ri++){var rw=rrw[ri];ros.forEach(function(z){z[0].value=String((z[0].roster==='name'?rw.n:rw.k)||'');fitW(z);});
+        for(var rj=0;rj<rsd.length;rj++){var rx=rsd[rj],rp=await renderPrintFile(rx),kisi=rw.s+' · '+([rw.n,rw.k].filter(Boolean).join(' ')||'isimsiz');
+          if(rp.blob)prints.push({side:rx+(ri+1),blob:rp.blob,meta:{yuz:(SIDE_NAME[rx]||rx)+' · '+(ri+1)+'. ürün',kisi:kisi,beden:rw.s,alan:areaTitle(rx),cm:cmText(state[rx].area,isLand(rx)),dpi:rp.dpi,renkler:usedColors().map(colLabel).join(', ')}});}}}
+      finally{ros.forEach(function(z){z[0].value=z[1];z[0].size=z[2];});}}
     var szs=need?JSON.parse(JSON.stringify(state.sizes)):{};if(!need){var sl0=sizeList()||[];if(sl0.length===1)szs[sl0[0]]=1;else{var cz0=curSize();if(cz0)szs[cz0]=1;}}
     var pk=[];try{for(var pq=0;pq<prints.length;pq++){await bkPut(sig+'|'+prints[pq].side,prints[pq].blob);pk.push({side:prints[pq].side,meta:prints[pq].meta});}}catch(_){throw new Error('print');}
     cartItems.push({sig:sig,pk:pk,tee:state.tee,thumb:bg.toDataURL('image/jpeg',0.8),views:views,label:productLabel(),cut:state.cut,unit:p.unit,szList:sizeList(),sizes:szs,lines:designLines(),roster:rosterRows()});wfStat(['e:stud-sepet']);
