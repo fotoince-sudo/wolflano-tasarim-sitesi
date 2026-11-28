@@ -761,6 +761,26 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
 #areaChips button.on,.fxc button.on,.wch button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 .fxc.ai button:not(.on),.ai button:not(.on):not(.primary){border-color:var(--line2)!important}
 .wfree{font:500 12px var(--ui);color:var(--muted);margin-left:6px}
+/* Wolf paneli sıkı düzen (2026-11-28): ürün sahnesi daha büyük görünsün */
+#sheet.sheet.tall{height:auto!important;max-height:min(380px,46%)}
+.panel[data-p="wolf"]{position:relative;padding:6px 12px 10px!important;height:auto!important;max-height:min(380px,46vh)}
+.panel[data-p="wolf"] .wolfp{gap:7px!important;padding:0 2px!important}
+.panel[data-p="wolf"] .wolfp>b{font-size:15px;line-height:30px;padding-right:40px}
+.panel[data-p="wolf"] .wfree{font-size:11.5px}
+.panel[data-p="wolf"] #kosBox:has(#kosIn[hidden]),.panel[data-p="wolf"] #kolajBox:has(#kolajIn[hidden]){position:absolute;top:43px;right:58px;margin:0;padding:0;border:0;z-index:2}
+.panel[data-p="wolf"] #kosBox:has(#kosIn[hidden]) #kosBtn,.panel[data-p="wolf"] #kolajBox:has(#kolajIn[hidden]) #kolajBtn{height:30px;width:auto;padding:0 10px;font-size:12.5px;border-radius:999px;gap:5px}
+.panel[data-p="wolf"] #kosBox:has(#kosIn[hidden]) #kosBtn svg,.panel[data-p="wolf"] #kolajBox:has(#kolajIn[hidden]) #kolajBtn svg{width:16px;height:16px}
+.panel[data-p="wolf"] .wstep{min-height:30px;margin-top:0;font-size:13px}
+.panel[data-p="wolf"] .wstep i{width:19px;height:19px;font-size:11px}
+.panel[data-p="wolf"] .wphic{width:32px;height:30px;border-radius:9px}
+.panel[data-p="wolf"] #wolfSt button{padding:5px 10px;font-size:12px}
+.panel[data-p="wolf"] .wch button{padding:3px 8px}
+.panel[data-p="wolf"] #wolfIn{min-height:38px;height:38px;padding:8px 12px;font-size:16px}
+.panel[data-p="wolf"] .wcity{margin-top:-2px}
+.kjmode button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+#kolajNote,#kosIn>.note{display:none!important}
+.panel[data-p="wolf"] .wcity button{padding:4px 10px;font-size:12px}
+.panel[data-p="wolf"] #wolfGo{width:100%!important;height:42px!important;padding:0!important;font-size:15.5px;border-radius:999px}
 .wstep i{background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--ink)}
 .wphic{border-color:var(--line2)!important;color:var(--ink)!important}
 #rulerBtn.on{border-color:var(--ink)!important}
@@ -944,7 +964,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
         </div>
       </div>
       <div class="kolaj" id="kosBox" hidden>
-        <button class="primary wide" id="kosBtn" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"/><path d="M18 3l.7 1.6 1.6.7-1.6.7L18 7.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg>Fotoğrafını çizdir, kupaya ekle</button>
+        <button class="primary wide" id="kosBtn" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"/><path d="M18 3l.7 1.6 1.6.7-1.6.7L18 7.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg>Köşeye çizim</button>
         <div class="kjin" id="kosIn" hidden>
           <div class="wstep"><i>1</i>Tarz seç</div>
           <div class="fxc ai" id="kosSt"></div>
