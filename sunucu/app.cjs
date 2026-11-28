@@ -18218,7 +18218,7 @@ var init_bz_image = __esm({
         if (!idea && !img) return j({ error: "empty", message: "Ne tasarlayal\u0131m? Bir c\xFCmle yaz ya da foto\u011Fraf ekle." }, 400);
         if (img && img.size > 6e6) return j({ error: "big", message: "Foto\u011Fraf \xE7ok b\xFCy\xFCk." }, 400);
         if (!isAdm) {
-          const lim = slot ? 6 : 3;
+          const lim = slot ? 6 : 5;
           const rr = await rpc("bz_take", { p_uid: uid, p_lim: lim });
           if (await rr.json() !== true) {
             return j({ error: "limit", message: "Bug\xFCnk\xFC tasar\u0131m hakk\u0131n doldu. Yar\u0131n yeniden dene." }, 429);

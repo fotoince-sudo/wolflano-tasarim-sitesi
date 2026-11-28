@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
     if (img && img.size > 6_000_000) return j({ error: 'big', message: 'Fotoğraf çok büyük.' }, 400);
 
     if (!isAdm) {
-      const lim = slot ? 6 : 3; // müşteri günlük deneme hakkı; çizgi film şablonunda her fotoğraf ayrı çizildiği için daha yüksek (faaliyete geçince artırılacak)
+      const lim = slot ? 6 : 5; // müşteri günlük ücretsiz hakkı (2026-11-28: 3→5); çizgi film şablonunda her fotoğraf ayrı çizildiği için daha yüksek (faaliyete geçince artırılacak)
       const rr = await rpc('bz_take', { p_uid: uid, p_lim: lim });
       if ((await rr.json()) !== true) {
         return j({ error: 'limit', message: 'Bugünkü tasarım hakkın doldu. Yarın yeniden dene.' }, 429);

@@ -2883,7 +2883,7 @@ async function bzGen(i){
   try{r=await fetch(SB.url+'/functions/v1/bz-image',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:SB.key,Authorization:'Bearer '+tk},body:JSON.stringify({prompt:BZ.idea,style:BZ.style,orient:c.or,image:BZ.img||''})});j=await r.json().catch(function(){return {};});}
   catch(_){throw {message:'Bağlantı kurulamadı. Tekrar dene.'};}finally{clearTimeout(to);}
   if(j.error==='not_configured'&&(EDIT||admOk()))return {img:src(c.or==='portrait'?'builtin:p1':'builtin:hero'),or:c.or,demo:true};
-  if(r.status===429||j.error==='limit')throw {message:'Bugünkü 3 ücretsiz Wolf hakkını kullandın. 3\'ten sonraki her tasarım 50 ₺\'dir, ücret peşin alınır. Kartla ödeme sistemimiz yapım aşamasındadır, çok yakında hizmete girecektir.'};
+  if(r.status===429||j.error==='limit')throw {message:'Bugünkü 5 ücretsiz Wolf hakkını kullandın. 5\'ten sonraki her tasarım 50 ₺\'dir, ücret peşin alınır. Kartla ödeme sistemimiz yapım aşamasındadır, çok yakında hizmete girecektir.'};
   if(!r.ok||!j.image)throw {message:j.message||'Tasarım şu an hazırlanamadı.'};
   return {img:j.image,or:c.or};
 }
