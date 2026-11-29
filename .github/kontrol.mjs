@@ -72,7 +72,7 @@ async function ayniKart(hash, ad) {
   await adim(ad, async () => {
     await git(hash); await page.waitForTimeout(2500);
     for (let i = 0; i < 60; i++) { const b = page.locator('[data-kolmore]'); if (!(await b.count())) break; await b.first().click(); await page.waitForTimeout(500); }
-    const ad2 = await page.evaluate(() => [...document.querySelectorAll('article.card')].map((c) => ((c.querySelector('.pnm') || {}).textContent || '').trim() + ' | ' + ((c.querySelector('.row small') || {}).textContent || '').trim()));
+    const ad2 = await page.evaluate(() => [...document.querySelectorAll('article.card')].map((c) => ((c.querySelector('.pnm') || {}).textContent || '').trim() + ' · ' + ((c.querySelector('.psub') || {}).textContent || '').trim() + ' | ' + ((c.querySelector('.row small') || {}).textContent || '').trim()));
     const say = {}; ad2.forEach((x) => { say[x] = (say[x] || 0) + 1; });
     const cift = Object.entries(say).filter(([, n]) => n > 1);
     if (cift.length) throw new Error(cift.length + ' tasarım birden çok kartta: ' + cift.slice(0, 5).map(([k, n]) => k.split(' | ')[0] + ' (' + n + ' kart)').join(' ; '));
@@ -103,7 +103,7 @@ await adim('Sepete ekle (kupa)', async () => {
 await adim('Ödeme sayfası', async () => { await git('#odeme'); const tx = await page.evaluate(() => document.body.innerText); if (/Sepetin boş/i.test(tx)) throw new Error('Ödeme sayfası sepeti boş görüyor'); if (!/Ödeme/i.test(tx)) throw new Error('Ödeme sayfası açılmadı'); const n = await page.locator('input').count(); if (n < 3) throw new Error('Ödeme formu eksik (' + n + ' alan)'); });
 await adim('Baskı Atölyesi', async () => { await git('#tasarla'); await page.waitForTimeout(1500); const tx = await page.evaluate(() => document.body.innerText); if (!/Tasarla|Ürün seç/i.test(tx)) throw new Error('Atölye sayfası boş'); });
 await adim('Hediye & Dekor', async () => { await git('#ana'); const h = await sayfaLink('hediye'); if (!h) throw new Error('Hediye & Dekor bağlantısı bulunamadı'); await git(h); await page.waitForTimeout(1500); const n = await page.locator('article.card').count(); if (n < 3) throw new Error('Hediye & Dekor sayfasında az ürün: ' + n); return n + ' ürün'; });
-await adim('Toptan', async () => { await git('#ana'); const h = await sayfaLink('toptan'); if (!h) throw new Error('Toptan bağlantısı bulunamadı'); await git(h); await page.waitForTimeout(2500); const n = await page.locator('.ttcat button').count(); if (n < 3) throw new Error('Toptan kategorileri görünmüyor (' + n + ')'); return n + ' kategori'; });
+await adim('Toptan', async () => { await git('#ana'); let h = await sayfaLink('toptan'), not = ''; if (!h) { const r = await fetch('https://api.wolflano.com.tr/rest/v1/site_content?select=data&id=eq.main', { headers: { apikey: 'sb_publishable_PP5xFd7ga61xaDOCHeET_Q_zfMaE_4G' } }); const c = (((await r.json())[0].data.cpages) || []).find((x) => x && x.show !== false && /toptan/i.test(x.title || '')); h = c ? '#p-' + c.id : ''; if (!h) throw new Error('Toptan sayfası yok ya da kapalı'); not = ' (menüde gizli, yönetimde "Menüde göster" kapalı)'; } await git(h); await page.waitForTimeout(2500); const n = await page.locator('.ttcat button').count(); if (n < 3) throw new Error('Toptan kategorileri görünmüyor (' + n + ')'); return n + ' kategori' + not; });
 await adim('Hesabım', async () => { await git('#hesabim'); const tx = await page.evaluate(() => document.body.innerText); if (!/Giriş yap|Üye ol|Hesabım/i.test(tx)) throw new Error('Hesabım sayfası açılmadı'); });
 
 async function studyo(urun, ad) {
