@@ -820,7 +820,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
     <div class="chips" id="areaChips">
     </div>
     <div class="sub-r">
-      <button class="ib" id="linesBtn" aria-label="Baskı çizgilerini gizle" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button class="ib" id="linesBtn" hidden style="display:none" aria-label="Baskı çizgilerini gizle" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
       <button class="ib on" id="rulerBtn" aria-label="Cetveli gizle" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5"/></svg></button>
       <button class="ib" id="odakBtn" hidden style="display:none" aria-label="Tam ekran tasarla"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="ib" id="fitBtn" aria-label="Baskı alanına yakınlaş"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/><path class="pl" d="M11 8.5v5M8.5 11h5"/></svg></button>
@@ -1177,7 +1177,7 @@ function sizeList(){return SIZE_SETS[state.cut];}
 function productLabel(){var q=P();if(state.product==='canvas')return CUT_NAME[state.cut]+' canvas tablo';return (q.cuts.length>1?CUT_NAME[state.cut]+' ':'')+q.name;}
 function isStd(){return state.cut==='std'||state.cut==='sub'||state.product==='canvas';}
 /* Kupada kesim = baskı türü: Standart (8×8, iki yan) ya da Süblimasyon (20×10, çevreyi sarar) */
-function areasFor(side){var l=P().sides[side]||[];if((side==='front'||side==='back')&&/^(tee|sweat|hood|zip|polo)$/.test(state.product)&&document.body.classList.contains('wfadm'))l=l.concat(['serbest']);if(state.product==='mug')l=l.filter(function(k){return state.cut==='sub'?k==='mugw':k!=='mugw';});if(state.product==='canvas')l=l.filter(function(k){return k==='cv'+state.cut.slice(1);});return l;}
+function areasFor(side){var l=P().sides[side]||[];/* Serbest baskı alanı seçeneği sahibin isteğiyle kaldırıldı (2026-11-29); eski kayıtlar için tanımı duruyor */if(false)l=l.concat(['serbest']);if(state.product==='mug')l=l.filter(function(k){return state.cut==='sub'?k==='mugw':k!=='mugw';});if(state.product==='canvas')l=l.filter(function(k){return k==='cv'+state.cut.slice(1);});return l;}
 /* Fiyatlar yönetim panelinden gelir (Baskı Atölyesi → ürün fiyatı, A4/logo/şapka baskı ücreti, A3 katsayısı, KDV, adet indirimi).
    Panelde fiyat yoksa aşağıdaki örnek fiyatlar kullanılır. */
 /* Aynı ürün ve kesimde birden fazla model olabilir (ör. Erkek polo, Erkek polo slim, Polo border): seçilen model (state.bid) önce gelir */
