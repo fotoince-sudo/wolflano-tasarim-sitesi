@@ -60,6 +60,23 @@ jobs:
             "https://static-159-253-45-63.sunucuhub.com:8443/modules/git/public/web-hook.php?uuid=3b8aaa1b-6ef8-9e45-f026-c2b39e444f9a" \
             -H "Content-Type: application/json" -H "X-GitHub-Event: push" \
             -d '{"ref":"refs/heads/yayin"}' || true
+      - name: Sunucu dalını eşitle ve api.wolflano.com.tr'ye haber ver
+        # api.wolflano.com.tr Plesk'te "sunucu" dalını çeker; sunucu/ ya da supabase/ değişince bu dal main ile eşitlenir
+        run: |
+          git fetch -q --depth 1 origin sunucu || exit 0
+          rm -rf /tmp/sb && git worktree add -q /tmp/sb FETCH_HEAD
+          rm -rf /tmp/sb/sunucu /tmp/sb/supabase
+          cp -r sunucu supabase /tmp/sb/
+          rm -rf /tmp/sb/sunucu/node_modules
+          cd /tmp/sb
+          git add -A sunucu supabase
+          if git diff --cached --quiet; then echo "Sunucu kodu değişmedi"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Sunucu: main ile eşitle (${GITHUB_SHA::7})"
+          git push -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:sunucu
+          curl -fsS -X POST --retry 3 --max-time 60 \
+            "https://static-159-253-45-63.sunucuhub.com:8443/modules/git/public/web-hook.php?uuid=9f65fd65-8130-50ef-fd8e-e09fee1c2a36" \
+            -H "Content-Type: application/json" -H "X-GitHub-Event: push" \
+            -d '{"ref":"refs/heads/sunucu"}' || true
       - name: Arama motorlarına haber ver (IndexNow, Bing ve Yandex)
         run: |
           sleep 90
