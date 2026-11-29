@@ -234,14 +234,19 @@ Deno.serve(async (req) => {
       // Gemini şeffaf arka plan üretmez: düz beyaz zemin istenir, stüdyo zemini kaldırır
       const gp = transparent ? prompt.replace(/Isolated artwork on a fully transparent background[^.]*\./, 'Isolated artwork on a plain pure white background.').replace(/Transparent background/g, 'Plain pure white background') : prompt;
       const g = await geminiImage(gp, img ? [img] : [], aspectOf(size));
+      // Gemini kredisi biterse (402) ya da faturalandırma kapanırsa, OpenAI anahtarı varsa Wolf onunla çizmeye devam eder (2026-11-29)
+      const gemDown = !g.ok && (g.status === 402 || g.status === 403 || /prepay|depleted|billing|quota|limit: 0/.test(g.err));
+      if (gemDown) console.error('gemini-down', g.status, g.err.slice(0, 200));
+      if (g.ok || !(gemDown && key)) {
       if (!g.ok) {
         if (taken) await rpc('bz_refund', { p_uid: uid });
       if (/safety|prohibited|blocked|image_safety|recitation/.test(g.err)) return j({ error: 'moderation', message: 'Bu istek için görsel üretilemedi. Farklı bir cümle dene.' }, 422);
-      if (g.status === 429 && /free|tier|billing|limit: 0|quota/.test(g.err) || g.status === 403) return j({ error: 'quota', message: 'Görsel üretimi için Google AI Studio hesabında faturalandırma açılmalı (ücretsiz katmanda görsel üretilmiyor).' }, 402);
+      if (g.status === 402 || g.status === 429 && /free|tier|billing|limit: 0|quota/.test(g.err) || g.status === 403) return j({ error: 'quota', message: isAdm ? 'Gemini kredisi bitti: Google AI Studio > Billing bölümünden kredi yükle.' : 'Wolf şu an bakımda. Biraz sonra yeniden dene ya da WhatsApp\'tan bize yaz.' }, 402);
       if (g.status === 429) return j({ error: 'rate', message: 'Google kısa süreli yoğunluk dedi, birazdan yeniden dene.' }, 429);
         return j({ error: 'fail', message: 'Tasarım şu an hazırlanamadı. Biraz sonra yeniden dene.' }, 502);
       }
       return j({ ok: true, image: `data:${g.mime};base64,${g.b64}`, orient, transparent: false, whitebg: transparent, admin: isAdm });
+    }
     }
     // OpenAI model adları zamanla değişiyor (gpt-image-1 kaldırıldı): sırayla dene, olmayan modeli atla
     const envModel = Deno.env.get('OPENAI_IMAGE_MODEL') || '';

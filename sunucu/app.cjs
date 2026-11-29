@@ -18303,14 +18303,18 @@ var init_bz_image = __esm({
         if (gKey()) {
           const gp = transparent ? prompt.replace(/Isolated artwork on a fully transparent background[^.]*\./, "Isolated artwork on a plain pure white background.").replace(/Transparent background/g, "Plain pure white background") : prompt;
           const g = await geminiImage(gp, img ? [img] : [], aspectOf(size));
-          if (!g.ok) {
-            if (taken) await rpc("bz_refund", { p_uid: uid });
-            if (/safety|prohibited|blocked|image_safety|recitation/.test(g.err)) return j({ error: "moderation", message: "Bu istek i\xE7in g\xF6rsel \xFCretilemedi. Farkl\u0131 bir c\xFCmle dene." }, 422);
-            if (g.status === 429 && /free|tier|billing|limit: 0|quota/.test(g.err) || g.status === 403) return j({ error: "quota", message: "G\xF6rsel \xFCretimi i\xE7in Google AI Studio hesab\u0131nda faturaland\u0131rma a\xE7\u0131lmal\u0131 (\xFCcretsiz katmanda g\xF6rsel \xFCretilmiyor)." }, 402);
-            if (g.status === 429) return j({ error: "rate", message: "Google k\u0131sa s\xFCreli yo\u011Funluk dedi, birazdan yeniden dene." }, 429);
-            return j({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131. Biraz sonra yeniden dene." }, 502);
+          const gemDown = !g.ok && (g.status === 402 || g.status === 403 || /prepay|depleted|billing|quota|limit: 0/.test(g.err));
+          if (gemDown) console.error("gemini-down", g.status, g.err.slice(0, 200));
+          if (g.ok || !(gemDown && key)) {
+            if (!g.ok) {
+              if (taken) await rpc("bz_refund", { p_uid: uid });
+              if (/safety|prohibited|blocked|image_safety|recitation/.test(g.err)) return j({ error: "moderation", message: "Bu istek i\xE7in g\xF6rsel \xFCretilemedi. Farkl\u0131 bir c\xFCmle dene." }, 422);
+              if (g.status === 402 || g.status === 429 && /free|tier|billing|limit: 0|quota/.test(g.err) || g.status === 403) return j({ error: "quota", message: isAdm ? "Gemini kredisi bitti: Google AI Studio > Billing b\xF6l\xFCm\xFCnden kredi y\xFCkle." : "Wolf \u015Fu an bak\u0131mda. Biraz sonra yeniden dene ya da WhatsApp'tan bize yaz." }, 402);
+              if (g.status === 429) return j({ error: "rate", message: "Google k\u0131sa s\xFCreli yo\u011Funluk dedi, birazdan yeniden dene." }, 429);
+              return j({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131. Biraz sonra yeniden dene." }, 502);
+            }
+            return j({ ok: true, image: `data:${g.mime};base64,${g.b64}`, orient, transparent: false, whitebg: transparent, admin: isAdm });
           }
-          return j({ ok: true, image: `data:${g.mime};base64,${g.b64}`, orient, transparent: false, whitebg: transparent, admin: isAdm });
         }
         const envModel = Deno.env.get("OPENAI_IMAGE_MODEL") || "";
         const models = [envModel, img ? "gpt-image-2.5-sunburst" : "gpt-image-2.5-flare", img ? "gpt-image-2.5-flare" : "gpt-image-2.5-sunburst", "gpt-image-2", "gpt-image-1.5", "gpt-image-1"].filter((m, i, a) => m && a.indexOf(m) === i);
@@ -43937,7 +43941,7 @@ Tasar\u0131m ara\xE7lar\u0131 (alttaki sekmeler):
 - "Yaz\u0131": yaz\u0131 ekle; yaz\u0131 tipi, renk, kontur, harf aral\u0131\u011F\u0131, e\u011Fik ve dikey yaz\u0131 se\xE7enekleri.
 - "\u015Eekil": haz\u0131r \xE7izimler ve semboller (T\xFCrk bayra\u011F\u0131 \xE7e\u015Fitleri, kurtlar, \xF6zel g\xFCnler...); rengi de\u011Fi\u015Ftirilebilir.
 - "G\xF6rsel": kendi foto\u011Fraf\u0131n\u0131 ya da logonu y\xFCkle. Net bask\u0131 i\xE7in b\xFCy\xFCk boyutlu foto\u011Fraf y\xFCkle; \xE7ok k\xFC\xE7\xFCk foto\u011Frafta nazik bir uyar\u0131 \xE7\u0131kar.
-- "Wolf": yapay zek\xE2 tasar\u0131m yard\u0131mc\u0131s\u0131. Fikrini yaz ya da foto\u011Fraf ekle, Wolf \xE7izer (karikat\xFCr, kalem, ill\xFCstrasyon, ya\u011Fl\u0131 boya gibi tarzlar). G\xFCnde 3 \xFCcretsiz hak vard\u0131r; \xFCye giri\u015Fi gerekir. "Kolaj yap": birden \xE7ok foto\u011Fraf\u0131 tek tasar\u0131mda toplar (canvas 35 \xD7 50'de 15, 50 \xD7 70'te 30, d\xFCzenli kolajda 35; kupada 7; ti\u015F\xF6rtte 12 foto\u011Frafa kadar). "Serbest" (kar\u0131\u015F\u0131k, hafif e\u011Fik) ya da "D\xFCzenli" (e\u015Fit kutular) se\xE7ilir; Wolf y\xFCzleri bulur, y\xFCzleri kesmez ve kapatmaz.
+- "Wolf": yapay zek\xE2 tasar\u0131m yard\u0131mc\u0131s\u0131. Fikrini yaz ya da foto\u011Fraf ekle, Wolf \xE7izer (karikat\xFCr, kalem, ill\xFCstrasyon, ya\u011Fl\u0131 boya gibi tarzlar). G\xFCnde 5 \xFCcretsiz hak vard\u0131r; \xFCye giri\u015Fi gerekir. "Kolaj yap": birden \xE7ok foto\u011Fraf\u0131 tek tasar\u0131mda toplar (canvas 35 \xD7 50'de 15, 50 \xD7 70'te 30, d\xFCzenli kolajda 35; kupada 7; ti\u015F\xF6rtte 12 foto\u011Frafa kadar). "Serbest" (kar\u0131\u015F\u0131k, hafif e\u011Fik) ya da "D\xFCzenli" (e\u015Fit kutular) se\xE7ilir; Wolf y\xFCzleri bulur, y\xFCzleri kesmez ve kapatmaz.
 Se\xE7ili \xF6\u011Fe i\xE7in alttaki \xE7ubuk: "\xD6ne" / "Arkaya" (katman s\u0131ras\u0131), "K\u0131rp", "Kontur" (\xE7evresine renkli kenar; \xC7ok ince, \u0130nce, Orta, Kal\u0131n; rengi se\xE7ilebilir), "Arka plan\u0131 sil" (foto\u011Fraf\u0131n arka plan\u0131n\u0131 kald\u0131r\u0131r), "Foto\u011Fraf yerlerini a\xE7" (\xE7er\xE7eve tasar\u0131m\u0131ndaki bo\u015F kutular\u0131 \u015Feffaf yapar; sonra eklenen foto\u011Fraflar s\u0131rayla bu yerlere oturur), "Sil", "De\u011Fi\u015Ftir".
 Hareketler: tek parmakla s\xFCr\xFCkle; sa\u011F \xFCstteki beyaz kareyle b\xFCy\xFCt/k\xFC\xE7\xFClt; siyah noktayla d\xF6nd\xFCr; iki parmakla yak\u0131nla\u015Ft\u0131r. "T\xFCm\xFCn\xFC se\xE7" b\xFCt\xFCn tasar\u0131m\u0131 birlikte b\xFCy\xFCt\xFCr. \xDCstteki \u21B6 geri al\u0131r, \u21B7 yineler. \u015Eablondaki foto\u011Fraf \xE7er\xE7eveleri sabittir; foto\u011Fraf \xE7er\xE7evenin alt\u0131nda kayd\u0131r\u0131l\u0131r.
 Sipari\u015F: tasar\u0131m bitince "Bitti"ye bas, \xF6nizlemede \xF6n ve arkay\u0131 kontrol et (\xF6nizlemeye dokununca o y\xFCz\xFCn tasar\u0131m\u0131na d\xF6n\xFCl\xFCr), bedeni ve adedi se\xE7, "Sepete ekle". Ba\u015Fka \xFCr\xFCn ya da tasar\u0131m ekleyip sonra \xF6demeye ge\xE7ebilirsin. Stokta olmayan \xFCr\xFCnde tasar\u0131m favorilere kaydedilir, \xFCr\xFCn gelince haber verilir.
@@ -43971,7 +43975,7 @@ Tasar\u0131m st\xFCdyosunda neler var:
 - "Yaz\u0131y\u0131 giydir": Yaz\u0131 se\xE7iliyken bu d\xFC\u011Fmeye bas\u0131l\u0131r, foto\u011Fraf y\xFCklenir ya da Zeminler'den desen se\xE7ilir; foto\u011Fraf/desen yaln\u0131z harflerin i\xE7inde g\xF6r\xFCn\xFCr (kal\u0131n yaz\u0131 tiplerinde \xE7ok etkileyici olur, \xF6r. isim i\xE7inde aile foto\u011Fraf\u0131 ya da kamuflaj, mermer, \xE7i\xE7ek deseni).
 - "\u015Eekli giydir": Ayn\u0131s\u0131 \u015Fekiller i\xE7in; kalp, y\u0131ld\u0131z, daire gibi bir \u015Feklin i\xE7ine foto\u011Fraf ya da desen yerle\u015Fir.
 - "Yaz\u0131": yaz\u0131 tipi, renk, kontur, e\u011Fik ve kavisli yaz\u0131; "Yaz\u0131y\u0131 ay\u0131r" harfleri tek tek d\xFCzenletir.
-- "Wolf": yapay zek\xE2 tasar\u0131mc\u0131. Foto\u011Fraf\u0131 karikat\xFCr, kalem \xE7izim, ill\xFCstrasyon ya da ya\u011Fl\u0131 boya yapar, fikirden \xE7izim yapar, kolaj dizer. G\xFCnde 3 hak \xFCcretsizdir (\xFCye giri\u015Fiyle).
+- "Wolf": yapay zek\xE2 tasar\u0131mc\u0131. Foto\u011Fraf\u0131 karikat\xFCr, kalem \xE7izim, ill\xFCstrasyon ya da ya\u011Fl\u0131 boya yapar, fikirden \xE7izim yapar, kolaj dizer. G\xFCnde 5 hak \xFCcretsizdir (\xFCye giri\u015Fiyle).
 Teslimat ve \xF6deme: Kargo ve teslim noktas\u0131 \xFCcretlerini yaln\u0131z G\xDCNCEL B\u0130LG\u0130'den al. Kargo s\xFCresi, iade ve de\u011Fi\u015Fim \u015Fartlar\u0131n\u0131 uydurma; ekibe y\xF6nlendir. Sitedeki fiyatlar KDV dahildir.
 Firmalar: "Wolflano Toptan" sayfas\u0131 yaln\u0131z vergi levhal\u0131 firmalar i\xE7indir (ba\u015Fvuru onayla a\xE7\u0131l\u0131r, adede g\xF6re \xF6zel fiyat). Firma logosu bask\u0131l\u0131 \xFCr\xFCnler ve kurumsal i\u015Fler "Kurumsal" sayfas\u0131ndad\u0131r. Okul, kul\xFCp ve gruplar Bask\u0131 At\xF6lyesi'nde tasarlar ya da toplu teklif i\xE7in WhatsApp'tan yazar.
 Di\u011Fer sayfalar: Hakk\u0131m\u0131zda (markan\u0131n hik\xE2yesi), Kurdun \u0130zinde (T\xFCrk k\xFClt\xFCr\xFC ve k\xF6klerimizden hik\xE2yeler, her hik\xE2yenin alt\u0131nda ilgili tasar\u0131mlar).`;
@@ -43979,7 +43983,7 @@ Di\u011Fer sayfalar: Hakk\u0131m\u0131zda (markan\u0131n hik\xE2yesi), Kurdun \u
 
 Wolflano: \u0130zmir'den, sportif-g\xFCnl\xFCk giyim markas\u0131. S\xF6z\xFC: "Logoya de\u011Fil, kuma\u015Fa para \xF6de." Kaliteden \xF6d\xFCn vermez: ti\u015F\xF6rt en az 240 g, polo en az 280 g, sweatshirt en az 380 g kuma\u015F. B\xF6l\xFCmler:
 - "Wolflano Koleksiyonu": haz\u0131r \xFCr\xFCnler (Kad\u0131n, Erkek, \xC7ocuk). Ba\u011Flant\u0131: koleksiyon.
-- "Bask\u0131 At\xF6lyesi": m\xFC\u015Fteri tasar\u0131m st\xFCdyosunda kendi ti\u015F\xF6rt, sweatshirt, kap\xFC\u015Fonlu, polo, \u015Fapka tasar\u0131m\u0131n\u0131 yapar (yaz\u0131, \u015Fablon, foto\u011Fraf, logo; Wolf adl\u0131 yapay zek\xE2 \xE7izer, g\xFCnde 3 \xFCcretsiz). Ba\u011Flant\u0131: atolye ya da studyo.
+- "Bask\u0131 At\xF6lyesi": m\xFC\u015Fteri tasar\u0131m st\xFCdyosunda kendi ti\u015F\xF6rt, sweatshirt, kap\xFC\u015Fonlu, polo, \u015Fapka tasar\u0131m\u0131n\u0131 yapar (yaz\u0131, \u015Fablon, foto\u011Fraf, logo; Wolf adl\u0131 yapay zek\xE2 \xE7izer, g\xFCnde 5 \xFCcretsiz). Ba\u011Flant\u0131: atolye ya da studyo.
 - "Hediye & Dekor": bask\u0131l\u0131 kupa ve canvas tablo (35 \xD7 50, 50 \xD7 70); haz\u0131r tasar\u0131mlar ya da m\xFC\u015Fterinin foto\u011Fraf\u0131/kolaj\u0131. Kupa \xFCcretsiz Wolflano kutusunda gelir. Ba\u011Flant\u0131: hediye.
 Bask\u0131 fiyat\u0131: \xFCr\xFCn\xFCn bask\u0131s\u0131z fiyat\u0131 + kullan\u0131lan bask\u0131 alanlar\u0131 (sol/sa\u011F g\xF6\u011F\xFCs logo, \xF6n A4/A3, arka A4/A3). Rakamlar\u0131 yaln\u0131z sana verilen listeden al.
 Adet indirimi ve kal\u0131c\u0131 \xF6zel indirim: \u015Fehit ve gazi yak\u0131n\u0131 (birinci derece) %20; Silahl\u0131 Kuvvetler, polis, jandarma, subay, astsubay, savc\u0131, h\xE2kim ve doktorlar %10 (belge ister; \xF6deme sayfas\u0131nda "\xD6zel indirim"den se\xE7ilir). Okul sipari\u015Flerinde her 100 adete 10 adet ihtiya\xE7 sahibi \xF6\u011Frenciler i\xE7in \xFCcretsiz eklenir.
@@ -44390,6 +44394,7 @@ function durum() {
     kurulum: Object.fromEntries(bilgi.kurulum),
     dosyalar: bilgi.depo,
     eposta: process.env.SMTP_PASS ? "ayarl\u0131" : "SMTP_PASS girilmedi (\xFCyelik ve sipari\u015F e-postalar\u0131 gitmez)",
+    openai_yedek: process.env.OPENAI_API_KEY ? "var" : "yok",
     yapay_zeka: process.env.GEMINI_API_KEY ? "Gemini ayarl\u0131 (deneme: /wf/gemini, ses: /wf/ses)" : process.env.OPENAI_API_KEY ? "OpenAI ayarl\u0131" : "GEMINI_API_KEY girilmedi (Wolf ve Ayb\xFCke \xE7al\u0131\u015Fmaz)",
     fonksiyonlar: ADLAR.length,
     adres: ayar.publicUrl

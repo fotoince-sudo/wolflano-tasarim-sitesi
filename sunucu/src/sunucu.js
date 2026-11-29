@@ -211,6 +211,7 @@ function durum() {
     kurulum: Object.fromEntries(bilgi.kurulum),
     dosyalar: bilgi.depo,
     eposta: process.env.SMTP_PASS ? 'ayarlı' : 'SMTP_PASS girilmedi (üyelik ve sipariş e-postaları gitmez)',
+    openai_yedek: process.env.OPENAI_API_KEY ? 'var' : 'yok',
     yapay_zeka: process.env.GEMINI_API_KEY ? 'Gemini ayarlı (deneme: /wf/gemini, ses: /wf/ses)' : process.env.OPENAI_API_KEY ? 'OpenAI ayarlı' : 'GEMINI_API_KEY girilmedi (Wolf ve Aybüke çalışmaz)',
     fonksiyonlar: ADLAR.length,
     adres: ayar.publicUrl,
