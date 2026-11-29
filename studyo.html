@@ -772,7 +772,11 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
 .panel[data-p="wolf"] .wolfp{gap:7px!important;padding:0 2px!important}
 .panel[data-p="wolf"] .wolfp>b{font-size:15px;line-height:30px;padding-right:40px}
 .panel[data-p="wolf"] .wfree{font-size:11.5px}
-.panel[data-p="wolf"] #kosBox:has(#kosIn[hidden]),.panel[data-p="wolf"] #kolajBox:has(#kolajIn[hidden]){position:absolute;top:43px;right:58px;margin:0;padding:0;border:0;z-index:2}
+.panel[data-p="wolf"] #kolajBox:has(#kolajIn[hidden]){display:none!important}
+.panel[data-p="wolf"] #kosBox:has(#kosIn[hidden]){margin:0 0 6px;padding:0;border:0;padding-right:40px}
+.panel[data-p="wolf"] #kosBox:has(#kosIn[hidden]) #kosBtn{width:auto!important;display:inline-flex!important;justify-self:start}
+.panel[data-p="wolf"] .wask{display:flex;gap:6px;align-items:stretch}.panel[data-p="wolf"] .wask #wolfIn{flex:1;min-width:0}.panel[data-p="wolf"] .wask .wphic{height:38px!important;width:44px!important;flex:none;margin:0}
+.panel[data-p="wolf"] .wst2 .wstl{font:600 12.5px var(--ui);color:var(--muted)}
 .panel[data-p="wolf"] #kosBox:has(#kosIn[hidden]) #kosBtn,.panel[data-p="wolf"] #kolajBox:has(#kolajIn[hidden]) #kolajBtn{height:30px;width:auto;padding:0 10px;font-size:12.5px;border-radius:999px;gap:5px}
 .panel[data-p="wolf"] #kosBox:has(#kosIn[hidden]) #kosBtn svg,.panel[data-p="wolf"] #kolajBox:has(#kolajIn[hidden]) #kolajBtn svg{width:16px;height:16px}
 .panel[data-p="wolf"] .wstep{min-height:30px;margin-top:0;font-size:13px}
@@ -977,12 +981,10 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
         </div>
       </div>
       <div class="wolfp"><b>Wolf tasarlasın <small class="wfree">günlük 5 ücretsiz hak verilir</small></b>
-      <div class="wstep"><i>1</i>Fotoğraf <em>isteğe bağlı</em><button type="button" class="wphic" id="wolfPhIc" aria-label="Fotoğraf yükle"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/><path d="M17 2v6M14 5h6"/></svg></button></div>
+      <div class="wask"><textarea id="wolfIn" rows="1" enterkeyhint="done" placeholder="Ne çizsin? Örn. Çeşme, kurt, Anneler Günü"></textarea><button type="button" class="wphic" id="wolfPhIc" aria-label="Fotoğraf ekle (isteğe bağlı)" title="Fotoğraf ekle (isteğe bağlı)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/><path d="M17 2v6M14 5h6"/></svg></button></div>
       <div class="wolfph" id="wolfPh"></div>
-      <div class="wstep wst2"><i>2</i><span class="wstl">Tarz</span><div class="fxc ai" id="wolfSt"></div></div>
-      <div class="wstep"><i>3</i>Fikrin <em>isteğe bağlı</em><span class="wch"><button type="button" data-wch="sehir" class="on">Şehir</button><button type="button" data-wch="gun">Özel gün</button><button type="button" data-wch="meslek">Meslek</button></span></div>
-      <textarea id="wolfIn" rows="1" enterkeyhint="done" placeholder="Örn. ay ışığında uluyan kurt, Çeşme ya da Öğretmen"></textarea>
       <div class="wcity" id="wolfCity"></div>
+      <div class="wstep wst2"><span class="wstl">Tarz</span><div class="fxc ai" id="wolfSt"></div></div><span class="wch" hidden><button type="button" data-wch="sehir" class="on">Şehir</button><button type="button" data-wch="gun">Özel gün</button><button type="button" data-wch="meslek">Meslek</button></span>
       <button class="primary" id="wolfGo" type="button">Tasarla</button></div>
     </div>
     <div class="panel" data-p="opt" hidden>
@@ -5775,12 +5777,13 @@ function shirtName(){var h=String(state.tee||'').toLowerCase(),n='';TEES.forEach
 /* "Kurtla portre" yalnız giyim baskısında (kupa ve canvas'ta gösterilmez) */
 /* Kurtla portre ve Kurt ve tarih tarzları kaldırıldı (2026-11-28) */
 function kurtOk(st){return st!=='kurt'&&st!=='tarih';}
-function wolfStRender(){if(!kurtOk(wolfSt))wolfSt=state.product==='canvas'?'canvas':'illus';var wi=$('#wolfIn');if(wi)wi.placeholder=wolfSt==='tarih'?'Tarihi yer yaz: Efes, Aspendos, Van Kalesi… (boş bırakırsan Wolf seçer)':wolfSt==='kurt'?'Fotoğrafını ekle, Wolf seni kurtla birlikte çizsin':'Örn. ay ışığında uluyan kurt, Çeşme ya da Öğretmen';var e=$('#wolfSt');if(e)e.innerHTML=WOLF_ST.filter(function(s){return kurtOk(s[0]);}).map(function(s){return '<button type="button" data-wst="'+s[0]+'"'+(s[0]===wolfSt?' class="on"':'')+'>'+s[1]+'</button>';}).join('');}
+function wolfStRender(){if(!kurtOk(wolfSt))wolfSt=state.product==='canvas'?'canvas':'illus';var wi=$('#wolfIn');if(wi)wi.placeholder=wolfSt==='tarih'?'Tarihi yer yaz: Efes, Aspendos, Van Kalesi… (boş bırakırsan Wolf seçer)':wolfSt==='kurt'?'Fotoğrafını ekle, Wolf seni kurtla birlikte çizsin':'Ne çizsin? Örn. Çeşme, kurt, Anneler Günü';var e=$('#wolfSt');if(e)e.innerHTML=WOLF_ST.filter(function(s){return kurtOk(s[0]);}).map(function(s){return '<button type="button" data-wst="'+s[0]+'"'+(s[0]===wolfSt?' class="on"':'')+'>'+s[1]+'</button>';}).join('');}
 wolfStRender();
 /* Şehir kısayolları: dokununca kutuya yazılır, Tasarla ile o şehrin tasarımı yapılır */
 var WOLF_CH={sehir:['Çeşme','Bodrum','Antalya','Kapadokya','İstanbul','İzmir','Alaçatı','Fethiye'],
   gun:['Anneler Günü','Babalar Günü','Öğretmenler Günü','Sevgililer Günü','Doğum günü','Yılbaşı','Mezuniyet','Emeklilik'],
-  meslek:['Öğretmen','Doktor','Hemşire','Mühendis','Aşçı','Avukat','Kuaför','Polis','İtfaiyeci','Muhasebeci']},wolfCh='sehir';
+  meslek:['Öğretmen','Doktor','Hemşire','Mühendis','Aşçı','Avukat','Kuaför','Polis','İtfaiyeci','Muhasebeci'],
+  mix:['İzmir','Çeşme','Kapadokya','İstanbul','Anneler Günü','Doğum günü','Yılbaşı','Sevgililer Günü','Öğretmen','Doktor','Aşçı','Mezuniyet']},wolfCh='mix';
 function wolfChRender(){var e=$('#wolfCity');if(e)e.innerHTML=WOLF_CH[wolfCh].map(function(c){return '<button type="button" data-wcity="'+c+'">'+c+'</button>';}).join('');
   $$('[data-wch]').forEach(function(b){b.classList.toggle('on',b.dataset.wch===wolfCh);});}
 wolfChRender();
