@@ -7734,6 +7734,21 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     ADM.busy=false;if(btn){btn.disabled=false;btn.textContent=old;}renderAdm();
     var o=$('#admSheet .mn-out');if(o)o.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
+/* Manken fotoğrafında beyaz tişörtü ölçüp A4 dikey baskı kutusunu gerçek oranında yerleştirir (2026-11-30).
+     Göğüs eni (cm): erkek 53, kadın 47, çocuk 38. Kutu: 21 cm en; üst kenar ön yakanın 7 cm altında. Bulamazsa null. */
+  function mnAuto(img,mk){try{
+    var W=300,H=Math.round(img.naturalHeight*W/img.naturalWidth),c=document.createElement('canvas');c.width=W;c.height=H;
+    var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,W,H);var d=x.getImageData(0,0,W,H).data;
+    var wh=function(px,py){var i=(py*W+px)*4,r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mn>178&&mx-mn<48;};
+    var run=function(py,cx){if(!wh(cx,py))return null;var l=cx,r=cx;while(l>0&&wh(l-1,py))l--;while(r<W-1&&wh(r+1,py))r++;return [l,r];};
+    /* orta sütunda en uzun beyaz dikey parça = tişörtün önü (yaka → etek) */
+    var best=null;for(var cx=Math.round(W*.42);cx<=Math.round(W*.58);cx+=3){var y=0,s=-1;for(;y<=H;y++){var w=y<H&&wh(cx,y)&&(y+1>=H||wh(cx,y+1)||wh(cx,Math.min(H-1,y+2)));if(w&&s<0)s=y;if(!w&&s>=0){if(!best||y-s>best.h)best={t:s,h:y-s,cx:cx};s=-1;}}}
+    if(!best||best.h<H*.15)return null;
+    var top=best.t,bot=best.t+best.h,rs=[.55,.65,.75].map(function(f){return run(Math.round(top+(bot-top)*f),best.cx);}).filter(Boolean).sort(function(p,q){return (p[1]-p[0])-(q[1]-q[0]);});if(!rs.length)return null;var rr=rs[Math.floor(rs.length/2)];
+    var tw=rr[1]-rr[0]+1,mid=(rr[0]+rr[1])/2,K={elif:47,deniz:47,selin:47,leyla:47,ada:38,can:38,arda:38},ch=K[mk]||53,pc=tw/(ch*.95);
+    var bw=21*pc/W,bx=mid/W-bw/2,by=(top+7*pc)/H;if(!(bw>.08&&bw<.7))return null;
+    return {x:+bx.toFixed(4),y:+by.toFixed(4),w:+bw.toFixed(4)};}catch(_){return null;}}
+  
   /* Manken fotoğrafına tasarımı işler (Mankende gör ve ürün kaydındaki ilk görsel ortak kullanır) */
   async function mnRender(p,hex,btn){
       var m6=/^#?([0-9a-f]{6})$/i.exec(hex),hv=m6?parseInt(m6[1],16):0xffffff,white=((0.2126*((hv>>16)&255)+0.7152*((hv>>8)&255)+0.0722*(hv&255))/255)>.93;
@@ -7749,12 +7764,14 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
         if(btn)btn.textContent='Giydiriliyor…';
         mask=await mnLoadImg(p.mask);
       }
-      var side=p.area.side==='back'?'back':'front',ref=areaBox(side,'a4',false),bxl=p.area.x*W,bxt=p.area.y*H,k=(p.area.w*W)/ref.w,layers=[];
+      /* Kayıtlı kutu gerçek A4 ölçüsünden çok büyükse (elle tişört gövdesi kadar çizilmişse) baskı gerçek boyuna getirilir (2026-11-30) */
+      var ar=p.area;try{var au=mnAuto(img,p.mk);if(au&&ar.w>au.w*1.3){ar={x:au.x,y:au.y,w:au.w,h:au.w*(W*29.7/21)/H,side:ar.side};}}catch(_){}
+      var side=ar.side==='back'?'back':'front',ref=areaBox(side,'a4',false),bxl=ar.x*W,bxt=ar.y*H,k=(ar.w*W)/ref.w,layers=[];
       var ss=side==='back'?['back']:['front','logo','logo2'];
       for(var i=0;i<ss.length;i++){var s=ss[i];if(!P().sides[s]||!state[s]||!state[s].objs.length)continue;
         var A=areaBox(s,state[s].area),pr=await renderPrint(s);
         layers.push({canvas:pr.canvas,l:bxl+(A.l-ref.l)*k,t:bxt+(A.t-ref.t)*k,w:A.w*k,h:A.h*k});}
-      var res=mnCompose(img,mask,p.area,hex,layers);
+      var res=mnCompose(img,mask,ar,hex,layers);
       return {canvas:res.canvas,n:layers.length,side:side};
   }
   /* Ürün kaydı: tişört/sweatshirt/polo için ilk görsel mankenli (2026-11-30). Tasarım yapay zekâya çizdirilmez; manken fotoğrafına birebir işlenir. */

@@ -2340,7 +2340,7 @@ function mnAuto(img,mk){try{
   /* orta sütunda en uzun beyaz dikey parça = tişörtün önü (yaka → etek) */
   var best=null;for(var cx=Math.round(W*.42);cx<=Math.round(W*.58);cx+=3){var y=0,s=-1;for(;y<=H;y++){var w=y<H&&wh(cx,y)&&(y+1>=H||wh(cx,y+1)||wh(cx,Math.min(H-1,y+2)));if(w&&s<0)s=y;if(!w&&s>=0){if(!best||y-s>best.h)best={t:s,h:y-s,cx:cx};s=-1;}}}
   if(!best||best.h<H*.15)return null;
-  var top=best.t,bot=best.t+best.h,ry=Math.round(top+(bot-top)*.62),rr=run(ry,best.cx);if(!rr)return null;
+  var top=best.t,bot=best.t+best.h,rs=[.55,.65,.75].map(function(f){return run(Math.round(top+(bot-top)*f),best.cx);}).filter(Boolean).sort(function(p,q){return (p[1]-p[0])-(q[1]-q[0]);});if(!rs.length)return null;var rr=rs[Math.floor(rs.length/2)];
   var tw=rr[1]-rr[0]+1,mid=(rr[0]+rr[1])/2,K={elif:47,deniz:47,selin:47,leyla:47,ada:38,can:38,arda:38},ch=K[mk]||53,pc=tw/(ch*.95);
   var bw=21*pc/W,bx=mid/W-bw/2,by=(top+7*pc)/H;if(!(bw>.08&&bw<.7))return null;
   return {x:+bx.toFixed(4),y:+by.toFixed(4),w:+bw.toFixed(4)};}catch(_){return null;}}
