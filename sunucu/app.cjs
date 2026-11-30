@@ -43191,13 +43191,8 @@ function shipping(d, sum, method, wholesale2 = false, qty = 1) {
     throw new CheckoutError("Teslimat y\xF6ntemi ge\xE7ersiz.");
   }
   if (d.ship?.kargo !== true) method = "elden";
-  const free = amount(d.ship?.free);
-  if (free > 0 && sum >= free) return 0;
   const n = Math.max(1, Math.floor(Number(qty) || 1));
-  if (method === "elden") {
-    const p = d.ship?.pickup;
-    return money((p === void 0 || p === null || p === "" ? 50 : amount(p)) * n);
-  }
+  if (method === "elden") return 0;
   return money(amount(d.ship?.fee) * n);
 }
 function requireConsent(body) {
@@ -43288,7 +43283,7 @@ function itemRows(items) {
 }
 function totalsRows(row) {
   const sp = row.special, pricePending = row.items.some((x) => x.pricePending);
-  return (sp ? `<tr><td style="padding:6px 0">\xD6zel indirim (${esc(sp.label)})</td><td align="right">\u2212${tl(sp.discount)}</td></tr>` : "") + `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : "\xDCcretsiz"}</td></tr><tr><td style="padding:8px 0;font-weight:bold;font-size:16px">Toplam</td><td align="right" style="font-weight:bold;font-size:16px"> ${pricePending ? row.total ? tl(row.total) + " + fiyat\u0131 belirlenecek kalemler" : "Fiyat belirlenecek" : tl(row.total)}</td></tr>`;
+  return (sp ? `<tr><td style="padding:6px 0">\xD6zel indirim (${esc(sp.label)})</td><td align="right">\u2212${tl(sp.discount)}</td></tr>` : "") + (row.onay?.delivery === "elden" ? `<tr><td style="padding:6px 0">Teslim noktas\u0131 \xFCcreti</td><td align="right">Teslim al\u0131rken noktaya \xF6denir</td></tr>` : `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : "\xDCcretsiz"}</td></tr>`) + `<tr><td style="padding:8px 0;font-weight:bold;font-size:16px">Toplam</td><td align="right" style="font-weight:bold;font-size:16px"> ${pricePending ? row.total ? tl(row.total) + " + fiyat\u0131 belirlenecek kalemler" : "Fiyat belirlenecek" : tl(row.total)}</td></tr>`;
 }
 async function orderMails(row, bank = null) {
   if (!smtpReady()) return;
