@@ -4784,7 +4784,7 @@ odeme:function(){
 hakkimizda:function(){return aboutHTML();},
 yorumlar:function(){return rvPage();},
  sepet:function(){return sepetView();},
- cp:function(id){var x=(D.cpages||[]).filter(function(y){return y.id===id;})[0];if(!x||x.show===false)return '<div class="wrap page"><p class="empty">Sayfa bulunamadı.</p></div>';var hh=cpHTML(x);if(/teslim/i.test(x.title||''))return tnInfoPage(x);return hh;},
+ cp:function(id){var x=(D.cpages||[]).filter(function(y){return y.id===id;})[0];if(!x&&!DFETCHED)return ldWait();if(!x||x.show===false)return '<div class="wrap page"><p class="empty">Sayfa bulunamadı.</p></div>';var hh=cpHTML(x);if(/teslim/i.test(x.title||''))return tnInfoPage(x);return hh;},
  hazir:function(){
   /* Koleksiyon: açılışta "Tümü" seçili ve bütün ürünler görünür; Erkek / Kadın / Çocuk süzer.
      "Tümü"ne dokununca türler (Tişört, Polo…) tuşların altında ince, kaydırılabilir tek satır olarak açılır. */
@@ -4806,6 +4806,7 @@ yorumlar:function(){return rvPage();},
  },
  urun:function(id){
   var p=PRODUCTS.filter(function(x){return x.id===id;})[0];szPick='';
+  if(!p&&!DFETCHED)return ldWait();
   if(!p)return '<div class="wrap page">'+backLink('#hazir','← Koleksiyon')+'<p class="empty">Ürün bulunamadı.</p></div>';
   gv=0;return pdView(p);
  },
@@ -4828,7 +4829,7 @@ yorumlar:function(){return rvPage();},
   (list.length?'<div class="grid">'+tsExpand(list).map(function(E){return tsCard(E.b,E.kh,E.cj);}).join('')+'</div>':'<p class="empty">Bu grupta henüz baskıya uygun ürün yok.</p>')+
   '</div>';
  },
- bu:function(id){var b=BLANKS.filter(function(x){return x.id===id;})[0];szPick='';bcSel=tcSel[id]||0;if(!b)return '<div class="wrap page">'+backLink('#tasarla','← Ürün seç')+'<p class="empty">Ürün bulunamadı.</p></div>';gv=isMugB(b)?0:(bcSel<bColors(b).length?bcSel:0);
+ bu:function(id){var b=BLANKS.filter(function(x){return x.id===id;})[0];szPick='';bcSel=tcSel[id]||0;if(!b&&!DFETCHED)return ldWait();if(!b)return '<div class="wrap page">'+backLink('#tasarla','← Ürün seç')+'<p class="empty">Ürün bulunamadı.</p></div>';gv=isMugB(b)?0:(bcSel<bColors(b).length?bcSel:0);
   return '<div class="wrap page bup">'+backLink('#tasarla','← Ürün seç')+'<div class="pd"><div class="gal" id="gal">'+galHTML(buGal(b))+'</div><div class="info">'+(isMugB(b)&&!isSubMug(b)?'':'<small class="ptype">'+esc(String(b.name||'').toLocaleUpperCase('tr').replace(/SWEATSHİRT/g,'SWEATSHIRT'))+'</small>')+bcBlock(b)+(function(){var zs=bSizes(b);if(!zs.length||soldOut(b))return '';return szBlock(zs,szTable({tee:'tee',sweat:'sweat',hood:'sweat',zip:'sweat',polo:'polo'}[b.p||b.id]||szKind(b.name),bCut(b),zs));})()+'<div class="ptop pbl"><h1>'+esc(isMugB(b)&&!isSubMug(b)?mugNm(b).replace(/^./,function(c){return c.toLocaleUpperCase('tr');})+(bColors(b)[bcSel]?' · '+(bColors(b)[bcSel].name||''):''):productPageTitle(b.name,({mug:'Kupa',tee:'Tişört',canvas:'Kanvas Tablo'})[b.p||b.id]))+'</h1><div class="pbig">'+(isMugB(b)?'<span class="now">'+tl(kdvNet(b))+'</span><small class="kdvb"><i>KDV dahil</i>'+tl(b.price)+'</small>':prBig(b))+'</div><small class="pcode">'+((isMugB(b)?!+b.wrap:(b.hat===0||b.hat==='0'))?'Baskı dahil fiyat · ön yüz ve kenarlar':'Baskısız fiyat · baskı ücreti tasarımda eklenir · <a href="#fiyatlar">Baskı fiyatları</a>')+'</small></div>'+stk(b)+(soldOut(b)?'<p class="note" style="margin:0">Bu ürün şu an stokta yok. Tasarımını yine de yapabilirsin; kaydederiz, stoğa gelince e-postana haber veririz.</p>':'')+'<a class="btn" data-tasarla="'+b.id+'" href="'+studioURL(b.p||b.rid||b.id,b.cut,b.rid||b.id)+kulpQ(b)+(bColors(b)[bcSel]?'&renk='+encodeURIComponent(bColors(b)[bcSel].hex):'')+'">Tasarla</a>'+'<p style="margin:0 0 10px;color:var(--muted)"><strong>Fotoğraflarını yükle. Tasarımını gör. Beğenirsen sipariş ver.</strong></p>'+(bDesc(b)?'<p style="margin:0;color:var(--muted)">'+esc(bDesc(b))+'</p>':'')+izPromo()+btHTML(btNote(b,btKindB(b),bDesc(b)))+blankInfo(b)+'</div></div></div>';
  },
  biz:function(){return bizGate()?gateHTML():bzView();},
@@ -5270,7 +5271,7 @@ var TOPICS=[
 function topicOf(s){return TOPICS.filter(function(t){return t.s===s;})[0]||null;}
 function topicList(t){return PRODUCTS.filter(function(p){return t.tp?t.tp.test(trN(p.type)):t.re.test(trN(p.name));});}
 function topicChips(cur){return '<div class="kchips">'+TOPICS.filter(function(t){return topicList(t).length;}).map(function(t){return '<a href="#konu-'+t.s+'"'+(t.s===cur?' class="on" aria-current="page"':'')+'>'+esc(t.n)+'</a>';}).join('')+'</div>';}
-VIEWS.konu=function(s){var t=topicOf(s);if(!t)return '<div class="wrap page"><p class="empty">Sayfa bulunamadı.</p></div>';var L=topicList(t);
+VIEWS.konu=function(s){var t=topicOf(s);if(!t&&!DFETCHED)return ldWait();if(!t)return '<div class="wrap page"><p class="empty">Sayfa bulunamadı.</p></div>';var L=topicList(t);
   return '<div class="wrap page kolp"><p class="eyebrow">Wolflano koleksiyon</p><h1 class="h2">'+esc(t.t)+'</h1><p class="lead" style="max-width:62ch">'+esc(t.d)+'</p>'+topicChips(s)+
    (L.length?'<div class="grid">'+grpP(L).map(card).join('')+'</div>':'<p class="empty">Bu konuda henüz ürün yok.</p>')+
    '<div class="panel" style="margin-top:28px;max-width:560px;gap:10px"><h3>Aradığın tasarım yok mu?</h3><p class="note" style="margin:0">Kendi yazın, fotoğrafın ya da logonla tişört, sweatshirt, kupa veya kanvas tasarla; gördüğün gibi basıp gönderelim.</p><a class="btn" href="studyo.html">Kendin tasarla</a></div></div>';};
@@ -6861,7 +6862,9 @@ document.addEventListener('input',function(e){if(e.target.id==='cQ')calc();});
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLayer();});
 /* Ürün verisi sunucudan gelmeden sepetteki Koleksiyon ürünleri silinmesin */
-var DLOADED=false,CATALOG_BACKUP=false;
+var DLOADED=false,CATALOG_BACKUP=false,DFETCHED=false;
+/* Paylaşılan bağlantıyla ilk açılışta veri gelene kadar "bulunamadı" yerine yükleniyor göster */
+function ldWait(){return '<div class="wrap page"><p class="empty">Yükleniyor…</p></div>';}
 D.products=[];applyData();route();syncCart();
 var DATA_P=(async function(){
   var j=null;
@@ -6869,7 +6872,8 @@ var DATA_P=(async function(){
   if(!j){try{var backup=await fetch('magaza-katalog-yedek.json');if(backup.ok){var data=await backup.json();if(data.v===1&&Array.isArray(data.products)){j=data;CATALOG_BACKUP=true;}}}catch(_){}}
   if(!j){try{var r2=await fetch('data.json',{cache:'no-store'});if(r2.ok)j=await r2.json();}catch(_){}}
   try{var rz=await fetch('zemin/index.json?v='+Math.floor(Date.now()/600000));if(rz.ok){var zm=await rz.json();for(var zk in zm)if(zm[zk])ZEM[zk]=zm[zk];}}catch(_){}
-  if(j&&j.v===1){try{cutMerge(j,await loadMan());}catch(_){}D=Object.assign(clone(DEF),j);applyData();try{syncCart();}catch(_){}SAVEDTOK=usedTokens(D);DLOADED=!CATALOG_BACKUP;if(cur!=='yonetim')route();}
+  if(j&&j.v===1){try{cutMerge(j,await loadMan());}catch(_){}D=Object.assign(clone(DEF),j);applyData();try{syncCart();}catch(_){}SAVEDTOK=usedTokens(D);DLOADED=!CATALOG_BACKUP;}
+  DFETCHED=true;if(cur!=='yonetim')route();
 /* HAZIR CEVAPLI AYBÜKE (ücretsiz, yapay zekâ yok): sağ altta yuvarlak resim; dokununca sayfayı kapatmayan küçük bir kutu açılır.
    Konu düğmeleri → kısa cevap + ilgili sayfaya giden düğme. Cevabı olmayan her şey WhatsApp'a gider. Yönetimde görünmez. */
 function ayHazir(IMG,FB){
