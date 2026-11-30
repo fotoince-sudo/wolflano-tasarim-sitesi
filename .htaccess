@@ -45,3 +45,13 @@ RewriteRule ^(.+?)/?$ $1.html [L]
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
+
+# Uygulama (ana ekrana eklenen site, 2026-11-30): arka plan dosyası ve tanımı önbellekte bekletilmez, güncelleme hemen ulaşır
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+<FilesMatch "^(sw\.js|manifest\.json|cevrimdisi\.html)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>

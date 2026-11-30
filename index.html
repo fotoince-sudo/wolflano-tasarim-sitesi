@@ -33,6 +33,7 @@ window.wfClarity=function(id){try{id=String(id||'').trim();if(/^[a-z0-9]{6,16}$/
 <meta name="description" content="Wolflano: kaliteli pamuk tişört, sweatshirt, polo, şapka, kupa ve kanvas tablo. Hazır kurt ve şehir tasarımları ya da kendi tasarımını stüdyoda yap, biz basıp kargolayalım.">
 <link rel="canonical" href="https://wolflano.com.tr/">
 <link rel="icon" href="img/wolflano-logo.png">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wolflano"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Wolflano"><meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://wolflano.com.tr/"><meta property="og:title" content="Wolflano · Baskılı tişört, sweatshirt, kupa ve kanvas">
 <meta property="og:description" content="Wolflano: kaliteli pamuk tişört, sweatshirt, polo, şapka, kupa ve kanvas tablo. Hazır kurt ve şehir tasarımları ya da kendi tasarımını stüdyoda yap, biz basıp kargolayalım.">
@@ -4060,6 +4061,7 @@ function footRender(){var f=$('#fdyn');if(!f)return;var C=CONTACT||{},h='';
   if(ig)so+='<a href="'+esc(ig)+'" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></a>';
   if(tt)so+='<a href="'+esc(tt)+'" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.4c0 3.5-2.6 5.9-5.8 5.9-3.3 0-5.8-2.5-5.8-5.7 0-3.4 2.9-6 6.4-5.6v3.2c-1.6-.4-3.2.8-3.2 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.6-1.1 2.6-2.9V3z"/></svg></a>';
   if(so)h+='<div class="fsoc">'+so+'</div>';
+  if(!window.wfIsApp)h+='<p class="fapp" style="margin:10px 0 0"><a href="#" data-appinst class="lk">📲 Wolflano\'yu telefonuna uygulama olarak ekle</a></p>';
   /* Güven bilgisi: iletişim, ödeme yolu, güvenli bağlantı, yasal metinler */
   h+='<div class="ftrust">'+(C.mail?'<a href="mailto:'+esc(C.mail)+'">'+esc(C.mail)+'</a>':'')+(C.adres?'<span>'+esc(C.adres)+'</span>':'')+
     '<span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Güvenli bağlantı (SSL)</span><span>Ödeme: Havale / EFT</span><span>Hatalı üretimde ücretsiz yenileme · <a href="#iade">iade koşulları</a></span></div>';
@@ -7113,4 +7115,43 @@ function ayHazir(IMG,FB){
   var q=[],tm=null;function flush(){var l=q;q=[];tm=null;l.forEach(run);}
   function start(){run(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)q.push(n);else if(n.nodeType===3&&n.parentElement)q.push(n.parentElement);});});if(!tm)tm=setTimeout(flush,30);}).observe(document.body,{childList:true,subtree:true});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
+</script>
+
+<script>
+/* Uygulama (ana ekrana eklenen site, 2026-11-30): arka plan dosyası (sw.js) yalnız "bağlantı yok" sayfası için; sayfalar ve fiyatlar hep internetten.
+   Kurulum: Android/Chrome'da tarayıcının kendi "yükle" penceresi; iPhone'da Paylaş → Ana Ekrana Ekle anlatılır.
+   Öneri bandı: ikinci ziyaretten itibaren, çerez seçimi yapıldıysa, ödeme/sepet/yönetimde değilken; kapatılırsa 30 gün çıkmaz. */
+(function(){
+  var SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+  window.wfIsApp=SA;if(SA){document.documentElement.classList.add('wfapp');var st0=document.createElement('style');st0.textContent='.fapp{display:none!important}';document.head.appendChild(st0);return;}
+  var dp=null,ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),inapp=/Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview|Line\//i.test(ua);
+  function g(k){try{return localStorage.getItem(k);}catch(_){return null;}}function s(k,v){try{localStorage.setItem(k,v);}catch(_){}}
+  try{if(!sessionStorage.getItem('wf_vis1')){sessionStorage.setItem('wf_vis1','1');s('wf_vis',String((+g('wf_vis')||0)+1));}}catch(_){}
+  function css(){if(document.getElementById('wfAppCss'))return;var st=document.createElement('style');st.id='wfAppCss';st.textContent=
+    '#wfApp{position:fixed;left:12px;right:84px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dde5df;border-radius:16px;box-shadow:0 10px 30px #0002;padding:10px 10px 10px 12px;font:600 14px/1.3 inherit;color:#141816;max-width:460px}'+
+    '#wfApp img{width:40px;height:40px;border-radius:10px;flex:none}#wfApp span{flex:1}#wfApp small{display:block;font-weight:400;color:#5b655f;font-size:12.5px}'+
+    '#wfApp .a{background:#2f6b3f;color:#fff;border:0;border-radius:10px;padding:9px 12px;font:700 14px inherit;font-family:inherit}#wfApp .x{border:0;background:none;font-size:20px;color:#5b655f;padding:4px}'+
+    '#wfAppHow{position:fixed;inset:0;z-index:1001;background:#0008;display:flex;align-items:flex-end;justify-content:center}#wfAppHow>div{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));font:16px/1.5 inherit;color:#141816}'+
+    '#wfAppHow b{display:block;font-size:18px;margin-bottom:8px}#wfAppHow ol{margin:0 0 14px;padding-left:20px}#wfAppHow li{margin:6px 0}#wfAppHow button{width:100%;background:#2f6b3f;color:#fff;border:0;border-radius:12px;padding:13px;font:700 16px inherit;font-family:inherit}';
+    document.head.appendChild(st);}
+  function hide(){var b=document.getElementById('wfApp');if(b)b.remove();}
+  function howTo(){css();var o=document.createElement('div');o.id='wfAppHow';
+    var L=inapp?['Sağ üstteki <b style="display:inline;font-size:inherit">•••</b> menüsüne dokun.','"Tarayıcıda aç" (Safari ya da Chrome) seç.','Açılan sayfada bu adımları tekrarla.']:
+      ios?['Safari\'nin altındaki <b style="display:inline;font-size:inherit">Paylaş</b> düğmesine dokun (kare ve yukarı ok).','Listeyi aşağı kaydırıp <b style="display:inline;font-size:inherit">Ana Ekrana Ekle</b>\'yi seç.','Sağ üstte <b style="display:inline;font-size:inherit">Ekle</b>\'ye dokun. Wolflano ikonu ana ekranına gelir.']:
+      ['Tarayıcının sağ üstündeki <b style="display:inline;font-size:inherit">⋮</b> menüsüne dokun.','<b style="display:inline;font-size:inherit">Uygulamayı yükle</b> ya da <b style="display:inline;font-size:inherit">Ana ekrana ekle</b>\'yi seç.'];
+    o.innerHTML='<div role="dialog" aria-modal="true" aria-label="Uygulamayı ekle"><b>Wolflano\'yu telefonuna ekle</b><ol>'+L.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol><button type="button">Tamam</button></div>';
+    o.addEventListener('click',function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove();});document.body.appendChild(o);}
+  window.wfAppInstall=function(){hide();if(dp){var p=dp;dp=null;p.prompt();(p.userChoice||Promise.resolve()).then(function(r){if(r&&r.outcome==='accepted')s('wf_app','kuruldu');}).catch(function(){});return;}howTo();};
+  function okNow(){if(g('wf_app')==='kuruldu')return false;var x=+g('wf_app_x')||0;if(Date.now()-x<30*864e5)return false;if((+g('wf_vis')||0)<2)return false;
+    var h=(location.hash||'').slice(1);if(/^(odeme|sepet|yonetim|crm|nokta\/|teslim-al\/|hesabim)/.test(h))return false;if(document.getElementById('wfCerez')||document.getElementById('wfAppHow'))return false;return !!(dp||(ios&&!inapp));}
+  function show(){if(document.getElementById('wfApp')||!okNow())return;css();var b=document.createElement('div');b.id='wfApp';b.setAttribute('role','region');b.setAttribute('aria-label','Uygulama');
+    b.innerHTML='<img src="/img/app/ikon-192.png" alt=""><span>Wolflano uygulaması<small>Ana ekranına ekle, tek dokunuşla aç</small></span><button type="button" class="a">Ekle</button><button type="button" class="x" aria-label="Kapat">×</button>';
+    b.querySelector('.a').onclick=function(){window.wfAppInstall();};b.querySelector('.x').onclick=function(){s('wf_app_x',String(Date.now()));hide();};document.body.appendChild(b);}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;setTimeout(show,8000);});
+  window.addEventListener('appinstalled',function(){dp=null;hide();s('wf_app','kuruldu');});
+  if(ios&&!inapp)setTimeout(show,8000);
+  window.addEventListener('hashchange',function(){var h=(location.hash||'').slice(1);if(/^(odeme|sepet|yonetim|crm)/.test(h))hide();});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-appinst]');if(!a)return;e.preventDefault();window.wfAppInstall();});
+})();
 </script>
