@@ -3218,9 +3218,13 @@ function showPop(mode){
   if(us.length){h+='<div class="cp-row"><span class="cp-t">Bu tasarımdaki renkler</span><div class="cp-used">'+us.map(function(c){return '<button class="cp-u'+(cur_&&cur_.toLowerCase()===c?' on':'')+'" data-col="'+c+'"><i style="background:'+c+'"></i>'+colLabel(c)+'</button>';}).join('')+'</div></div>';}
   h+='<div class="cp-row cp-sel"><span class="cp-t">Seçili</span><b>'+(cur_?'<i style="background:'+cur_+'"></i>'+colLabel(cur_):(mode==='stroke'?'Kontur yok':'—'))+'</b>'+(cur_?'<button type="button" class="cp-cp" data-copy="'+colLabel(cur_)+'">Kopyala</button>':'')+'</div>';
   h+='<form class="cp-row cp-in" id="colorCodeF"><input id="colorCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="Renk kodu: W12 ya da #159B91"><button type="submit">Uygula</button></form>';
-  pop.innerHTML=h;pop.hidden=false;
+  pop.innerHTML=h;pop.hidden=false;popFit(pop);
   if(view.spOpen)spInit(cur_||'#159b91');
 }
+/* Renk penceresi düğme çubuğunun üstüne açılır: çubuk ekranın ortasındayken (Şekiller paneli açık) üst kısmı ekran dışına taşıyordu,
+   harf harf renk satırı görünmüyordu (2026-11-30). Pencere üstteki boşluğa sığdırılır, sığmazsa içinde kayar, en üstten başlar. */
+function popFit(pop){try{pop.style.maxHeight='';var par=pop.offsetParent||pop.parentElement,r=par.getBoundingClientRect(),top=Math.max(0,(window.visualViewport?window.visualViewport.offsetTop:0))+8;
+  var room=Math.floor(r.top-6-top);if(room>0)pop.style.maxHeight=Math.max(150,room)+'px';pop.scrollTop=0;}catch(_){}}
 /* ---------- Renk tayfı (özel renk) ---------- */
 var SP={h:0,s:0,v:0};
 function spHex2hsv(x){x=String(x||'').replace('#','');if(x.length===3)x=x.replace(/./g,'$&$&');var r=parseInt(x.slice(0,2),16)/255,g=parseInt(x.slice(2,4),16)/255,b=parseInt(x.slice(4,6),16)/255;
