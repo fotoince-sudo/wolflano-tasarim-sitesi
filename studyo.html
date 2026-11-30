@@ -6255,7 +6255,8 @@ if(document.fonts){
 
 /* ---------- Dışa aktarma (tuval) ---------- */
 /* Uzak (https) görseller CORS ile yüklenir; yoksa tuval "kirlenir" ve ürün/şablon kaydı sessizce başarısız olur */
-function loadImg(src){return new Promise(function(res,rej){var im=new Image();if(/^https?:/i.test(String(src)))im.crossOrigin='anonymous';im.onload=function(){res(im);};im.onerror=function(){rej(new Error('img'));};im.src=src;});}
+/* iPhone'da hafıza sıkışınca görsel ne yüklenir ne hata verir; kayıt sonsuza dek "İşleniyor"da kalmasın diye 45 sn sınır */
+function loadImg(src){return new Promise(function(res,rej){var im=new Image(),dn=false,tm=setTimeout(function(){if(!dn){dn=true;rej(new Error('img'));}},45000);if(/^https?:/i.test(String(src)))im.crossOrigin='anonymous';im.onload=function(){if(dn)return;dn=true;clearTimeout(tm);res(im);};im.onerror=function(){if(dn)return;dn=true;clearTimeout(tm);rej(new Error('img'));};im.src=src;});}
 function svgUrl(s){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);}
 async function drawObj(c,o,S,ox,oy,hi,imageCache){
   if(o&&o.__pop){c.save();c.beginPath();c.rect(-1e6,-1e6,2e6,(o.cut-oy)*S+1e6);c.clip();try{await drawObj(c,Object.assign({},o.__pop,{__noHole:1}),S,ox,oy,hi,imageCache);}finally{c.restore();}return;}
@@ -6528,14 +6529,14 @@ function mnCompose(img,maskImg,area,hex,layers,tol){
 }
 /* Manken ve ortam önizlemelerinin tuval boyutu mobil tarayıcıya göre sınırlanır. */
 function printDpi(cm){return Math.max(72,Math.min(300,Math.sqrt(15.5e6/Math.max(1,cm[0]*cm[1]))*2.54));}
-async function renderPrint(side){
+async function renderPrint(side,capMP){
   var E0=extBox(side);if(E0){var A0=areaBox(side,state[side].area),U={l:Math.min(A0.l,E0.l),t:Math.min(A0.t,E0.t),r:Math.max(A0.r,E0.r),b:Math.max(A0.b,E0.b)};
     var ucm=[(U.r-U.l)/PPC,(U.b-U.t)/PPC],dp=printDpi(ucm),SU=(dp/2.54)/PPC;
     var cu=document.createElement('canvas');cu.width=Math.round(ucm[0]*dp/2.54);cu.height=Math.round(ucm[1]*dp/2.54);var xu=cu.getContext('2d');
     xu.save();xu.clip(new Path2D(areaPathD(side,SU,U.l,U.t)));var ob=popSeq(state[side].objs);for(var j=0;j<ob.length;j++){await drawObj(xu,ob[j],SU,U.l,U.t,true);}xu.restore();
     return {canvas:cu,dpi:Math.round(dp)};}
   var key=state[side].area,A=areaBox(side,key),cm=dimsOf(key,isLand(side));
-  var dpi=printDpi(cm),S=(dpi/2.54)/PPC;
+  var dpi=printDpi(cm);if(capMP)dpi=Math.min(dpi,Math.sqrt(capMP/Math.max(1,cm[0]*cm[1]))*2.54);var S=(dpi/2.54)/PPC;
   var c=document.createElement('canvas');c.width=Math.round(cm[0]*dpi/2.54);c.height=Math.round(cm[1]*dpi/2.54);
   var x=c.getContext('2d'),objs=popSeq(state[side].objs);
   for(var i=0;i<objs.length;i++){await drawObj(x,objs[i],S,A.l,A.t,true);}
@@ -7359,7 +7360,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   }
   function pubUrl(path){return SBA.url+'/storage/v1/object/public/site/'+path;}
   var MEM_MSG='Telefonun görsel hafızası doldu. Sayfayı yenile (tasarım kaybolmaz), sonra tekrar kaydet.';
-  function canvasBlob(c,type,q){return new Promise(function(res,rej){if(!c||!c.width||!c.height){rej({msg:MEM_MSG});return;}c.toBlob(function(b){if(b&&b.size)res(b);else rej({msg:MEM_MSG});},type||'image/png',q);});}
+  function canvasBlob(c,type,q){return new Promise(function(res,rej){if(!c||!c.width||!c.height){rej({msg:MEM_MSG});return;}var dn=false,tm=setTimeout(function(){if(!dn){dn=true;rej({msg:MEM_MSG});}},45000);c.toBlob(function(b){if(dn)return;dn=true;clearTimeout(tm);if(b&&b.size)res(b);else rej({msg:MEM_MSG});},type||'image/png',q);});}
   window.WFA={rq:rq,upload:upload,pubUrl:pubUrl,rnd:rnd,blob:canvasBlob};
   function sidesWith(){return sidesOf().filter(function(s){return state[s].objs.length;});}
 
@@ -7683,7 +7684,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     catch(e){var m2=e&&e.msg?e.msg:(e&&(e.code==='auth'||e.status===401||e.status===403)?'Oturum süresi doldu ya da yetkin yok. Yönetim panelinden yeniden giriş yap.':
       (e&&e.name==='SecurityError'?'Tasarımdaki bir görsel işlenemedi (güvenlik engeli). Sayfayı yenileyip tekrar dene.':
       (e&&e.code==='upload'?'Görsel sunucuya yüklenemedi ('+(e.status||'bağlantı')+'). Tekrar dene.':
-      (e&&e.status?'Sunucu kaydı kabul etmedi ('+e.status+(e.j&&e.j.message?': '+e.j.message:'')+').':'İşlem yapılamadı: '+((e&&e.message)||'bilinmeyen hata')+'.'))));
+      (e&&e.message==='img'?MEM_MSG:(e&&e.status?'Sunucu kaydı kabul etmedi ('+e.status+(e.j&&e.j.message?': '+e.j.message:'')+').':'İşlem yapılamadı: '+((e&&e.message)||'bilinmeyen hata')+'.')))));
       try{console.error('Yönetici işlemi',e);}catch(_){}longToast(m2);}
     ADM.busy=false;if(btn){btn.disabled=false;btn.textContent=old;}
   }
@@ -7955,7 +7956,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   }
 
   /* ---- çizim ---- */
-  function cvLoad(u){return new Promise(function(res,rej){var im=new Image();im.crossOrigin='anonymous';im.onload=function(){res(im);};im.onerror=rej;im.src=u;});}
+  function cvLoad(u){return loadImg(u);}
   function cvData(im,w){var h=Math.round(w*im.naturalHeight/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');if(!g)throw {msg:MEM_MSG};g.drawImage(im,0,0,w,h);var dd=g.getImageData(0,0,w,h).data;c.width=0;c.height=0;return {d:dd,w:w,h:h};}
   function cvOlcu(){return state.front&&state.front.area==='cv3550'?'3550':'5070';}
   /* baskının tamamı (3,75 cm sargı payı dahil); sx/sy: ön yüzün dışındaki pay (px), cm: baskı ölçüsü */
@@ -7964,7 +7965,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
      bir kayıtta baskı bir kez çizilir (CV_PR) ve iş bitince tuvaller boşaltılır (cvFree). */
   var CV_PR=null;
   function cvFree(c){try{if(c&&c.width){c.width=0;c.height=0;}}catch(_){}}
-  async function cvPrint(){if(CV_PR)return CV_PR;var pr=await renderPrint('front'),c=pr.canvas,cm=dimsOf(state.front.area,isLand('front'));
+  async function cvPrint(){if(CV_PR)return CV_PR;var pr=await renderPrint('front',4e6),c=pr.canvas,cm=dimsOf(state.front.area,isLand('front'));
     var x=c.getContext('2d');if(!x)throw {msg:MEM_MSG};x.save();x.globalCompositeOperation='destination-over';x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);x.restore();var o=c;
     return CV_PR={c:o,sx:Math.round(c.width*CV_WRAP_CM/cm[0]),sy:Math.round(c.height*CV_WRAP_CM/cm[1]),cm:cm};}
   /* resmin (sx,sy,sw,sh) dikdörtgenini M homografisinin birim karesine çizer: küçük üçgenler, her biri afin dönüşüm */
