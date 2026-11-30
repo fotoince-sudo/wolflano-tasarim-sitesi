@@ -6348,6 +6348,60 @@ async function renderComposite(side,scale){
   x.save();x.globalCompositeOperation='destination-in';x.drawImage(base,0,0);x.restore();
   return c;
 }
+/* ===== Gerçekçi baskı (2026-11-30): YALNIZ kaydedilen ürün fotoğrafında =====
+   Baskıya kumaşın kıvrımı, gölgesi ve dokusu geçirilir, renk hafif matlaşır (mürekkep kumaşa işler gibi).
+   Düzenleme ekranı ve baskı dosyası değişmez. c: tasarımlı görüntü, b: aynı boyda boş ürün, t: aynı boyda yalnız tasarım (saydam). */
+function fxBox(a,W,H,r){var o=new Float32Array(a.length),t=new Float32Array(a.length),x,y,i,s,n=2*r+1;
+  for(y=0;y<H;y++){var row=y*W;s=0;for(x=-r;x<=r;x++)s+=a[row+Math.min(W-1,Math.max(0,x))];
+    for(x=0;x<W;x++){t[row+x]=s/n;s+=a[row+Math.min(W-1,x+r+1)]-a[row+Math.max(0,x-r)];}}
+  for(x=0;x<W;x++){s=0;for(y=-r;y<=r;y++)s+=t[Math.min(H-1,Math.max(0,y))*W+x];
+    for(y=0;y<H;y++){o[y*W+x]=s/n;s+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x];}}
+  return o;}
+function fxLow(b,f){/* büyük bulanıklık: küçült-büyüt (iPhone Safari'de canvas filter yok) */
+  var W=b.width,H=b.height,s=document.createElement('canvas');s.width=Math.max(2,Math.round(W/f));s.height=Math.max(2,Math.round(H/f));
+  var sx=s.getContext('2d');sx.imageSmoothingQuality='high';sx.drawImage(b,0,0,s.width,s.height);
+  var u=document.createElement('canvas');u.width=W;u.height=H;var ux=u.getContext('2d',{willReadFrequently:true});ux.imageSmoothingQuality='high';ux.drawImage(s,0,0,W,H);
+  var d=ux.getImageData(0,0,W,H).data,L=new Float32Array(W*H);for(var i=0,p=0;i<L.length;i++,p+=4)L[i]=.299*d[p]+.587*d[p+1]+.114*d[p+2];return L;}
+function fabricApply(c,b,t){
+  var W=c.width,H=c.height,N=W*H,x=c.getContext('2d',{willReadFrequently:true});
+  var D=x.getImageData(0,0,W,H),d=D.data,B=b.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data,T=t.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data;
+  var a=new Float32Array(N),lum=new Float32Array(N),i,p,any=false;
+  for(i=0,p=0;i<N;i++,p+=4){lum[i]=.299*B[p]+.587*B[p+1]+.114*B[p+2];if(B[p+3]>250&&T[p+3]>0){a[i]=T[p+3]/255;any=true;}}
+  if(!any)return c;
+  a=fxBox(a,W,H,1);
+  var mid=fxBox(fxBox(lum,W,H,6),W,H,6),base=fxLow(b,32),sm=fxLow(b,12),fm=fxLow(b,8);
+  /* kayma ölçüsü: kumaşın yumuşak eğiminden, en çok ~2 px */
+  var gs=[];for(i=W+1;i<N-W-1;i+=97){if(B[i*4+3]>250)gs.push(Math.abs(sm[i+1]-sm[i-1])/2,Math.abs(sm[i+W]-sm[i-W])/2);}
+  gs.sort(function(m,n){return m-n;});var k=2*Math.max(1,W/1800)/((gs.length?gs[Math.floor(gs.length*.99)]:1)+1e-6);
+  var o=new Uint8ClampedArray(d);
+  for(var y=1;y<H-1;y++)for(var xx=1;xx<W-1;xx++){i=y*W+xx;if(a[i]<.004)continue;
+    var st0=base[i]/120;st0=st0<.3?.3:st0>1?1:st0;/* koyu kumaşta eğim çoğu gürültü: kayma azalır */var sx=Math.round(xx+(sm[i+1]-sm[i-1])/2*k*st0),sy=Math.round(y+(sm[i+W]-sm[i-W])/2*k*st0);sx=sx<0?0:sx>=W?W-1:sx;sy=sy<0?0:sy>=H?H-1:sy;
+    var j=sy*W+sx,q=j*4,m=a[j];if(m<=0)continue;
+    var fold=(fm[i]+40)/(base[i]+40),tex=(lum[i]+40)/(mid[i]+40),st=base[i]/120;st=st<.4?.4:st>1?1:st;/* +40: koyu kumaşta (siyah) küçük değerlerin oranı abartmasın */fold=fold<.55?.55:fold>1.5?1.5:fold;tex=tex<.95?.95:tex>1.05?1.05:tex;
+    var sh=(1+(Math.pow(fold,1.1)*Math.pow(tex,.7)-1)*st)*.97,g=.299*d[q]+.587*d[q+1]+.114*d[q+2];p=i*4;
+    for(var ch=0;ch<3;ch++){var v=g+(d[q+ch]-g)*.92;v=(128+(v-128)*.92)*sh;o[p+ch]=B[p+ch]*(1-m)+v*m;}}
+  D.data.set(o);x.putImageData(D,0,0);return c;}
+async function fabricLook(side,scale,c){
+  var W=c.width,H=c.height,b=document.createElement('canvas');b.width=W;b.height=H;
+  b.getContext('2d').drawImage(await loadImg(svgUrl(productSVG(side,state.tee,state.product,state.cut))),0,0,W,H);
+  var t=document.createElement('canvas');t.width=W;t.height=H;await drawFace(t.getContext('2d'),side,scale);
+  return fabricApply(c,b,t);}
+/* Sandalyedeki tişört (ürün sayfasındaki hazır sahne) bu ürünün kendi baskısıyla: baskısız sandalye fotoğrafına ön tasarım işlenir.
+   Fotoğraf ölçüleri (1124×1400): tişört gövdesi 600. satırda 284–748 px, ön yaka 275. satırda, orta 516. Asılı tişörtün yanları sandalyenin
+   arkasına döndüğü için görünen en, gerçek göğüs eninin ~%82'si. */
+var SANDALYE={beyaz:1,siyah:1,lacivert:1,mavi:1,'yeşil':'yesil',gri:1};
+async function chairShot(cname){
+  if(state.product!=='tee'||!state.front||!state.front.objs||!state.front.objs.length)return null;
+  var nm=String(cname||'').toLocaleLowerCase('tr').trim(),k=SANDALYE[nm];if(!k)return null;k=k===1?nm:k;
+  var im=await loadImg('assets/detay/sandalye-bos-'+k+'.jpg'),W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;
+  var b=document.createElement('canvas');b.width=W;b.height=H;b.getContext('2d').drawImage(im,0,0,W,H);
+  var pr=await renderPrint('front'),A=areaBox('front',state.front.area),E=extBox('front'),L=E?Math.min(A.l,E.l):A.l,Tp=E?Math.min(A.t,E.t):A.t;
+  var chest={erkek:53,kadin:47,cocuk:38}[state.cut]||53,f=W/1124,pc=464*f/(chest*.82),neck=(P().neck||NECK_Y).front;
+  var cw=pr.canvas.width*2.54/pr.dpi,chh=pr.canvas.height*2.54/pr.dpi;
+  var t=document.createElement('canvas');t.width=W;t.height=H;
+  t.getContext('2d').drawImage(pr.canvas,516*f+(L-300)/PPC*pc,275*f+(Tp-neck)/PPC*pc,cw*pc,chh*pc);
+  var c=document.createElement('canvas');c.width=W;c.height=H;var cx=c.getContext('2d');cx.drawImage(b,0,0);cx.drawImage(t,0,0);
+  return fabricApply(c,b,t);}
 /* ===== Mankende gör: beyaz tişörtlü manken fotoğrafını ürün rengine boyar, tasarımı kumaşa işler =====
    img: manken fotoğrafı (yüklenmiş Image), area: {x,y,w,h} oran (A4 dikey kutusu), hex: tişört rengi,
    layers: [{canvas, l,t,w,h}] fotoğraf pikselinde, tol: algılama hassasiyeti (0..1, varsayılan .5) */
@@ -7379,10 +7433,16 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   async function prodImgs(ss){var imgs=[];
     if(state.product==='mug'){var vs=mugViews().filter(function(v){return ss.indexOf(v[0])>=0;});
       for(var m=0;m<vs.length;m++){var mc=await mugScene(vs[m][0],vs[m][1],1400,vs[m][3]),mt='img/tas-hq-'+rnd()+'.jpg';await upload('site',mt,await canvasBlob(mc,'image/jpeg',.9));imgs.push(mt);}
-      ADM.refTok=null;return imgs;}ss=ss.filter(function(q){return !isLogoSide(q)||(ss.indexOf('front')<0&&(q==='logo'||ss.indexOf('logo')<0));});for(var i=0;i<ss.length;i++){var c=/^(mug|canvas)$/.test(state.product)?await renderTight(ss[i]):await renderComposite(ss[i],3);var bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var x=bg.getContext('2d');if(/^(mug|canvas)$/.test(state.product)){x.fillStyle='#f1f3f2';x.fillRect(0,0,bg.width,bg.height);x.drawImage(c,0,0);}else stoneBg(x,c);
+      ADM.refTok=null;return imgs;}ss=ss.filter(function(q){return !isLogoSide(q)||(ss.indexOf('front')<0&&(q==='logo'||ss.indexOf('logo')<0));});for(var i=0;i<ss.length;i++){var c=/^(mug|canvas)$/.test(state.product)?await renderTight(ss[i]):await renderComposite(ss[i],3);
+      /* Gerçekçi baskı yalnız kaydedilen fotoğrafta; olmazsa düz görsel kalır */
+      if(!/^(mug|canvas)$/.test(state.product)){try{c=await fabricLook(ss[i],3,c);}catch(e0){try{console.warn('gerçekçi baskı',e0);}catch(_){}}}
+      var bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var x=bg.getContext('2d');if(/^(mug|canvas)$/.test(state.product)){x.fillStyle='#f1f3f2';x.fillRect(0,0,bg.width,bg.height);x.drawImage(c,0,0);}else stoneBg(x,c);
       var tk='img/tas-'+(/^(mug|canvas)$/.test(state.product)?'hq-':'')+rnd()+'.jpg';await upload('site',tk,await canvasBlob(bg,'image/jpeg',.88));imgs.push(tk);
       /* Ortam fotoğrafı için ayrı referans: beyaz kupa açık zeminde kaybolunca yapay zekâ kupanın boyunu tahmin edip baskıyı küçültüyordu; koyu zeminde kupanın silüeti ve baskının kupayı ne kadar kapladığı net görünür */
-      if(i===0&&/^(mug|canvas)$/.test(state.product)){try{var rf=document.createElement('canvas');rf.width=c.width;rf.height=c.height;var rx=rf.getContext('2d');rx.fillStyle='#9aa39e';rx.fillRect(0,0,rf.width,rf.height);rx.drawImage(c,0,0);var rk='img/ref-'+rnd()+'.jpg';await upload('site',rk,await canvasBlob(rf,'image/jpeg',.9));ADM.refTok=rk;}catch(_){ADM.refTok=null;}}}return imgs;}
+      if(i===0&&/^(mug|canvas)$/.test(state.product)){try{var rf=document.createElement('canvas');rf.width=c.width;rf.height=c.height;var rx=rf.getContext('2d');rx.fillStyle='#9aa39e';rx.fillRect(0,0,rf.width,rf.height);rx.drawImage(c,0,0);var rk='img/ref-'+rnd()+'.jpg';await upload('site',rk,await canvasBlob(rf,'image/jpeg',.9));ADM.refTok=rk;}catch(_){ADM.refTok=null;}}}
+    /* Sandalyedeki tişört: bu ürünün kendi baskısıyla (sitede hazır sahnenin yerine geçer) */
+    if(ss.indexOf('front')>=0){try{var chs=await chairShot(colorName());if(chs){var sk='img/tas-snd-'+rnd()+'.jpg';await upload('site',sk,await canvasBlob(chs,'image/jpeg',.88));imgs.push(sk);}}catch(e1){try{console.warn('sandalye',e1);}catch(_){}}}
+    return imgs;}
   /* Yayındaki ürünü güncelle: yalnız tasarım görselleri yenilenir; kod, fiyat, kategori, açıklama aynı kalır */
   function saveMusicColors(){return musicLayers().map(function(o){return [o,o.musicInk,o.assetId,o.musicLightInk];});}
   function restoreMusicColors(saved){saved.forEach(function(v){v[0].musicInk=v[1];v[0].assetId=v[2];if(v[3]===undefined)delete v[0].musicLightInk;else v[0].musicLightInk=v[3];});}
@@ -7403,13 +7463,13 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       /* Eski üründe kayıtlı ton bugünkü renk listesinde birebir yoksa aynı adlı / en yakın renge oturur */
       if(si){var qc=phPick(TEES.map(function(x){return {name:x[0],hex:x[1]};}),qt,q.color);if(qc)qt=qc.hex;}
       if(sibs.length>1){teeSwap(qt,true);renderShirt();renderObjects();await phWait(qt);renderShirt();renderObjects();await new Promise(function(r){setTimeout(r,120);});if(btn)btn.textContent='Güncelleniyor: '+(q.color||colorName()||qt)+' ('+(si+1)+'/'+sibs.length+')…';}
-      try{var imgs=await withOrtam(await prodImgs(ss),btn),rest=(q.imgs||[]).filter(function(k){if(/^img\/(tas|ortam)-/.test(String(k)))return false;
+      try{var imgs=await withManken(await withOrtam(await prodImgs(ss),btn),btn),rest=(q.imgs||[]).filter(function(k){if(/^img\/(tas|ortam)-/.test(String(k)))return false;
           // Gaziantep kupasının geçici galeri kareleri de stüdyo yeniden kaydında yenilenir.
           return q.id!=='nmw94omgrs682p'||!/^https:\/\/raw\.githubusercontent\.com\/fotoince-sudo\/wolflano-tasarim-sitesi\/[a-f0-9]+\/assets\/galeri\/gaziantep-kupa-(?:on-masa|arka-masa|elde)\.jpg$/.test(String(k));});
         q.imgs=imgs.concat(rest);
         var data=await collect();if(q.dsg&&q.dsg.code)data.code=q.dsg.code;
         q.dsg=data;
-        if(q.adesign)await rq('/rest/v1/admin_designs?id=eq.'+q.adesign,{method:'PATCH',body:{data:data,thumb:pubUrl(imgs[0]),product:state.product,cut:state.cut,color:state.tee}});
+        if(q.adesign)await rq('/rest/v1/admin_designs?id=eq.'+q.adesign,{method:'PATCH',body:{data:data,thumb:pubUrl(imgs.filter(function(k){return !/tas-giy-/.test(k);})[0]||imgs[0]),product:state.product,cut:state.cut,color:state.tee}});
       }catch(e){if(e&&e.code==='auth'||!si)throw e;bad.push(q.color||q.name);try{console.error('Renk güncelleme',e);}catch(_){}}}}
     finally{if(sibs.length>1){teeSwap(t0);restoreMusicColors(musicColors);renderShirt();renderObjects();syncMusicInk();try{renderOpt();}catch(_){}}}
     await rq('/rest/v1/site_content?on_conflict=id',{method:'POST',body:{id:'main',data:d,updated_at:new Date().toISOString()},prefer:'resolution=merge-duplicates,return=minimal'});
@@ -7486,7 +7546,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var t=await tok();if(!t)throw {code:'auth'};
     var rows=await rq('/rest/v1/site_content?select=data&id=eq.main');var d=rows&&rows[0]&&rows[0].data;if(!d)throw {msg:'Site verisi okunamadı.'};
     if(d.media!=='sb')throw {msg:'Önce yönetim panelinden bir kez Kaydet\'e bas, sonra tekrar dene.'};
-    var imgs=await withOrtam(await prodImgs(ss),$('#amGo'));
+    var imgs=await withManken(await withOrtam(await prodImgs(ss),$('#amGo')),$('#amGo'));
     var data=await collect();
     var no=(d.products||[]).reduce(function(m,p){return Math.max(m,+p.no||0);},0)+1,id='n'+rnd();
     var ptype=o.type||TYPE_OF[state.product]||'TİŞÖRT',pcol=o.color!=null?o.color:colorName(),code=prodCode(pcol,ptype,no);data.code=code;
@@ -7509,7 +7569,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     /* Aynı tasarım aynı yere zaten yayınlıysa (2026-11-27): yeni kart açılmaz, aynı grup kullanılır; aynı renk varsa o ürün yerinde güncellenir (çift kart olmasın) */
     var grp=(same&&same.grp)||o.grp||undefined,cj=(cp.cat||[]).join(),dup=same?(d.products||[]).filter(function(x){return String(x.type||'')===String(ptype)&&(x.cat||[]).join()===cj&&String(x.color||'').toLocaleLowerCase('tr')===String(pcol||'').toLocaleLowerCase('tr')&&((grp&&x.grp===grp)||(+x.wc===+wc&&dKey(Object.assign({},x,{grp:undefined}))===k0));})[0]:null;
     if(dup){id=dup.id;no=+dup.no||no;code=prodCode(pcol,ptype,no);data.code=code;}
-    var rec=await insertRow({title:title,kind:'urun',status:'yayında',product:state.product,cut:state.cut,color:state.tee,data:data,thumb:pubUrl(imgs[0]),by_wolf:!!byWolf});
+    var rec=await insertRow({title:title,kind:'urun',status:'yayında',product:state.product,cut:state.cut,color:state.tee,data:data,thumb:pubUrl(imgs.filter(function(k){return !/tas-giy-/.test(k);})[0]||imgs[0]),by_wolf:!!byWolf});
     d.products=d.products||[];
     var np={id:id,no:no,wc:wc,grp:grp,name:title,type:ptype,color:pcol,price:Math.round((+price||0)/vatK('ready')*100)/100,pc:pc||undefined,old:(+o.old>0?+o.old:null),stock:null,tag:o.tag||'',cat:cp.cat,sub:cp.sub,imgs:imgs,desc:o.desc||'',show:true,wk:o.wk?true:undefined,adesign:rec&&rec.id,dsg:data,depo:(DEPO.cur&&depoBlank(state.product,state.cut))?DEPO.cur.id:undefined};
     var di=dup?d.products.indexOf(dup):-1;if(di>=0)d.products[di]=Object.assign({},dup,np);else d.products.unshift(np);
@@ -7621,7 +7681,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   async function mnLoad(){if(MNV.busy)return;MNV.busy=true;
     try{var r=await rq('/rest/v1/admin_kv?select=data&id=eq.manken');var dd=r&&r[0]&&r[0].data;MNV.d={refs:(dd&&dd.refs)||{},photos:(dd&&dd.photos)||[]};}
     catch(_){MNV.d={refs:{},photos:[]};MNV.msg='Manken fotoğrafları okunamadı.';}
-    MNV.busy=false;if(mode==='manken'&&!$('#admSheet').hidden)renderAdm();}
+    MNV.busy=false;if(mode==='manken'&&!$('#admSheet').hidden)renderAdm();else{var mb=$('#amMnkBox');if(mb)mb.outerHTML=mnkBox();}}
   async function mnPatch(fn){var r=await rq('/rest/v1/admin_kv?select=data&id=eq.manken');var dd=(r&&r[0]&&r[0].data)||{refs:{},photos:[]};dd.photos=dd.photos||[];dd.refs=dd.refs||{};fn(dd);
     await rq('/rest/v1/admin_kv?on_conflict=id',{method:'POST',body:{id:'manken',data:dd,updated_at:new Date().toISOString()},prefer:'resolution=merge-duplicates,return=minimal'});MNV.d=dd;}
   function mnList(){return ((MNV.d&&MNV.d.photos)||[]).filter(function(p){return p.kind==='photo'&&p.area&&MN_CUT[p.mk]===state.cut;});}
@@ -7642,8 +7702,16 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   async function mnGo(btn){
     if(ADM.busy)return;var p=mnList().filter(function(x){return x.id===MNV.sel;})[0];if(!p){toast('Manken fotoğrafı seç');return;}
     ADM.busy=true;var old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Hazırlanıyor…';}
-    try{
-      var hex=MNV.hex||state.tee,m6=/^#?([0-9a-f]{6})$/i.exec(hex),hv=m6?parseInt(m6[1],16):0xffffff,white=((0.2126*((hv>>16)&255)+0.7152*((hv>>8)&255)+0.0722*(hv&255))/255)>.93;
+    try{var hex=MNV.hex||state.tee,res=await mnRender(p,hex,btn),side=res.side,layers={length:res.n};
+      MNV.out=res.canvas;MNV.outUrl=res.canvas.toDataURL('image/jpeg',.9);MNV.src=p;MNV.outHex=hex;
+      MNV.msg=layers.length?'':(side==='back'?'Arka yüzde tasarım yok; yalnız renk gösterildi.':'Ön yüzde tasarım yok; yalnız renk gösterildi.');
+    }catch(e){MNV.msg=e&&e.msg?e.msg:(e&&(e.code==='auth'||e.status===401)?'Oturum süresi doldu, yönetim panelinden yeniden giriş yap.':(e&&e.name==='SecurityError'?'Fotoğraf güvenlik engeline takıldı, sayfayı yenileyip tekrar dene.':'Giydirilemedi, tekrar dene.'));try{console.error('Mankende gör',e);}catch(_){}}
+    ADM.busy=false;if(btn){btn.disabled=false;btn.textContent=old;}renderAdm();
+    var o=$('#admSheet .mn-out');if(o)o.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  /* Manken fotoğrafına tasarımı işler (Mankende gör ve ürün kaydındaki ilk görsel ortak kullanır) */
+  async function mnRender(p,hex,btn){
+      var m6=/^#?([0-9a-f]{6})$/i.exec(hex),hv=m6?parseInt(m6[1],16):0xffffff,white=((0.2126*((hv>>16)&255)+0.7152*((hv>>8)&255)+0.0722*(hv&255))/255)>.93;
       var img=await mnLoadImg(p.url),W=img.naturalWidth,H=img.naturalHeight,mask=null;
       if(!white){
         if(!p.mask){
@@ -7662,12 +7730,21 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
         var A=areaBox(s,state[s].area),pr=await renderPrint(s);
         layers.push({canvas:pr.canvas,l:bxl+(A.l-ref.l)*k,t:bxt+(A.t-ref.t)*k,w:A.w*k,h:A.h*k});}
       var res=mnCompose(img,mask,p.area,hex,layers);
-      MNV.out=res.canvas;MNV.outUrl=res.canvas.toDataURL('image/jpeg',.9);MNV.src=p;MNV.outHex=hex;
-      MNV.msg=layers.length?'':(side==='back'?'Arka yüzde tasarım yok; yalnız renk gösterildi.':'Ön yüzde tasarım yok; yalnız renk gösterildi.');
-    }catch(e){MNV.msg=e&&e.msg?e.msg:(e&&(e.code==='auth'||e.status===401)?'Oturum süresi doldu, yönetim panelinden yeniden giriş yap.':(e&&e.name==='SecurityError'?'Fotoğraf güvenlik engeline takıldı, sayfayı yenileyip tekrar dene.':'Giydirilemedi, tekrar dene.'));try{console.error('Mankende gör',e);}catch(_){}}
-    ADM.busy=false;if(btn){btn.disabled=false;btn.textContent=old;}renderAdm();
-    var o=$('#admSheet .mn-out');if(o)o.scrollIntoView({block:'nearest',behavior:'smooth'});
+      return {canvas:res.canvas,n:layers.length,side:side};
   }
+  /* Ürün kaydı: tişört/sweatshirt/polo için ilk görsel mankenli (2026-11-30). Tasarım yapay zekâya çizdirilmez; manken fotoğrafına birebir işlenir. */
+  function mnkBox(){if(!mnOkProduct())return '';
+    if(!MNV.d){if(!MNV.busy)setTimeout(mnLoad,0);return '<div id="amMnkBox"><p class="note">Manken fotoğrafları yükleniyor…</p></div>';}
+    var L=mnList().filter(function(p){return p.area.side!=='back';});
+    if(!L.length)return '<div id="amMnkBox"><p class="note">Mankenli ilk görsel için bu kesimde ('+ea(CUT_TR[state.cut]||state.cut)+') baskı alanı işaretli manken fotoğrafı yok. Yönetim → Manken stüdyosu\'nda ön görünüşlü fotoğraf üretip <b>Baskı alanı</b>nı işaretle.</p></div>';
+    var cur=ADM.mnk!=null&&(ADM.mnk===''||L.some(function(p){return p.id===ADM.mnk;}))?ADM.mnk:L[0].id;
+    return '<div id="amMnkBox"><label class="am-f">İlk görsel: mankenli fotoğraf<select id="amMnk">'+L.map(function(p,i){return '<option value="'+ea(p.id)+'"'+(p.id===cur?' selected':'')+'>'+ea(MN_NAME[p.mk]||p.mk)+' · fotoğraf '+(i+1)+'</option>';}).join('')+'<option value=""'+(cur===''?' selected':'')+'>Mankenli görsel istemiyorum</option></select></label>'+
+      '<p class="note">Tasarım birebir mankenin üstüne işlenir ve ürünün ilk görseli olur; ürün fotoğrafı ikinci sırada kalır.</p></div>';}
+  async function withManken(imgs,btn){var id=ADM.mnk;if(!id||!mnOkProduct()||!imgs.length)return imgs;
+    var p=mnList().filter(function(x){return x.id===id;})[0];if(!p)return imgs;
+    try{if(btn)btn.textContent='Mankenli fotoğraf hazırlanıyor…';var r=await mnRender(p,state.tee,btn);if(!r.n)return imgs;
+      var mk='img/tas-giy-'+rnd()+'.jpg';await upload('site',mk,await canvasBlob(r.canvas,'image/jpeg',.9));return [mk].concat(imgs);}
+    catch(e){if(e&&e.code==='auth')throw e;try{console.warn('manken',e);}catch(_){}longToast((e&&e.msg?e.msg+' ':'')+'Mankenli fotoğraf hazırlanamadı; ürün onsuz kaydediliyor.');return imgs;}}
   async function mnSave(btn){
     if(!MNV.out||ADM.busy)return;ADM.busy=true;if(btn){btn.disabled=true;btn.textContent='Kaydediliyor…';}
     try{var path='img/giydir-'+rnd()+'.jpg';await upload('site',path,await canvasBlob(MNV.out,'image/jpeg',.9));var u=pubUrl(path),src=MNV.src;
@@ -7845,12 +7922,12 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var w=$('#admSheet');
     var tabs=[['sablon','Stüdyo şablonu'],['urun','Ürün olarak kaydet'],['baski','Baskıya gönder'],['taslak','Taslak']];if(!/^(mug|canvas)$/.test(state.product))tabs.push(['manken','Mankende gör']);else if(mode==='manken')mode='sablon';if(ADM.edit)tabs.unshift(['guncelle','Güncelle']);else if(mode==='guncelle')mode='sablon';
     var body='';
-    if(mode==='guncelle')body='<p class="note">Düzenlenen ürün: <b>'+ea(ADM.edit.title||'')+'</b>. "Ürünü güncelle" yalnız ön ve arka görsellerini yeniler; ürün kodu, fiyat, kategori, açıklama ve stok aynı kalır.</p>'+(allCols().length>1?'<label class="am-all"><input type="checkbox" id="amUAll" checked><span><b>Tüm renklerde güncelle</b><small>Bu tasarımın sitedeki bütün renkleri birlikte yenilenir, eksik renkler de eklenir. Yalnız bu renk için işareti kaldır.</small></span></label>':'')+ortBox();
+    if(mode==='guncelle')body='<p class="note">Düzenlenen ürün: <b>'+ea(ADM.edit.title||'')+'</b>. "Ürünü güncelle" yalnız ön ve arka görsellerini yeniler; ürün kodu, fiyat, kategori, açıklama ve stok aynı kalır.</p>'+(allCols().length>1?'<label class="am-all"><input type="checkbox" id="amUAll" checked><span><b>Tüm renklerde güncelle</b><small>Bu tasarımın sitedeki bütün renkleri birlikte yenilenir, eksik renkler de eklenir. Yalnız bu renk için işareti kaldır.</small></span></label>':'')+ortBox()+mnkBox();
     if(mode==='sablon')body='<div class="am-two"><label class="am-f">Kimler görsün<select id="amVis"><option value="herkes"'+(tplVis==='herkes'?' selected':'')+'>Herkes (müşteriler de)</option><option value="ozel"'+(tplVis==='ozel'?' selected':'')+'>Sadece Wolflano</option></select></label>'+
       '<label class="am-f">Kategori<select id="amTCat"><option value="">'+ea(TPL_CAT_ADM)+'</option>'+TPL_CATS.filter(function(c){return c!=='Tümü'&&c!==TPL_CAT_ADM&&c!==TPL_CAT_PRIV&&(c!==TPL_CAT_MUSIC||state.product==='tee');}).map(function(c){return '<option'+(c===tplCat?' selected':'')+'>'+ea(c)+'</option>';}).join('')+'</select></label></div>'+
       '<label class="am-f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="amTLock"'+(ADM.tlock?' checked':'')+' style="width:auto"> Kilitli şablon: müşteri yalnız fotoğrafları değiştirsin</label>'+
       '<p class="note">'+(tplVis==='ozel'?'Yalnız sen ve yetkililer Şablon panelinde "'+TPL_CAT_PRIV+'" altında görürsünüz; müşterinin sayfasına hiç yüklenmez.':'Müşteriler Şablon panelinde seçtiğin kategoride görür; seçince kendi ürününe uyarlanır.')+'</p>';
-    if(mode==='urun')body=(/^(mug|canvas)$/.test(state.product)?'':'<div class="am-where"><b>Nereye kaydedilsin?</b><label><input type="radio" name="amWhere" value="baski"'+(ADM.where!=='wk'?' checked':'')+'><span>Baskı Tasarımları</span></label><label><input type="radio" name="amWhere" value="wk"'+(ADM.where==='wk'?' checked':'')+'><span>Wolflano Koleksiyon <small>(hazır giyim)</small></span></label></div>')+'<div class="am-sum" id="amSum"></div>'+allColBox()+'<button type="button" class="btn soft" id="amRefresh" style="width:100%;margin:6px 0 10px">Eski koleksiyon görsellerini yenile (beyaz ürünlerdeki açık hale)</button>'+
+    if(mode==='urun')body=(/^(mug|canvas)$/.test(state.product)?'':'<div class="am-where"><b>Nereye kaydedilsin?</b><label><input type="radio" name="amWhere" value="baski"'+(ADM.where!=='wk'?' checked':'')+'><span>Baskı Tasarımları</span></label><label><input type="radio" name="amWhere" value="wk"'+(ADM.where==='wk'?' checked':'')+'><span>Wolflano Koleksiyon <small>(hazır giyim)</small></span></label></div>')+'<div class="am-sum" id="amSum"></div>'+allColBox()+mnkBox()+'<button type="button" class="btn soft" id="amRefresh" style="width:100%;margin:6px 0 10px">Eski koleksiyon görsellerini yenile (beyaz ürünlerdeki açık hale)</button>'+
       '<details class="am-more"><summary>Ayrıntıları değiştir (tür, renk, kategori, fiyat, etiket, açıklama)</summary>'+prodInfo()+
       '<div class="am-two"><label class="am-f">Ürün türü<select id="amType">'+typeOpts()+'</select></label><label class="am-f">Renk<input id="amColor" maxlength="30" value="'+ea(colorName())+'"></label></div>'+
       '<label class="am-f">Kategori<select id="amCat">'+catOpts()+'</select></label>'+
@@ -7927,7 +8004,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       var g=e.target.closest('#amGo');if(!g)return;
       var title=($('#amTitle').value||'').trim()||autoName();
       if(mode==='manken'){mnGo(g);return;}
-      var oe=$('#amOrt');ADM.ort=oe?oe.value:'';
+      var oe=$('#amOrt');ADM.ort=oe?oe.value:'';var me=$('#amMnk');ADM.mnk=me?me.value:(mnOkProduct()&&ADM.mnk?ADM.mnk:'');
       if(mode==='guncelle'){run(doUpdate,g);return;}
       if(mode==='sablon')run(function(){return doTemplate(title,false,{vis:tplVis,cat:tplCat});},g);
       else if(mode==='taslak')run(function(){return doDraft(title);},g);

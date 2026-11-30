@@ -4059,7 +4059,7 @@ function footRender(){var f=$('#fdyn');if(!f)return;var C=CONTACT||{},h='';
 var KBT=null;
 /* Koleksiyon banner'ı: yönetimden görsel yüklenmediyse Wolflano'nun kendi tasarım banner'ı (koleksiyondaki gerçek ürün fotoğraflarıyla) */
 function kolPicks(){var seen={},sc={},out=[];var L=PRODUCTS.filter(function(p){var t=String(p.type||'').toLocaleLowerCase('tr');return p.show!==false&&p.imgs&&p.imgs[0]&&/ti[sş][oö]rt|polo|sweat/.test(t)&&!/kupa|canvas|tablo/.test(t)&&!soldOut(p);});
-  L.sort(function(a,b){return (/^img\/tas-/.test(a.imgs[0])?1:0)-(/^img\/tas-/.test(b.imgs[0])?1:0);});
+  L.sort(function(a,b){return (/^img\/tas-(?!giy-)/.test(a.imgs[0])?1:0)-(/^img\/tas-(?!giy-)/.test(b.imgs[0])?1:0);});
   L.forEach(function(p){var t=p.type,c=String(p.color||'').toLocaleLowerCase('tr');if(out.length<2&&!seen[t]&&!sc[c]){seen[t]=1;sc[c]=1;out.push(p);}});
   L.forEach(function(p){if(out.length<2&&out.indexOf(p)<0&&!sc[String(p.color||'').toLocaleLowerCase('tr')]){sc[String(p.color||'').toLocaleLowerCase('tr')]=1;out.push(p);}});
   return out;}
@@ -4236,7 +4236,7 @@ function pName(p){var n=String(p.name||'').trim(),t=String(p.type||'').trim(),c=
 /* Arka yüzünde baskı olan giyim ürününün arka fotoğrafı (kartta zaman zaman gösterilir) */
 function pBack(p){var d=p&&p.dsg;if(!d||!/^(tee|sweat|hood|zip|polo)$/.test(d.product||''))return '';var L=p.imgs||[];
   var has=function(k){return !!(d[k]&&(d[k].objs||[]).length);};if(!has('back')||!(has('front')||has('logo'))||L.length<2)return '';return src(L[1]);}
-function pImgCls(p){return p.dsg&&!/kupa|canvas/i.test(p.type||'')&&/\/?img\/tas-/.test(String(p.imgs&&p.imgs[0]||''))?' class="dimg"':'';}
+function pImgCls(p){return p.dsg&&!/kupa|canvas/i.test(p.type||'')&&/\/?img\/tas-(?!giy-|snd-)/.test(String(p.imgs&&p.imgs[0]||''))?' class="dimg"':'';}
 /* Koleksiyon sayfa sayfa: önce 12 ürün, "Daha fazla göster" ile 12'şer eklenir (472 ürün tek sayfada telefonu yoruyordu) */
 var KOL_ADIM=12,KOL={k:null,n:12,l:[]};
 function kolMore(){var r=KOL.l.length-KOL.n;return r>0?'<div class="kolm"><button type="button" class="btn soft" data-kolmore>Daha fazla göster <small>('+r+' ürün daha)</small></button></div>':'';}
@@ -4517,7 +4517,7 @@ function galViews(p){
   /* Ürün türünün detay fotoğrafları (Yönetim → Ürünler → Detay fotoğrafları) ürünün kendi görsellerinden sonra */
   try{var dk=detKind(p),dd=dk&&D.detail&&D.detail[dk],dl=(dd&&dd.imgs)||[],pc0=String(p.color||'').toLocaleLowerCase('tr').trim();if(im[0])dl.slice(0,12).forEach(function(s){if(DT_SKIP[s])return;var c=DT_HEPSI[s]?'':String((dd.col||{})[detKey(s)]||'').toLocaleLowerCase('tr').trim();if(c&&c!==pc0)return;vs.push({s:s,z:1,x:50,y:50,dt:1});});
     /* Hazır renk sahnesi: sandalyedeki Wolflano tişörtü, ürünün kendi renginde (assets/detay) */
-    var sc=dk==='tee'&&im[0]&&DT_SAHNE[pc0];if(sc)vs.push({s:'assets/detay/sandalye-'+sc+'.jpg',z:1,x:50,y:50,dt:1});}catch(_){}
+    var sc=dk==='tee'&&im[0]&&!(p.imgs||[]).some(function(k){return /img\/tas-snd-/.test(String(k));})?DT_SAHNE[pc0]:'';/* ürünün kendi sandalye fotoğrafı varsa hazır sahne gösterilmez */if(sc)vs.push({s:'assets/detay/sandalye-'+sc+'.jpg',z:1,x:50,y:50,dt:1});}catch(_){}
   /* Bilgi görselleri (Çiçeksepeti gibi): baskı alanı, nasıl tasarlanır, sipariş ve kargo; ürün türüne göre en sona */
   /* Bilgi görselleri galeride değil, ürün sayfasında fotoğrafların altında büyük kartlar olarak (pdInfoHTML) */
   /* Yakınlaştırılmış kopyalarla doldurma yok: yalnız gerçek görseller (ön, arka, ekler) görünür */
