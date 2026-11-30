@@ -43190,10 +43190,10 @@ function shipping(d, sum, method, wholesale2 = false, qty = 1) {
   if (method !== void 0 && method !== "kargo" && method !== "elden") {
     throw new CheckoutError("Teslimat y\xF6ntemi ge\xE7ersiz.");
   }
-  if (d.ship?.kargo !== true) method = "elden";
+  if (d.ship?.kargo === false) method = "elden";
   const n = Math.max(1, Math.floor(Number(qty) || 1));
   if (method === "elden") return 0;
-  return money(amount(d.ship?.fee) * n);
+  return 0;
 }
 function requireConsent(body) {
   if (body.onay?.kvkk !== true || body.onay?.sozlesme !== true) {
@@ -43283,7 +43283,7 @@ function itemRows(items) {
 }
 function totalsRows(row) {
   const sp = row.special, pricePending = row.items.some((x) => x.pricePending);
-  return (sp ? `<tr><td style="padding:6px 0">\xD6zel indirim (${esc(sp.label)})</td><td align="right">\u2212${tl(sp.discount)}</td></tr>` : "") + (row.onay?.delivery === "elden" ? `<tr><td style="padding:6px 0">Teslim noktas\u0131 \xFCcreti</td><td align="right">Teslim al\u0131rken noktaya \xF6denir</td></tr>` : `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : "\xDCcretsiz"}</td></tr>`) + `<tr><td style="padding:8px 0;font-weight:bold;font-size:16px">Toplam</td><td align="right" style="font-weight:bold;font-size:16px"> ${pricePending ? row.total ? tl(row.total) + " + fiyat\u0131 belirlenecek kalemler" : "Fiyat belirlenecek" : tl(row.total)}</td></tr>`;
+  return (sp ? `<tr><td style="padding:6px 0">\xD6zel indirim (${esc(sp.label)})</td><td align="right">\u2212${tl(sp.discount)}</td></tr>` : "") + (row.onay?.delivery === "elden" ? `<tr><td style="padding:6px 0">Teslim noktas\u0131 \xFCcreti</td><td align="right">Teslim al\u0131rken noktaya \xF6denir</td></tr>` : `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : "Al\u0131c\u0131 \xF6der (kar\u015F\u0131 \xF6demeli)"}</td></tr>`) + `<tr><td style="padding:8px 0;font-weight:bold;font-size:16px">Toplam</td><td align="right" style="font-weight:bold;font-size:16px"> ${pricePending ? row.total ? tl(row.total) + " + fiyat\u0131 belirlenecek kalemler" : "Fiyat belirlenecek" : tl(row.total)}</td></tr>`;
 }
 async function orderMails(row, bank = null) {
   if (!smtpReady()) return;
