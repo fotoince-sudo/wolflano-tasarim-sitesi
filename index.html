@@ -2330,14 +2330,28 @@ document.addEventListener('click',async function(e){
     var q=MKS.d.photos.filter(function(x){return x.id===id;})[0];MKS.d.photos=MKS.d.photos.filter(function(x){return x.id!==id;});
     if(q&&MKS.d.refs[MKS.sel]===q.url)delete MKS.d.refs[MKS.sel];if(await mnSave())toast('Silindi');mnRefresh();return;}
 });
+/* Manken fotoğrafında beyaz tişörtü ölçüp A4 dikey baskı kutusunu gerçek oranında yerleştirir (2026-11-30).
+   Göğüs eni (cm): erkek 53, kadın 47, çocuk 38. Kutu: 21 cm en; üst kenar ön yakanın 7 cm altında. Bulamazsa null. */
+function mnAuto(img,mk){try{
+  var W=300,H=Math.round(img.naturalHeight*W/img.naturalWidth),c=document.createElement('canvas');c.width=W;c.height=H;
+  var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,W,H);var d=x.getImageData(0,0,W,H).data;
+  var wh=function(px,py){var i=(py*W+px)*4,r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mn>178&&mx-mn<48;};
+  var run=function(py,cx){if(!wh(cx,py))return null;var l=cx,r=cx;while(l>0&&wh(l-1,py))l--;while(r<W-1&&wh(r+1,py))r++;return [l,r];};
+  /* orta sütunda en uzun beyaz dikey parça = tişörtün önü (yaka → etek) */
+  var best=null;for(var cx=Math.round(W*.42);cx<=Math.round(W*.58);cx+=3){var y=0,s=-1;for(;y<=H;y++){var w=y<H&&wh(cx,y)&&(y+1>=H||wh(cx,y+1)||wh(cx,Math.min(H-1,y+2)));if(w&&s<0)s=y;if(!w&&s>=0){if(!best||y-s>best.h)best={t:s,h:y-s,cx:cx};s=-1;}}}
+  if(!best||best.h<H*.15)return null;
+  var top=best.t,bot=best.t+best.h,ry=Math.round(top+(bot-top)*.62),rr=run(ry,best.cx);if(!rr)return null;
+  var tw=rr[1]-rr[0]+1,mid=(rr[0]+rr[1])/2,K={elif:47,deniz:47,selin:47,leyla:47,ada:38,can:38,arda:38},ch=K[mk]||53,pc=tw/(ch*.95);
+  var bw=21*pc/W,bx=mid/W-bw/2,by=(top+7*pc)/H;if(!(bw>.08&&bw<.7))return null;
+  return {x:+bx.toFixed(4),y:+by.toFixed(4),w:+bw.toFixed(4)};}catch(_){return null;}}
 /* Baskı alanı işaretleme: fotoğrafın üstünde A4 dikey kutusu; tek parmakla taşı, köşeden büyüt */
 function mnArea(p){
   var o=document.getElementById('mnAreaEd');if(o)o.remove();
   o=document.createElement('div');o.id='mnAreaEd';o.className='mna';
   var side=p.area&&p.area.side?p.area.side:(/^(arka|omuz)$/.test(p.poz||'')?'back':'front');
   o.innerHTML='<div class="mna-c"><div class="mna-h"><b>Baskı alanı</b><button type="button" class="mna-x" data-mna="x" aria-label="Kapat">✕</button></div>'+
-    '<p class="note" style="margin:0">Kutuyu A4 dikey baskının tişörtte duracağı yere taşı: üst kenarı yakanın bir avuç (8 cm) altında, göğsün ortasında. Genişliği köşesinden ayarla; kutu tişörtün yaklaşık yarısı kadar geniş olmalı.</p>'+
-    '<div class="mna-s"><button type="button" data-mna="front"'+(side==='front'?' class="on"':'')+'>Ön yüz</button><button type="button" data-mna="back"'+(side==='back'?' class="on"':'')+'>Arka yüz</button></div>'+
+    '<p class="note" style="margin:0">Kutu, fotoğraftaki tişörtü ölçüp gerçek A4 ölçüsünde (21 cm) kendiliğinden yerleşir: göğsün ortasında, yakanın birkaç parmak altında. Gerçek baskı göğsün yarısından az yer kaplar; kutuyu büyütme, gerekirse yalnız taşı.</p>'+
+    '<div class="mna-s"><button type="button" data-mna="front"'+(side==='front'?' class="on"':'')+'>Ön yüz</button><button type="button" data-mna="back"'+(side==='back'?' class="on"':'')+'>Arka yüz</button><button type="button" data-mna="auto" style="grid-column:1/-1">↺ Otomatik yerleştir</button></div>'+
     '<div class="mna-w"><img alt="" src="'+esc(p.url)+'"><div class="mna-b"><span>A4</span><i class="mna-r"></i></div></div>'+
     '<div class="mna-f"><button type="button" class="btn soft" data-mna="x">Vazgeç</button><button type="button" class="btn" data-mna="ok">Kaydet</button></div></div>';
   document.body.appendChild(o);document.documentElement.style.overflow='hidden';
@@ -2346,7 +2360,10 @@ function mnArea(p){
   function ratio(){return im.naturalWidth&&im.naturalHeight?(im.naturalWidth*29.7/21)/im.naturalHeight:.94;}
   function draw(){var h=st.w*ratio();st.w=Math.max(.05,Math.min(.9,st.w));st.x=Math.max(0,Math.min(1-st.w,st.x));st.y=Math.max(0,Math.min(1-h,st.y));
     bx.style.left=(st.x*100)+'%';bx.style.top=(st.y*100)+'%';bx.style.width=(st.w*100)+'%';bx.style.height=(h*100)+'%';}
-  im.onload=draw;if(im.complete)draw();
+  /* Otomatik ölçüm için ayrı (CORS) görsel; ilk açılışta kayıtlı alan yoksa kendiliğinden yerleşir */
+  var ai=new Image();ai.crossOrigin='anonymous';var aiOk=new Promise(function(r){ai.onload=function(){r(true);};ai.onerror=function(){r(false);};});ai.src=p.url;
+  function autoPlace(msg){aiOk.then(function(ok){var a=ok&&mnAuto(ai,p.mk);if(a){st=a;draw();if(msg)toast('Kutu tişörte göre yerleştirildi');}else if(msg)toast('Tişört otomatik bulunamadı; kutuyu elle yerleştir');});}
+  im.onload=draw;if(im.complete)draw();if(!p.area)autoPlace(false);
   var drag=null;
   wr.addEventListener('pointerdown',function(e){if(!e.target.closest('.mna-b'))return;e.preventDefault();var r=wr.getBoundingClientRect();
     drag={rz:!!e.target.closest('.mna-r'),sx:e.clientX,sy:e.clientY,x:st.x,y:st.y,w:st.w,W:r.width,H:r.height,id:e.pointerId};try{bx.setPointerCapture(e.pointerId);}catch(_){}});
@@ -2356,6 +2373,7 @@ function mnArea(p){
   o.addEventListener('click',async function(e){var t=e.target.closest('[data-mna]');if(!t)return;var a=t.dataset.mna;
     if(a==='front'||a==='back'){side=a;o.querySelectorAll('.mna-s button').forEach(function(b){b.classList.toggle('on',b.dataset.mna===a);});return;}
     if(a==='x'){o.remove();document.documentElement.style.overflow='';return;}
+    if(a==='auto'){autoPlace(true);return;}
     if(a==='ok'){t.disabled=true;t.textContent='Kaydediliyor…';p.area={x:+st.x.toFixed(4),y:+st.y.toFixed(4),w:+st.w.toFixed(4),h:+(st.w*ratio()).toFixed(4),side:side};
       if(await mnSave())toast('Baskı alanı kaydedildi');o.remove();document.documentElement.style.overflow='';mnRefresh();}
   });
