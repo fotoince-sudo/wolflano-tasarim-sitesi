@@ -7787,8 +7787,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var best=null;for(var cx=Math.round(W*.42);cx<=Math.round(W*.58);cx+=3){var y=0,s=-1;for(;y<=H;y++){var w=y<H&&wh(cx,y)&&(y+1>=H||wh(cx,y+1)||wh(cx,Math.min(H-1,y+2)));if(w&&s<0)s=y;if(!w&&s>=0){if(!best||y-s>best.h)best={t:s,h:y-s,cx:cx};s=-1;}}}
     if(!best||best.h<H*.15)return null;
     var top=best.t,bot=best.t+best.h,rr=run(Math.round(top+(bot-top)*.6),best.cx),mid=rr?(rr[0]+rr[1])/2:best.cx;
-  /* Ölçek tişörtün boyundan (ön yaka → etek, ortada net görünür): erkek M ~63 cm, kadın ~56, çocuk ~45. Gövde eni kenar gölgeleri yüzünden dar ölçülüyordu (30.11) */
-  var K={elif:56,deniz:56,selin:56,leyla:56,ada:45,can:45,arda:45},pc=(bot-top)/(K[mk]||63);
+  /* Ölçek tişörtün boyundan (ön yaka → etek, ortada net görünür): erkek M ~63 cm, kadın ~56, çocuk yaşa göre 42–55. Gövde eni kenar gölgeleri yüzünden dar ölçülüyordu (30.11) */
+  var K={elif:56,deniz:56,selin:56,leyla:56,ada:42,can:46,arda:55},pc=(bot-top)/(K[mk]||63);/* çocukta yaşa göre: Ada 7, Can 9, Arda 14 yaş */
   var bw=21*pc/W,bx=mid/W-bw/2,by=(top+5*pc)/H;/* yaka ribanası ölçüme girer: 5 cm ≈ yakadan 7–8 cm */if(!(bw>.08&&bw<.7))return null;
   return {x:+bx.toFixed(4),y:+by.toFixed(4),w:+bw.toFixed(4)};}catch(_){return null;}}
   
