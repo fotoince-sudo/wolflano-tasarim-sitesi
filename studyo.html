@@ -7748,14 +7748,17 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   async function mnPatch(fn){var r=await rq('/rest/v1/admin_kv?select=data&id=eq.manken');var dd=(r&&r[0]&&r[0].data)||{refs:{},photos:[]};dd.photos=dd.photos||[];dd.refs=dd.refs||{};fn(dd);
     await rq('/rest/v1/admin_kv?on_conflict=id',{method:'POST',body:{id:'manken',data:dd,updated_at:new Date().toISOString()},prefer:'resolution=merge-duplicates,return=minimal'});MNV.d=dd;}
   /* Manken, ürünün kimin için olduğuna göre (standart tişört tek kalıp: Kadın/Erkek ayrıca seçilir, cinsCut) — 30.11 */
-  function mnList(){var g=cinsCut();return ((MNV.d&&MNV.d.photos)||[]).filter(function(p){return (p.kind==='photo'||p.kind==='ref')&&p.area&&MN_CUT[p.mk]===g;});}
+  /* Kimlik fotoğrafı olan her manken listelenir; baskı alanı işaretli değilse tişört ölçülerek bulunur (mnRender). Çocukta Ada, Can, Arda hepsi (30.11) */
+  function mnList(){var g=cinsCut(),d=MNV.d||{},out=((d.photos)||[]).filter(function(p){return ((p.kind==='photo'&&p.area)||p.kind==='ref')&&MN_CUT[p.mk]===g;});
+    Object.keys(d.refs||{}).forEach(function(mk){var u=d.refs[mk];if(!u||MN_CUT[mk]!==g||out.some(function(p){return p.url===u;}))return;out.push({id:'ref-'+mk,mk:mk,kind:'ref',url:u});});
+    return out;}
   function mnBody(){
     if(!mnOkProduct())return '<p class="note">Mankende gör şimdilik tişört, sweatshirt ve polo için çalışır.</p>';
     if(!MNV.d){if(!MNV.busy)setTimeout(mnLoad,0);return '<p class="note">Manken fotoğrafları yükleniyor…</p>';}
     var L=mnList(),h='';
     if(!L.length)return '<p class="note">Bu kesim ('+ea(CUT_TR[cinsCut()]||cinsCut())+') için baskı alanı işaretlenmiş manken fotoğrafı yok. Yönetim paneli → Manken stüdyosu\'nda fotoğraf üret, sonra fotoğrafın altındaki <b>Baskı alanı</b>\'na dokunup kutuyu yerleştir.</p>';
     if(!MNV.sel||!L.some(function(p){return p.id===MNV.sel;}))MNV.sel=L[0].id;
-    h+='<p class="note" style="margin:0 0 6px">Manken fotoğrafı</p><div class="mn-ph">'+L.map(function(p){return '<button type="button" data-mnp="'+ea(p.id)+'"'+(p.id===MNV.sel?' class="on"':'')+'><img src="'+ea(p.url)+'" alt="" loading="lazy"><small>'+ea(MN_NAME[p.mk]||p.mk)+' · '+(p.area.side==='back'?'Arka':'Ön')+'</small></button>';}).join('')+'</div>';
+    h+='<p class="note" style="margin:0 0 6px">Manken fotoğrafı</p><div class="mn-ph">'+L.map(function(p){return '<button type="button" data-mnp="'+ea(p.id)+'"'+(p.id===MNV.sel?' class="on"':'')+'><img src="'+ea(p.url)+'" alt="" loading="lazy"><small>'+ea(MN_NAME[p.mk]||p.mk)+' · '+(p.area&&p.area.side==='back'?'Arka':'Ön')+'</small></button>';}).join('')+'</div>';
     var hx=MNV.hex||state.tee;
     h+='<p class="note" style="margin:10px 0 6px">Tişört rengi</p><div class="mn-col">'+TEES.map(function(t){return '<button type="button" data-mnc="'+ea(t[1])+'" title="'+ea(t[0])+'" style="background:'+ea(t[1])+'"'+(String(t[1]).toLowerCase()===String(hx).toLowerCase()?' class="on"':'')+'></button>';}).join('')+'</div>';
     if(MNV.msg)h+='<p class="note mn-msg">'+ea(MNV.msg)+'</p>';
@@ -7807,7 +7810,12 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
         mask=await mnLoadImg(p.mask);
       }
       /* Kayıtlı kutu gerçek A4 ölçüsünden çok büyük ya da küçükse baskı gerçek boyuna getirilir (2026-11-30) */
-      var ar=p.area;try{var au=mnAuto(img,p.mk);if(au&&(ar.w>au.w*1.3||ar.w<au.w/1.3)){ar={x:au.x,y:au.y,w:au.w,h:au.w*(W*29.7/21)/H,side:ar.side};}}catch(_){}
+      var ar=p.area,au=null;try{au=mnAuto(img,p.mk);}catch(_){}
+      if(!ar){/* alan işaretlenmemiş kimlik fotoğrafı: tişört ölçülür; yan yana üç görünüşlü kimlik sayfası kullanılamaz */
+        if(W>H)throw {msg:(MN_NAME[p.mk]||p.mk)+' için önden tek kişilik fotoğraf gerekli. Manken stüdyosunda önden bir fotoğraf üretip Baskı alanı\'nı işaretle.'};
+        if(!au)throw {msg:(MN_NAME[p.mk]||p.mk)+' fotoğrafında tişört bulunamadı. Manken stüdyosunda Baskı alanı\'nı elle işaretle.'};
+        ar={x:au.x,y:au.y,w:au.w,h:au.w*(W*29.7/21)/H,side:'front'};}
+      else if(au&&(ar.w>au.w*1.3||ar.w<au.w/1.3)){ar={x:au.x,y:au.y,w:au.w,h:au.w*(W*29.7/21)/H,side:ar.side};}
       var side=ar.side==='back'?'back':'front',ref=areaBox(side,'a4',false),bxl=ar.x*W,bxt=ar.y*H,k=(ar.w*W)/ref.w,layers=[];
       var ss=side==='back'?['back']:['front','logo','logo2'];
       for(var i=0;i<ss.length;i++){var s=ss[i];if(!P().sides[s]||!state[s]||!state[s].objs.length)continue;
@@ -7819,7 +7827,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   /* Ürün kaydı: tişört/sweatshirt/polo için ilk görsel mankenli (2026-11-30). Tasarım yapay zekâya çizdirilmez; manken fotoğrafına birebir işlenir. */
   function mnkBox(){if(!mnOkProduct())return '';
     if(!MNV.d){if(!MNV.busy)setTimeout(mnLoad,0);return '<div id="amMnkBox"><p class="note">Manken fotoğrafları yükleniyor…</p></div>';}
-    var L=mnList().filter(function(p){return p.area.side!=='back';});
+    var L=mnList().filter(function(p){return !p.area||p.area.side!=='back';});
     if(!L.length)return '<div id="amMnkBox"><p class="note">Mankenli ilk görsel için bu kesimde ('+ea(CUT_TR[cinsCut()]||cinsCut())+') baskı alanı işaretli manken fotoğrafı yok. Yönetim → Manken stüdyosu\'nda ön görünüşlü fotoğraf üretip <b>Baskı alanı</b>nı işaretle.</p></div>';
     var cur=ADM.mnk!=null&&(ADM.mnk===''||L.some(function(p){return p.id===ADM.mnk;}))?ADM.mnk:L[0].id;
     return '<div id="amMnkBox"><label class="am-f">İlk görsel: mankenli fotoğraf<select id="amMnk">'+L.map(function(p,i){return '<option value="'+ea(p.id)+'"'+(p.id===cur?' selected':'')+'>'+ea(MN_NAME[p.mk]||p.mk)+(p.kind==='ref'?' · kimlik fotoğrafı':' · fotoğraf '+(i+1))+'</option>';}).join('')+'<option value=""'+(cur===''?' selected':'')+'>Mankenli görsel istemiyorum</option></select></label>'+
