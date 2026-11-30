@@ -501,6 +501,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none}
 .mk-act a{grid-column:1/-1;border-color:var(--green);color:var(--green)}
 .tsl .tslc{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:0 0 10px;padding:14px}.tsl .tslc small{display:block;color:var(--muted,#6b746e);font-size:13px;margin-top:2px}.tslk{font-size:18px;letter-spacing:.04em;white-space:nowrap}.tslr{text-align:right;max-width:48%}.tslt{font-size:16px;margin:18px 0 8px}.tsls{font-weight:700;font-size:14px}.tsls.g{color:var(--green)}.tsls.y{color:#b7791f}
 .tnlz{width:fit-content;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:4px 0 6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 13px var(--ui);color:var(--ink)}.tnlz i{width:12px;height:12px;border-radius:50%;display:inline-block;margin-left:4px}.tnlz i.r{background:#e03131;box-shadow:0 0 0 3px #e0313122}.tnlz i.g{background:#2f9e44;box-shadow:0 0 0 3px #2f9e4422}
+.tbcard{max-width:520px;margin:8px auto 32px;padding:24px;background:#fff;border:1px solid #e2e8e4;border-radius:16px;color:#1a1a1a}.tbcard h2{margin:0 0 8px;font-size:1.35rem;color:#163a2c}.tbd{font-size:.92rem;color:#555;margin:0 0 20px;line-height:1.45}.tbg{margin-bottom:14px}.tbg label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px;color:#222}.tbg input,.tbg select,.tbg textarea{width:100%;padding:10px 12px;border:1px solid #cfd8d3;border-radius:10px;font-size:16px;box-sizing:border-box;outline:none;background:#fff;font-family:inherit}.tbg input:focus,.tbg select:focus,.tbg textarea:focus{border-color:#1e4d3b}.tbbtn{width:100%;padding:12px;background:#1e4d3b;color:#fff;font-size:1rem;font-weight:600;border:0;border-radius:999px;cursor:pointer;margin-top:8px}.tbfb{margin:12px 0 0;font-size:.9rem;text-align:center}
 .mna{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 .mna-c{width:100%;max-width:560px;max-height:96vh;max-height:92dvh;overflow-y:auto;background:var(--card,#fff);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
 .mna-h{display:flex;justify-content:space-between;align-items:center}
@@ -4780,7 +4781,7 @@ odeme:function(){
 hakkimizda:function(){return aboutHTML();},
 yorumlar:function(){return rvPage();},
  sepet:function(){return sepetView();},
- cp:function(id){var x=(D.cpages||[]).filter(function(y){return y.id===id;})[0];if(!x||x.show===false)return '<div class="wrap page"><p class="empty">Sayfa bulunamadı.</p></div>';var hh=cpHTML(x);if(/teslim/i.test(x.title||'')&&tnPts().length){var L='<section class="wrap tnp" style="padding:6px 0 28px">'+tnList()+'</section>';hh=hh+L;}return hh;},
+ cp:function(id){var x=(D.cpages||[]).filter(function(y){return y.id===id;})[0];if(!x||x.show===false)return '<div class="wrap page"><p class="empty">Sayfa bulunamadı.</p></div>';var hh=cpHTML(x);if(/teslim/i.test(x.title||'')){if(tnPts().length)hh+='<section class="wrap tnp" style="padding:6px 0 28px">'+tnList()+'</section>';hh+=tbFormHTML();}return hh;},
  hazir:function(){
   /* Koleksiyon: açılışta "Tümü" seçili ve bütün ürünler görünür; Erkek / Kadın / Çocuk süzer.
      "Tümü"ne dokununca türler (Tişört, Polo…) tuşların altında ince, kaydırılabilir tek satır olarak açılır. */
@@ -4880,6 +4881,20 @@ var KCARDS=[
  ['grup','Gruplara özel toplu baskı','Ekip, sınıf, mezuniyet, dernek, aile buluşması. Herkesin bedeni ayrı, tasarım ortak.'],
  ['gun','Günübirlik etkinliklere ekonomik seri','Tek günlük organizasyon, kampanya ve etkinlikler için daha uygun fiyatlı baskılı tişört.']
 ];
+/* Teslim noktası başvuru formu (30.11): Teslim noktaları sayfasının altında. Başvuru, doldurulmuş WhatsApp mesajı olarak işletmeye gider. */
+function tbFormHTML(){var f=function(id,l,t,ph,req){return '<div class="tbg"><label for="'+id+'">'+l+(req?' *':'')+'</label>'+(t==='ta'?'<textarea id="'+id+'" rows="2"'+(ph?' placeholder="'+ph+'"':'')+(req?' required':'')+'></textarea>':'<input id="'+id+'" type="'+(t||'text')+'"'+(ph?' placeholder="'+ph+'"':'')+(req?' required':'')+'>')+'</div>';};
+  return '<section class="wrap"><div class="tbcard"><h2>Teslimat Noktası Başvuru Formu</h2><p class="tbd">Siparişlerimizin müşterilerimize güvenle ulaşması için iş ortağımız olmak ister misiniz? Formu doldurun, ekibimiz WhatsApp üzerinden sizinle iletişime geçsin.</p><form id="tbForm" novalidate>'+
+  f('tbIs','İşletme / Dükkan Adı','text','Örn: Atlas İletişim',1)+f('tbAd','Yetkili Adı Soyadı','text','',1)+f('tbTel','Telefon Numarası (WhatsApp)','tel','05XX XXX XX XX',1)+
+  '<div class="tbg"><label for="tbAlan">Faaliyet Alanı *</label><select id="tbAlan" required><option value="">Seçiniz...</option><option>Telefoncu / İletişim Merkezi</option><option>Fotoğrafçı / Stüdyo</option><option>Diğer</option></select></div>'+
+  f('tbIlce','İlçe ve Mahalle','text','Örn: Bayraklı / Manavkuyu',1)+f('tbAdr','Açık Adres','ta','',1)+f('tbSaat','Çalışma Gün ve Saatleri','text','Örn: Pazartesi–Cumartesi 10:00–20:00',1)+f('tbNot','Eklemek İstedikleriniz (İsteğe Bağlı)','ta','Dükkan konumu veya paket alanı hakkında kısa bilgi...',0)+
+  '<button type="submit" class="tbbtn">Başvuruyu Gönder</button><p id="tbSonuc" class="tbfb"></p></form></div></section>';}
+document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='tbForm')return;e.preventDefault();var v=function(i){return ((document.getElementById(i)||{}).value||'').trim();},out=document.getElementById('tbSonuc');
+  var req=[['tbIs','İşletme adı'],['tbAd','Yetkili adı'],['tbTel','Telefon'],['tbAlan','Faaliyet alanı'],['tbIlce','İlçe ve mahalle'],['tbAdr','Açık adres'],['tbSaat','Çalışma saatleri']],miss=req.filter(function(r){return !v(r[0]);});
+  if(miss.length){out.style.color='#c0392b';out.textContent='Eksik: '+miss.map(function(r){return r[1];}).join(', ');var el=document.getElementById(miss[0][0]);if(el)el.focus();return;}
+  if(String(v('tbTel')).replace(/\D/g,'').length<10){out.style.color='#c0392b';out.textContent='Telefon numarasını kontrol edin.';document.getElementById('tbTel').focus();return;}
+  var msg='Merhaba, Wolflano teslim noktası olmak için başvuru yapmak istiyorum.\n\nİşletme: '+v('tbIs')+'\nYetkili: '+v('tbAd')+'\nTelefon: '+v('tbTel')+'\nFaaliyet alanı: '+v('tbAlan')+'\nİlçe / Mahalle: '+v('tbIlce')+'\nAdres: '+v('tbAdr')+'\nÇalışma saatleri: '+v('tbSaat')+(v('tbNot')?'\nNot: '+v('tbNot'):'');
+  var u=kurWa(msg);if(!/^https:/.test(u)){out.style.color='#c0392b';out.textContent='WhatsApp numarası tanımlı değil; İletişim sayfasından ulaşabilirsiniz.';return;}
+  window.open(u,'_blank');out.style.color='#1e4d3b';out.textContent='WhatsApp açıldı. Mesajı göndermeniz yeterli; ekibimiz en kısa sürede dönüş yapacak.';});
 function kurWa(msg){var w=(CONTACT&&CONTACT.whatsapp)||'';return w?'https://wa.me/'+telNo(w,1)+'?text='+encodeURIComponent(msg):'#iletisim';}
 function kurHTML(full){
   /* Atölye ve diğer sayfalarda kısa bağlantı kartı; ayrıntılar yalnız Kurumsal sayfasında (tekrar olmasın) */
