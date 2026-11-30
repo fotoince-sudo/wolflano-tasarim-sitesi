@@ -6430,6 +6430,30 @@ async function chairShot(cname){
 /* ===== Mankende gör: beyaz tişörtlü manken fotoğrafını ürün rengine boyar, tasarımı kumaşa işler =====
    img: manken fotoğrafı (yüklenmiş Image), area: {x,y,w,h} oran (A4 dikey kutusu), hex: tişört rengi,
    layers: [{canvas, l,t,w,h}] fotoğraf pikselinde, tol: algılama hassasiyeti (0..1, varsayılan .5) */
+/* Tişört haritası tarayıcıda (2026-11-30): gri zeminde beyaz tişörtlü manken fotoğrafında tişört yapay zekâsız bulunur.
+   Zeminden belirgin açık, renksiz pikseller → göğüsteki en büyük parça → gölgelere doğru sınırlı büyütme → içteki boşluklar doldurulur.
+   Sonuç mnCompose'un beklediği yeşil harita (canvas). Bulamazsa null (o zaman sunucudaki eski yönteme düşülür). */
+function mnLocalMask(img){try{
+  var W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
+  var d=x.getImageData(0,0,W,H).data,N=W*H,L=new Float32Array(N),S=new Float32Array(N),i,p;
+  for(i=0,p=0;i<N;i++,p+=4){var r=d[p]/255,g=d[p+1]/255,b=d[p+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);L[i]=.2126*r+.7152*g+.0722*b;S[i]=mx>0?(mx-mn)/mx:0;}
+  var bs=[];for(var y=0;y<H;y+=4){bs.push(L[y*W+2],L[y*W+W-3]);}for(var xx=0;xx<W;xx+=4){bs.push(L[2*W+xx],L[(H-3)*W+xx]);}bs.sort(function(a,b){return a-b;});var bg=bs[bs.length>>1];
+  var st=new Uint8Array(N);for(i=0;i<N;i++)st[i]=(L[i]>bg+.08&&S[i]<.12)?1:0;
+  /* göğüs bölgesindeki en büyük parça */
+  var lab=new Int32Array(N),best=0,bestN=0,id=0,q=new Int32Array(N);
+  for(var yy=Math.round(H*.35);yy<Math.round(H*.6);yy+=6)for(var x0=Math.round(W*.4);x0<Math.round(W*.6);x0+=6){var s0=yy*W+x0;if(!st[s0]||lab[s0])continue;id++;var h=0,t=0,n=0;q[t++]=s0;lab[s0]=id;
+    while(h<t){var j=q[h++];n++;var jx=j%W;if(jx>0&&st[j-1]&&!lab[j-1]){lab[j-1]=id;q[t++]=j-1;}if(jx<W-1&&st[j+1]&&!lab[j+1]){lab[j+1]=id;q[t++]=j+1;}if(j>=W&&st[j-W]&&!lab[j-W]){lab[j-W]=id;q[t++]=j-W;}if(j<N-W&&st[j+W]&&!lab[j+W]){lab[j+W]=id;q[t++]=j+W;}}
+    if(n>bestN){bestN=n;best=id;}}
+  if(!best||bestN<N*.04)return null;
+  var M=new Uint8Array(N);for(i=0;i<N;i++)M[i]=lab[i]===best?1:0;
+  /* gölgeli kenarlara doğru sınırlı büyütme (yalnız renksiz, çok koyu olmayan pikseller) */
+  var R=Math.max(3,Math.round(W*.012));for(var k=0;k<R;k++){var A=M.slice();for(i=0;i<N;i++){if(M[i]||S[i]>=.16||L[i]<=.3)continue;var ix=i%W;if((ix>0&&M[i-1])||(ix<W-1&&M[i+1])||(i>=W&&M[i-W])||(i<N-W&&M[i+W]))A[i]=1;}M=A;}
+  /* içteki boşluklar: kenardan ulaşılamayan her şey tişörttür */
+  var out=new Uint8Array(N),h2=0,t2=0;for(i=0;i<W;i++){[i,N-W+i].forEach(function(j){if(!M[j]&&!out[j]){out[j]=1;q[t2++]=j;}});}for(i=0;i<H;i++){[i*W,i*W+W-1].forEach(function(j){if(!M[j]&&!out[j]){out[j]=1;q[t2++]=j;}});}
+  while(h2<t2){var j2=q[h2++],jx2=j2%W;[jx2>0?j2-1:-1,jx2<W-1?j2+1:-1,j2>=W?j2-W:-1,j2<N-W?j2+W:-1].forEach(function(z){if(z>=0&&!M[z]&&!out[z]){out[z]=1;q[t2++]=z;}});}
+  var cnt=0;for(i=0;i<N;i++){if(!out[i])M[i]=1;cnt+=M[i];}if(cnt<N*.05||cnt>N*.6)return null;
+  var mc=document.createElement('canvas');mc.width=W;mc.height=H;var mx2=mc.getContext('2d'),od=mx2.createImageData(W,H),o=od.data;
+  for(i=0,p=0;i<N;i++,p+=4){o[p+3]=255;if(M[i])o[p+1]=255;}mx2.putImageData(od,0,0);return mc;}catch(_){return null;}}
 function mnCompose(img,maskImg,area,hex,layers,tol){
   var W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;
   var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
@@ -6458,11 +6482,11 @@ function mnCompose(img,maskImg,area,hex,layers,tol){
   var F=new Float32Array(N);for(i=0;i<N;i++)F[i]=M[i];
   for(var pass=0;pass<2;pass++){var G=new Float32Array(N);for(i=0;i<N;i++){var ix=i%W,s=F[i]*4,cn=4;if(ix>0){s+=F[i-1];cn++;}if(ix<W-1){s+=F[i+1];cn++;}if(i>=W){s+=F[i-W];cn++;}if(i<N-W){s+=F[i+W];cn++;}G[i]=s/cn;}F=G;}
   /* Ortalama gölge */
-  var sum=0,cnt=0;for(i=0;i<N;i+=7)if(M[i]){sum+=Math.min(1.05,L[i]/ref);cnt++;}var avg=cnt?sum/cnt:.9;
+  var sum=0,cnt=0;for(i=0;i<N;i+=7)if(M[i]){sum+=Math.min(1.05,L[i]/ref);cnt++;}var avg=cnt?sum/cnt:.9,avgC=1-(1-avg)*.6;
   var m6=/^#?([0-9a-f]{6})$/i.exec(hex||'#ffffff'),hv=m6?parseInt(m6[1],16):0xffffff,cr=(hv>>16)&255,cg=(hv>>8)&255,cb=hv&255;
   var lumC=(0.2126*cr+0.7152*cg+0.0722*cb)/255,dark=1-lumC,white=lumC>.93;
   if(!white){
-    for(i=0,p=0;i<N;i++,p+=4){var a=F[i];if(a<=0)continue;var sh=Math.min(1.06,L[i]/ref),ex=(sh-avg)*(55+60*dark);
+    for(i=0,p=0;i<N;i++,p+=4){var a=F[i];if(a<=0)continue;var sh=Math.min(1.06,1-(1-L[i]/ref)*.6),ex=(sh-avgC)*(30+30*dark);/* beyaz tişörtün gölgeleri renkli kumaşta %40 yumuşatılır: koyu renkte yanlar ayrı parça gibi kararıyordu (30.11) */
       var nr=cr*sh+ex,ng=cg*sh+ex,nbb=cb*sh+ex;
       d[p]=d[p]*(1-a)+Math.max(0,Math.min(255,nr))*a;d[p+1]=d[p+1]*(1-a)+Math.max(0,Math.min(255,ng))*a;d[p+2]=d[p+2]*(1-a)+Math.max(0,Math.min(255,nbb))*a;}
   }
@@ -7753,8 +7777,10 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   /* Manken fotoğrafına tasarımı işler (Mankende gör ve ürün kaydındaki ilk görsel ortak kullanır) */
   async function mnRender(p,hex,btn){
       var m6=/^#?([0-9a-f]{6})$/i.exec(hex),hv=m6?parseInt(m6[1],16):0xffffff,white=((0.2126*((hv>>16)&255)+0.7152*((hv>>8)&255)+0.0722*(hv&255))/255)>.93;
-      var img=await mnLoadImg(p.url),W=img.naturalWidth,H=img.naturalHeight,mask=null;
-      if(!white){
+      var img=await mnLoadImg(p.url+(String(p.url).indexOf('?')<0?'?':'&')+'olc=1'),W=img.naturalWidth,H=img.naturalHeight,mask=null;/* Safari: ekranda gösterilen kopya okunamaz, ayrı adres */
+      /* Renkli tişört: önce tarayıcıda tişört haritası (yapay zekâsız, anında); olmazsa sunucudaki eski yöntem */
+      if(!white)mask=mnLocalMask(img);
+      if(!white&&!mask){
         if(!p.mask){
           if(btn)btn.textContent='Tişört haritası hazırlanıyor (bir kerelik, 1–2 dk)…';
           var t=await tok();if(!t)throw {code:'auth'};
