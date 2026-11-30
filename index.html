@@ -2364,7 +2364,7 @@ function mnArea(p){
   /* Otomatik ölçüm için ayrı (CORS) görsel; ilk açılışta kayıtlı alan yoksa kendiliğinden yerleşir */
   /* iPhone Safari: aynı adres önce normal görsel olarak yüklendiyse önbellekteki kopya okunamaz (ölçüm sessizce başarısız olur); ölçüm ayrı adresle yapılır */
   var ai=new Image();ai.crossOrigin='anonymous';var aiOk=new Promise(function(r){ai.onload=function(){r(true);};ai.onerror=function(){r(false);};});ai.src=p.url+(p.url.indexOf('?')<0?'?':'&')+'olc=1';
-  function autoPlace(msg,big){aiOk.then(function(ok){var a=ok&&mnAuto(ai,p.mk);if(a){if(big&&!(st.w>a.w*1.3))return;st=a;draw();if(msg)toast(big?'Kutu gerçek A4 ölçüsüne getirildi; uygunsa Kaydet\'e bas':'Kutu tişörte göre yerleştirildi');}else if(msg&&!big)toast('Tişört otomatik bulunamadı; kutuyu elle yerleştir');});}
+  function autoPlace(msg,big){aiOk.then(function(ok){var a=ok&&mnAuto(ai,p.mk);if(a){if(big&&!(st.w>a.w*1.3||st.w<a.w/1.3))return;st=a;draw();if(msg)toast(big?'Kutu gerçek A4 ölçüsüne getirildi; uygunsa Kaydet\'e bas':'Kutu tişörte göre yerleştirildi');}else if(msg&&!big)toast('Tişört otomatik bulunamadı; kutuyu elle yerleştir');});}
   im.onload=draw;if(im.complete)draw();if(!p.area)autoPlace(false);else autoPlace(true,true);
   var drag=null;
   wr.addEventListener('pointerdown',function(e){if(!e.target.closest('.mna-b'))return;e.preventDefault();var r=wr.getBoundingClientRect();

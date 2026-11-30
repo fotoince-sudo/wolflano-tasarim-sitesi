@@ -7765,8 +7765,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
         if(btn)btn.textContent='Giydiriliyor…';
         mask=await mnLoadImg(p.mask);
       }
-      /* Kayıtlı kutu gerçek A4 ölçüsünden çok büyükse (elle tişört gövdesi kadar çizilmişse) baskı gerçek boyuna getirilir (2026-11-30) */
-      var ar=p.area;try{var au=mnAuto(img,p.mk);if(au&&ar.w>au.w*1.3){ar={x:au.x,y:au.y,w:au.w,h:au.w*(W*29.7/21)/H,side:ar.side};}}catch(_){}
+      /* Kayıtlı kutu gerçek A4 ölçüsünden çok büyük ya da küçükse baskı gerçek boyuna getirilir (2026-11-30) */
+      var ar=p.area;try{var au=mnAuto(img,p.mk);if(au&&(ar.w>au.w*1.3||ar.w<au.w/1.3)){ar={x:au.x,y:au.y,w:au.w,h:au.w*(W*29.7/21)/H,side:ar.side};}}catch(_){}
       var side=ar.side==='back'?'back':'front',ref=areaBox(side,'a4',false),bxl=ar.x*W,bxt=ar.y*H,k=(ar.w*W)/ref.w,layers=[];
       var ss=side==='back'?['back']:['front','logo','logo2'];
       for(var i=0;i<ss.length;i++){var s=ss[i];if(!P().sides[s]||!state[s]||!state[s].objs.length)continue;
