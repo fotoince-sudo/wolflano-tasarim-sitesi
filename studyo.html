@@ -1737,7 +1737,7 @@ function shLoad(key){var n=String(key).slice(3);if(SH[n])return Promise.resolve(
 function shRow(key){var n=String(key).slice(3),ad=ILLER[+n-1];if(!ad||!SH_H[n])return null;return [key,n+' '+ad+' yazısı','Şehir yazıları',SH[n]?SH[n].inner:'','0 0 2000 '+SH_H[n]];}
 function shParts(o){var n=o&&o.type==='clip'&&shKey(o.key)?SH[o.key.slice(3)]:null;return n?n.parts:[];}
 function shLcRow(o){var ps=shParts(o),sel=lcSel(o);if(!ps.length)return '';
-  var h='<div class="cp-row lc-row"><span class="cp-t">Rakam ve harf renkleri · birine dokun, sonra renge</span><div class="lc-ch">';
+  var h='<div class="cp-row lc-row"><span class="cp-t">Rakam ve harf renkleri · tişörtte ya da burada birine dokun, sonra renge</span><div class="lc-ch">';
   ps.forEach(function(c,i){var col=lcAt(o,i)||o.color||'#111';h+='<button type="button" data-lci="'+i+'" class="'+(sel.indexOf(i)>=0?'on':'')+'" style="color:'+col+'">'+escX(c)+'</button>';});
   h+='</div><div class="lc-ops"><button type="button" data-lcm="all">Tümünü seç</button>'+(Array.isArray(o.lc)&&o.lc.some(Boolean)?'<button type="button" data-lcm="reset">Tek renge dön</button>':'')+'</div></div>';return h;}
 function clipRow(key){for(var i=0;i<CLIPS.length;i++){if(CLIPS[i][0]===key)return CLIPS[i];}return /^il_/.test(key||'')?plateRow(key):shKey(key)?shRow(key):null;}
@@ -3218,7 +3218,7 @@ function showPop(mode){
   if(us.length){h+='<div class="cp-row"><span class="cp-t">Bu tasarımdaki renkler</span><div class="cp-used">'+us.map(function(c){return '<button class="cp-u'+(cur_&&cur_.toLowerCase()===c?' on':'')+'" data-col="'+c+'"><i style="background:'+c+'"></i>'+colLabel(c)+'</button>';}).join('')+'</div></div>';}
   h+='<div class="cp-row cp-sel"><span class="cp-t">Seçili</span><b>'+(cur_?'<i style="background:'+cur_+'"></i>'+colLabel(cur_):(mode==='stroke'?'Kontur yok':'—'))+'</b>'+(cur_?'<button type="button" class="cp-cp" data-copy="'+colLabel(cur_)+'">Kopyala</button>':'')+'</div>';
   h+='<form class="cp-row cp-in" id="colorCodeF"><input id="colorCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="Renk kodu: W12 ya da #159B91"><button type="submit">Uygula</button></form>';
-  pop.innerHTML=h;pop.hidden=false;popFit(pop);
+  pop.innerHTML=h;pop.hidden=false;popFit(pop);try{shMark();}catch(_){}
   if(view.spOpen)spInit(cur_||'#159b91');
 }
 /* Renk penceresi düğme çubuğunun üstüne açılır: çubuk ekranın ortasındayken (Şekiller paneli açık) üst kısmı ekran dışına taşıyordu,
@@ -4742,7 +4742,21 @@ var wolfLay='center';
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wlay]');if(!b)return;wolfLay=b.dataset.wlay;wolfPhRender();});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#wolfPhX');if(!b)return;try{select(null);}catch(_){}wolfPhRender();});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#wolfPhUp,#wolfPhIc');if(!b)return;view.aiNext='wolf';var f=$('#fileIn');if(f)f.click();});
-function popClose(){view.pop=null;view.kAll=false;view.spOpen=false;var p=$('#colorPop');if(p)p.hidden=true;}
+function popClose(){view.pop=null;view.kAll=false;view.spOpen=false;var p=$('#colorPop');if(p)p.hidden=true;try{shMark();}catch(_){}}
+/* Şehir yazısı (2026-11-30): tişört üstünde bir rakama ya da harfe dokununca yalnız o seçilir ve renk penceresi onunla açılır;
+   yeniden dokununca seçimden çıkar. Seçili parçalar yeşil çizgiyle gösterilir (yalnız ekranda, baskıya girmez). */
+function shTapPart(id,e){var o=objById(id);if(!o||o.type!=='clip'||!shKey(o.key)||o.lock)return false;
+  var el=els[o.id];if(!el)return false;var ps=[].slice.call(el.querySelectorAll('[data-sp]')),hit=null,best=1e9;
+  /* Harfler dokunuşu kendisi almaz (nesne bütün olarak taşınır): parmağın altındaki harf şeklinden bulunur, olmazsa en yakın kutu */
+  ps.forEach(function(q){if(hit&&hit.f)return;try{var m=q.getScreenCTM();if(m&&q.isPointInFill){var sv=q.ownerSVGElement,pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var lp=pt.matrixTransform(m.inverse());if(q.isPointInFill(lp)){hit={q:q,f:1};return;}}}catch(_){}
+    var r=q.getBoundingClientRect(),dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),dd=dx*dx+dy*dy;if(dd<best&&dd<144){best=dd;hit={q:q};}});
+  if(!hit)return false;var i=+hit.q.getAttribute('data-sp'),sel=view.lsId===o.id&&view.pop==='fill'?(view.lsel||[]).slice():[],/* pencere kapalıyken yeni dokunuş yeni seçim */k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else sel.push(i);
+  view.lsId=o.id;view.lsel=sel;if(view.sel!==o.id)select(o.id);
+  /* Pencere parmağın altında açılır: telefonun dokunuştan sonra gönderdiği tıklama alttaki harf kutusunu da seçmesin */
+  var t0=performance.now(),blk=function(ev){if(performance.now()-t0<600){ev.stopPropagation();ev.preventDefault();}document.removeEventListener('click',blk,true);};document.addEventListener('click',blk,true);setTimeout(function(){document.removeEventListener('click',blk,true);},650);
+  if(view.pop!=='fill'){view.pop=null;showPop('fill');}else showPopRefresh();shMark();return true;}
+function shMark(){(cur().objs||[]).forEach(function(o){if(o.type!=='clip'||!shKey(o.key))return;var el=els[o.id];if(!el)return;var on=view.pop==='fill'&&view.sel===o.id&&view.lsId===o.id?(view.lsel||[]):[];
+  el.querySelectorAll('[data-sp]').forEach(function(q){var a=on.indexOf(+q.getAttribute('data-sp'))>=0;q.style.stroke=a?'#2dd36f':'';q.style.strokeWidth=a?'22px':'';q.style.paintOrder=a?'stroke':'';q.style.strokeLinejoin=a?'round':'';});});}
 async function aiStyle(st){
   var o=selObj();if(!o||o.type!=='image'||AI_BUSY||fxBusy)return;
   if(!o.base||!assets[o.base])o.base=o.assetId;
@@ -5548,7 +5562,7 @@ function onUp(e){
   if(k==='pick'){var po=objById(gg.id);if(po&&po.phEmpty)slotPick(po.id);return;}
   if(k==='pan'||k==='zoom'){var so2=objById(gg.id);if(gg.moved&&so2){pushHist();slotBake(so2);}return;}
   if(k==='gmove'||k==='gturn'){if(gg.moved)pushHist();else if(k==='gmove'&&gg.tid){var gto=objById(gg.tid);/* şablondaki yazıya ikinci dokunuş: yazıyı düzenle */if(view.sel===gg.tid&&gto&&gto.type==='text'&&!gto.lock)openTab('text',true);else select(gg.tid);}return;}
-  if(k==='move'){if(gg.moved){pushHist();updateSel();}else{var tpo=objById(gg.id);/* zaten seçili yazıya dokununca düzenleme açılır (şablondan gelen yazılar da) */if(gg.was&&tpo&&tpo.type==='text'&&!tpo.lock&&!view.tab)openTab('text',true);else tapObject(gg.id);}}
+  if(k==='move'){if(gg.moved){pushHist();updateSel();}else if(shTapPart(gg.id,e)){}else{var tpo=objById(gg.id);/* zaten seçili yazıya dokununca düzenleme açılır (şablondan gelen yazılar da) */if(gg.was&&tpo&&tpo.type==='text'&&!tpo.lock&&!view.tab)openTab('text',true);else tapObject(gg.id);}}
   else if(k==='turn'){if(gg.moved){syncCtx();pushHist();updateSel();}}
   else if(k==='tap'){if(Math.hypot(e.clientX-gg.x,e.clientY-gg.y)<10&&performance.now()-gg.t<500)select(null);}
 }
