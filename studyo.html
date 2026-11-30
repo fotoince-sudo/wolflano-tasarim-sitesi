@@ -7841,6 +7841,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     return '<div id="amMnkBox"><label class="am-f">İlk görsel: mankenli fotoğraf<select id="amMnk">'+L.map(function(p,i){return '<option value="'+ea(p.id)+'"'+(p.id===cur?' selected':'')+'>'+ea(MN_NAME[p.mk]||p.mk)+(p.kind==='ref'?' · kimlik fotoğrafı':' · fotoğraf '+(i+1))+'</option>';}).join('')+'<option value=""'+(cur===''?' selected':'')+'>Mankenli görsel istemiyorum</option></select></label>'+
       '<p class="note">Tasarım birebir mankenin üstüne işlenir ve ürünün ilk görseli olur; ürün fotoğrafı ikinci sırada kalır.</p></div>';}
   async function withManken(imgs,btn){var id=ADM.mnk;if(!id||!mnOkProduct()||!imgs.length)return imgs;
+    /* 30.11: renkli tişörtte manken boyama her fotoğrafta temiz çıkmıyor (kenarda boşluk/taşma); güvenilir olana kadar yalnız beyaz tişörtte mankenli görsel */
+    var m6=/^#?([0-9a-f]{6})$/i.exec(state.tee||''),hv=m6?parseInt(m6[1],16):0xffffff;if((0.2126*((hv>>16)&255)+0.7152*((hv>>8)&255)+0.0722*(hv&255))/255<=.93)return imgs;
     var p=mnList().filter(function(x){return x.id===id;})[0];if(!p)return imgs;
     try{if(btn)btn.textContent='Mankenli fotoğraf hazırlanıyor…';var r=await mnRender(p,state.tee,btn);if(!r.n)return imgs;
       var mk='img/tas-giy-'+rnd()+'.jpg';await upload('site',mk,await canvasBlob(r.canvas,'image/jpeg',.9));return [mk].concat(imgs);}
