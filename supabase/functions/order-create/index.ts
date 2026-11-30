@@ -74,7 +74,7 @@ function itemRows(items: any[]) {
 function totalsRows(row: any) {
   const sp = row.special as any, pricePending = row.items.some((x: any) => x.pricePending);
   return (sp ? `<tr><td style="padding:6px 0">Özel indirim (${esc(sp.label)})</td><td align="right">−${tl(sp.discount)}</td></tr>` : '') +
-    (row.onay?.delivery === 'elden' ? `<tr><td style="padding:6px 0">Teslim noktası ücreti</td><td align="right">Teslim alırken noktaya ödenir</td></tr>` : `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : 'Ücretsiz'}</td></tr>`) +
+    (row.onay?.delivery === 'elden' ? `<tr><td style="padding:6px 0">Teslim noktası ücreti</td><td align="right">Teslim alırken noktaya ödenir</td></tr>` : `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : 'Alıcı öder (karşı ödemeli)'}</td></tr>`) +
     `<tr><td style="padding:8px 0;font-weight:bold;font-size:16px">Toplam</td><td align="right" style="font-weight:bold;font-size:16px"> ${pricePending ? (row.total ? tl(row.total) + ' + fiyatı belirlenecek kalemler' : 'Fiyat belirlenecek') : tl(row.total)}</td></tr>`;
 }
 async function orderMails(row: any, bank: any = null) {
@@ -96,7 +96,7 @@ async function orderMails(row: any, bank: any = null) {
   const cust = frame({
     title: wholesale ? 'Toptan sipariş talebini aldık' : 'Siparişini aldık',
     pre: `${row.code} numaralı siparişin alındı.`,
-    body: `<p style="margin:0 0 12px">Merhaba ${esc(row.ad)},</p><p style="margin:0 0 12px">Wolflano'yu seçtiğin için teşekkürler. <b>${esc(row.code)}</b> numaralı siparişin elimize ulaştı. ${wholesale ? 'Toptan sipariş talebin için seninle iletişime geçeceğiz.' : 'Ödemen ulaştıktan sonra siparişin 2-4 iş gününde kargoya verilir; kargoya verildiğinde takip numarasını ayrıca göndereceğiz.'}</p>${bankHtml}${table}${notes}` +
+    body: `<p style="margin:0 0 12px">Merhaba ${esc(row.ad)},</p><p style="margin:0 0 12px">Wolflano'yu seçtiğin için teşekkürler. <b>${esc(row.code)}</b> numaralı siparişin elimize ulaştı. ${wholesale ? 'Toptan sipariş talebin için seninle iletişime geçeceğiz.' : 'Ödemen ulaştıktan sonra siparişin 1-2 iş gününde kargoya verilir; kargoya verildiğinde takip numarasını ayrıca göndereceğiz.'}</p>${bankHtml}${table}${notes}` +
       `<p style="margin:0 0 4px;color:#6b746e;font-size:13px">Teslimat adresi</p><p style="margin:0 0 12px">${esc(row.adres)}${row.ilce || row.il ? '<br>' + esc([row.ilce, row.il].filter(Boolean).join(' / ')) : ''}</p>` +
       `<p style="margin:0;color:#6b746e;font-size:13px">Sorun olursa bu e-postayı yanıtlaman ya da WhatsApp'tan yazman yeterli.</p>` + legal,
     btn: { href: SITE, label: "Wolflano'ya dön" },

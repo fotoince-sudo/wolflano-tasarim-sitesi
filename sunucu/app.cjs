@@ -43190,10 +43190,10 @@ function shipping(d, sum, method, wholesale2 = false, qty = 1) {
   if (method !== void 0 && method !== "kargo" && method !== "elden") {
     throw new CheckoutError("Teslimat y\xF6ntemi ge\xE7ersiz.");
   }
-  if (d.ship?.kargo !== true) method = "elden";
+  if (d.ship?.kargo === false) method = "elden";
   const n = Math.max(1, Math.floor(Number(qty) || 1));
   if (method === "elden") return 0;
-  return money(amount(d.ship?.fee) * n);
+  return 0;
 }
 function requireConsent(body) {
   if (body.onay?.kvkk !== true || body.onay?.sozlesme !== true) {
@@ -43283,7 +43283,7 @@ function itemRows(items) {
 }
 function totalsRows(row) {
   const sp = row.special, pricePending = row.items.some((x) => x.pricePending);
-  return (sp ? `<tr><td style="padding:6px 0">\xD6zel indirim (${esc(sp.label)})</td><td align="right">\u2212${tl(sp.discount)}</td></tr>` : "") + (row.onay?.delivery === "elden" ? `<tr><td style="padding:6px 0">Teslim noktas\u0131 \xFCcreti</td><td align="right">Teslim al\u0131rken noktaya \xF6denir</td></tr>` : `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : "\xDCcretsiz"}</td></tr>`) + `<tr><td style="padding:8px 0;font-weight:bold;font-size:16px">Toplam</td><td align="right" style="font-weight:bold;font-size:16px"> ${pricePending ? row.total ? tl(row.total) + " + fiyat\u0131 belirlenecek kalemler" : "Fiyat belirlenecek" : tl(row.total)}</td></tr>`;
+  return (sp ? `<tr><td style="padding:6px 0">\xD6zel indirim (${esc(sp.label)})</td><td align="right">\u2212${tl(sp.discount)}</td></tr>` : "") + (row.onay?.delivery === "elden" ? `<tr><td style="padding:6px 0">Teslim noktas\u0131 \xFCcreti</td><td align="right">Teslim al\u0131rken noktaya \xF6denir</td></tr>` : `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : "Al\u0131c\u0131 \xF6der (kar\u015F\u0131 \xF6demeli)"}</td></tr>`) + `<tr><td style="padding:8px 0;font-weight:bold;font-size:16px">Toplam</td><td align="right" style="font-weight:bold;font-size:16px"> ${pricePending ? row.total ? tl(row.total) + " + fiyat\u0131 belirlenecek kalemler" : "Fiyat belirlenecek" : tl(row.total)}</td></tr>`;
 }
 async function orderMails(row, bank = null) {
   if (!smtpReady()) return;
@@ -43297,7 +43297,7 @@ async function orderMails(row, bank = null) {
   const cust = frame({
     title: wholesale2 ? "Toptan sipari\u015F talebini ald\u0131k" : "Sipari\u015Fini ald\u0131k",
     pre: `${row.code} numaral\u0131 sipari\u015Fin al\u0131nd\u0131.`,
-    body: `<p style="margin:0 0 12px">Merhaba ${esc(row.ad)},</p><p style="margin:0 0 12px">Wolflano'yu se\xE7ti\u011Fin i\xE7in te\u015Fekk\xFCrler. <b>${esc(row.code)}</b> numaral\u0131 sipari\u015Fin elimize ula\u015Ft\u0131. ${wholesale2 ? "Toptan sipari\u015F talebin i\xE7in seninle ileti\u015Fime ge\xE7ece\u011Fiz." : "\xD6demen ula\u015Ft\u0131ktan sonra sipari\u015Fin 2-4 i\u015F g\xFCn\xFCnde kargoya verilir; kargoya verildi\u011Finde takip numaras\u0131n\u0131 ayr\u0131ca g\xF6nderece\u011Fiz."}</p>${bankHtml}${table}${notes}<p style="margin:0 0 4px;color:#6b746e;font-size:13px">Teslimat adresi</p><p style="margin:0 0 12px">${esc(row.adres)}${row.ilce || row.il ? "<br>" + esc([row.ilce, row.il].filter(Boolean).join(" / ")) : ""}</p><p style="margin:0;color:#6b746e;font-size:13px">Sorun olursa bu e-postay\u0131 yan\u0131tlaman ya da WhatsApp'tan yazman yeterli.</p>` + legal,
+    body: `<p style="margin:0 0 12px">Merhaba ${esc(row.ad)},</p><p style="margin:0 0 12px">Wolflano'yu se\xE7ti\u011Fin i\xE7in te\u015Fekk\xFCrler. <b>${esc(row.code)}</b> numaral\u0131 sipari\u015Fin elimize ula\u015Ft\u0131. ${wholesale2 ? "Toptan sipari\u015F talebin i\xE7in seninle ileti\u015Fime ge\xE7ece\u011Fiz." : "\xD6demen ula\u015Ft\u0131ktan sonra sipari\u015Fin 1-2 i\u015F g\xFCn\xFCnde kargoya verilir; kargoya verildi\u011Finde takip numaras\u0131n\u0131 ayr\u0131ca g\xF6nderece\u011Fiz."}</p>${bankHtml}${table}${notes}<p style="margin:0 0 4px;color:#6b746e;font-size:13px">Teslimat adresi</p><p style="margin:0 0 12px">${esc(row.adres)}${row.ilce || row.il ? "<br>" + esc([row.ilce, row.il].filter(Boolean).join(" / ")) : ""}</p><p style="margin:0;color:#6b746e;font-size:13px">Sorun olursa bu e-postay\u0131 yan\u0131tlaman ya da WhatsApp'tan yazman yeterli.</p>` + legal,
     btn: { href: SITE, label: "Wolflano'ya d\xF6n" }
   });
   const adm = frame({

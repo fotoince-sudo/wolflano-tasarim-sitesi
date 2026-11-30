@@ -367,13 +367,13 @@ export function shipping(
     throw new CheckoutError("Teslimat yöntemi geçersiz.");
   }
   // Kargo yönetimde kapalıysa (ship.kargo !== true) yalnız İzmir teslim noktası geçerlidir.
-  if (d.ship?.kargo !== true) method = "elden";
+  if (d.ship?.kargo === false) method = "elden"; // 30.11: kargo açık, yönetimde kapatılırsa yalnız teslim noktası
   // 2026-11-30: ücretsiz kargo sınırı kaldırıldı (sahibin kararı).
   const n = Math.max(1, Math.floor(Number(qty) || 1));
   // İzmir teslim noktası: nokta ücreti sipariş tutarına eklenmez; müşteri teslim alırken doğrudan noktaya öder (2026-11-30).
   if (method === "elden") return 0;
-  // Kargo: ürün başına ücret × adet (kargo firmasıyla anlaşma yapılana kadar).
-  return money(amount(d.ship?.fee) * n);
+  // 30.11: kargo alıcı ödemeli (karşı ödemeli); sipariş tutarına kargo eklenmez.
+  return 0;
 }
 export function requireConsent(body: Row) {
   if (body.onay?.kvkk !== true || body.onay?.sozlesme !== true) {
