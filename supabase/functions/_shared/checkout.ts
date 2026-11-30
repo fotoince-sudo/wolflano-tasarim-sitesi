@@ -368,14 +368,10 @@ export function shipping(
   }
   // Kargo yönetimde kapalıysa (ship.kargo !== true) yalnız İzmir teslim noktası geçerlidir.
   if (d.ship?.kargo !== true) method = "elden";
-  const free = amount(d.ship?.free);
-  if (free > 0 && sum >= free) return 0;
+  // 2026-11-30: ücretsiz kargo sınırı kaldırıldı (sahibin kararı).
   const n = Math.max(1, Math.floor(Number(qty) || 1));
-  // İzmir teslim noktası: ürün başına yönetimdeki ücret (boşsa 50 ₺) × adet.
-  if (method === "elden") {
-    const p = d.ship?.pickup;
-    return money((p === undefined || p === null || p === "" ? 50 : amount(p)) * n);
-  }
+  // İzmir teslim noktası: nokta ücreti sipariş tutarına eklenmez; müşteri teslim alırken doğrudan noktaya öder (2026-11-30).
+  if (method === "elden") return 0;
   // Kargo: ürün başına ücret × adet (kargo firmasıyla anlaşma yapılana kadar).
   return money(amount(d.ship?.fee) * n);
 }

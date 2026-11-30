@@ -74,7 +74,7 @@ function itemRows(items: any[]) {
 function totalsRows(row: any) {
   const sp = row.special as any, pricePending = row.items.some((x: any) => x.pricePending);
   return (sp ? `<tr><td style="padding:6px 0">Özel indirim (${esc(sp.label)})</td><td align="right">−${tl(sp.discount)}</td></tr>` : '') +
-    `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : 'Ücretsiz'}</td></tr>` +
+    (row.onay?.delivery === 'elden' ? `<tr><td style="padding:6px 0">Teslim noktası ücreti</td><td align="right">Teslim alırken noktaya ödenir</td></tr>` : `<tr><td style="padding:6px 0">Kargo</td><td align="right">${row.ship ? tl(row.ship) : 'Ücretsiz'}</td></tr>`) +
     `<tr><td style="padding:8px 0;font-weight:bold;font-size:16px">Toplam</td><td align="right" style="font-weight:bold;font-size:16px"> ${pricePending ? (row.total ? tl(row.total) + ' + fiyatı belirlenecek kalemler' : 'Fiyat belirlenecek') : tl(row.total)}</td></tr>`;
 }
 async function orderMails(row: any, bank: any = null) {

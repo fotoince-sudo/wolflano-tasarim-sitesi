@@ -173,13 +173,14 @@ Deno.test("wholesale requires verified approval data, keys/minimum and server ti
 });
 Deno.test("shipping uses trusted thresholds, delivery and strict method whitelist", () => {
   const d = fixture();
-  equal(shipping(d, 100, "kargo"), 120);
-  equal(shipping(d, 2500, "kargo"), 0);
-  equal(shipping(d, 100, "elden"), 50);
-  equal(shipping({ ...d, ship: { ...d.ship, pickup: 30 } }, 100, "elden"), 30);
-  equal(shipping(d, 2500, "elden"), 0);
-  equal(shipping(d, 300, "elden", false, 3), 150); // teslim noktası ürün başına
-  equal(shipping(d, 300, "kargo", false, 3), 360); // kargo ürün başına
+  const k = { ...d, ship: { ...d.ship, kargo: true } };
+  equal(shipping(k, 100, "kargo"), 120);
+  equal(shipping(k, 2500, "kargo"), 120); // ücretsiz kargo sınırı kaldırıldı (2026-11-30)
+  // Teslim noktası ücreti sipariş tutarına eklenmez; müşteri noktaya öder (2026-11-30)
+  equal(shipping(k, 100, "elden"), 0);
+  equal(shipping({ ...k, ship: { ...k.ship, pickup: 30 } }, 100, "elden"), 0);
+  equal(shipping(d, 300, "kargo", false, 3), 0); // kargo kapalıyken yalnız teslim noktası
+  equal(shipping(k, 300, "kargo", false, 3), 360); // kargo ürün başına
   equal(shipping(d, 100, undefined, true), 0);
   rejects(() => shipping(d, 100, "free"));
   const bad: any = fixture();
