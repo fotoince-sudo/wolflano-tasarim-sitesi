@@ -5407,7 +5407,7 @@ function waBtn(attr){return '<a class="btn soft wab" '+attr+' href="'+waLink('Me
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(!a)return;var t;
   if(a.dataset.wa==='sepet')t=waCartText();
   else{var p=ALLP.filter(function(x){return x.id===a.dataset.wa;})[0];if(!p)return;var zt=document.getElementById('szT'),z=zt&&zt.textContent.trim();if(z==='Seç')z='';
-    t='Merhaba Wolflano, bu ürünü sipariş vermek istiyorum:\n• '+pName(p)+(p.color?' · '+p.color:'')+(z?' · Beden '+z:'')+' · '+tl(p.price)+' (kod '+pCode(p)+')\n'+location.origin+'/#urun-'+p.id+'\n\nTeslimat: '+waTes();}
+    t='Merhaba Wolflano, bu ürünü sipariş vermek istiyorum:\n• '+pName(p)+(p.color?' · '+p.color:'')+(z?' · Beden '+z:'')+' · '+tl(p.price)+' (kod '+pCode(p)+')\n'+location.origin+'/'+((typeof seoPath==='function'&&seoPath('urun-'+p.id))||('#urun-'+p.id))+'\n\nTeslimat: '+waTes();}
   a.href=waLink(t);try{stEvent('whatsapp');}catch(_){}});
 function cartRows(){var ids=Object.keys(cart).filter(function(k){return cart[k]>0;}),tot=0,n=0,h='';
   ids.forEach(function(id){var p=ALLP.filter(function(x){return x.id===ckId(id);})[0];if(!p){if(DLOADED)delete cart[id];return;}tot+=p.price*cart[id];n+=cart[id];

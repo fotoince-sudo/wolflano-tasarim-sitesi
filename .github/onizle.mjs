@@ -49,6 +49,7 @@ try {
   await pg.waitForFunction(() => window.__wfSeo && window.__wfSeo().ready, null, { timeout: 30000 });
   const { dom, items } = await pg.evaluate(() => window.__wfSeo());
   let n = 0;
+  const pages = [];
   for (const it of items) {
     await pg.evaluate((h) => { location.hash = '#' + h; }, it.h);
     await pg.waitForTimeout(it.h.startsWith('urun-') ? 700 : 900);
@@ -89,14 +90,33 @@ try {
       .replace(/<meta property="og:(url|title|description|image|image:width|image:height|type)"[^>]*>/g, '')
       .replace(/<head>/, '<head>' + head)
       .replace(/<main id="main"><\/main>/, '<main id="main">' + d.main + '</main>');
-    if (it.path) {
-      const f = path.join(root, it.path + '.html');
-      fs.mkdirSync(path.dirname(f), { recursive: true });
-      fs.writeFileSync(f, html);
-      n++;
-    } else homeHtml = html; // ana sayfa: Google ilk bakışta başlığı ve içeriği görsün (yayının sonunda index.html olur)
+    if (it.path) { pages.push({ h: it.h, path: it.path, html }); n++; }
+    else { pages.push({ h: it.h, path: '', html }); } // ana sayfa: Google ilk bakışta başlığı ve içeriği görsün (yayının sonunda index.html olur)
     if (!it.ana) urls.push(url);
   }
+  // Önceden yazılan sayfalardaki site içi bağlantılar (#urun-…, #p-…, #kat-…) kalıcı adreslere çevrilir:
+  // Google # ile başlayan bağlantıyı ayrı sayfa saymaz, ürünleri bağlantıdan izleyemez. Ziyaretçide site açılınca
+  // içerik yeniden çizildiği için gezinme eskisi gibi # ile sürer.
+  const linkMap = new Map(pages.map((p) => ['#' + p.h, '/' + p.path]));
+  linkMap.set('#ana', '/');
+  // yalnız HTML etiketlerinde; <script> içindeki site kodu ve <style> değişmez
+  const fixLinks = (html) => html.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/).map((part, i) => i % 2 ? part
+    : part.replace(/(<a\b[^>]*?\shref=")(#[^"]+)"/g, (m, pre, h) => {
+      let k = h; try { k = decodeURIComponent(h); } catch {}
+      const t = linkMap.get(k);
+      return t ? pre + t + '"' : m;
+    })).join('');
+  let fixed = 0;
+  for (const p of pages) {
+    const html = fixLinks(p.html);
+    if (html !== p.html) fixed++;
+    if (p.path) {
+      const f = path.join(root, p.path + '.html');
+      fs.mkdirSync(path.dirname(f), { recursive: true });
+      fs.writeFileSync(f, html);
+    } else homeHtml = html;
+  }
+  console.log('Kalıcı adrese çevrilen bağlantılı sayfa: ' + fixed);
   // Ürünün adı değişince eski adresi (urun/eski-ad-KOD) yeni adrese kalıcı yönlendir; Google 404 görmesin
   const ht = path.join(root, '.htaccess');
   if (fs.existsSync(ht)) {
