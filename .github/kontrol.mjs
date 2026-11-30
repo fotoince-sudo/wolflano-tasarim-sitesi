@@ -77,6 +77,10 @@ async function ayniKart(hash, ad) {
     const say = {}; ad2.forEach((x) => { say[x] = (say[x] || 0) + 1; });
     const cift = Object.entries(say).filter(([, n]) => n > 1);
     if (cift.length) throw new Error(cift.length + ' tasarım birden çok kartta: ' + cift.slice(0, 5).map(([k, n]) => k.split(' | ')[0] + ' (' + n + ' kart)').join(' ; '));
+    // Uyarı: farklı tasarım ama aynı ad (müşteri karıştırabilir; yönetimde adına renk eklenmeli)
+    const adSay = {}; ad2.forEach((x) => { const k = x.split(' | ')[0]; adSay[k] = (adSay[k] || 0) + 1; });
+    const ayniAd = Object.entries(adSay).filter(([, n]) => n > 1);
+    if (ayniAd.length) hatalar.push('Aynı adlı farklı ürün (adına renk eklenmeli): ' + ayniAd.slice(0, 5).map(([k, n]) => k + ' (' + n + ')').join(' ; '));
     return ad2.length + ' kart, tekrar yok';
   });
 }
