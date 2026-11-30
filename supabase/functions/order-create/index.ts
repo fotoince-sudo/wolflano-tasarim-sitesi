@@ -197,13 +197,16 @@ Deno.serve(async (req) => {
       }, 409);
     }
 
+    // Teslim noktası seçildiyse noktanın kimliği (teslim takibi için); yalnız sitede kayıtlı ve açık noktalar
+    const tnId = s(body.tn, 60);
+    const tn = tnId && Array.isArray(catalog.points) && catalog.points.some((p: any) => p && p.id === tnId && p.aktif !== false) ? tnId : undefined;
     const row: Record<string, unknown> = {
       code: makeCode(), checkout_owner: owner, user_id: uid, guest: !uid, ad, tel, mail, adres,
       il: s(body.il, 60), ilce: s(body.ilce, 60), items, subtotal, ship, total,
       note: s(body.note, 500) || null, special, school,
       doc_status: special ? 'bekliyor' : null,
       // KVKK ve sözleşme onayı (ödeme ekranında işaretlenen kutular), zaman ve IP ile
-      onay: { kvkk: true, sozlesme: true, izin: body.onay.izin === true, delivery: priced.wholesale ? 'toptan' : body.delivery || 'kargo', at: new Date().toISOString(), ip: (req.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 60) },
+      onay: { kvkk: true, sozlesme: true, izin: body.onay.izin === true, delivery: priced.wholesale ? 'toptan' : body.delivery || 'kargo', tn, at: new Date().toISOString(), ip: (req.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 60) },
     };
     // Çift gönderim: aynı kişi 3 dakika içinde aynı tutarda aynı ürünlerle tekrar gönderirse yeni sipariş açılmaz, ilki döner
     try {

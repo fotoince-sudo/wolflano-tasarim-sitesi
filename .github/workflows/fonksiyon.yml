@@ -27,7 +27,7 @@ jobs:
       PROJE: wgovwmeirlzwalelazfj
       # Giriş kontrolünü kendisi yapan (ya da herkese açık) fonksiyonlar.
       # stok-haber/dogum-gunu: POST + WF_JOB_TOKEN zorunlu; public/anon anahtar yetki vermez.
-      ACIK: 'order-create stok-haber dogum-gunu yardim baski-dosya sepet kontrol-rapor'
+      ACIK: 'order-create stok-haber dogum-gunu yardim baski-dosya sepet kontrol-rapor teslim'
     steps:
       - uses: actions/checkout@v4
         with:

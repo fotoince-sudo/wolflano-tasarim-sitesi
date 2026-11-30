@@ -498,6 +498,8 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none}
 .mk-act{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mk-act a,.mk-act button{display:flex;align-items:center;justify-content:center;min-height:36px;border:1px solid var(--line);border-radius:10px;background:#fff;font:600 12px var(--ui);color:var(--ink);text-decoration:none;padding:4px}
 .mk-act a{grid-column:1/-1;border-color:var(--green);color:var(--green)}
+.tsl .tslc{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:0 0 10px;padding:14px}.tsl .tslc small{display:block;color:var(--muted,#6b746e);font-size:13px;margin-top:2px}.tslk{font-size:18px;letter-spacing:.04em;white-space:nowrap}.tslr{text-align:right;max-width:48%}.tslt{font-size:16px;margin:18px 0 8px}.tsls{font-weight:700;font-size:14px}.tsls.g{color:var(--green)}.tsls.y{color:#b7791f}
+.tnlz{width:fit-content;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:4px 0 6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 13px var(--ui);color:var(--ink)}.tnlz i{width:12px;height:12px;border-radius:50%;display:inline-block;margin-left:4px}.tnlz i.r{background:#e03131;box-shadow:0 0 0 3px #e0313122}.tnlz i.g{background:#2f9e44;box-shadow:0 0 0 3px #2f9e4422}
 .mna{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 .mna-c{width:100%;max-width:560px;max-height:96vh;max-height:92dvh;overflow-y:auto;background:var(--card,#fff);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
 .mna-h{display:flex;justify-content:space-between;align-items:center}
@@ -1676,7 +1678,7 @@ function orderLinePrice(x){return x.pricePending?'Fiyat belirlenecek':tl(x.t);}
 function crmOrderCard(o){
   var its=(o.items||[]).map(function(x){return '<div class="sumr"><span>'+orderLineName(x)+' × '+x.q+'</span><span>'+orderLinePrice(x)+'</span></div>'+(x.id!=='tasarim'&&!/^baski-/.test(x.id)?crmProd(x):'')+(x.r&&x.r.length?'<p class="note" style="margin:0 0 6px">İsim/numara: '+esc(x.r.map(function(r){return r.s+' '+([r.n,r.k].filter(Boolean).join(' ')||'(boş)');}).join(', '))+'</p>':'');}).join('');
   var st=ORST.map(function(v){return '<option'+(o.status===v?' selected':'')+'>'+v+'</option>';}).join('');
-  return '<div class="panel crmc"><div class="crmh"><b>'+esc(o.code)+'</b><span class="note" style="margin:0">'+crmDate(o.created_at)+'</span></div><div class="sumr"><span>'+esc(o.ad)+'</span><span><b>'+tl(o.total)+'</b></span></div>'+its+'<p class="note" style="margin:0">'+esc((o.adres||'')+', '+(o.ilce||'')+'/'+(o.il||''))+(o.note?'<br>Not: '+esc(o.note):'')+'</p>'+crmSpecial(o)+crmFiles(o)+crmFf(o)+crmContact(o)+'<label class="crmsel">Durum<select data-crm="ost" data-id="'+esc(o.id)+'">'+st+'</select></label></div>';
+  return '<div class="panel crmc"><div class="crmh"><b>'+esc(o.code)+'</b><span class="note" style="margin:0">'+crmDate(o.created_at)+'</span></div>'+tnLights(o)+'<div class="sumr"><span>'+esc(o.ad)+'</span><span><b>'+tl(o.total)+'</b></span></div>'+its+'<p class="note" style="margin:0">'+esc((o.adres||'')+', '+(o.ilce||'')+'/'+(o.il||''))+(o.note?'<br>Not: '+esc(o.note):'')+'</p>'+crmSpecial(o)+crmFiles(o)+crmFf(o)+crmContact(o)+'<label class="crmsel">Durum<select data-crm="ost" data-id="'+esc(o.id)+'">'+st+'</select></label></div>';
 }
 /* Baskı dosyaları: müşteri sipariş verince stüdyo her tasarımın 300 dpi PNG baskı dosyasını gönderir (designs/siparis/<no>/). Matbaaya bu dosyalar gider. */
 var CF={};
@@ -1870,7 +1872,7 @@ function scCheckout(it){
 }
 async function crmSend(o){
   try{var tk=await sbToken(),h={'Content-Type':'application/json',apikey:SB.key,'x-wf-cart-key':cartKey()};if(tk)h.Authorization='Bearer '+tk;
-   var r=await fetch(SB.url+'/functions/v1/order-create',{method:'POST',headers:h,body:JSON.stringify({onay:o.onay,delivery:o.delivery,ad:o.ad,mail:o.mail,tel:normPhone(o.tel)||o.tel,adres:o.adr,il:o.il,ilce:o.ilce,note:o.not,items:o.items,ship:o.ship,total:o.total,special:o.special?{type:o.special.type,document:o.special.document}:null,school:o.school})});
+   var r=await fetch(SB.url+'/functions/v1/order-create',{method:'POST',headers:h,body:JSON.stringify({onay:o.onay,delivery:o.delivery,tn:o.tn,ad:o.ad,mail:o.mail,tel:normPhone(o.tel)||o.tel,adres:o.adr,il:o.il,ilce:o.ilce,note:o.not,items:o.items,ship:o.ship,total:o.total,special:o.special?{type:o.special.type,document:o.special.document}:null,school:o.school})});
    var j=await r.json().catch(function(){return {};});
    if(!r.ok||!j.code){
      var err=new Error(j.message||'Sipariş kaydedilemedi, tekrar dene.');
@@ -1969,6 +1971,8 @@ async function ffSaveOrder(id){
   var old=o.fulfillment||{},st=ffV('ffs-'+id)||'bekliyor',prov=ffV('ffp-'+id)||'self';
   var hist=(old.hist||[]).slice(-30);if(st!==(old.st||'bekliyor'))hist.push({st:st,at:new Date().toISOString()});
   var nf={kmail:old.kmail||undefined,prov:prov,provName:ffProvName(prov),st:st,carrier:ffV('ffc-'+id),track:ffV('fft-'+id),note:ffV('ffn-'+id),hist:hist,updated:new Date().toISOString()};
+  /* Teslim takibi (fulfillment.tn) teslim noktası ve müşteri tarafından yazılır: kaydetmeden önce sunucudaki en güncel hali korunur */
+  try{var fr=await sbReq('/rest/v1/orders?select=fulfillment&id=eq.'+encodeURIComponent(id),{token:tk});var ftn=fr.ok&&fr.j&&fr.j[0]&&fr.j[0].fulfillment&&fr.j[0].fulfillment.tn;if(ftn||old.tn)nf.tn=ftn||old.tn;}catch(_){if(old.tn)nf.tn=old.tn;}
   var body={fulfillment:nf};if(FF_ORDST[st]&&o.status!=='iptal')body.status=FF_ORDST[st];
   var tk=await sbToken();if(!tk){toast('Oturum süresi doldu, yeniden giriş yap.');return;}
   var r=await sbReq('/rest/v1/orders?id=eq.'+encodeURIComponent(id),{method:'PATCH',token:tk,prefer:'return=minimal',body:body});
@@ -2976,7 +2980,7 @@ async function saveLast(L,tot,shp,yo,special,school){
   scLive().forEach(function(it){items.push({id:'tasarim',n:'Tasarım: '+(it.label||'')+' ('+scSizes(it)+')',q:scQty(it),t:scTot(it),design:scCheckout(it),r:it.roster||undefined});});
   var hm=(document.querySelector('input[name=oH]:checked')||{}).value||'guest';
   var o={mode:hm,ad:g('oAd'),mail:g('oMail'),tel:normPhone(g('oTel'))||g('oTel'),adr:g('oAdr'),il:g('oIl'),ilce:g('oIlce'),not:g('oNot'),items:items,ship:shp,total:tot+shp,pay:yo,date:new Date().toISOString().slice(0,10)};
-  var o2=JSON.parse(JSON.stringify(o));o2.onay={kvkk:!!(document.getElementById('oKvkk')||{}).checked,sozlesme:!!(document.getElementById('oSoz')||{}).checked,izin:!!(document.getElementById('oIzin')||{}).checked};o2.delivery=shipM();o2.izin=!!(document.getElementById('oIzin')||{}).checked;o2.special=special||null;o2.school=school||null;o2.__sc=scLive().map(function(it){return {sig:it.sig,label:it.label,tee:it.tee,pk:it.pk||[],sz:scSizes(it),q:scQty(it)};});
+  var o2=JSON.parse(JSON.stringify(o));o2.onay={kvkk:!!(document.getElementById('oKvkk')||{}).checked,sozlesme:!!(document.getElementById('oSoz')||{}).checked,izin:!!(document.getElementById('oIzin')||{}).checked};o2.delivery=shipM();o2.tn=(typeof tnSel==='function'&&tnSel()||{}).id||undefined;o2.izin=!!(document.getElementById('oIzin')||{}).checked;o2.special=special||null;o2.school=school||null;o2.__sc=scLive().map(function(it){return {sig:it.sig,label:it.label,tee:it.tee,pk:it.pk||[],sz:scSizes(it),q:scQty(it)};});
   var saved;
   try{saved=await crmSend(o2);}catch(err){
     var quote=err.quote;
@@ -4382,7 +4386,7 @@ function tnView(){if(TN.priv===null&&!TN.busy)tnLoad();var pts=A.draft.points||[
   if(TN.err)h+='<p class="note" style="color:var(--red)">'+esc(TN.err)+'</p>';
   if(!pts.length&&!TN.f)h+='<div class="aed"><b>Henüz teslim noktası yok</b><p class="note" style="margin:0">Teslim noktası eklenene kadar müşteriye "Siparişin hazır olunca seni arayıp yeri ve saati bildiririz" yazar.</p></div>';
   pts.forEach(function(p){var pv=(TN.priv||{})[p.id]||{},op=TN.f&&TN.f.id===p.id;
-    h+='<div class="arow" style="grid-template-columns:1fr auto"><div><b>'+esc(p.ad||'Adsız')+'</b><small>'+esc(p.ilce||'İlçe yok')+' · '+(p.aktif===false?'<span style="color:var(--red)">Müşteriye kapalı</span>':'<span style="color:var(--green)">Müşteriye açık</span>')+(pv.yetkili?' · '+esc(pv.yetkili):'')+'</small></div><div class="mini">'+(pv.tel?'<a href="tel:'+esc(String(pv.tel).replace(/\s/g,''))+'" aria-label="Yetkiliyi ara" style="display:inline-grid;place-items:center">✆</a>':'')+'<button data-tn="open" data-id="'+esc(p.id)+'" aria-label="Düzenle">'+(op?'−':'✎')+'</button></div></div>';
+    h+='<div class="arow" style="grid-template-columns:1fr auto"><div><b>'+esc(p.ad||'Adsız')+'</b><small>'+esc(p.ilce||'İlçe yok')+' · '+(p.aktif===false?'<span style="color:var(--red)">Müşteriye kapalı</span>':'<span style="color:var(--green)">Müşteriye açık</span>')+(pv.yetkili?' · '+esc(pv.yetkili):'')+'</small></div><div class="mini">'+(pv.tel?'<a href="tel:'+esc(String(pv.tel).replace(/\s/g,''))+'" aria-label="Yetkiliyi ara" style="display:inline-grid;place-items:center">✆</a>':'')+'<button data-tnlink="'+esc(p.id)+'" aria-label="Noktanın sayfa bağlantısını gönder" title="Noktanın sayfası">🔗</button><button data-tn="open" data-id="'+esc(p.id)+'" aria-label="Düzenle">'+(op?'−':'✎')+'</button></div></div>';
     if(op)h+=tnForm(false);});
   if(TN.f&&!pts.some(function(p){return p.id===TN.f.id;}))h+=tnForm(true);
   if(!TN.f)h+='<p><button class="btn" data-tn="new">+ Yeni teslim noktası</button></p>';
@@ -4564,6 +4568,49 @@ function setLZ(d){
   $('#lbz').textContent=Math.round(ZL[zl]*100)+'%';
   s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;s.scrollTop=(s.scrollHeight-s.clientHeight)/2;
 }
+var TSL={};
+function tslCall(b){return fetch(SB.url+'/functions/v1/teslim',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){j.__ok=r.ok;return j;});}).catch(function(){return {__ok:false,message:'Bağlantı kurulamadı, internetini kontrol edip tekrar dene.'};});}
+function tslDate(v){try{return new Date(v).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});}catch(_){return '';}}
+function tslBox(h){var b=document.getElementById('tslB');if(b)b.innerHTML=h;}
+async function tslNLoad(){var r=await tslCall({act:'nlist',p:TSL.p,k:TSL.k});
+  if(!r.__ok){tslBox('<p class="msg">'+esc(r.message||'Yüklenemedi, sayfayı yenile.')+'</p>');return;}
+  var H=document.getElementById('tslH');if(H)H.textContent=r.nokta.ad;
+  var L=r.list||[],wait=L.filter(function(o){return !o.nokta_at&&!o.musteri_at;}),here=L.filter(function(o){return o.nokta_at&&!o.musteri_at;}),done=L.filter(function(o){return o.musteri_at;});
+  var card=function(o){var st=o.musteri_at?'<span class="tsls g">Müşteriye teslim edildi ✓</span>':o.nokta_at?'<span class="tsls y">Sizde · müşteri bekleniyor</span><small>Aldığınız zaman: '+esc(tslDate(o.nokta_at))+'</small>':'<button type="button" class="btn" data-tsln="'+esc(o.c)+'">Paketi aldım</button>';
+    return '<div class="panel tslc"><div><b class="tslk">'+esc(o.c)+'</b><small>'+esc(o.ad)+' · '+o.n+' ürün · '+esc(tslDate(o.at))+'</small></div><div class="tslr">'+st+'</div></div>';};
+  var h='<p class="note">Paket elinize ulaşınca <b>Paketi aldım</b>\'a basın; müşteriye otomatik haber gider. Müşteri gelince sipariş numarasını sorun. Kapıya teslim isterse kuryenizle gönderebilirsiniz; kurye ücreti size aittir.</p>';
+  h+='<h2 class="tslt">Yoldaki paketler ('+wait.length+')</h2>'+(wait.length?wait.map(card).join(''):'<p class="note">Şu an yolda paket yok.</p>');
+  h+='<h2 class="tslt">Sizde bekleyenler ('+here.length+')</h2>'+(here.length?here.map(card).join(''):'<p class="note">Sizde bekleyen paket yok.</p>');
+  if(done.length)h+='<h2 class="tslt">Son 7 günde teslim edilenler</h2>'+done.map(card).join('');
+  tslBox(h+'<p style="margin-top:14px"><button type="button" class="btn soft" data-tslr>↻ Yenile</button></p>');}
+async function tslMLoad(done){var r=await tslCall({act:done?'maldim':'minfo',c:TSL.c,k:TSL.mk});
+  if(!r.__ok){tslBox('<p class="msg">'+esc(r.message||'Yüklenemedi, sayfayı yenile.')+'</p>');return;}
+  var n=r.nokta,h='<div class="panel tslc" style="display:block"><b class="tslk">'+esc(r.code)+'</b>'+(n?'<small>'+esc(n.ad)+(n.adres?' · '+esc(n.adres):'')+(n.ilce?' / '+esc(n.ilce):'')+'</small>':'')+'</div>';
+  if(r.musteri_at)h+='<p class="tsls g" style="font-size:16px">Teslim alındı ✓</p><p class="note">'+esc(tslDate(r.musteri_at))+' tarihinde onayladın. Wolflano\'yu seçtiğin için teşekkürler!</p><p><a class="btn" href="#ana">Alışverişe devam et</a></p>';
+  else h+='<p class="lead" style="margin:12px 0">Ürünü kontrol ettim; eksiksiz, hasarsız ve sipariş ettiğim gibi (doğru ürün, renk, beden ve baskı) teslim aldım.</p>'+
+    '<button type="button" class="btn" data-tslm style="width:100%">Teslim aldım</button>'+
+    '<p class="note" style="margin-top:12px">Bir sorun görürsen onaylamadan önce bize yaz: '+mailLink()+' ya da WhatsApp. Onayın, <a href="#mesafeli" class="lk">mesafeli satış sözleşmesinin</a> 4. maddesindeki teslim onayı olarak kaydedilir.</p>';
+  tslBox(h);}
+document.addEventListener('click',async function(e){var t=e.target;if(!t.closest)return;
+  var n=t.closest('[data-tsln]');if(n){if(!confirm(n.dataset.tsln+' numaralı paket elinize ulaştı mı? Onaylayınca müşteriye haber gider.'))return;n.disabled=true;n.textContent='Kaydediliyor…';var r=await tslCall({act:'naldim',p:TSL.p,k:TSL.k,c:n.dataset.tsln});if(!r.__ok){toast(r.message||'Kaydedilemedi');n.disabled=false;n.textContent='Paketi aldım';return;}toast('Kaydedildi, müşteriye haber verildi');tslNLoad();return;}
+  if(t.closest('[data-tslr]')){tslBox('<p class="note">Yükleniyor…</p>');tslNLoad();return;}
+  var m=t.closest('[data-tslm]');if(m){m.disabled=true;m.textContent='Kaydediliyor…';tslMLoad(true);return;}});
+/* Yönetim: teslim noktası siparişlerinde iki ışık (noktaya ulaştı / müşteri teslim aldı); kırmızı bekliyor, yeşil tamam */
+var TN_START='2026-11-30';
+function tnOrd(o){return !!o&&String(o.created_at||'')>=TN_START&&o.status!=='iptal'&&!!((o.onay&&o.onay.tn)||/^Teslim noktası:/.test(o.adres||''));}
+function tnOrdPoint(o){var id=o.onay&&o.onay.tn,ps=D.points||[];var p=id?ps.filter(function(x){return x.id===id;})[0]:ps.filter(function(x){return x.ad&&String(o.adres||'').indexOf(x.ad)>=0;})[0];return p?p.ad:String(o.adres||'').replace(/^Teslim noktası:\s*/,'').split(',')[0];}
+function tnLights(o){if(!tnOrd(o))return '';var t=(o.fulfillment||{}).tn||{},n=!!t.nokta_at,m=!!t.musteri_at||o.status==='teslim edildi';
+  var h='<button type="button" class="tnlz" data-tnl="'+esc(o.code)+'" aria-label="Teslim takibi"><i class="'+(n?'g':'r')+'"></i>Noktada<i class="'+(m?'g':'r')+'"></i>Müşteride</button>';
+  if(C.tnOpen===o.code)h+='<div class="crmbox"><b>Teslim takibi</b><p class="note" style="margin:0">Nokta: '+esc(tnOrdPoint(o))+'<br>Noktaya ulaştı: '+(n?esc(tslDate(t.nokta_at)):'<span style="color:var(--red)">bekleniyor</span>')+'<br>Müşteri teslim aldı: '+(t.musteri_at?esc(tslDate(t.musteri_at)):(m?'evet':'<span style="color:var(--red)">bekleniyor</span>'))+'</p></div>';
+  return h;}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tnl]');if(!b)return;C.tnOpen=C.tnOpen===b.dataset.tnl?null:b.dataset.tnl;crmRender();});
+/* Yönetim: noktanın sabit bağlantısı (bir kez WhatsApp'tan gönderilir) */
+document.addEventListener('click',async function(e){var b=e.target.closest&&e.target.closest('[data-tnlink]');if(!b)return;e.preventDefault();var tk=await sbToken();if(!tk){toast('Önce yönetici girişi yap');return;}
+  b.disabled=true;var r=await fetch(SB.url+'/functions/v1/teslim',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key,Authorization:'Bearer '+tk},body:JSON.stringify({act:'plink',p:b.dataset.tnlink})}).then(function(x){return x.json();}).catch(function(){return {};});b.disabled=false;
+  if(!r.url){toast(r.message||'Bağlantı alınamadı');return;}
+  var msg='Merhaba, Wolflano teslim noktası sayfanız: '+r.url+' Paket size ulaşınca bu sayfadan "Paketi aldım"a basmanız yeterli; müşteriye otomatik haber gider.';
+  try{if(navigator.share){await navigator.share({text:msg});return;}}catch(_){return;}
+  try{await navigator.clipboard.writeText(r.url);toast('Bağlantı kopyalandı');}catch(_){prompt('Bağlantıyı kopyala:',r.url);}});
 function priceSection(){
   return '<section class="pr prnote" id="prices"><div class="prn">'+PRICE_NOTE.map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div></section>';
 }
@@ -4579,6 +4626,11 @@ function calc(sel){
   $('#cR').innerHTML=h;
 }
 var VIEWS={
+ /* Teslim takibi (2026-11-30): noktanın sabit sayfası ve müşterinin "Teslim aldım" sayfası; ikisi de imzalı bağlantıyla açılır (sunucu: teslim) */
+ nokta:function(pid){var a=String(pid||'').split('/');TSL.p=decodeURIComponent(a[0]||'');TSL.k=a[1]||'';setTimeout(tslNLoad,0);
+  return '<div class="wrap page tsl"><p class="eyebrow">Wolflano · Teslim noktası</p><h1 class="h2" id="tslH">Gelen paketler</h1><div id="tslB"><p class="note">Yükleniyor…</p></div></div>';},
+ teslimal:function(pid){var a=String(pid||'').split('/');TSL.c=decodeURIComponent(a[0]||'');TSL.mk=a[1]||'';setTimeout(tslMLoad,0);
+  return '<div class="wrap page tsl"><p class="eyebrow">Wolflano · Teslimat</p><h1 class="h2">Siparişini teslim aldın mı?</h1><div id="tslB"><p class="note">Yükleniyor…</p></div></div>';},
  teslim:function(){var c=tnCp();if(c){setTimeout(function(){location.replace('#p-'+c.id);},0);return '';}return tnPage();},
  /* Wolflano Koleksiyon: hazır giyim mağazası. Yalnız yönetimde "Wolflano Koleksiyon'da göster" işaretli ürünler; üstte sade marka başlığı, Tümü / Kadın / Erkek / Çocuk süzgeci. */
  wolflano:function(){
@@ -4675,6 +4727,7 @@ odeme:function(){
   '<h2>2. Sözleşmenin konusu</h2><p>Alıcının wolflano.com.tr üzerinden sipariş ettiği ürünlerin satışı ve teslimi; tarafların 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği\'ne göre hak ve yükümlülükleri.</p>'+
   '<h2>3. Ürün, fiyat ve ödeme</h2><p>Ürünlerin adı, türü, rengi, bedeni, adedi, baskı yerleri, KDV dahil satış fiyatı, kargo ücreti ve toplam tutar sipariş özetinde ve sipariş onay e-postasında yazılıdır. İlan edilen fiyatlar KDV dahildir. Ödeme, ödeme ekranında seçilen yöntemle yapılır; kart bilgileri Wolflano\'da saklanmaz, lisanslı ödeme kuruluşunca işlenir.</p>'+
   '<h2>4. Teslimat</h2><p>Siparişler ödemenin onayından sonra 2-4 iş günü içinde hazırlanıp kargoya verilir; kişiye özel baskılı ve toplu siparişlerde bu süre sipariş sırasında bildirilir. Teslimat her durumda yasal süre olan 30 günü aşmaz. Ürün, alıcının yazdığı adrese ya da alıcının belirttiği kişiye teslim edilir. Teslimde paketi kontrol et; hasarlı paketi kargo görevlisine tutanak tutturarak teslim al.</p>'+
+  '<p><b>Teslim noktası ve teslim onayı:</b> Teslim noktası seçilen siparişlerde ürün, alıcıya seçtiği teslim noktasından ya da alıcının isteğiyle teslim noktasının kuryesiyle teslim edilir. Kurye ücreti teslim noktasına ödenir ve Wolflano\'nun satış bedeline dahil değildir. Ürün teslim noktasına ulaşınca alıcıya e-postayla haber verilir. Alıcı, ürünü teslim aldığında sitedeki <b>Teslim aldım</b> düğmesiyle teslimi onaylar. Bu onayla alıcı; ürünü teslim aldığını, paketi ve ürünü kontrol ettiğini, ürünün eksiksiz, hasarsız ve sipariş ettiği şekilde (doğru ürün, renk, beden ve baskı) teslim edildiğini kabul eder. Teslim sırasında görülebilecek bir sorun (eksik, hasarlı, yanlış ürün ya da hatalı baskı) varsa alıcı onay vermeden önce bildirmelidir. Kişiye özel ürünlerde 6. madde gereği cayma hakkı bulunmadığından teslim onayından sonra cayma ya da iade yapılmaz. Teslim anında fark edilmesi mümkün olmayan gizli ayıplarda alıcının 6502 sayılı Kanun\'dan doğan yasal hakları saklıdır.</p>'+
   '<h2>5. Cayma hakkı</h2><p>Hazır (Koleksiyon) ürünlerde alıcı, ürünü teslim aldığı günden başlayarak 14 gün içinde gerekçe göstermeden cayma hakkına sahiptir. Cayma bildirimi '+mailLink()+' adresine ya da WhatsApp hattımıza yazılı olarak yapılır. Ürün, cayma bildiriminden sonra 10 gün içinde kullanılmamış, yıkanmamış, etiketi ve ambalajı ile birlikte geri gönderilir. Bedel, ürün bize ulaştıktan sonra en geç 14 gün içinde ödemenin yapıldığı yönteme iade edilir. Ayrıntılar: <a href="#iade">Cayma ve iade koşulları</a>.</p>'+
   '<h2>6. Cayma hakkının kullanılamadığı ürünler</h2><p>Mesafeli Sözleşmeler Yönetmeliği\'nin 15. maddesi gereğince <b>alıcının istekleri ya da kişisel ihtiyaçları doğrultusunda hazırlanan ürünlerde</b> cayma hakkı yoktur. Baskı Atölyesi\'nde alıcının tasarladığı ya da üzerine isim, yazı, fotoğraf, logo eklettiği tüm ürünler (tişört, sweatshirt, polo, şapka, kupa, canvas tablo vb.) bu kapsamdadır. Bu ürünlerde ayıplı (hatalı) üretim halinde alıcının yasal hakları saklıdır.</p>'+
   '<h2>7. Ayıplı ürün</h2><p>Baskısı hatalı, sipariş edilenden farklı ya da kusurlu gelen üründe alıcı; ücretsiz onarım, ayıpsız yenisiyle değişim, bedel indirimi ya da sözleşmeden dönme haklarından birini seçebilir. Ayıp, teslimden itibaren en kısa sürede fotoğrafıyla bildirilmelidir.</p>'+
@@ -4687,7 +4740,8 @@ odeme:function(){
   '<h2>Hazır (Koleksiyon) ürünler</h2><p>Teslimden itibaren 14 gün içinde gerekçe göstermeden iade edebilirsin. '+mailLink()+' adresine ya da WhatsApp hattımıza sipariş numaranla yaz; iade adresini ve kargo bilgisini gönderelim. Ürün kullanılmamış, yıkanmamış, etiketli ve ambalajında olmalı. Ürün bize ulaştıktan sonra en geç 14 gün içinde ödemen aynı yöntemle iade edilir.</p>'+
   '<h2>Kişiye özel baskılı ürünler</h2><p>Senin tasarladığın ya da üzerine isim, yazı, fotoğraf eklettiğin ürünler sana özel üretildiği için yasa gereği cayma hakkı kapsamında değildir. Ancak baskı hatalı, silik, kaymış, sipariş ettiğinden farklı ya da ürün kusurluysa fotoğrafıyla bize bildir; ücretsiz yeniden üretir ya da bedelini iade ederiz.</p>'+
   '<h2>Değişim</h2><p>Hazır ürünlerde beden ya da renk değişimi stok durumuna göre yapılır. Kişiye özel baskılı ürünlerde beden seçimi sana aittir; sipariş öncesi beden tablosuna göz atmanı öneririz.</p>'+
-  '<h2>Hasarlı teslimat</h2><p>Kargo paketi hasarlıysa kargo görevlisine tutanak tutturarak teslim al ve bize fotoğrafıyla bildir.</p>');},
+  '<h2>Hasarlı teslimat</h2><p>Kargo paketi hasarlıysa kargo görevlisine tutanak tutturarak teslim al ve bize fotoğrafıyla bildir.</p>'+
+  '<h2>Teslim noktasından teslim ve "Teslim aldım" onayı</h2><p>Teslim noktasından ya da noktanın kuryesinden teslim aldığın ürünü hemen kontrol et. Bir sorun varsa (eksik, hasarlı, yanlış ürün, hatalı baskı) <b>Teslim aldım</b>\'a basmadan önce fotoğrafıyla bize bildir. Onay verdiğinde ürünü eksiksiz, hasarsız ve sipariş ettiğin gibi teslim aldığını kabul etmiş olursun; kişiye özel ürünlerde bundan sonra iade yapılmaz. Teslimde fark edilemeyecek gizli ayıplarda yasal hakların saklıdır.</p>');},
  kvkk:function(){return legalPage('KVKK aydınlatma metni ve gizlilik',
   '<p class="lead">6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) gereğince kişisel verilerini nasıl işlediğimizi açıklarız.</p>'+
   '<h2>1. Veri sorumlusu</h2><p>'+sellerLine()+'</p>'+
@@ -5186,6 +5240,8 @@ function route(){
   else if(h.indexOf('p-')===0){pid=h.slice(2);h='cp';}
   else if(h.indexOf('bu-')===0){pid=h.slice(3);h='bu';}
   else if(h.indexOf('konu-')===0){pid=h.slice(5);h='konu';}
+  else if(h.indexOf('nokta/')===0){pid=h.slice(6);h='nokta';}
+  else if(h.indexOf('teslim-al/')===0){pid=h.slice(10);h='teslimal';}
   if(h.indexOf('kat-')===0&&isHdCat(h.slice(4))){h='hediye';}
   var katId='';if(h.indexOf('kat-')===0){katId=h.slice(4);if(CATS.some(function(c){return c[0]===katId;})){catSel=katId;subSel='';sub2Sel='';}else katId='';h='hazir';}
   /* Koleksiyon her açılışta "Tümü" ile başlar; üründen geri dönülünce seçim korunur */
