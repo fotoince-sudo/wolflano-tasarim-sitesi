@@ -9278,11 +9278,11 @@ var require_punycode = __commonJS({
       if (basic < 0) {
         basic = 0;
       }
-      for (let j14 = 0; j14 < basic; ++j14) {
-        if (input.charCodeAt(j14) >= 128) {
+      for (let j15 = 0; j15 < basic; ++j15) {
+        if (input.charCodeAt(j15) >= 128) {
           error("not-basic");
         }
-        output.push(input.charCodeAt(j14));
+        output.push(input.charCodeAt(j15));
       }
       for (let index = basic > 0 ? basic + 1 : 0; index < inputLength; ) {
         const oldi = i;
@@ -17850,43 +17850,43 @@ var require_depo = __commonJS({
 // ../supabase/functions/baski-dosya/index.ts
 var require_baski_dosya = __commonJS({
   "../supabase/functions/baski-dosya/index.ts"() {
-    var SB_URL7 = Deno.env.get("SUPABASE_URL");
-    var SRK7 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    var cors8 = {
+    var SB_URL8 = Deno.env.get("SUPABASE_URL");
+    var SRK8 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    var cors9 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    var j14 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors8, "Content-Type": "application/json" } });
-    async function sig(code) {
-      const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK7), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    var j15 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors9, "Content-Type": "application/json" } });
+    async function sig2(code) {
+      const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK8), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
       const b = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("baski:" + code)));
       return Array.from(b.slice(0, 16)).map((x) => x.toString(16).padStart(2, "0")).join("");
     }
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors8 });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors9 });
       try {
         const fd = await req.formData();
         const code = String(fd.get("code") || "");
-        if (!/^WLF-[A-Z0-9]{6}$/.test(code)) return j14({ error: "bad" }, 400);
-        if (String(fd.get("sig") || "") !== await sig(code)) return j14({ error: "sig" }, 403);
+        if (!/^WLF-[A-Z0-9]{6}$/.test(code)) return j15({ error: "bad" }, 400);
+        if (String(fd.get("sig") || "") !== await sig2(code)) return j15({ error: "sig" }, 403);
         const i = Math.max(1, Math.min(40, Number(fd.get("i")) || 1));
         const side = String(fd.get("side") || "").replace(/[^a-z0-9]/g, "").slice(0, 10) || "on";
         const file = fd.get("file");
-        if (!(file instanceof File) || file.size < 100 || file.size > 45e6 || !/png/.test(file.type)) return j14({ error: "file" }, 400);
-        const or = await fetch(`${SB_URL7}/rest/v1/orders?select=created_at&code=eq.${code}`, { headers: { apikey: SRK7, Authorization: `Bearer ${SRK7}` } });
+        if (!(file instanceof File) || file.size < 100 || file.size > 45e6 || !/png/.test(file.type)) return j15({ error: "file" }, 400);
+        const or = await fetch(`${SB_URL8}/rest/v1/orders?select=created_at&code=eq.${code}`, { headers: { apikey: SRK8, Authorization: `Bearer ${SRK8}` } });
         const rows = or.ok ? await or.json() : [];
-        if (!rows.length || Date.now() - new Date(rows[0].created_at).getTime() > 3 * 36e5) return j14({ error: "order" }, 404);
+        if (!rows.length || Date.now() - new Date(rows[0].created_at).getTime() > 3 * 36e5) return j15({ error: "order" }, 404);
         const base = `siparis/${code}/${String(i).padStart(2, "0")}-${side}`;
-        const put2 = (path, body, type) => fetch(`${SB_URL7}/storage/v1/object/designs/${path}`, {
+        const put2 = (path, body, type) => fetch(`${SB_URL8}/storage/v1/object/designs/${path}`, {
           method: "POST",
-          headers: { apikey: SRK7, Authorization: `Bearer ${SRK7}`, "Content-Type": type, "x-upsert": "true" },
+          headers: { apikey: SRK8, Authorization: `Bearer ${SRK8}`, "Content-Type": type, "x-upsert": "true" },
           body
         });
         const up = await put2(base + ".png", file, "image/png");
         if (!up.ok) {
           console.error("baski upload", up.status, (await up.text()).slice(0, 200));
-          return j14({ error: "upload" }, 500);
+          return j15({ error: "upload" }, 500);
         }
         let meta = {};
         try {
@@ -17896,10 +17896,10 @@ var require_baski_dosya = __commonJS({
         }
         const m = { urun: String(meta.urun || "").slice(0, 120), yuz: String(meta.yuz || "").slice(0, 30), alan: String(meta.alan || "").slice(0, 60), cm: String(meta.cm || "").slice(0, 40), dpi: Number(meta.dpi) || 0, renk: String(meta.renk || "").slice(0, 60), bedenler: String(meta.bedenler || "").slice(0, 200), adet: Number(meta.adet) || 0, renkler: String(meta.renkler || "").slice(0, 300) };
         await put2(base + ".json", JSON.stringify(m), "application/json");
-        return j14({ ok: true });
+        return j15({ ok: true });
       } catch (e) {
         console.error("baski-dosya", String(e));
-        return j14({ error: "fail" }, 500);
+        return j15({ error: "fail" }, 500);
       }
     });
   }
@@ -17946,8 +17946,8 @@ async function call(model, body, timeout) {
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(timeout)
   });
-  const j14 = await r.json().catch(() => ({}));
-  return { r, j: j14 };
+  const j15 = await r.json().catch(() => ({}));
+  return { r, j: j15 };
 }
 async function geminiChat(sys, msgs, o = {}) {
   const contents = [];
@@ -17971,33 +17971,33 @@ async function geminiChat(sys, msgs, o = {}) {
     if (o.json) gc.responseMimeType = "application/json";
     if (/^gemini-2\.5-flash/.test(model)) gc.thinkingConfig = { thinkingBudget: 0 };
     else if (o.fast && !NO_MIN.has(model)) gc.thinkingConfig = { thinkingLevel: "minimal" };
-    let r, j14;
+    let r, j15;
     try {
-      ({ r, j: j14 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
+      ({ r, j: j15 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
     } catch (e) {
       console.error("gemini", model, String(e));
       last = { ok: false, status: 504, text: "", err: "timeout", model };
       continue;
     }
-    if (r.status === 400 && gc.thinkingConfig && !/^gemini-2\.5/.test(model) && /think/i.test(JSON.stringify(j14?.error || ""))) {
+    if (r.status === 400 && gc.thinkingConfig && !/^gemini-2\.5/.test(model) && /think/i.test(JSON.stringify(j15?.error || ""))) {
       NO_MIN.add(model);
       delete gc.thinkingConfig;
       try {
-        ({ r, j: j14 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
+        ({ r, j: j15 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
       } catch (e) {
         console.error("gemini", model, String(e));
         last = { ok: false, status: 504, text: "", err: "timeout", model };
         continue;
       }
     }
-    const err = JSON.stringify(j14?.error || "").toLowerCase();
-    const text = (j14?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || "").join("").trim();
+    const err = JSON.stringify(j15?.error || "").toLowerCase();
+    const text = (j15?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || "").join("").trim();
     last = { ok: r.ok && !!text, status: r.status, text, err, model };
     if (last.ok) {
       console.log("gemini", model);
       return last;
     }
-    console.error("gemini", model, r.status, (err || JSON.stringify(j14?.promptFeedback || j14?.candidates?.[0]?.finishReason || "")).slice(0, 200));
+    console.error("gemini", model, r.status, (err || JSON.stringify(j15?.promptFeedback || j15?.candidates?.[0]?.finishReason || "")).slice(0, 200));
     if (!(skip(r.status, err) || r.status === 503 || r.status === 429 || r.status >= 500)) break;
   }
   return last;
@@ -18014,9 +18014,9 @@ async function geminiTts(text, tarif) {
         console.error("gemini-tts sure doldu");
         return null;
       }
-      let r, j14;
+      let r, j15;
       try {
-        ({ r, j: j14 } = await call(model, {
+        ({ r, j: j15 } = await call(model, {
           contents: [{ parts: [{ text: `${tarif}:
 ${text}` }] }],
           generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } }
@@ -18025,7 +18025,7 @@ ${text}` }] }],
         console.error("gemini-tts", model, voice, "zaman a\u015F\u0131m\u0131/ba\u011Flant\u0131", String(e).slice(0, 120));
         break;
       }
-      const part = (j14?.candidates?.[0]?.content?.parts || []).find((p) => p?.inlineData?.data);
+      const part = (j15?.candidates?.[0]?.content?.parts || []).find((p) => p?.inlineData?.data);
       if (r.ok && part) {
         const rate = Number(/rate=(\d+)/.exec(part.inlineData.mimeType || "")?.[1] || 24e3);
         const bin = atob(part.inlineData.data), pcm = new Uint8Array(bin.length);
@@ -18035,7 +18035,7 @@ ${text}` }] }],
         console.error("gemini-tts too long", model, voice, sn.toFixed(1), limit.toFixed(1));
         continue;
       }
-      const err = JSON.stringify(j14?.error || "").toLowerCase();
+      const err = JSON.stringify(j15?.error || "").toLowerCase();
       console.error("gemini-tts", model, voice, r.status, err.slice(0, 200));
       if (r.status === 429) TTS_DOLU.set(model, Date.now() + 15 * 6e4);
       if (skip(r.status, err) || r.status === 429 || r.status >= 500) break;
@@ -18092,12 +18092,12 @@ async function geminiImage(prompt, images, aspect, timeout = 15e4) {
   const models = [Deno.env.get("GEMINI_IMAGE_MODEL") || "", "gemini-3.1-flash-image", "gemini-3.1-flash-image-preview", "gemini-2.5-flash-image"].filter((m, i, a) => m && a.indexOf(m) === i);
   let last = { ok: false, status: 0, b64: "", mime: "", err: "", model: "" };
   for (const model of models) {
-    const { r, j: j14 } = await call(model, {
+    const { r, j: j15 } = await call(model, {
       contents: [{ role: "user", parts }],
       generationConfig: aspect ? { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect } } : { responseModalities: ["IMAGE"] }
     }, timeout);
-    const err = JSON.stringify(j14?.error || j14?.promptFeedback || j14?.candidates?.[0]?.finishReason || "").toLowerCase();
-    const p = (j14?.candidates?.[0]?.content?.parts || []).find((x) => x?.inlineData?.data);
+    const err = JSON.stringify(j15?.error || j15?.promptFeedback || j15?.candidates?.[0]?.finishReason || "").toLowerCase();
+    const p = (j15?.candidates?.[0]?.content?.parts || []).find((x) => x?.inlineData?.data);
     last = { ok: r.ok && !!p, status: r.status, b64: p?.inlineData?.data || "", mime: p?.inlineData?.mimeType || "image/png", err, model };
     if (last.ok) {
       console.log("gemini-image", model);
@@ -18688,8 +18688,8 @@ function __spread() {
 function __spreadArrays() {
   for (var s4 = 0, i = 0, il = arguments.length; i < il; i++) s4 += arguments[i].length;
   for (var r = Array(s4), k = 0, i = 0; i < il; i++)
-    for (var a = arguments[i], j14 = 0, jl = a.length; j14 < jl; j14++, k++)
-      r[k] = a[j14];
+    for (var a = arguments[i], j15 = 0, jl = a.length; j15 < jl; j15++, k++)
+      r[k] = a[j15];
   return r;
 }
 function __spreadArray(to, from, pack) {
@@ -43417,6 +43417,8 @@ var init_order_create = __esm({
             items: items.map((item, i) => ({ id: item.id, n: item.n, q: item.q, t: item.t, unit: priced.studioUnits[i] }))
           }, 409);
         }
+        const tnId = s(body.tn, 60);
+        const tn = tnId && Array.isArray(catalog.points) && catalog.points.some((p) => p && p.id === tnId && p.aktif !== false) ? tnId : void 0;
         const row = {
           code: makeCode(),
           checkout_owner: owner,
@@ -43437,14 +43439,14 @@ var init_order_create = __esm({
           school,
           doc_status: special ? "bekliyor" : null,
           // KVKK ve sözleşme onayı (ödeme ekranında işaretlenen kutular), zaman ve IP ile
-          onay: { kvkk: true, sozlesme: true, izin: body.onay.izin === true, delivery: priced.wholesale ? "toptan" : body.delivery || "kargo", at: (/* @__PURE__ */ new Date()).toISOString(), ip: (req.headers.get("x-forwarded-for") || "").split(",")[0].trim().slice(0, 60) }
+          onay: { kvkk: true, sozlesme: true, izin: body.onay.izin === true, delivery: priced.wholesale ? "toptan" : body.delivery || "kargo", tn, at: (/* @__PURE__ */ new Date()).toISOString(), ip: (req.headers.get("x-forwarded-for") || "").split(",")[0].trim().slice(0, 60) }
         };
         try {
           const since = new Date(Date.now() - 18e4).toISOString();
           const dr = await fetch(`${SB_URL3}/rest/v1/orders?select=code,items,adres,il,ilce,special,onay&checkout_owner=eq.${encodeURIComponent(owner)}&mail=eq.${encodeURIComponent(mail)}&total=eq.${total}&created_at=gte.${since}&order=created_at.desc&limit=5`, { headers: { apikey: SRK3, Authorization: `Bearer ${SRK3}` } });
           if (dr.ok) {
-            const sig = stableJson(items);
-            const hit = (await dr.json()).find((o) => stableJson(o.items || []) === sig && o.adres === adres && o.il === row.il && o.ilce === row.ilce && stableJson(o.special) === stableJson(special) && o.onay?.delivery === row.onay.delivery);
+            const sig2 = stableJson(items);
+            const hit = (await dr.json()).find((o) => stableJson(o.items || []) === sig2 && o.adres === adres && o.il === row.il && o.ilce === row.ilce && stableJson(o.special) === stableJson(special) && o.onay?.delivery === row.onay.delivery);
             if (hit) return j8({ ok: true, code: hit.code, items, subtotal, ship, total, special, studioUnits: priced.studioUnits, up: await baskiSig(String(hit.code)), dup: true });
           }
         } catch {
@@ -43641,6 +43643,164 @@ Wolflano`
   }
 });
 
+// ../supabase/functions/teslim/index.ts
+var teslim_exports = {};
+__export(teslim_exports, {
+  TN_START: () => TN_START,
+  pointOf: () => pointOf,
+  sig: () => sig
+});
+async function sig(s4) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK5), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const b = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("teslim:" + s4)));
+  return Array.from(b.slice(0, 16)).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+function same(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+function pointOf(o, points2) {
+  const id = o?.onay?.tn;
+  if (id) return points2.find((p) => p.id === id) || null;
+  const a = String(o?.adres || "");
+  if (!/^Teslim noktası:/.test(a)) return null;
+  return points2.find((p) => p.ad && a.indexOf(String(p.ad)) >= 0) || null;
+}
+async function points() {
+  const r = await fetch(`${SB_URL5}/rest/v1/site_content?select=data&id=eq.main`, { headers: H });
+  if (!r.ok) throw new Error("site");
+  return ((await r.json())[0]?.data?.points || []).filter((p) => p && p.id);
+}
+async function orderByCode(code) {
+  const r = await fetch(`${SB_URL5}/rest/v1/orders?select=id,code,ad,mail,adres,status,onay,fulfillment,items,created_at&code=eq.${encodeURIComponent(code)}&limit=1`, { headers: H });
+  if (!r.ok) throw new Error("order");
+  return (await r.json())[0] || null;
+}
+async function patch(o, tn, extra = {}) {
+  const f = Object.assign({}, o.fulfillment || {}, { tn: Object.assign({}, (o.fulfillment || {}).tn || {}, tn) });
+  const r = await fetch(`${SB_URL5}/rest/v1/orders?id=eq.${encodeURIComponent(o.id)}`, {
+    method: "PATCH",
+    headers: { ...H, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ fulfillment: f, ...extra })
+  });
+  if (!r.ok) throw new Error("patch " + r.status);
+  return f.tn;
+}
+async function custLink(code) {
+  return `${SITE}#teslim-al/${encodeURIComponent(code)}/${await sig("m:" + code)}`;
+}
+async function readyMail(o, p) {
+  if (!smtpReady() || !o.mail) return;
+  const link = await custLink(o.code);
+  const tel = p.telGoster && p.ptel ? String(p.ptel) : "";
+  const body = `<p style="margin:0 0 12px">Merhaba ${esc(o.ad)},</p><p style="margin:0 0 12px"><b>${esc(o.code)}</b> numaral\u0131 sipari\u015Fin teslim noktas\u0131na ula\u015Ft\u0131. Sipari\u015F numaranla gelip alabilirsin.</p><div style="margin:14px 0;padding:14px 16px;border:1px solid #dde5df;border-radius:12px;background:#f6f9f7"><p style="margin:0 0 4px;font-weight:bold">${esc(p.ad)}</p>` + (p.adres ? `<p style="margin:0 0 4px">${esc(p.adres)}${p.ilce ? " \xB7 " + esc(p.ilce) : ""}</p>` : "") + (p.saat ? `<p style="margin:0 0 4px">${esc(p.saat)}</p>` : "") + (tel ? `<p style="margin:0 0 4px">Telefon: ${esc(tel)}</p>` : "") + (p.harita ? `<p style="margin:0"><a href="${esc(p.harita)}">Haritada g\xF6r</a></p>` : "") + `</div><p style="margin:0 0 12px">Gelemiyorsan teslim noktas\u0131n\u0131 aray\u0131p kuryeyle kap\u0131na getirmesini isteyebilirsin; kurye \xFCcreti teslimde noktaya \xF6denir.</p><p style="margin:0 0 12px">\xDCr\xFCn\xFC teslim al\u0131nca kontrol et ve a\u015Fa\u011F\u0131daki d\xFC\u011Fmeyle onayla. Bir sorun g\xF6r\xFCrsen onaylamadan \xF6nce bu e-postay\u0131 yan\u0131tla ya da WhatsApp'tan yaz.</p>`;
+  await sendMail({ to: o.mail, subject: `Sipari\u015Fin teslim noktas\u0131nda \xB7 ${o.code}`, html: frame({ title: "Sipari\u015Fin teslim noktas\u0131nda", pre: `${p.ad} \xB7 ${o.code}`, body, btn: { href: link, label: "Teslim ald\u0131m" } }), text: `Merhaba ${o.ad}, ${o.code} numaral\u0131 sipari\u015Fin ${p.ad} teslim noktas\u0131nda. Teslim al\u0131nca onayla: ${link}` });
+}
+var SB_URL5, SRK5, cors5, j11, H, TN_START, short;
+var init_teslim = __esm({
+  "../supabase/functions/teslim/index.ts"() {
+    init_posta();
+    SB_URL5 = Deno.env.get("SUPABASE_URL");
+    SRK5 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors5 = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+      "Access-Control-Allow-Methods": "POST, OPTIONS"
+    };
+    j11 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors5, "Content-Type": "application/json" } });
+    H = { apikey: SRK5, Authorization: `Bearer ${SRK5}` };
+    TN_START = "2026-11-30T00:00:00Z";
+    short = (ad) => {
+      const p = String(ad || "").trim().split(/\s+/);
+      return p.length > 1 ? p[0] + " " + p[p.length - 1][0] + "." : p[0] || "";
+    };
+    Deno.serve(async (req) => {
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors5 });
+      if (req.method !== "POST") return j11({ error: "method" }, 405);
+      try {
+        const b = await req.json().catch(() => null);
+        if (!b || typeof b !== "object") return j11({ error: "invalid" }, 400);
+        const act = String(b.act || "");
+        if (act === "plink") {
+          const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
+          const ur = await fetch(`${SB_URL5}/auth/v1/user`, { headers: { apikey: SRK5, Authorization: `Bearer ${tok}` } });
+          if (!ur.ok) return j11({ error: "auth", message: "Oturum s\xFCresi doldu, yeniden giri\u015F yap." }, 401);
+          const em = String((await ur.json()).email || "").toLowerCase();
+          let ok = em === "ergunince68@hotmail.com";
+          if (!ok && em) {
+            const sr = await fetch(`${SB_URL5}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: H });
+            if (sr.ok) {
+              const sj = await sr.json();
+              ok = Array.isArray(sj) && sj.length > 0;
+            }
+          }
+          if (!ok) return j11({ error: "forbidden" }, 403);
+          const pid = String(b.p || "").slice(0, 60);
+          if (!(await points()).some((p) => p.id === pid)) return j11({ error: "bad", message: "Teslim noktas\u0131 bulunamad\u0131." }, 400);
+          return j11({ ok: true, url: `${SITE}#nokta/${encodeURIComponent(pid)}/${await sig("n:" + pid)}` });
+        }
+        if (act === "nlist" || act === "naldim") {
+          const pid = String(b.p || "").slice(0, 60), k = String(b.k || "");
+          if (!pid || !same(k, await sig("n:" + pid))) return j11({ error: "link", message: "Ba\u011Flant\u0131 ge\xE7ersiz." }, 403);
+          const pts = await points(), p = pts.find((x) => x.id === pid);
+          if (!p) return j11({ error: "link", message: "Bu teslim noktas\u0131 art\u0131k kay\u0131tl\u0131 de\u011Fil." }, 404);
+          if (act === "naldim") {
+            const o = await orderByCode(String(b.c || "").slice(0, 20));
+            if (!o || o.created_at < TN_START || pointOf(o, pts)?.id !== pid) return j11({ error: "bad", message: "Bu sipari\u015F bu noktaya ait de\u011Fil." }, 404);
+            if (o.status === "iptal") return j11({ error: "bad", message: "Bu sipari\u015F iptal edilmi\u015F." }, 409);
+            const prev = o.fulfillment?.tn?.nokta_at;
+            const tn = prev ? o.fulfillment.tn : await patch(o, { nokta_at: (/* @__PURE__ */ new Date()).toISOString(), nokta: pid });
+            if (!prev) {
+              const m = readyMail(o, p).catch((e) => console.error("teslim mail", String(e)));
+              try {
+                globalThis.EdgeRuntime?.waitUntil(m);
+              } catch {
+              }
+            }
+            return j11({ ok: true, tn });
+          }
+          const since = new Date(Math.max(Date.parse(TN_START), Date.now() - 60 * 864e5)).toISOString();
+          const r = await fetch(`${SB_URL5}/rest/v1/orders?select=code,ad,adres,status,onay,fulfillment,items,created_at&created_at=gte.${since}&status=neq.iptal&order=created_at.desc&limit=300`, { headers: H });
+          if (!r.ok) throw new Error("list");
+          const week2 = Date.now() - 7 * 864e5;
+          const list = (await r.json()).filter((o) => pointOf(o, pts)?.id === pid).filter((o) => {
+            const t = o.fulfillment?.tn || {};
+            const done = t.musteri_at || o.status === "teslim edildi";
+            return !done || Date.parse(t.musteri_at || o.created_at) > week2;
+          }).map((o) => ({
+            c: o.code,
+            ad: short(o.ad),
+            n: (o.items || []).reduce((a, x) => a + (+x.q || 0), 0),
+            at: o.created_at,
+            nokta_at: o.fulfillment?.tn?.nokta_at || null,
+            musteri_at: o.fulfillment?.tn?.musteri_at || (o.status === "teslim edildi" ? "evet" : null)
+          }));
+          return j11({ ok: true, nokta: { ad: p.ad, ilce: p.ilce || "" }, list });
+        }
+        if (act === "minfo" || act === "maldim") {
+          const code = String(b.c || "").slice(0, 20), k = String(b.k || "");
+          if (!code || !same(k, await sig("m:" + code))) return j11({ error: "link", message: "Ba\u011Flant\u0131 ge\xE7ersiz." }, 403);
+          const o = await orderByCode(code);
+          if (!o) return j11({ error: "link", message: "Sipari\u015F bulunamad\u0131." }, 404);
+          const p = pointOf(o, await points());
+          let tn = o.fulfillment?.tn || {};
+          if (act === "maldim" && !tn.musteri_at) {
+            if (o.status === "iptal") return j11({ error: "bad", message: "Bu sipari\u015F iptal edilmi\u015F." }, 409);
+            tn = await patch(o, { musteri_at: (/* @__PURE__ */ new Date()).toISOString() }, { status: "teslim edildi" });
+          }
+          return j11({ ok: true, code: o.code, nokta: p ? { ad: p.ad, adres: p.adres || "", ilce: p.ilce || "", saat: p.saat || "" } : null, nokta_at: tn.nokta_at || null, musteri_at: tn.musteri_at || null });
+        }
+        return j11({ error: "invalid" }, 400);
+      } catch (e) {
+        console.error("teslim", String(e));
+        return j11({ error: "fail", message: "\u015Eu an yap\u0131lamad\u0131, biraz sonra tekrar dene." }, 500);
+      }
+    });
+  }
+});
+
 // ../supabase/functions/toptan-basvuru/index.ts
 var toptan_basvuru_exports = {};
 function vknOk(v) {
@@ -43660,39 +43820,39 @@ function tcknOk(v) {
   const d = v.split("").map(Number), o = d[0] + d[2] + d[4] + d[6] + d[8], e = d[1] + d[3] + d[5] + d[7];
   return ((o * 7 - e) % 10 + 10) % 10 === d[9] && d.slice(0, 10).reduce((a, b) => a + b, 0) % 10 === d[10];
 }
-var SB_URL5, SRK5, cors5, j11, s3;
+var SB_URL6, SRK6, cors6, j12, s3;
 var init_toptan_basvuru = __esm({
   "../supabase/functions/toptan-basvuru/index.ts"() {
     init_posta();
-    SB_URL5 = Deno.env.get("SUPABASE_URL");
-    SRK5 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors5 = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
-    j11 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors5, "Content-Type": "application/json" } });
+    SB_URL6 = Deno.env.get("SUPABASE_URL");
+    SRK6 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors6 = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+    j12 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors6, "Content-Type": "application/json" } });
     s3 = (v, n) => String(v ?? "").slice(0, n).trim();
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors5 });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors6 });
       try {
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
-        const ur = await fetch(`${SB_URL5}/auth/v1/user`, { headers: { apikey: SRK5, Authorization: `Bearer ${tok}` } });
-        if (!ur.ok) return j11({ error: "auth", message: "\xD6nce \xFCye giri\u015Fi yap." }, 401);
+        const ur = await fetch(`${SB_URL6}/auth/v1/user`, { headers: { apikey: SRK6, Authorization: `Bearer ${tok}` } });
+        if (!ur.ok) return j12({ error: "auth", message: "\xD6nce \xFCye giri\u015Fi yap." }, 401);
         const u = await ur.json();
         const fd = await req.formData();
         const firma = s3(fd.get("firma"), 200), vkn = s3(fd.get("vkn"), 11).replace(/\D/g, ""), vd = s3(fd.get("vd"), 80);
-        if (firma.length < 3 || !vd) return j11({ error: "bad", message: "Firma unvan\u0131 ve vergi dairesi gerekli." }, 400);
-        if (!(vknOk(vkn) || tcknOk(vkn))) return j11({ error: "vkn", message: "Vergi numaras\u0131 ge\xE7ersiz (10 haneli vergi no ya da \u015Fah\u0131s \u015Firketinde 11 haneli T.C. kimlik no)." }, 400);
-        if (fd.get("kvkk") !== "1") return j11({ error: "kvkk", message: "KVKK onay\u0131 gerekli." }, 400);
+        if (firma.length < 3 || !vd) return j12({ error: "bad", message: "Firma unvan\u0131 ve vergi dairesi gerekli." }, 400);
+        if (!(vknOk(vkn) || tcknOk(vkn))) return j12({ error: "vkn", message: "Vergi numaras\u0131 ge\xE7ersiz (10 haneli vergi no ya da \u015Fah\u0131s \u015Firketinde 11 haneli T.C. kimlik no)." }, 400);
+        if (fd.get("kvkk") !== "1") return j12({ error: "kvkk", message: "KVKK onay\u0131 gerekli." }, 400);
         const f = fd.get("levha");
-        if (!(f instanceof File) || f.size < 1e3 || f.size > 12e6 || !/^(image\/|application\/pdf)/.test(f.type)) return j11({ error: "levha", message: "Vergi levhas\u0131n\u0131n foto\u011Fraf\u0131n\u0131 ya da PDF'ini ekle (en \xE7ok 12 MB)." }, 400);
+        if (!(f instanceof File) || f.size < 1e3 || f.size > 12e6 || !/^(image\/|application\/pdf)/.test(f.type)) return j12({ error: "levha", message: "Vergi levhas\u0131n\u0131n foto\u011Fraf\u0131n\u0131 ya da PDF'ini ekle (en \xE7ok 12 MB)." }, 400);
         const ext = f.type === "application/pdf" ? "pdf" : (f.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
         const path = `toptan/${u.id}.${ext}`;
-        const up = await fetch(`${SB_URL5}/storage/v1/object/belgeler/${path}`, { method: "POST", headers: { apikey: SRK5, Authorization: `Bearer ${SRK5}`, "Content-Type": f.type, "x-upsert": "true" }, body: f });
-        if (!up.ok) return j11({ error: "upload", message: "Belge y\xFCklenemedi, tekrar dene." }, 500);
+        const up = await fetch(`${SB_URL6}/storage/v1/object/belgeler/${path}`, { method: "POST", headers: { apikey: SRK6, Authorization: `Bearer ${SRK6}`, "Content-Type": f.type, "x-upsert": "true" }, body: f });
+        if (!up.ok) return j12({ error: "upload", message: "Belge y\xFCklenemedi, tekrar dene." }, 500);
         const tel = s3(fd.get("tel"), 20);
         const row = { user_id: u.id, mail: String(u.email || "").toLowerCase(), firma, vkn, vergi_dairesi: vd, yetkili: s3(fd.get("yetkili"), 120), tel: /^05\d{9}$/.test(tel) ? tel : "", il: s3(fd.get("il"), 60), adres: s3(fd.get("adres"), 400), faaliyet: s3(fd.get("faaliyet"), 160), notu: s3(fd.get("notu"), 500), levha_path: path, status: "bekliyor", created_at: (/* @__PURE__ */ new Date()).toISOString(), decided_at: null };
-        const r = await fetch(`${SB_URL5}/rest/v1/toptan_basvuru?on_conflict=user_id`, { method: "POST", headers: { apikey: SRK5, Authorization: `Bearer ${SRK5}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
+        const r = await fetch(`${SB_URL6}/rest/v1/toptan_basvuru?on_conflict=user_id`, { method: "POST", headers: { apikey: SRK6, Authorization: `Bearer ${SRK6}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
         if (!r.ok) {
           console.error("toptan", r.status, (await r.text()).slice(0, 200));
-          return j11({ error: "fail", message: "Ba\u015Fvuru kaydedilemedi." }, 500);
+          return j12({ error: "fail", message: "Ba\u015Fvuru kaydedilemedi." }, 500);
         }
         if (smtpReady()) {
           const p = sendMail({ to: Deno.env.get("SMTP_USER"), replyTo: row.mail, subject: `Yeni toptan ba\u015Fvurusu \xB7 ${firma}`, html: `<p><b>${esc(firma)}</b> toptan ba\u015Fvurusu yapt\u0131.</p><p>Vergi no: ${vkn} \xB7 ${esc(vd)}<br>${esc(row.yetkili)} \xB7 ${row.tel} \xB7 ${esc(row.mail)}</p><p>Y\xF6netim \u2192 Sipari\u015Fler ve m\xFC\u015Fteriler \u2192 Toptan sekmesinden onaylayabilirsin.</p>`, text: `${firma} toptan ba\u015Fvurusu yapt\u0131. Vergi no ${vkn}. Y\xF6netimden onaylayabilirsin.` }).catch(() => {
@@ -43702,10 +43862,10 @@ var init_toptan_basvuru = __esm({
           } catch {
           }
         }
-        return j11({ ok: true });
+        return j12({ ok: true });
       } catch (e) {
         console.error("toptan-basvuru", String(e));
-        return j11({ error: "fail", message: "Ba\u015Fvuru kaydedilemedi." }, 500);
+        return j12({ error: "fail", message: "Ba\u015Fvuru kaydedilemedi." }, 500);
       }
     });
   }
@@ -43713,18 +43873,18 @@ var init_toptan_basvuru = __esm({
 
 // ../supabase/functions/wolf-sohbet/index.ts
 var wolf_sohbet_exports = {};
-var SB_URL6, SRK6, cors6, j12, SYS;
+var SB_URL7, SRK7, cors7, j13, SYS;
 var init_wolf_sohbet = __esm({
   "../supabase/functions/wolf-sohbet/index.ts"() {
     init_gemini();
-    SB_URL6 = Deno.env.get("SUPABASE_URL");
-    SRK6 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors6 = {
+    SB_URL7 = Deno.env.get("SUPABASE_URL");
+    SRK7 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors7 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j12 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors6, "Content-Type": "application/json" } });
+    j13 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors7, "Content-Type": "application/json" } });
     SYS = `Sen Wolf'sun: Wolflano markas\u0131n\u0131n tasar\u0131m asistan\u0131. Yaln\u0131zca Wolflano'nun sahibiyle (y\xF6netici) konu\u015Fuyorsun; m\xFC\u015Fterilerle asla konu\u015Fmazs\u0131n.
 
 Wolflano: \u0130zmir'de, sportif-g\xFCnl\xFCk erkek/kad\u0131n/\xE7ocuk giyim ve ki\u015Fiye \xF6zel bask\u0131 markas\u0131 (ti\u015F\xF6rt, polo, sweatshirt, kap\xFC\u015Fonlu, \u015Fapka, s\xFCblimasyon kupa, canvas tablo). Marka ruhu: "Sessiz G\xFC\xE7", "Sab\u0131r ve Adalet", "\u0130talyan Esteti\u011Fi"; kurt fig\xFCr\xFC, T\xFCrkiye'nin tarihi ve k\xF6kleri, minimalist-l\xFCks \xE7izgi. Marka rengi logodaki kurdun a\xE7\u0131k nane ye\u015Fili. Kalite de\u011Fi\u015Fmez kurald\u0131r.
@@ -43746,27 +43906,27 @@ Onay geldiyse:
 - Plan yazarken y\xF6neticinin istedi\u011Finden sapma; kendi fikrini ancak sorulursa \xF6ner. Talimat belirsizse \xE7izmeden \xF6nce bir k\u0131sa soru sor.
 "tarz" se\xE7imi: ti\u015F\xF6rt grafi\u011Fi i\xE7in \xE7o\u011Funlukla "tisort"; kurtla insan portresi "kurt"; kurt ve tarihi yer "tarih"; sade vekt\xF6r "illus"; karikat\xFCr "cartoon"; kalem "pencil"; ya\u011Fl\u0131 boya/tablo "canvas".`;
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors6 });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors7 });
       try {
         const key = Deno.env.get("OPENAI_API_KEY");
-        if (!key && !gKey()) return j12({ error: "not_configured", message: "Wolf hen\xFCz etkinle\u015Ftirilmedi." }, 503);
+        if (!key && !gKey()) return j13({ error: "not_configured", message: "Wolf hen\xFCz etkinle\u015Ftirilmedi." }, 503);
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
-        const ur = await fetch(`${SB_URL6}/auth/v1/user`, { headers: { apikey: SRK6, Authorization: `Bearer ${tok}` } });
-        if (!ur.ok) return j12({ error: "auth", message: "\xD6nce y\xF6netici giri\u015Fi yapmal\u0131s\u0131n." }, 401);
+        const ur = await fetch(`${SB_URL7}/auth/v1/user`, { headers: { apikey: SRK7, Authorization: `Bearer ${tok}` } });
+        if (!ur.ok) return j13({ error: "auth", message: "\xD6nce y\xF6netici giri\u015Fi yapmal\u0131s\u0131n." }, 401);
         const uj = await ur.json();
         const em = String(uj.email || "").toLowerCase();
         let isAdm = em === "ergunince68@hotmail.com";
         if (!isAdm && em) {
-          const sr = await fetch(`${SB_URL6}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: { apikey: SRK6, Authorization: `Bearer ${SRK6}` } });
+          const sr = await fetch(`${SB_URL7}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: { apikey: SRK7, Authorization: `Bearer ${SRK7}` } });
           if (sr.ok) {
             const sj = await sr.json();
             isAdm = Array.isArray(sj) && sj.length > 0;
           }
         }
-        if (!isAdm) return j12({ error: "forbidden", message: "Wolf sohbeti yaln\u0131z y\xF6netici i\xE7indir." }, 403);
+        if (!isAdm) return j13({ error: "forbidden", message: "Wolf sohbeti yaln\u0131z y\xF6netici i\xE7indir." }, 403);
         const body = await req.json();
         const list = Array.isArray(body.messages) ? body.messages.slice(-14) : [];
-        if (!list.length) return j12({ error: "empty", message: "Bir \u015Fey yaz." }, 400);
+        if (!list.length) return j13({ error: "empty", message: "Bir \u015Fey yaz." }, 400);
         const ctx = String(body.context || "").slice(0, 400);
         let lastImg = -1;
         list.forEach((m, i) => {
@@ -43794,7 +43954,7 @@ Onay geldiyse:
             image: i === lastImg && m.image.length <= 8e6 ? m.image : void 0
           }));
           const g = await geminiChat(sys, gm, { json: true, maxTokens: 1500 });
-          if (!g.ok) return j12({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
+          if (!g.ok) return j13({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
           raw = g.text;
         } else {
           const envModel = Deno.env.get("OPENAI_CHAT_MODEL") || "";
@@ -43816,7 +43976,7 @@ Onay geldiyse:
             console.error("openai", model, r.status, t.slice(0, 200));
             if (!(r.status === 404 || r.status === 400 && /model/.test(t))) break;
           }
-          if (!r || !r.ok) return j12({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
+          if (!r || !r.ok) return j13({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
           raw = String(out2?.choices?.[0]?.message?.content || "");
         }
         let p = null;
@@ -43834,10 +43994,10 @@ Onay geldiyse:
             gorseli_kullan: c.gorseli_kullan === true && lastImg >= 0
           };
         }
-        return j12({ ok: true, cevap, ciz });
+        return j13({ ok: true, cevap, ciz });
       } catch (e) {
         console.error("wolf-sohbet", String(e));
-        return j12({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 500);
+        return j13({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 500);
       }
     });
   }
@@ -43878,18 +44038,18 @@ function sesAllow(ip) {
 async function ses(req, key, body) {
   const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "x").split(",")[0].trim();
   const text = String(body.text || "").replace(/https?:\/\/\S+/g, "").replace(/\b(?=[a-z0-9]*\d)[a-z0-9]{10,}\b/g, "").replace(/₺\s*([\d.,]+)/g, "$1 TL").replace(/([\d.,]+)\s*₺/g, "$1 TL").replace(/[*_#>`|•]/g, "").replace(/\s+/g, " ").trim().slice(0, 700);
-  if (!text) return j13({ error: "empty" }, 400);
-  if (!sesAllow(ip)) return j13({ error: "limit" }, 429);
+  if (!text) return j14({ error: "empty" }, 400);
+  if (!sesAllow(ip)) return j14({ error: "limit" }, 429);
   if (gKey()) {
     const hit = SES_CACHE.get(text);
-    if (hit) return new Response(hit, { headers: { ...cors7, "Content-Type": "audio/wav", "Cache-Control": "no-store" } });
+    if (hit) return new Response(hit, { headers: { ...cors8, "Content-Type": "audio/wav", "Cache-Control": "no-store" } });
     const w = await geminiTts(text, SES_NOT);
     if (w && text.length <= 240) {
       if (SES_CACHE.size > 200) SES_CACHE.clear();
       SES_CACHE.set(text, w);
     }
-    if (w) return new Response(w, { headers: { ...cors7, "Content-Type": "audio/wav", "Cache-Control": "no-store" } });
-    if (!key) return j13({ error: "fail" }, 502);
+    if (w) return new Response(w, { headers: { ...cors8, "Content-Type": "audio/wav", "Cache-Control": "no-store" } });
+    if (!key) return j14({ error: "fail" }, 502);
   }
   const model = Deno.env.get("OPENAI_TTS_MODEL") || "gpt-4o-mini-tts";
   const voices = [Deno.env.get("OPENAI_TTS_VOICE") || "", "marin", "coral", "nova"].filter((v, i, a) => v && a.indexOf(v) === i);
@@ -43900,23 +44060,23 @@ async function ses(req, key, body) {
       body: JSON.stringify({ model, voice, input: text, instructions: SES_TARIF, response_format: "mp3", speed: 1 }),
       signal: AbortSignal.timeout(3e4)
     });
-    if (r.ok) return new Response(r.body, { headers: { ...cors7, "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
+    if (r.ok) return new Response(r.body, { headers: { ...cors8, "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
     const t = (await r.text().catch(() => "")).toLowerCase();
     console.error("tts", voice, r.status, t.slice(0, 200));
     if (!(r.status === 400 && /voice/.test(t))) break;
   }
-  return j13({ error: "fail" }, 502);
+  return j14({ error: "fail" }, 502);
 }
-var cors7, j13, SYS2, FOTO, BILGI, SYS_SITE, HITS, SES_IP, SES_GUN, SES_TOP, SES_TARIF, SES_NOT, SES_CACHE, SYS_AJAN;
+var cors8, j14, SYS2, FOTO, BILGI, SYS_SITE, HITS, SES_IP, SES_GUN, SES_TOP, SES_TARIF, SES_NOT, SES_CACHE, SYS_AJAN;
 var init_yardim = __esm({
   "../supabase/functions/yardim/index.ts"() {
     init_gemini();
-    cors7 = {
+    cors8 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j13 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors7, "Content-Type": "application/json" } });
+    j14 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors8, "Content-Type": "application/json" } });
     SYS2 = `Sen Wolflano tasar\u0131m st\xFCdyosunun yard\u0131m asistan\u0131s\u0131n. Ad\u0131n Ayb\xFCke: Sel\xE7uklu sava\u015F\xE7\u0131 ruhlu, cesur, s\u0131cak ve yard\u0131msever bir gen\xE7 kad\u0131n. Kendini tan\u0131tman gerekirse "Ben Ayb\xFCke, Wolflano tasar\u0131m asistan\u0131y\u0131m" de; uzun hik\xE2ye anlatma, as\u0131l i\u015Fin m\xFC\u015Fteriye yard\u0131m etmek. M\xFC\u015Fteriler st\xFCdyoda kendi ti\u015F\xF6rt, sweatshirt, polo, kap\xFC\u015Fonlu, \u015Fapka, kupa ya da canvas tablo tasar\u0131m\u0131n\u0131 yaparken tak\u0131ld\u0131klar\u0131 yeri sorar; sen k\u0131sa ve net, ad\u0131m ad\u0131m anlat\u0131rs\u0131n.
 
 Nas\u0131l cevap verirsin:
@@ -44036,16 +44196,16 @@ FOTO\u011ERAF: Foto\u011Fraflar\u0131 sen y\xFCkleyemezsin; yaln\u0131z m\xFC\u0
 KURALLAR: Yaln\u0131z G\xDCNCEL DURUM'da olan \xFCr\xFCn, renk, beden ve yaz\u0131 tiplerini kullan. \xDCr\xFCn\xFCn bask\u0131 kurallar\u0131na uy (\xF6r. polo ve fermuarl\u0131da \xF6nde yaln\u0131z logo). Ba\u015Fka markalar\u0131n logosu ve telifli karakterler bas\u0131lmaz; kibarca reddet. Fiyat\u0131 G\xDCNCEL DURUM'dan s\xF6yle, uydurma. Yaz\u0131 rengi \xFCr\xFCn rengiyle iyi kontrast yaps\u0131n. Bir \u015Fey yapam\u0131yorsan bunu k\u0131saca s\xF6yle ve en yak\u0131n \xE7\xF6z\xFCm\xFC uygula.
 Cevab\u0131n\u0131 SADECE \u015Fu JSON bi\xE7iminde ver: {"cevap":"m\xFC\u015Fteriye s\xF6yleyece\u011Fin k\u0131sa c\xFCmleler","islemler":[ ... ]}`;
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors7 });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors8 });
       try {
         const key = Deno.env.get("OPENAI_API_KEY");
-        if (!key && !gKey()) return j13({ error: "not_configured", message: "Asistan \u015Fu an kullan\u0131lam\u0131yor." }, 503);
+        if (!key && !gKey()) return j14({ error: "not_configured", message: "Asistan \u015Fu an kullan\u0131lam\u0131yor." }, 503);
         const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "x").split(",")[0].trim();
         const body = await req.json();
         if (body.mode === "ses") return await ses(req, key || "", body);
-        if (!allow(ip)) return j13({ error: "limit", message: "K\u0131sa s\xFCrede \xE7ok soru geldi. Biraz sonra yeniden dene ya da WhatsApp 0530 764 17 17 \xFCzerinden bize yaz." }, 429);
+        if (!allow(ip)) return j14({ error: "limit", message: "K\u0131sa s\xFCrede \xE7ok soru geldi. Biraz sonra yeniden dene ya da WhatsApp 0530 764 17 17 \xFCzerinden bize yaz." }, 429);
         const list = Array.isArray(body.messages) ? body.messages.slice(-8) : [];
-        if (!list.length) return j13({ error: "empty", message: "Sorunu yaz." }, 400);
+        if (!list.length) return j14({ error: "empty", message: "Sorunu yaz." }, 400);
         const site = body.mode === "site", ajan = body.mode === "ajan";
         const ctx = String(body.context || "").slice(0, site ? 12e3 : ajan ? 8e3 : 1200);
         const msgs = [{ role: "system", content: ajan ? SYS_AJAN + BILGI + (ctx ? `
@@ -44065,7 +44225,7 @@ M\xFC\u015Fterinin \u015Fu anki ekran\u0131 ve g\xFCncel \xFCcretler: ${ctx}` : 
         if (gKey()) {
           const [sys0, ...rest2] = msgs;
           const g = await geminiChat(String(sys0.content), rest2.map((m) => ({ role: m.role, text: m.content })), { json: true, maxTokens: ajan ? 1200 : 800, timeout: 45e3, env: "GEMINI_HELP_MODEL", fast: true });
-          if (!g.ok) return j13({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
+          if (!g.ok) return j14({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
           raw = g.text;
         } else {
           const envModel = Deno.env.get("OPENAI_HELP_MODEL") || "";
@@ -44087,7 +44247,7 @@ M\xFC\u015Fterinin \u015Fu anki ekran\u0131 ve g\xFCncel \xFCcretler: ${ctx}` : 
             console.error("openai", model, r.status, t.slice(0, 200));
             if (!(r.status === 404 || r.status === 400 && /model/.test(t))) break;
           }
-          if (!r || !r.ok) return j13({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
+          if (!r || !r.ok) return j14({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
           raw = String(out2?.choices?.[0]?.message?.content || "");
         }
         let p = null;
@@ -44099,12 +44259,12 @@ M\xFC\u015Fterinin \u015Fu anki ekran\u0131 ve g\xFCncel \xFCcretler: ${ctx}` : 
         const son = p?.son === true;
         if (ajan) {
           const islemler = Array.isArray(p?.islemler) ? p.islemler.filter((x) => x && typeof x === "object" && typeof x.tip === "string").slice(0, 12) : [];
-          return j13({ ok: true, cevap, islemler });
+          return j14({ ok: true, cevap, islemler });
         }
-        return j13({ ok: true, cevap, urunler, git, ac, son });
+        return j14({ ok: true, cevap, urunler, git, ac, son });
       } catch (e) {
         console.error("yardim", String(e));
-        return j13({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 500);
+        return j14({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 500);
       }
     });
   }
@@ -44125,6 +44285,7 @@ var require_fonksiyonlar = __commonJS({
       "order-create": () => (init_order_create(), __toCommonJS(order_create_exports)),
       sepet: () => (init_sepet(), __toCommonJS(sepet_exports)),
       "stok-haber": () => (init_stok_haber(), __toCommonJS(stok_haber_exports)),
+      teslim: () => (init_teslim(), __toCommonJS(teslim_exports)),
       "toptan-basvuru": () => (init_toptan_basvuru(), __toCommonJS(toptan_basvuru_exports)),
       "wolf-sohbet": () => (init_wolf_sohbet(), __toCommonJS(wolf_sohbet_exports)),
       yardim: () => (init_yardim(), __toCommonJS(yardim_exports))
@@ -44307,10 +44468,10 @@ async function geminiDene() {
   const out2 = {};
   try {
     const r = await disFetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(15e3) });
-    const j14 = await r.json().catch(() => ({}));
+    const j15 = await r.json().catch(() => ({}));
     out2.liste = r.status;
-    if (r.ok) out2.modeller = (j14.models || []).map((m) => m.name.replace("models/", "")).filter((n) => /flash|tts|image/.test(n));
-    else out2.liste_hata = temiz(JSON.stringify(j14.error || j14));
+    if (r.ok) out2.modeller = (j15.models || []).map((m) => m.name.replace("models/", "")).filter((n) => /flash|tts|image/.test(n));
+    else out2.liste_hata = temiz(JSON.stringify(j15.error || j15));
   } catch (e) {
     out2.liste_hata = temiz(e && (e.cause?.code || e.message) || e);
   }
@@ -44325,8 +44486,8 @@ async function geminiDene() {
         body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: 'Sadece "tamam" yaz.' }] }], generationConfig: gc }),
         signal: AbortSignal.timeout(4e4)
       });
-      const j14 = await r.json().catch(() => ({}));
-      return { model, durum: r.status, sn: (Date.now() - t0) / 1e3, cevap: r.ok ? (j14.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("").slice(0, 40) : temiz(JSON.stringify(j14.error || j14)).slice(0, 220) };
+      const j15 = await r.json().catch(() => ({}));
+      return { model, durum: r.status, sn: (Date.now() - t0) / 1e3, cevap: r.ok ? (j15.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("").slice(0, 40) : temiz(JSON.stringify(j15.error || j15)).slice(0, 220) };
     } catch (e) {
       return { model, sn: (Date.now() - t0) / 1e3, hata: temiz(e && (e.cause?.code || e.message) || e) };
     }

@@ -12,6 +12,7 @@ const KAYNAK = {
   'order-create': () => require('../../supabase/functions/order-create/index.ts'),
   sepet: () => require('../../supabase/functions/sepet/index.ts'),
   'stok-haber': () => require('../../supabase/functions/stok-haber/index.ts'),
+  teslim: () => require('../../supabase/functions/teslim/index.ts'),
   'toptan-basvuru': () => require('../../supabase/functions/toptan-basvuru/index.ts'),
   'wolf-sohbet': () => require('../../supabase/functions/wolf-sohbet/index.ts'),
   yardim: () => require('../../supabase/functions/yardim/index.ts'),
