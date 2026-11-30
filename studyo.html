@@ -7358,7 +7358,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     return path;
   }
   function pubUrl(path){return SBA.url+'/storage/v1/object/public/site/'+path;}
-  function canvasBlob(c,type,q){return new Promise(function(res){c.toBlob(function(b){res(b);},type||'image/png',q);});}
+  var MEM_MSG='Telefonun görsel hafızası doldu. Sayfayı yenile (tasarım kaybolmaz), sonra tekrar kaydet.';
+  function canvasBlob(c,type,q){return new Promise(function(res,rej){if(!c||!c.width||!c.height){rej({msg:MEM_MSG});return;}c.toBlob(function(b){if(b&&b.size)res(b);else rej({msg:MEM_MSG});},type||'image/png',q);});}
   window.WFA={rq:rq,upload:upload,pubUrl:pubUrl,rnd:rnd,blob:canvasBlob};
   function sidesWith(){return sidesOf().filter(function(s){return state[s].objs.length;});}
 
@@ -7510,7 +7511,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       var bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var x=bg.getContext('2d');if(/^(mug|canvas)$/.test(state.product)){x.fillStyle='#f1f3f2';x.fillRect(0,0,bg.width,bg.height);x.drawImage(c,0,0);}else stoneBg(x,c);
       var tk='img/tas-'+(/^(mug|canvas)$/.test(state.product)?'hq-':'')+rnd()+'.jpg';await upload('site',tk,await canvasBlob(bg,'image/jpeg',.88));imgs.push(tk);
       /* Ortam fotoğrafı için ayrı referans: beyaz kupa açık zeminde kaybolunca yapay zekâ kupanın boyunu tahmin edip baskıyı küçültüyordu; koyu zeminde kupanın silüeti ve baskının kupayı ne kadar kapladığı net görünür */
-      if(i===0&&/^(mug|canvas)$/.test(state.product)){try{var rf=document.createElement('canvas');rf.width=c.width;rf.height=c.height;var rx=rf.getContext('2d');rx.fillStyle='#9aa39e';rx.fillRect(0,0,rf.width,rf.height);rx.drawImage(c,0,0);var rk='img/ref-'+rnd()+'.jpg';await upload('site',rk,await canvasBlob(rf,'image/jpeg',.9));ADM.refTok=rk;}catch(_){ADM.refTok=null;}}}
+      if(i===0&&/^(mug|canvas)$/.test(state.product)){try{var rf=document.createElement('canvas');rf.width=c.width;rf.height=c.height;var rx=rf.getContext('2d');rx.fillStyle='#9aa39e';rx.fillRect(0,0,rf.width,rf.height);rx.drawImage(c,0,0);var rk='img/ref-'+rnd()+'.jpg';await upload('site',rk,await canvasBlob(rf,'image/jpeg',.9));ADM.refTok=rk;cvFree(rf);}catch(_){ADM.refTok=null;}}cvFree(bg);cvFree(c);}
     /* Sandalyedeki tişört: bu ürünün kendi baskısıyla (sitede hazır sahnenin yerine geçer) */
     if(ss.indexOf('front')>=0){try{var chs=await chairShot(colorName());if(chs){var sk='img/tas-snd-'+rnd()+'.jpg';await upload('site',sk,await canvasBlob(chs,'image/jpeg',.88));imgs.push(sk);}}catch(e1){try{console.warn('sandalye',e1);}catch(_){}}}
     return imgs;}
@@ -7676,7 +7677,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     return 'Baskıya gönderildi: '+q+' adet. Yönetim panelindeki "Admin tasarımları" sekmesinden takip edebilirsin.';
   }
   async function run(fn,btn){
-    if(ADM.busy)return;ADM.busy=true;var old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='İşleniyor…';}
+    /* Önceki işlem takılıp kalırsa düğme sessizce hiçbir şey yapmasın diye: 4 dakikadan eski "meşgul" durumu bırakılır */
+    if(ADM.busy&&Date.now()-(ADM.busyT||0)<240000){longToast('Önceki kayıt hâlâ sürüyor, biraz bekle.');return;}ADM.busy=true;ADM.busyT=Date.now();var old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='İşleniyor…';}
     try{var m=await fn();longToast(m);closeAdm();}
     catch(e){var m2=e&&e.msg?e.msg:(e&&(e.code==='auth'||e.status===401||e.status===403)?'Oturum süresi doldu ya da yetkin yok. Yönetim panelinden yeniden giriş yap.':
       (e&&e.name==='SecurityError'?'Tasarımdaki bir görsel işlenemedi (güvenlik engeli). Sayfayı yenileyip tekrar dene.':
@@ -7862,10 +7864,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     return '<label class="am-f">Ortam fotoğrafı<select id="amOrt">'+L.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>'+
       '<p class="note">Tasarım seçtiğin mekândaki tabloya birebir yerleştirilir ve ana görsel olur. Her mekân yalnız ilk kullanımda bir kez yapay zekâyla üretilir (1–2 dk); sonra hep aynı mekân kullanılır, tekrar ücret harcanmaz.</p>';}
   async function withOrtam(imgs,btn){var o=ADM.ort;if(!o||!ORTAMS[state.product]||!imgs.length||state.product==='mug')return imgs;
-    if(state.product==='canvas'){var out=[];
+    if(state.product==='canvas'){var out=[];CV_PR=null;
       try{var tk2=await cvShot(o,false,btn);if(tk2)out.push(tk2);}catch(e){console.warn('sahne',e);}
       /* yandan görünüş (şimdilik yalnız salon): olmazsa ürün karşıdan görünüşle kaydedilir */
       if(out.length&&o==='salon'){try{var tk3=await cvShot('salonyan',true,btn);if(tk3)out.push(tk3);}catch(e3){console.warn('yan',e3);}}
+      if(CV_PR){cvFree(CV_PR.c);CV_PR=null;}
       if(!out.length)longToast('Ortam fotoğrafı hazırlanamadı; ürün düz görselle kaydediliyor.');
       return out.concat(imgs);}
     try{if(btn)btn.textContent='Ortam fotoğrafı hazırlanıyor (1–2 dk)…';var t=await tok();if(!t)throw 0;
@@ -7953,12 +7956,17 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
 
   /* ---- çizim ---- */
   function cvLoad(u){return new Promise(function(res,rej){var im=new Image();im.crossOrigin='anonymous';im.onload=function(){res(im);};im.onerror=rej;im.src=u;});}
-  function cvData(im,w){var h=Math.round(w*im.naturalHeight/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.drawImage(im,0,0,w,h);return {d:g.getImageData(0,0,w,h).data,w:w,h:h};}
+  function cvData(im,w){var h=Math.round(w*im.naturalHeight/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');if(!g)throw {msg:MEM_MSG};g.drawImage(im,0,0,w,h);var dd=g.getImageData(0,0,w,h).data;c.width=0;c.height=0;return {d:dd,w:w,h:h};}
   function cvOlcu(){return state.front&&state.front.area==='cv3550'?'3550':'5070';}
   /* baskının tamamı (3,75 cm sargı payı dahil); sx/sy: ön yüzün dışındaki pay (px), cm: baskı ölçüsü */
-  async function cvPrint(){var pr=await renderPrint('front'),c=pr.canvas,cm=dimsOf(state.front.area,isLand('front'));
-    var o=document.createElement('canvas');o.width=c.width;o.height=c.height;var x=o.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0);
-    return {c:o,sx:Math.round(c.width*CV_WRAP_CM/cm[0]),sy:Math.round(c.height*CV_WRAP_CM/cm[1]),cm:cm};}
+  /* 2026-11-30: iPhone'da tuval hafızası sınırlı (~15 MP'lik baskı tuvali 60 MB). Eskiden her görünüşte baskı yeniden çizilip bir de kopyası
+     alınıyordu; iki üründen sonra hafıza doluyor, üçüncü ürün kaydedilemiyordu. Artık kopya yok (beyaz zemin aynı tuvalin arkasına),
+     bir kayıtta baskı bir kez çizilir (CV_PR) ve iş bitince tuvaller boşaltılır (cvFree). */
+  var CV_PR=null;
+  function cvFree(c){try{if(c&&c.width){c.width=0;c.height=0;}}catch(_){}}
+  async function cvPrint(){if(CV_PR)return CV_PR;var pr=await renderPrint('front'),c=pr.canvas,cm=dimsOf(state.front.area,isLand('front'));
+    var x=c.getContext('2d');if(!x)throw {msg:MEM_MSG};x.save();x.globalCompositeOperation='destination-over';x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);x.restore();var o=c;
+    return CV_PR={c:o,sx:Math.round(c.width*CV_WRAP_CM/cm[0]),sy:Math.round(c.height*CV_WRAP_CM/cm[1]),cm:cm};}
   /* resmin (sx,sy,sw,sh) dikdörtgenini M homografisinin birim karesine çizer: küçük üçgenler, her biri afin dönüşüm */
   function cvWarp(x,img,sx,sy,sw,sh,M,n){
     var src=function(u,v){return [sx+u*sw,sy+v*sh];},dst=function(u,v){return cvApply(M,u,v);};
@@ -7996,10 +8004,10 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       var full=cvData(im,W),fit=cvFit(full.d,W,H,bx);if(!fit)return null;
       var fw0=fit.Q[1][0]-fit.Q[0][0],fh0=((fit.Q[3][1]-fit.Q[0][1])+(fit.Q[2][1]-fit.Q[1][1]))/2,er=yan?cvErase(full.d,W,H,fit,fw0*0.14+4,fh0*0.02+3,true):cvErase(full.d,W,H,fit,fw0*0.05+4),id=new ImageData(er.d,W,H);
       D={Q:fit.Q,bg:id,wall:fit.wall};CV_DET[jj.url]=D;}
-    var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),Q0=D.Q;
+    var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),Q0=D.Q;if(!x)throw {msg:MEM_MSG};
     /* yandan görünüş her zaman SAĞDAN: sahnede kamera soldaysa fotoğraf aynalanır, tablo sağ yanı görünecek şekilde kurulur */
     if(yan&&(Q0[3][1]-Q0[0][1])>=(Q0[2][1]-Q0[1][1])){var tc=document.createElement('canvas');tc.width=W;tc.height=H;tc.getContext('2d').putImageData(D.bg,0,0);
-      x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(tc,0,0);x.restore();var mr=function(p){return [W-p[0],p[1]];};Q0=[mr(Q0[1]),mr(Q0[0]),mr(Q0[3]),mr(Q0[2])];}
+      x.save();x.translate(W,0);x.scale(-1,1);x.drawImage(tc,0,0);x.restore();cvFree(tc);var mr=function(p){return [W-p[0],p[1]];};Q0=[mr(Q0[1]),mr(Q0[0]),mr(Q0[3]),mr(Q0[2])];}
     else x.putImageData(D.bg,0,0);
     var Q=yan?cvGrow(cvShape(Q0,(F.cm[0]-2*CV_WRAP_CM)/(F.cm[1]-2*CV_WRAP_CM)),cvOlcu()==='5070'?1.4:1):D.Q,fwp=Q[1][0]-Q[0][0],fhp=((Q[3][1]-Q[0][1])+(Q[2][1]-Q[1][1]))/2,fw=F.c.width-2*F.sx,fh=F.c.height-2*F.sy;
     /* görünen yan yüz: kameraya yakın (daha uzun) kenarda; 3,75 cm derinlik, 30° bakışta yaklaşık yarısı görünür */
@@ -8019,7 +8027,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var gd='rgba(0,0,0,'+(yan?0.06:0.03)+')';g.addColorStop(0,yan&&!left?gd:'rgba(255,255,255,0)');g.addColorStop(1,yan&&!left?'rgba(255,255,255,0)':gd);x.fillStyle=g;x.fillRect(0,0,W,H);x.restore();
     /* ince kenar çizgisi: tuvalin kalınlığı belli olsun */
     x.save();cvPath(x,Q);x.lineWidth=1;x.strokeStyle='rgba(0,0,0,.18)';x.stroke();x.restore();
-    var tk='img/ortam-canvas-'+sahne+'-'+rnd()+'.jpg';await upload('site',tk,await canvasBlob(c,'image/jpeg',.9));return tk;}
+    var tk='img/ortam-canvas-'+sahne+'-'+rnd()+'.jpg';try{await upload('site',tk,await canvasBlob(c,'image/jpeg',.9));}finally{cvFree(c);}return tk;}
   function renderAdm(){
     var w=$('#admSheet');
     var tabs=[['sablon','Stüdyo şablonu'],['urun','Ürün olarak kaydet'],['baski','Baskıya gönder'],['taslak','Taslak']];if(!/^(mug|canvas)$/.test(state.product))tabs.push(['manken','Mankende gör']);else if(mode==='manken')mode='sablon';if(ADM.edit)tabs.unshift(['guncelle','Güncelle']);else if(mode==='guncelle')mode='sablon';
