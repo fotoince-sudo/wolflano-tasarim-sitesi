@@ -72,7 +72,8 @@ async function ayniKart(hash, ad) {
   await adim(ad, async () => {
     await git(hash); await page.waitForTimeout(2500);
     for (let i = 0; i < 60; i++) { const b = page.locator('[data-kolmore]'); if (!(await b.count())) break; await b.first().click(); await page.waitForTimeout(500); }
-    const ad2 = await page.evaluate(() => [...document.querySelectorAll('article.card')].map((c) => ((c.querySelector('.pnm') || {}).textContent || '').trim() + ' · ' + ((c.querySelector('.psub') || {}).textContent || '').trim() + ' | ' + ((c.querySelector('.row small') || {}).textContent || '').trim()));
+    const ad2 = await page.evaluate(() => [...document.querySelectorAll('article.card')].map((c) => ((c.querySelector('.pnm') || {}).textContent || '').trim() + ' · ' + ((c.querySelector('.psub') || {}).textContent || '').trim() + ' | ' + ((c.querySelector('.row small') || {}).textContent || '').trim() + ' | ' + (((c.querySelector('img') || {}).src) || '').split('/').pop()));
+    // Görsel de anahtarda: aynı adlı ama farklı tasarımlı ürünler (ör. lacivert ve yeşil Wolf Lano sweatshirt) kopya sayılmasın (30.11)
     const say = {}; ad2.forEach((x) => { say[x] = (say[x] || 0) + 1; });
     const cift = Object.entries(say).filter(([, n]) => n > 1);
     if (cift.length) throw new Error(cift.length + ' tasarım birden çok kartta: ' + cift.slice(0, 5).map(([k, n]) => k.split(' | ')[0] + ' (' + n + ' kart)').join(' ; '));
