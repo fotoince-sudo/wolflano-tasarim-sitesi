@@ -6451,23 +6451,30 @@ function mnLocalMask(img){try{
   var W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
   var d=x.getImageData(0,0,W,H).data,N=W*H,L=new Float32Array(N),S=new Float32Array(N),i,p;
   for(i=0,p=0;i<N;i++,p+=4){var r=d[p]/255,g=d[p+1]/255,b=d[p+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);L[i]=.2126*r+.7152*g+.0722*b;S[i]=mx>0?(mx-mn)/mx:0;}
-  var bs=[];for(var y=0;y<H;y+=4){bs.push(L[y*W+2],L[y*W+W-3]);}for(var xx=0;xx<W;xx+=4){bs.push(L[2*W+xx],L[(H-3)*W+xx]);}bs.sort(function(a,b){return a-b;});var bg=bs[bs.length>>1];
-  var st=new Uint8Array(N);for(i=0;i<N;i++)st[i]=(L[i]>bg+.08&&S[i]<.12)?1:0;
+  /* zemin satır satır (üstü-altı farklı aydınlık): her satırın iki kenarındaki piksellerin ortancası */
+  var RB=new Float32Array(H),EW=Math.max(4,Math.round(W*.035));for(var y=0;y<H;y++){var a1=[];for(var e1=2;e1<EW;e1++){a1.push(L[y*W+e1],L[y*W+W-1-e1]);}a1.sort(function(a,b){return a-b;});RB[y]=a1[a1.length>>1];}
+  var WR=new Uint8Array(N);for(i=0,p=0;i<N;i++,p+=4)WR[i]=d[p]-d[p+1]>=3?1:0;/* gölgede kalan tişört deriden ılık ışık alır; gri zemin soğuk */
+  var st=new Uint8Array(N);for(i=0;i<N;i++)st[i]=(L[i]>RB[(i/W)|0]+.08&&S[i]<.12)?1:0;
   /* göğüs bölgesindeki en büyük parça */
   var lab=new Int32Array(N),best=0,bestN=0,id=0,q=new Int32Array(N);
   for(var yy=Math.round(H*.35);yy<Math.round(H*.6);yy+=6)for(var x0=Math.round(W*.4);x0<Math.round(W*.6);x0+=6){var s0=yy*W+x0;if(!st[s0]||lab[s0])continue;id++;var h=0,t=0,n=0;q[t++]=s0;lab[s0]=id;
     while(h<t){var j=q[h++];n++;var jx=j%W;if(jx>0&&st[j-1]&&!lab[j-1]){lab[j-1]=id;q[t++]=j-1;}if(jx<W-1&&st[j+1]&&!lab[j+1]){lab[j+1]=id;q[t++]=j+1;}if(j>=W&&st[j-W]&&!lab[j-W]){lab[j-W]=id;q[t++]=j-W;}if(j<N-W&&st[j+W]&&!lab[j+W]){lab[j+W]=id;q[t++]=j+W;}}
     if(n>bestN){bestN=n;best=id;}}
   if(!best||bestN<N*.04)return null;
+  /* gölgeyle ana gövdeden ayrılan tişört parçaları da alınır (kol altı, yanlar): ana parçanın kutusu içindeki bütün büyük beyaz parçalar */
+  var bx0=W,by0=H,bx1=0,by1=0;for(i=0;i<N;i++)if(lab[i]===best){var ix0=i%W,iy0=(i/W)|0;if(ix0<bx0)bx0=ix0;if(ix0>bx1)bx1=ix0;if(iy0<by0)by0=iy0;if(iy0>by1)by1=iy0;}
+  for(i=0;i<N;i++){if(!st[i]||lab[i])continue;var ix2=i%W,iy2=(i/W)|0;if(ix2<bx0||ix2>bx1||iy2<by0||iy2>by1)continue;id++;var h3=0,t3=0,n3=0,sx=0,sy=0;q[t3++]=i;lab[i]=id;
+    while(h3<t3){var j3=q[h3++];n3++;var jx3=j3%W;sx+=jx3;sy+=(j3/W)|0;if(jx3>0&&st[j3-1]&&!lab[j3-1]){lab[j3-1]=id;q[t3++]=j3-1;}if(jx3<W-1&&st[j3+1]&&!lab[j3+1]){lab[j3+1]=id;q[t3++]=j3+1;}if(j3>=W&&st[j3-W]&&!lab[j3-W]){lab[j3-W]=id;q[t3++]=j3-W;}if(j3<N-W&&st[j3+W]&&!lab[j3+W]){lab[j3+W]=id;q[t3++]=j3+W;}}
+    if(n3<N*.0015){for(var z3=0;z3<t3;z3++)lab[q[z3]]=-1;}else{var cx3=sx/n3,cy3=sy/n3;if(cx3<bx0||cx3>bx1||cy3<by0||cy3>by1)for(var z4=0;z4<t3;z4++)lab[q[z4]]=-1;else for(var z5=0;z5<t3;z5++)lab[q[z5]]=best;}}
   var M=new Uint8Array(N);for(i=0;i<N;i++)M[i]=lab[i]===best?1:0;
   /* gölgeli kenarlara doğru sınırlı büyütme (yalnız renksiz, çok koyu olmayan pikseller) */
-  var R=Math.max(3,Math.round(W*.012));for(var k=0;k<R;k++){var A=M.slice();for(i=0;i<N;i++){if(M[i]||S[i]>=.16||L[i]<=.3)continue;var ix=i%W;if((ix>0&&M[i-1])||(ix<W-1&&M[i+1])||(i>=W&&M[i-W])||(i<N-W&&M[i+W]))A[i]=1;}M=A;}
+  var R=Math.max(3,Math.round(W*.035));for(var k=0;k<R;k++){var A=M.slice();for(i=0;i<N;i++){if(M[i]||S[i]>=.16||!(L[i]>RB[(i/W)|0]+.03||(WR[i]&&L[i]>.45)))continue;/* gri zemine taşmasın, ılık gölgeye uzansın (30.11) */var ix=i%W;if((ix>0&&M[i-1])||(ix<W-1&&M[i+1])||(i>=W&&M[i-W])||(i<N-W&&M[i+W]))A[i]=1;}M=A;}
   /* içteki boşluklar: kenardan ulaşılamayan her şey tişörttür */
   var out=new Uint8Array(N),h2=0,t2=0;for(i=0;i<W;i++){[i,N-W+i].forEach(function(j){if(!M[j]&&!out[j]){out[j]=1;q[t2++]=j;}});}for(i=0;i<H;i++){[i*W,i*W+W-1].forEach(function(j){if(!M[j]&&!out[j]){out[j]=1;q[t2++]=j;}});}
   while(h2<t2){var j2=q[h2++],jx2=j2%W;[jx2>0?j2-1:-1,jx2<W-1?j2+1:-1,j2>=W?j2-W:-1,j2<N-W?j2+W:-1].forEach(function(z){if(z>=0&&!M[z]&&!out[z]){out[z]=1;q[t2++]=z;}});}
   var cnt=0;for(i=0;i<N;i++){if(!out[i])M[i]=1;cnt+=M[i];}if(cnt<N*.05||cnt>N*.6)return null;
   var mc=document.createElement('canvas');mc.width=W;mc.height=H;var mx2=mc.getContext('2d'),od=mx2.createImageData(W,H),o=od.data;
-  for(i=0,p=0;i<N;i++,p+=4){o[p+3]=255;if(M[i])o[p+1]=255;}mx2.putImageData(od,0,0);return mc;}catch(_){return null;}}
+  for(i=0,p=0;i<N;i++,p+=4){o[p+3]=255;if(M[i])o[p+1]=255;}mx2.putImageData(od,0,0);mc.wfExact=1;return mc;}catch(_){return null;}}
 function mnCompose(img,maskImg,area,hex,layers,tol){
   var W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;
   var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
@@ -6490,7 +6497,8 @@ function mnCompose(img,maskImg,area,hex,layers,tol){
       if(on){C[j]=B[j]||nb4[0]||nb4[1]||nb4[2]||nb4[3]?1:0;}else{C[j]=B[j]&&nb4[0]&&nb4[1]&&nb4[2]&&nb4[3]?1:0;}}B=C;}return B;};
     var Gd=grow(G,rd,true),Ge=grow(G,rd,false);
     var X0=bx-bw*1.5,X1=bx+bw*2.5,Y0=by-bh*.5,Y1=by+bh*2.5;
-    for(i=0;i<N;i++){var ix1=i%W,iy1=(i/W)|0;if(ix1<X0||ix1>X1||iy1<Y0||iy1>Y1)continue;M[i]=Ge[i]||(Gd[i]&&S[i]<=satMax&&L[i]>=lowL)?1:0;}
+    if(maskImg.wfExact){for(i=0;i<N;i++)M[i]=G[i];}/* tarayıcıda bulunan harita kesin: ayrıca büyütülmez (zemine taşıyordu) */
+    else for(i=0;i<N;i++){var ix1=i%W,iy1=(i/W)|0;if(ix1<X0||ix1>X1||iy1<Y0||iy1>Y1)continue;M[i]=Ge[i]||(Gd[i]&&S[i]<=satMax&&L[i]>=lowL)?1:0;}
   }
   /* Yumuşak kenar */
   var F=new Float32Array(N);for(i=0;i<N;i++)F[i]=M[i];
