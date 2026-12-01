@@ -29,6 +29,33 @@ document.addEventListener('click', function (event) {
 }, true);
 </script>`;
 
+// Adres değiştiğinde, ana mağaza kodu henüz iniyorsa ilk kupa kartlarını hemen göster.
+const prerenderGiftNavigation = `<script>
+(function () {
+  const preview = document.getElementById('wf-gift-preview');
+  const main = document.getElementById('main');
+  let original;
+  function showGift() {
+    if (window.__wfSeo) {
+      window.removeEventListener('hashchange', showGift);
+      return;
+    }
+    const show = location.hash === preview.dataset.route || location.hash === '#hediye';
+    if (show) document.documentElement.classList.remove('wfpg');
+    if (show && !main.querySelector('[data-wf-gift-preview]')) {
+      original = Array.from(main.childNodes);
+      main.replaceChildren(preview.content.cloneNode(true));
+      window.scrollTo(0, 0);
+    } else if (!show && original) {
+      main.replaceChildren(...original);
+      original = null;
+    }
+  }
+  window.addEventListener('hashchange', showGift);
+  showGift();
+})();
+</script>`;
+
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 import crypto from 'node:crypto';
 let tpl = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -47,13 +74,14 @@ const sp = split(tpl);
 if (sp) { tpl = sp; fs.writeFileSync(path.join(root, 'index.html'), tpl); }
 let urls = [];
 let homeHtml = null;
+let giftPreview;
 
 try {
   const b = await chromium.launch(process.env.WF_CHROME ? { executablePath: process.env.WF_CHROME, args: ['--no-sandbox'] } : {});
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   if (process.env.WF_STUB) { // yalnız yerel deneme: Supabase yerine örnek veri
     const stub = fs.readFileSync(process.env.WF_STUB, 'utf8');
-    await ctx.route('**/*supabase.co/**', (r) => r.request().url().includes('site_content') ? r.fulfill({ status: 200, contentType: 'application/json', body: '[{"data":' + stub + '}]' }) : r.fulfill({ status: 404, body: '' }));
+    await ctx.route(/https:\/\/(?:[^/]+\.supabase\.co|api\.wolflano\.com\.tr)\//, (r) => r.request().url().includes('site_content') ? r.fulfill({ status: 200, contentType: 'application/json', body: '[{"data":' + stub + '}]' }) : r.fulfill({ status: 404, body: '' }));
   }
   const pg = await ctx.newPage();
   pg.on('pageerror', (e) => console.log('sayfa hatası:', e.message));
@@ -65,15 +93,38 @@ try {
   for (const it of items) {
     await pg.evaluate((h) => { location.hash = '#' + h; }, it.h);
     await pg.waitForTimeout(it.h.startsWith('urun-') ? 700 : 900);
-    const d = await pg.evaluate(() => {
+    const d = await pg.evaluate((isGiftPage) => {
       const m = (s) => (document.head.querySelector(s) || {}).content || '';
       const main = document.getElementById('main');
       // önceden yazılan içerikte form ve videoların otomatik çalışmasını engelle
       const c = main.cloneNode(true);
       c.querySelectorAll('script,video,audio,iframe,canvas,input,textarea,select,form').forEach((x) => x.remove());
       c.querySelectorAll('img').forEach((x) => { if ((x.getAttribute('src') || '').startsWith('data:') && x.getAttribute('src').length > 3000) x.removeAttribute('src'); });
-      return { title: document.title, desc: m('meta[name=description]'), robots: m('meta[name=robots]'), ld: (document.getElementById('ldjson') || {}).textContent || '', main: c.innerHTML, txt: main.innerText.length };
-    });
+      let preview = '';
+      if (isGiftPage) {
+        const grid = c.querySelector('.hdg')?.cloneNode(true);
+        if (grid && grid.querySelector('[data-hd="sub"]')) {
+          const section = document.createElement('section');
+          section.className = 'wrap page';
+          section.setAttribute('data-wf-gift-preview', '');
+          const heading = document.createElement('h1');
+          heading.textContent = main.querySelector('h1')?.textContent || 'Hediye & Dekor';
+          section.appendChild(heading);
+          const cards = [...grid.querySelectorAll('[data-hd="sub"]')].slice(0, 8);
+          for (const card of cards) card.querySelectorAll('button').forEach((button) => button.remove());
+          grid.replaceChildren(...cards);
+          section.appendChild(grid);
+          const status = document.createElement('div');
+          status.className = 'note';
+          status.setAttribute('role', 'status');
+          status.setAttribute('data-wf-gift-status', '');
+          status.textContent = 'Diğer ürünler yükleniyor…';
+          section.appendChild(status);
+          preview = section.outerHTML;
+        }
+      }
+      return { title: document.title, desc: m('meta[name=description]'), robots: m('meta[name=robots]'), ld: (document.getElementById('ldjson') || {}).textContent || '', main: c.innerHTML, txt: main.innerText.length, preview };
+    }, it.path === 'sayfa/hediye-dekor');
     if (d.txt < 20 || /noindex/.test(d.robots)) continue;
     const url = dom + '/' + it.path;
     // aynı tasarımın diğer renkleri: Google'a ana renk sayfası gösterilir (site haritasına da yalnız o girer)
@@ -103,6 +154,7 @@ try {
       .replace(/<meta property="og:(url|title|description|image|image:width|image:height|type)"[^>]*>/g, '')
       .replace(/<head>/, '<head>' + head)
       .replace(/<main id="main"><\/main>/, '<main id="main">' + d.main + '</main>');
+    if (d.preview) giftPreview = { route: '#' + it.h, html: d.preview };
     if (it.path) { pages.push({ h: it.h, path: it.path, html }); n++; }
     else { pages.push({ h: it.h, path: '', html }); } // ana sayfa: Google ilk bakışta başlığı ve içeriği görsün (yayının sonunda index.html olur)
     if (!it.ana) urls.push(url);
@@ -120,7 +172,13 @@ try {
     })).join('');
   let fixed = 0;
   for (const p of pages) {
-    const html = fixLinks(p.html);
+    let html = p.html;
+    if (giftPreview && (!p.path || p.path === 'sayfa/hediye-dekor')) {
+      const content = '<template id="wf-gift-preview" data-route="' + esc(giftPreview.route) + '">' + giftPreview.html + '</template>';
+      html = html.replace('</main>', () => '</main>' + content + prerenderGiftNavigation);
+      if (p.path) html = html.replace(/(<main id="main">)[\s\S]*?(<\/main>)/, (_, start, end) => start + giftPreview.html + end);
+    }
+    html = fixLinks(html);
     if (html !== p.html) fixed++;
     if (p.path) {
       const f = path.join(root, p.path + '.html');
