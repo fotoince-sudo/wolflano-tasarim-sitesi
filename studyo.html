@@ -1004,6 +1004,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
       <p class="note" id="tplEmpty" hidden>Bu aramayla eşleşen şablon yok. Başka bir kelime dene.</p>
       <div id="tplKj"></div>
       <div class="tpl-grid" id="tplGrid"></div>
+      <small id="tplHistoryCredit" class="note tplOwn" hidden>Asur aslan avı suluboya uyarlaması. <a href="https://commons.wikimedia.org/wiki/File:Lion_Hunt_of_Ashurbanipal_-_king_standing_killing_lion.jpg" target="_blank" rel="noopener noreferrer">Fotoğraf referansı: Zunkir</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></small>
     </div>
   </section>
 
@@ -1087,6 +1088,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
 
 
 
+<script src="assets/eski-tarihimiz/sablonlar.js"></script>
 <script>
 (function(){
 'use strict';
@@ -5785,6 +5787,7 @@ function tplFits(t,g){g=g||tplGroup();
   if(t.c==='__gizli__')return false;if(tplHid(t)&&!view.tplHid)return false;if(t.g==='erkek'&&!tplMen())return false;if(t.cic&&tplMen())return false;return [].concat(t.p||'giyim').indexOf(g)>=0;}
 /* Şablonların yönü ve ölçüsü birbirinden bağımsız filtrelenir. */
 function tplOrientation(t){
+  if(t.historyThumb)return 'serbest';
   if(t.yon)return t.yon;
   if(t.box&&t.box[0]!==t.box[1])return t.box[0]>t.box[1]?'yatay':'dikey';
   if(t.cm&&t.cm[0]!==t.cm[1])return t.cm[0]>t.cm[1]?'yatay':'dikey';
@@ -5844,18 +5847,24 @@ var TPL_GRPS_ESKI=[['Tümü',null],['Fotoğraflı',['Yağlı boya','Fotoğraflı
 /* Sade: yalnız ürünün kendi şablonları ve zeminler (alt konu ayrımı yok) */
 var TPL_GRPS=[['Tümü',null],['Zeminler',['Zemin']],['Diğer',[]]];
 /* Yöneticinin kaydettiği şablonlar (Wolflano şablonları) ürün grubuna göre bu başlıkta toplanır */
+var TPL_HISTORY='Eski Tarihimiz',TPL_HISTORY_PATH='assets/eski-tarihimiz/';
+(window.WF_HISTORY_TEMPLATES||[]).forEach(function(row){
+  var path=TPL_HISTORY_PATH+row[0],aw=row[2],ah=row[3],scale=180/Math.max(aw,ah),w=aw*scale,h=ah*scale;
+  TPLS.push({n:row[1],c:TPL_HISTORY,p:'giyim',product:'tee',box:[w/.9,h/.9],historyThumb:path+'-onizleme.webp',
+    items:[{t:'img',u:path+'.webp',aw:aw,ah:ah,w:w,h:h,dx:0,dy:0}]});
+});
 var TPL_HEAD={giyim:'Wolflano şablonları',sapka:'Wolflano şapka şablonları',kupa:'Wolflano kupa şablonları',canvas:'Wolflano kanvas şablonları'};
 function tplPhoto(t){return !!(t&&(t.oil||t.mugVehicle||t.petPhoto||t.vehiclePhoto||t.teePhoto||(t.items||[]).some(function(it){return it.t==='ph';})));}
 function tplGrpOf(c){for(var i=1;i<TPL_GRPS.length-1;i++)if(TPL_GRPS[i][1].indexOf(c)>=0)return TPL_GRPS[i][0];return 'Diğer';}
 /* Şablon kategorileri (ürünün altında sade üç başlık): Fotoğraf ekle · Kurt teması · Grafikler. İçinde şablon olmayan başlık hiç görünmez. */
 var TPL_KAT=[['Fotoğraflı','Fotoğraf ekle'],['Kurt','Kurt teması'],['Grafik','Grafikler']];
 var TPL_KURT_C=['Kurt geziyor','Wolf tasarımları','İmza koleksiyonu','Baskı serisi'];
-function tplKat(t){if(!t||t.c==='Zemin')return '';if(tplPhoto(t))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(t.c)>=0||/kurt|wolf/i.test(String(t.n||'')))return 'Kurt';return 'Grafik';}
+function tplKat(t){if(!t||t.c==='Zemin')return '';if(t.historyThumb)return TPL_HISTORY;if(tplPhoto(t))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(t.c)>=0||/kurt|wolf/i.test(String(t.n||'')))return 'Kurt';return 'Grafik';}
 function tplKatAny(c,t){if(t&&t.items)return tplKat(t);
   if(t&&t.data){var j='';try{j=JSON.stringify(t.data);}catch(_){}if(/"slot":(1|true)|"phEmpty"|"teePhotoBg"|"oilBg"/.test(j)||/foto[gğ]raf/i.test(String(t.title||'')))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(c)>=0||/kurt|wolf/i.test(String(t.title||'')))return 'Kurt';return 'Grafik';}
   if(c==='Zemin')return '';return (TPL_KURT_C.indexOf(c)>=0||/kurt|wolf/i.test(String(c||'')))?'Kurt':'Grafik';}
 /* Ana başlık (Giyim/Kupa… şablonları) yalnız yöneticinin eklediği şablonları gösterir; hazır şablonlar kendi alt kategorilerinde */
-function tplInGrp(c,t){var g=view.tplGrp||'Tümü';if(g==='Tümü'){if(c==='Zemin')return false;if(t&&t.data&&!t.items)return true;if(window.__admOn&&window.__admOn())return false;var k=tplKatAny(c,t);return !!k&&k!=='Grafik';}return tplKatAny(c,t)===g;}
+function tplInGrp(c,t){var g=view.tplGrp||'Tümü';if(g==='Tümü'){if(c==='Zemin'||c===TPL_HISTORY)return false;if(t&&t.data&&!t.items)return true;if(window.__admOn&&window.__admOn())return false;var k=tplKatAny(c,t);return !!k&&k!=='Grafik';}return tplKatAny(c,t)===g;}
 function renderTpl(){
   ['Zemin','Yağlı boya','Fotoğraflı tişört','Araba ve motosiklet'].forEach(function(c){if(TPL_CATS.indexOf(c)<0)TPL_CATS.push(c);});
   var h='',cc='',q=normTR(($('#tplQ')&&$('#tplQ').value||'').trim()),n=0,g=tplGroup(),has={},dirs={},measures={};
@@ -5867,7 +5876,7 @@ function renderTpl(){
   if(view.tplDir!=='Tümü'&&view.tplDir!=='dikey'&&view.tplDir!=='yatay')view.tplDir='Tümü';
   if(view.tplArea!=='Tümü'&&!measures[view.tplArea])view.tplArea='Tümü';
   /* Müşteride şablon paneli sade: konu grupları ve Dikey/Yatay düğmeleri yok; şablonlar seçili baskı alanının yönüne göre gelir (A4 yatay seçilince yataylar) */
-  var amT=!!(window.__admOn&&window.__admOn());if(!amT){if(view.tplGrp!=='Grafik'){view.tplGrp='Tümü';view.tplDir=(state.product==='tee'||state.product==='sweat'||state.product==='polo')?(isLand(view.side)?'yatay':'dikey'):'Tümü';}else view.tplDir='Tümü';}
+  var amT=!!(window.__admOn&&window.__admOn());if(!amT){if(view.tplGrp!=='Grafik'&&view.tplGrp!==TPL_HISTORY){view.tplGrp='Tümü';view.tplDir=(state.product==='tee'||state.product==='sweat'||state.product==='polo')?(isLand(view.side)?'yatay':'dikey'):'Tümü';}else view.tplDir='Tümü';}
   var fc='';
   ['dikey','yatay'].forEach(function(v){fc+='<button data-td="'+v+'"'+(view.tplDir===v?' class="on"':'')+' aria-pressed="'+(view.tplDir===v?'true':'false')+'">'+(v==='dikey'?'Dikey':'Yatay')+'</button>';});
   $('#tplFilters').hidden=!(state.product==='tee'||state.product==='sweat'||state.product==='polo'||state.product==='canvas');
@@ -5878,7 +5887,12 @@ function renderTpl(){
   if(!gh[view.tplGrp||'Tümü']||view.tplGrp==='Zeminler'){view.tplGrp='Tümü';if(view.tplCat==='Zemin')view.tplCat='Tümü';}var G=view.tplGrp||'Tümü';
   if(G!=='Tümü'&&view.tplCat!=='Tümü'&&tplGrpOf(view.tplCat)!==G)view.tplCat='Tümü';
   $('#tplHead').hidden=true;
-  $('#tplGrps').innerHTML=[['Tümü',TPL_HEAD[g]||'Şablonlar']].concat(TPL_KAT.filter(function(x){return gh[x[0]]&&x[0]!=='Grafik';})).map(function(x){return '<button data-tg="'+x[0]+'"'+(x[0]===G&&!q?' class="on"':'')+'>'+x[1]+'</button>';}).join('');$('#tplGrps').hidden=!amT;
+  var groupTabs=[['Tümü',TPL_HEAD[g]||'Şablonlar']];
+  if(gh[TPL_HISTORY])groupTabs.push([TPL_HISTORY,TPL_HISTORY]);
+  if(amT)groupTabs=groupTabs.concat(TPL_KAT.filter(function(x){return gh[x[0]]&&x[0]!=='Grafik';}));
+  $('#tplGrps').innerHTML=groupTabs.map(function(x){return '<button type="button" data-tg="'+x[0]+'"'+(x[0]===G&&!q?' class="on"':'')+' aria-pressed="'+(x[0]===G&&!q)+'">'+x[1]+'</button>';}).join('');
+  $('#tplGrps').hidden=!amT&&!gh[TPL_HISTORY];
+  $('#tplHistoryCredit').hidden=G!==TPL_HISTORY;
   var subs=TPL_CATS.filter(function(c){return c!=='Tümü'&&has[c]&&G!=='Tümü'&&G!=='Fotoğraflı'&&tplGrpOf(c)===G;});
   subs=[];if(subs.length>1)cc='<button data-tc="Tümü"'+(view.tplCat==='Tümü'&&!q?' class="on"':'')+'>Hepsi</button>'+subs.map(function(c){return '<button data-tc="'+c+'"'+(c===view.tplCat&&!q?' class="on"':'')+'>'+c+'</button>';}).join('');
   $('#tplCats').innerHTML=cc;$('#tplCats').hidden=!cc;
@@ -5892,6 +5906,11 @@ function renderTplPreviews(){
   $$('#tplGrid .tpl').forEach(function(b){
     var t=TPLS[+b.dataset.tpl],prev=$('.prev',b),inn=$('.in',b);
     prev.style.background=state.tee;inn.innerHTML='';
+    if(t.historyThumb){
+      inn.style.cssText='position:absolute;inset:0;width:100%;height:100%;transform:none';
+      var thumb=new Image();thumb.alt='';thumb.loading='lazy';thumb.src=t.historyThumb;
+      thumb.style.cssText='width:100%;height:100%;object-fit:contain';inn.appendChild(thumb);return;
+    }
     if(t.oil||t.c==='Zemin'){inn.style.cssText='position:absolute;inset:0;width:100%;height:100%;transform:none';var oi=new Image();oi.alt='';oi.loading='lazy';oi.src=t.zemCus?t.items[0].u:t.items[0].u.replace(/\.webp$/,'-thumb.webp');oi.style.cssText='width:100%;height:100%;object-fit:contain';inn.appendChild(oi);return;}
     if(t.box){var bw=t.box[0],bh=t.box[1],k=Math.min(prev.clientWidth*0.98/bw,prev.clientHeight*0.98/bh)||0.22;inn.style.cssText='width:'+bw+'px;height:'+bh+'px;top:50%;transform:translate(-50%,-50%) scale('+k+');transform-origin:50% 50%';
       tplObjects(t,{cx:bw/2,cy:bh/2},1,ink).forEach(function(o){inn.appendChild(makeEl(o));});return;}
@@ -5909,7 +5928,7 @@ function tplFit(prev,inn){if(!prev||!inn||!inn.children.length||!prev.clientWidt
   var pw=prev.clientWidth,ph=prev.clientHeight,k=Math.min(pw*0.9/w,ph*0.9/h,4);
   var tx=(pw-w*k)/2-(x1-r0.left)*k,ty=(ph-h*k)/2-(y1-r0.top)*k;
   inn.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+k.toFixed(4)+')';}
-function tplFitAll(){$$('#tplGrid .tpl').forEach(function(b){var t=TPLS[+b.dataset.tpl];if(!t||t.oil||t.c==='Zemin')return;tplFit($('.prev',b),$('.in',b));});}
+function tplFitAll(){$$('#tplGrid .tpl').forEach(function(b){var t=TPLS[+b.dataset.tpl];if(!t||t.oil||t.c==='Zemin'||t.historyThumb)return;tplFit($('.prev',b),$('.in',b));});}
 try{document.fonts&&document.fonts.ready.then(function(){setTimeout(tplFitAll,50);});}catch(_){}
 function syncTeeUI(){if(!$('#prodPage').hidden)renderProdPage();syncOpt();if(view.tab==='opt')renderOpt();}
 /* Stüdyodan çıkmadan ürün rengi ve beden değişimi (üst satırdaki renk noktası) */
