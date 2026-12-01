@@ -5356,7 +5356,18 @@ function route(){try{document.documentElement.classList.remove('wfpg');}catch(_)
   if(h==='baski')h='tasarla';if(h==='kurdun-izinde')h='kurdun';if(!VIEWS[h])h='ana';
   var fromUrun=rPrev==='urun',fromBu=rPrev==='bu';if(h!=='hazir'){catOpen='';grpOpen='';}
   var act=h==='urun'||h==='konu'||h==='ara'?'hazir':h==='bu'?'tasarla':h==='cp'?'p-'+pid:(/^(tasarla|biz|fiyatlar|atolye)$/.test(h)?'tasarla':h);if(katId)act='kat-'+katId;cur=act;
-  $('#main').innerHTML=VIEWS[h](pid);try{stPage(h);}catch(_){}
+  var main=$('#main'),giftPreview=$('#wf-gift-preview');
+  var showGiftPreview=giftPreview&&!DLOADED&&!CATALOG_BACKUP&&HDTAB==='sub'&&
+    (h==='hediye'||(h==='cp'&&giftPreview.dataset.route==='#p-'+pid));
+  if(showGiftPreview){
+    if(!main.querySelector('[data-wf-gift-preview]'))main.replaceChildren(giftPreview.content.cloneNode(true));
+    var status=main.querySelector('[data-wf-gift-status]');
+    if(DFAIL&&!status.hasAttribute('data-wf-gift-error')){
+      status.dataset.wfGiftError='';
+      status.innerHTML=ldWait();
+    }
+  }else main.innerHTML=VIEWS[h](pid);
+  try{stPage(h);}catch(_){}
   if(h==='tasarla')calc('p');if(h!=='hesabim')accMode='login';if(h==='yonetim'){if(!A||!A.dirty)A=newA();}
   var links=pagesNow().map(function(p){return '<a href="#'+p[0]+'"'+(p[0]===act?' class="on" aria-current="page"':'')+'>'+p[1]+'</a>';}).join('');
   document.body.classList.toggle('cko',/^(sepet|odeme)$/.test(h));if(h==='odeme')setTimeout(function(){try{coInit();}catch(_){}},60);
