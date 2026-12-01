@@ -11,6 +11,10 @@
   window.__wfCat=fetch('https://api.wolflano.com.tr/rest/v1/site_content?select=data&id=eq.main',o)
     .then(function(r){clearTimeout(t1);window.__wfCatHdr=1;if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(a){clearTimeout(t2);return a;},function(e){clearTimeout(t1);clearTimeout(t2);throw e;});
   window.__wfCat.catch(function(){});}catch(_){}})();
+/* Paylaşılan bağlantı başka bir bölümü açıyorsa (ör. #tasarla, kupa sayfası) önceden yazılmış ana sayfa içeriği gizlenir:
+   onun büyük görselleri yavaş hatta sitenin kodunu ve ürün verisini dakikalarca bekletiyordu. Site açılınca kaldırılır. */
+try{if(location.hash&&!/^#(ana)?$/.test(location.hash)){document.documentElement.classList.add('wfpg');
+  var st=document.createElement('style');st.textContent='.wfpg #main>*{display:none!important}.wfpg #main:before{content:"Yükleniyor…";display:block;padding:48px 16px;text-align:center;color:#596760;font:15px -apple-system,system-ui,sans-serif}';document.head.appendChild(st);}}catch(_){}
 </script>
 <script>
 /* Google Analytics (GTM-5BK95W5G): yalnız ziyaretçi "Kabul et" derse yüklenir (KVKK: analiz çerezleri açık rızayla).
@@ -5311,7 +5315,7 @@ document.addEventListener('input',function(e){if(!e.target||e.target.id!=='araQ'
 document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='araQ'&&e.key==='Enter'){e.preventDefault();clearTimeout(ARA.t);araLog(ARA.q);e.target.blur();}});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='kolQ'){ARA.q=e.target.value;location.hash='#ara';}});
 document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='kolQ'&&e.key==='Enter'){e.preventDefault();ARA.q=e.target.value;location.hash='#ara';}});
-function route(){
+function route(){try{document.documentElement.classList.remove('wfpg');}catch(_){}
   var h=(location.hash||'#ana').slice(1),pid=null;if(rPrev==='hazir')hzY=window.scrollY;if(rPrev==='tasarla')tsY=window.scrollY;
   if(h.indexOf('urun-')===0){pid=h.slice(5);h='urun';}
   else if(h.indexOf('p-')===0){pid=h.slice(2);h='cp';}
