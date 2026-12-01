@@ -3,6 +3,7 @@
 import { minify } from 'html-minifier-terser';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const SKIP = new Set(['.git', '.github', 'supabase', 'okul-robot', 'node_modules', 'dist', 'README.md', 'wrangler.jsonc', '.assetsignore', 'package.json', 'package-lock.json']);
 const out = 'dist';
@@ -34,6 +35,19 @@ const opts = {
 for (const f of ['index.html', 'studyo.html']) {
   const src = fs.readFileSync(f, 'utf8');
   const res = await minify(src, opts);
-  fs.writeFileSync(path.join(out, f), res);
+  let html = res;
+  // Stüdyo (2026-12-01): büyük kodu ayrı, adı içeriğine göre değişen bir dosyaya al. Tarayıcı onu 30 gün saklar;
+  // stüdyo ikinci açılışta yalnız küçük sayfayı indirir (önce her 5 dakikada bir ~650 KB yeniden iniyordu).
+  if (f === 'studyo.html') {
+    let m, best = null; const re = /<script>([\s\S]*?)<\/script>/g;
+    while ((m = re.exec(html))) if (!best || m[1].length > best[1].length) best = m;
+    if (best && best[1].length > 100000) {
+      const jf = 'st-' + crypto.createHash('md5').update(best[1]).digest('hex').slice(0, 10) + '.js';
+      fs.writeFileSync(path.join(out, jf), best[1]);
+      html = html.replace(best[0], () => '<script src="/' + jf + '"></script>');
+      console.log('studyo kodu ayrıldı:', jf, (best[1].length / 1024).toFixed(0) + ' KB');
+    }
+  }
+  fs.writeFileSync(path.join(out, f), html);
   console.log(f, (src.length / 1024).toFixed(0) + ' KB ->', (res.length / 1024).toFixed(0) + ' KB');
 }

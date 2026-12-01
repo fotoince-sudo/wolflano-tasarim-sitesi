@@ -34,6 +34,8 @@ jobs:
           node -e 'require("playwright").chromium.launch().then(browser => browser.close()).catch(error => { console.error(error); process.exitCode = 1; })' || npx playwright install-deps chromium
       - name: Küçült
         run: node .github/derle.mjs
+      - name: Katalog yedeğini canlı veriden yenile
+        run: node .github/katalog-yedek.mjs dist/magaza-katalog-yedek.json || true
       - name: Tarayıcıda dene
         run: node .github/dene.mjs
       - name: Arama motoru sayfalarını üret
@@ -42,7 +44,7 @@ jobs:
         # Önbellekteki eski sayfa birkaç dakika eski kod dosyasını isteyebilir; bir önceki yayının dosyaları da kalsın
         run: |
           git fetch -q --depth 1 origin yayin || exit 0
-          for f in $(git show FETCH_HEAD:index.html 2>/dev/null | grep -o 'app-[a-f0-9]*\.\(js\|css\)' | sort -u); do
+          for f in $( (git show FETCH_HEAD:index.html; git show FETCH_HEAD:studyo.html) 2>/dev/null | grep -o '\(app\|st\)-[a-f0-9]*\.\(js\|css\)' | sort -u); do
             [ -f "dist/$f" ] || git show "FETCH_HEAD:$f" > "dist/$f" 2>/dev/null || true
           done
       - name: yayin dalına koy

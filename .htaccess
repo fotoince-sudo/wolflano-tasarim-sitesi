@@ -33,9 +33,10 @@ RewriteRule ^(.+?)/?$ $1.html [L]
   ExpiresByType application/javascript "access plus 30 days"
   ExpiresByType text/javascript "access plus 30 days"
   ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/json "access plus 5 minutes"
 </IfModule>
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
 </IfModule>
 
 # Site başka bir sitenin içinde (çerçevede) gösterilemesin; tarayıcı güvenlik başlıkları

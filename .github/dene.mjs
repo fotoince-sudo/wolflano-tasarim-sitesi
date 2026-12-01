@@ -15,7 +15,7 @@ const srv = http.createServer((q, r) => {
   r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r);
 }).listen(8899);
 
-const b = await chromium.launch();
+const b = await chromium.launch(process.env.WF_CHROME ? { executablePath: process.env.WF_CHROME, args: ['--no-sandbox'] } : {});
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 const errs = [];
 const pages = ['index.html#ana', 'index.html#hazir', 'index.html#atolye', 'index.html#sepet', 'index.html#sartlar', 'index.html#yonetim', 'studyo.html'];
