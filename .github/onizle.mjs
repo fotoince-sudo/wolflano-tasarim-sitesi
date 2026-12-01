@@ -17,6 +17,18 @@ const srv = http.createServer((q, r) => {
   r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r);
 }).listen(8898);
 
+// Önceden yazılan bağlantılar, mağaza kodu yüklenmeden de aynı belge içinde açılsın.
+const prerenderNavigation = `<script>
+document.addEventListener('click', function (event) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest && event.target.closest('a[data-wf-route]');
+  if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+  event.preventDefault();
+  const route = link.getAttribute('data-wf-route');
+  if (location.hash !== route) location.hash = route;
+}, true);
+</script>`;
+
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 import crypto from 'node:crypto';
 let tpl = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -72,6 +84,7 @@ try {
     if (!img) img = dom + '/assets/wolflano-paylasim.jpg';
     const head = [
       '<base href="/">',
+      prerenderNavigation,
       it.path ? `<script>if(!location.hash)history.replaceState(null,'','/#${it.h}')</script>` : '',
       `<title>${esc(d.title)}</title>`,
       `<meta name="description" content="${esc(d.desc)}">`,
@@ -95,8 +108,7 @@ try {
     if (!it.ana) urls.push(url);
   }
   // Önceden yazılan sayfalardaki site içi bağlantılar (#urun-…, #p-…, #kat-…) kalıcı adreslere çevrilir:
-  // Google # ile başlayan bağlantıyı ayrı sayfa saymaz, ürünleri bağlantıdan izleyemez. Ziyaretçide site açılınca
-  // içerik yeniden çizildiği için gezinme eskisi gibi # ile sürer.
+  // Google kalıcı adresleri izler, tarayıcı normal tıklamalarda mağazanın # yönlendirmesini kullanır.
   const linkMap = new Map(pages.map((p) => ['#' + p.h, '/' + p.path]));
   linkMap.set('#ana', '/');
   // yalnız HTML etiketlerinde; <script> içindeki site kodu ve <style> değişmez
@@ -104,7 +116,7 @@ try {
     : part.replace(/(<a\b[^>]*?\shref=")(#[^"]+)"/g, (m, pre, h) => {
       let k = h; try { k = decodeURIComponent(h); } catch {}
       const t = linkMap.get(k);
-      return t ? pre + t + '"' : m;
+      return t ? pre + t + '" data-wf-route="' + h + '"' : m;
     })).join('');
   let fixed = 0;
   for (const p of pages) {
