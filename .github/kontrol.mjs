@@ -93,9 +93,9 @@ await adim('Ürün sayfası', async () => { await page.locator('article.card a.p
   if (!/^#urun-/.test(urunHash)) throw new Error('Ürün sayfası açılmadı');
   const ok = await page.evaluate(() => { const i = document.querySelector('#gal img'); return !!(i && i.complete && i.naturalWidth > 0); }); if (!ok) throw new Error('Ürün fotoğrafı görünmüyor'); return urunHash; });
 await adim('Sepete ekle (kupa)', async () => {
-  await git('#ana'); const hd = await sayfaLink('hediye'); if (!hd) throw new Error('Hediye & Dekor bağlantısı bulunamadı'); await git(hd); await page.waitForSelector('article.card', { timeout: 15000 });
+  await git('#ana'); const hd = await sayfaLink('hediye'); if (!hd) throw new Error('Hediye & Dekor bağlantısı bulunamadı'); await git(hd); await page.waitForSelector('article.card:visible', { timeout: 15000 }); // ilk kart sekmeye göre gizli olabilir (Kupa/Canvas)
   // Kartlarda Sepete ekle düğmesi yok (gizli); müşteri gibi ürün sayfasına girip oradan ekle
-  const href = await page.evaluate(() => { const c = [...document.querySelectorAll('article.card')].find((a) => /KUPA/i.test(a.innerText) && !a.querySelector('[data-soldout]')); const l = c && c.querySelector('a[href^="#urun-"]'); return l ? l.getAttribute('href') : ''; });
+  const href = await page.evaluate(() => { const c = [...document.querySelectorAll('article.card')].find((a) => a.offsetParent !== null && /KUPA/i.test(a.innerText) && !a.querySelector('[data-soldout]')); const l = c && c.querySelector('a[href^="#urun-"]'); return l ? l.getAttribute('href') : ''; });
   if (!href) throw new Error('Sepete eklenecek kupa bulunamadı');
   await git(href); await page.waitForTimeout(1500);
   const btn = page.locator('[data-add]:visible').first(); if (!(await btn.count())) throw new Error('Ürün sayfasında Sepete ekle düğmesi yok');
