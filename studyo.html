@@ -6986,14 +6986,32 @@ $('#copyAll').addEventListener('click',async function(){
 /* ---------- Siparişi yönetim paneline (Supabase) kaydet: indirim ve ücretsiz adet sunucuda yeniden hesaplanır ---------- */
 var SB={url:'https://api.wolflano.com.tr',key:'sb_publishable_PP5xFd7ga61xaDOCHeET_Q_zfMaE_4G'};
 /* Ziyaretçi sayacı (çerezsiz, kişisel veri yok) */
-function wfStat(k){try{if(localStorage.getItem('wf_nostat')||navigator.webdriver||!/wolflano/i.test(location.hostname)||/bot|crawl|spider|preview|headless|facebookexternalhit/i.test(navigator.userAgent||''))return;
-  fetch(SB.url+'/rest/v1/rpc/wf_hit',{method:'POST',keepalive:true,headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_keys:k})}).catch(function(){});}catch(_){}}
-(function(){var k=['pv','p:studyo'];try{var dd=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);if(localStorage.getItem('wf_vday')!==dd){localStorage.setItem('wf_vday',dd);
-  var r='',u=navigator.userAgent||'',q=location.search||'';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(_){}
-  var t=(r+' '+q+' '+(/Instagram/.test(u)?'instagram':'')+(/FBAN|FBAV/.test(u)?' facebook':'')).toLowerCase(),src='direkt';
-  [['instagram',/instagram/],['facebook',/facebook|fbclid/],['google',/google/],['whatsapp',/whatsapp|wa\.me/],['tiktok',/tiktok/],['youtube',/youtube|youtu\.be/]].some(function(x){if(x[1].test(t)){src=x[0];return true;}});
-  if(src==='direkt'&&r&&!/wolflano/i.test(r))src='diger';
-  k.push('v','r:'+src,'d:'+(/Mobi|Android|iPhone|iPad/i.test(u)?'mobil':'masaustu'));}}catch(_){}wfStat(k);})();
+async function wfStat(k){
+  try{
+    if(localStorage.getItem('wf_nostat')||navigator.webdriver||!/wolflano/i.test(location.hostname)||/bot|crawl|spider|preview|headless|facebookexternalhit/i.test(navigator.userAgent||''))return false;
+    var response=await fetch(SB.url+'/rest/v1/rpc/wf_hit',{method:'POST',keepalive:true,headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_keys:k})});
+    return response.ok;
+  }catch(_){return false;}
+}
+(async function(){
+  async function sendVisit(){
+    var k=['pv','p:studyo'];
+    var day=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
+    var isNew=localStorage.getItem('wf_vday')!==day;
+    if(isNew){
+      var r='',u=navigator.userAgent||'',q=location.search||'';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(_){}
+      var t=(r+' '+q+' '+(/Instagram/.test(u)?'instagram':'')+(/FBAN|FBAV/.test(u)?' facebook':'')).toLowerCase(),src='direkt';
+      [['instagram',/instagram/],['facebook',/facebook|fbclid/],['google',/google/],['whatsapp',/whatsapp|wa\.me/],['tiktok',/tiktok/],['youtube',/youtube|youtu\.be/]].some(function(x){if(x[1].test(t)){src=x[0];return true;}});
+      if(src==='direkt'&&r&&!/wolflano/i.test(r))src='diger';
+      k.push('v','r:'+src,'d:'+(/Mobi|Android|iPhone|iPad/i.test(u)?'mobil':'masaustu'));
+    }
+    if(await wfStat(k)&&isNew)localStorage.setItem('wf_vday',day);
+  }
+  try{
+    if(navigator.locks)await navigator.locks.request('wf-visitor-day',sendVisit);
+    else await sendVisit();
+  }catch(_){}
+})();
 var SBX_URL='https://api.wolflano.com.tr',SBX_KEY='sb_publishable_PP5xFd7ga61xaDOCHeET_Q_zfMaE_4G';
 function sbTok(){try{var x=JSON.parse(localStorage.getItem('wf_sb')||'null');return x&&x.access&&x.exp>Date.now()?x.access:null;}catch(_){return null;}}
 function telNorm(t){var d=String(t||'').replace(/\D/g,'');if(d.indexOf('90')===0&&d.length===12)d=d.slice(2);if(d.length===10&&d.charAt(0)==='5')d='0'+d;return d;}
