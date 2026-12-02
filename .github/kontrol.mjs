@@ -104,6 +104,8 @@ await adim('Sepete ekle (kupa)', async () => {
   if (/Sepetin boş/i.test(tx)) throw new Error('Ürün sepete eklenmedi');
   // Aybüke'nin "hoş geldiniz" balonu sepette toplamın üstüne binmesin
   if (await page.locator('.ayb:visible').count()) throw new Error('Aybüke balonu sepette açık kalıyor (toplamı kapatıyor)');
+  // Yuvarlak Aybüke resmi de sepette toplam fiyatın üstüne biniyordu (sepette sayfa içi "Aybüke'ye sor" satırı var)
+  if (await page.locator('.ayf:visible').count()) throw new Error('Aybüke resmi sepette toplam fiyatın üstünde duruyor');
   return 'kupa sepette'; });
 await adim('Ödeme sayfası', async () => { await git('#odeme'); const tx = await page.evaluate(() => document.body.innerText); if (/Sepetin boş/i.test(tx)) throw new Error('Ödeme sayfası sepeti boş görüyor'); if (!/Ödeme/i.test(tx)) throw new Error('Ödeme sayfası açılmadı'); const n = await page.locator('input').count(); if (n < 3) throw new Error('Ödeme formu eksik (' + n + ' alan)'); });
 await adim('Baskı Atölyesi', async () => { await git('#tasarla'); await page.waitForTimeout(1500); const tx = await page.evaluate(() => document.body.innerText); if (!/Tasarla|Ürün seç/i.test(tx)) throw new Error('Atölye sayfası boş'); });
