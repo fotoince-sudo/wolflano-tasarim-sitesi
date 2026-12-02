@@ -8357,6 +8357,16 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   }
   function admFit(t){return tplGroup(t.product||(t.data&&t.data.product)||'tee')===tplGroup();}
   window.TPL_EXTRA_CATS=function(){var o=[];ADM.tpls.forEach(function(t){if(admFit(t)){o.push(tplCatOf(t));if(!t.published)o.push(TPL_CAT_PRIV);}});return o;};
+  /* Bu tarihî seri ana şablon listesinde gösterilir. */
+  var HISTORICAL_TEMPLATE_IDS=new Set([
+    '5827ae23-7b1c-4e0c-aeca-255e6a6915f4',
+    'b68ed4f9-e4dd-4afe-8418-8575a830e8ac',
+    '0a0ebfdf-8e79-47bd-b750-8d30a91d7845',
+    'e5a778e5-3f73-4c9f-ac94-7958a06eaf98',
+    '25f4a9df-8f23-4e5e-b460-788b9e9894de',
+    '4c4a4494-7d8a-4b8a-a85a-e15cd78603c5',
+    '882ec385-526d-4c08-ae57-8ab84a91bf82'
+  ]);
   var baseTplA=renderTpl;
   renderTpl=function(){
     var cs={};ADM.tpls.forEach(function(t){if(admFit(t)){cs[tplCatOf(t)]=1;if(!t.published)cs[TPL_CAT_PRIV]=1;}});
@@ -8365,7 +8375,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     baseTplA();
     var g=$('#tplGrid'),q=(($('#tplQ')&&$('#tplQ').value)||'').trim().toLocaleLowerCase('tr-TR');if(!g)return;if(!ADM.tpls.length){tplAdmMarks();$('#tplEmpty').hidden=g.children.length>0;teeTemplateGroups(g);return;}
     if((view.tplCat===TPL_CAT_ADM||view.tplCat===TPL_CAT_PRIV)&&!q)g.innerHTML='';
-    var l=ADM.tpls.filter(function(t){if(!admFit(t)||!window.tplSexOk(t.title))return false;return q?String(t.title||'').toLocaleLowerCase('tr-TR').indexOf(q)>=0:((view.tplCat==='Tümü'&&tplInGrp(tplCatOf(t),t))||view.tplCat===tplCatOf(t)||(view.tplCat===TPL_CAT_PRIV&&!t.published));});
+    var l=ADM.tpls.filter(function(t){
+      if(!admFit(t)||!window.tplSexOk(t.title))return false;
+      if(view.tplGrp==='Grafik'&&HISTORICAL_TEMPLATE_IDS.has(t.id))return false;
+      return q?String(t.title||'').toLocaleLowerCase('tr-TR').indexOf(q)>=0:((view.tplCat==='Tümü'&&tplInGrp(tplCatOf(t),t))||view.tplCat===tplCatOf(t)||(view.tplCat===TPL_CAT_PRIV&&!t.published));
+    });
     if(l.length)g.insertAdjacentHTML('afterbegin',l.map(function(t){return '<button class="atpl" data-adtpl="'+ea(t.id)+'" data-tpl-dir="'+admTplOrientation(t)+'"><div class="prev" style="background:#eef1ef"><img alt="" src="'+ea(t.thumb||'')+'" crossorigin="anonymous" loading="lazy" onload="wfTrim(this)" style="width:100%;height:100%;object-fit:contain"></div><span>'+(t.published?'':'🔒 ')+ea(t.title)+'</span></button>';}).join(''));
     tplAdmMarks();
     $('#tplEmpty').hidden=g.children.length>0;
