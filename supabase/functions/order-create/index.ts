@@ -1,6 +1,6 @@
 import { sendMail, frame, esc, tl, SITE, smtpReady } from "../_shared/posta.ts";
 
-import { CheckoutError, quoteItems, shipping, requireConsent } from "../_shared/checkout.ts";
+import { CheckoutError, quoteItems, shipping, requireConsent, campaignDiscount } from "../_shared/checkout.ts";
 import { cartOwner } from "../_shared/request-security.ts";
 
 const SB_URL = Deno.env.get('SUPABASE_URL')!;
@@ -165,6 +165,9 @@ Deno.serve(async (req) => {
     }
     const itemsSum = priced.sum, qty = priced.qty;
     const ship = shipping(catalog, itemsSum, body.delivery, priced.wholesale, qty);
+    // Kupa kampanyası: özel indirimden önce düşülür (özel indirim kampanyalı tutara ayrıca uygulanır)
+    const kmp = priced.wholesale ? null : campaignDiscount(catalog, priced.mugUnits);
+    const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0));
 
     // Özel indirim (belge zorunlu)
     let special: Record<string, unknown> | null = null;
@@ -176,14 +179,15 @@ Deno.serve(async (req) => {
     if (sp) {
       doc = decodeImage(String(body.special.document || ''));
       if (!doc) return j({ error: 'doc', message: 'Özel indirim için belge fotoğrafı gerekli.' }, 400);
-      special = { type: s(body.special.type, 20), label: sp.label, rate: sp.rate, discount: r2(itemsSum * sp.rate) };
+      special = { type: s(body.special.type, 20), label: sp.label, rate: sp.rate, discount: r2(afterKmp * sp.rate) };
     }
     // Okul siparişi
     let school: Record<string, unknown> | null = null;
     if (body.school && s(body.school.name, 160)) {
       school = { name: s(body.school.name, 160), qty, free: Math.floor(qty / SCHOOL.per) * SCHOOL.free, sizes: s(body.school.sizes, 200) || null };
     }
-    const subtotal = r2(itemsSum - (special ? (special.discount as number) : 0));
+    const subtotal = r2(afterKmp - (special ? (special.discount as number) : 0));
+    if (kmp) items.push({ id: 'kampanya', n: 'Kampanya: ' + kmp.label + ' (' + kmp.count + ' kupa)', q: 1, t: -kmp.discount });
     const total = r2(subtotal + ship);
     // Reject a stale quote before any write; don't silently charge a different amount.
     if (typeof body.total !== 'number' || !Number.isFinite(body.total) || r2(body.total) !== total) {
@@ -193,7 +197,8 @@ Deno.serve(async (req) => {
         total,
         ship,
         discount: special?.discount,
-        items: items.map((item, i) => ({ id: item.id, n: item.n, q: item.q, t: item.t, unit: priced.studioUnits[i] })),
+        kampanya: kmp?.discount || 0,
+        items: items.filter((item) => item.id !== 'kampanya').map((item, i) => ({ id: item.id, n: item.n, q: item.q, t: item.t, unit: priced.studioUnits[i] })),
       }, 409);
     }
 

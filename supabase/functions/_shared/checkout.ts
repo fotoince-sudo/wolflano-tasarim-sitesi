@@ -285,6 +285,7 @@ export function quoteItems(d: Row, input: unknown, ay: Row | null = null) {
     throw new CheckoutError("Sepet 1–40 kalem içermeli.");
   }
   const demands = new Map<Row, number>();
+  const mugUnits: number[] = [];
   const studioUnits: Record<number, number> = {};
   let pricePending = false;
   const items = input.map((x, i) => {
@@ -297,6 +298,9 @@ export function quoteItems(d: Row, input: unknown, ay: Row | null = null) {
       p = v.b;
       t = v.t;
       studioUnits[i] = v.unit;
+      if (x.design.product === "mug") {
+        for (let k = 0; k < v.q; k++) mugUnits.push(money(v.t / v.q));
+      }
       const sizeLabel = Object.entries(v.sizes).filter(([, n]) => Number(n) > 0)
         .map(([size, n]) => `${size} × ${n}`).join(", ");
       name = "Tasarım: " + p.name + " (" + sizeLabel + ")";
@@ -327,6 +331,10 @@ export function quoteItems(d: Row, input: unknown, ay: Row | null = null) {
         throw new CheckoutError("Geçerli beden seç.");
       }
       t = money(readyPrice(d, p) * q);
+      const mb = (d.blanks || []).find((b: Row) => b.id === (p.pc?.b || p.dsg?.bid));
+      if (mb && (mb.p || mb.id) === "mug") {
+        for (let k = 0; k < q; k++) mugUnits.push(money(t / q));
+      }
       name = p.name + (size ? " · Beden: " + size : "");
     }
     if ((t <= 0 && !extra.pricePending) || t >= 10_000_000) {
@@ -352,6 +360,7 @@ export function quoteItems(d: Row, input: unknown, ay: Row | null = null) {
     pricePending,
     sum,
     qty: items.reduce((n, x) => n + x.q, 0),
+    mugUnits,
     wholesale: items.every((x) => x.id === "toptan"),
   };
 }
@@ -384,4 +393,32 @@ export function requireConsent(body: Row) {
   if (body.onay.izin !== undefined && typeof body.onay.izin !== "boolean") {
     throw new CheckoutError("Pazarlama tercihi geçersiz.");
   }
+}
+
+/* Kupa kampanyası (Wolf'un Şifresi, 2026-12): yönetimde açıkken ve tarih aralığındayken
+   sepetteki kupalar pahalıdan ucuza dizilir, her ikinci kupaya oran kadar indirim uygulanır. */
+export function istanbulDay(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(now);
+}
+export function campaignActive(d: Row, now = new Date()) {
+  // Yönetimde hiç kaydedilmediyse sitedeki KMP_DEF ile aynı varsayılan
+  const k = d?.kmp && typeof d.kmp === "object" && Object.keys(d.kmp).length
+    ? d.kmp
+    : { on: true, oran: 50, bas: "2026-12-07", bit: "2026-12-31" };
+  if (!k || k.on !== true) return null;
+  const rate = k.oran === "" || k.oran == null ? 50 : Number(k.oran);
+  if (!Number.isFinite(rate) || rate <= 0 || rate >= 100) return null;
+  const day = istanbulDay(now);
+  if (k.bas && day < String(k.bas)) return null;
+  if (k.bit && day > String(k.bit)) return null;
+  return { rate, label: String(k.ad || "İkinci kupa %" + rate + " indirimli").slice(0, 80) };
+}
+export function campaignDiscount(d: Row, mugUnits: number[], now = new Date()) {
+  const c = campaignActive(d, now);
+  if (!c || mugUnits.length < 2) return null;
+  const s = mugUnits.slice().sort((a, b) => b - a);
+  let n = 0;
+  for (let i = 1; i < s.length; i += 2) n += s[i] * c.rate / 100;
+  const discount = money(n);
+  return discount > 0 ? { label: c.label, rate: c.rate, count: Math.floor(s.length / 2), discount } : null;
 }
