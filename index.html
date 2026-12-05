@@ -7358,7 +7358,11 @@ function ayHazir(IMG,FB){
   document.addEventListener('click',function(ev){if(!ev.isTrusted||bal.contains(ev.target)||fab.contains(ev.target)||ev.target.closest('[data-aysor]'))return;greet();});
   var seen=false;try{seen=sessionStorage.getItem('wf_ayb_hi')==='1';}catch(_){}
   if(live){if(!SR)live=false;else{seen=true;sync();barSt();}}
-  if(!seen)setTimeout(function(){var h=(location.hash||'').slice(1);if(fab.hidden||!pn.hidden||/^(odeme|sepet|yonetim|crm)/.test(h))return;bal.hidden=false;greetingPending=true;seen=true;try{sessionStorage.setItem('wf_ayb_hi','1');}catch(_){}if(navigator.userActivation&&navigator.userActivation.hasBeenActive)greet();},3500);
+  if(!seen)setTimeout(function(){var h=(location.hash||'').slice(1);if(fab.hidden||!pn.hidden||/^(odeme|sepet|yonetim|crm)/.test(h))return;bal.hidden=false;greetingPending=true;seen=true;try{sessionStorage.setItem('wf_ayb_hi','1');}catch(_){}if(navigator.userActivation&&navigator.userActivation.hasBeenActive)greet();
+    /* Selam balonu düğmeleri ve ürün adını/fiyatı kapatmasın: müşteri sayfayı kaydırınca ya da başka sayfaya geçince kendiliğinden kapanır (Aybüke düğmesi yerinde kalır) */
+    var y0=window.scrollY||0;function balGit(){window.removeEventListener('scroll',balKay);window.removeEventListener('hashchange',balGit);if(!bal.hidden){greetingPending=false;hideBal();}}
+    function balKay(){if(Math.abs((window.scrollY||0)-y0)>220)balGit();}
+    window.addEventListener('scroll',balKay,{passive:true});window.addEventListener('hashchange',balGit);},3500);
 })();
 })();
 (async function(){
