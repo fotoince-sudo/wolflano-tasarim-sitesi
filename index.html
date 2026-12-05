@@ -1105,9 +1105,9 @@ body:has(.ttlanding) #ann{display:none!important}
 .an-bi span{position:absolute;right:14px;top:0;bottom:0;width:40%;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;gap:2px}
 .an-bi b{font:800 18px/1.1 var(--ui);letter-spacing:-.01em;text-transform:uppercase}.an-bi b+b{color:#1f7a55}
 .an-bi small{margin-top:6px;font:500 11.5px/1.3 var(--ui);color:#4a5a52}
-@media (min-width:860px){.an-bn .an-w{grid-template-columns:repeat(3,1fr)}.an-bi{height:200px}
 .wk-hero2{padding:6px 0 0!important}.wk-rc{margin:2px -4px 4px}.wk-rc .an-rc{justify-content:flex-start;padding:10px 4px 8px}@media (min-width:860px){.wk-rc .an-rc{justify-content:center}}
-.an-mk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:10px;padding:12px 14px;border:1.5px solid var(--green);border-radius:14px;background:#fff;text-decoration:none;color:#101a14;font:500 13px/1.4 var(--ui)}.an-mk b{font-weight:700}.an-mk em{font-style:normal;font-weight:700;color:#1f7a55;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.an-mk em svg{width:14px;height:14px}}
+.an-mk{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:12px auto 0;padding:12px 22px;border:1.5px solid #000;border-radius:999px;background:var(--green,#1f7a55);color:#fff;text-decoration:none;font:700 15px/1.2 var(--ui)}.an-mk svg{width:16px;height:16px;flex:0 0 16px}
+@media (min-width:860px){.an-bn .an-w{grid-template-columns:repeat(3,1fr)}.an-bi{height:200px}}
 .an-hw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:18px -20px 0;padding:0 20px 6px;scroll-padding-left:20px}.an-hw::-webkit-scrollbar{display:none}
 .an-hc{flex:0 0 58%;max-width:250px;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:4px;color:#fff;text-decoration:none}
 .an-hc i{display:block;aspect-ratio:1/2;border-radius:22px;overflow:hidden;border:5px solid #2b3a32;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35)}
@@ -4030,7 +4030,7 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   '</div></div></section>'+
   '<section class="an-sec"><div class="an-w"><div class="an-hd" style="flex-direction:column;align-items:flex-start;gap:6px"><p class="an-ey">Baskı atölyemiz</p><h2>Tasarımın böyle basılıyor</h2></div><div><div class="an-vid"><video src="assets/video/atolye.mp4?v=1" poster="assets/video/atolye-kapak.jpg?v=1" muted loop playsinline preload="none" controls aria-label="Baskın nasıl hazırlanıyor: Wolflano Baskı Atölyesi videosu"></video></div>'+
     /* Brother makine tanıtımı Baskı Atölyesi sayfasında; menüden kalkınca ana sayfadan da ona yol olsun */
-    ((D.makine||DEF.makine).show!==false?'<a class="an-mk" href="#atolye"><span><b>Japon Brother® GTX DTG</b> · 1200 dpi · OEKO-TEX® boyalar</span><em>Baskı kalitemiz '+ar+'</em></a>':'')+'</div></section>'+
+    ((D.makine||DEF.makine).show!==false?'<a class="an-mk" href="#atolye">Baskı teknolojimiz '+ar+'</a>':'')+'</div></section>'+
   /* Nasıl çalışır: stüdyonun gerçek ekranlarıyla adım adım (assets/ana) */
   '<section class="an-sec an-dk an-how"><div class="an-w"><p class="an-ey">Nasıl çalışır?</p><h2 style="margin-top:6px">2 dakikada kendi tasarımın</h2>'+
     '<p class="an-lead" style="margin-top:6px">Tasarımcı gerekmez. Ürünü seç, şablonu seç, fotoğrafını yükle; gerisini birlikte yapalım.</p><div class="an-hw">'+
