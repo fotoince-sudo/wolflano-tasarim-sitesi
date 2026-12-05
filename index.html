@@ -406,6 +406,13 @@ th{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute
 .kp-ku{margin:0;padding-left:18px;display:grid;gap:6px;font:400 13.5px var(--ui);color:var(--muted)}
 .kmp-f input[type=date]{min-width:0;width:100%;max-width:100%;box-sizing:border-box}.kmp-f>*{min-width:0}
 .tnw{margin:8px 0 0;font:500 13px var(--ui);color:var(--muted)}.tnw.bad{color:#8f0e15;background:#fdecec;border:1px solid #f3b9b9;border-radius:10px;padding:8px 10px}
+.kk{margin:0 0 34px}.kk .lead{margin-top:6px}
+.kk-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.kk-g figure{margin:0;border-radius:16px;overflow:hidden;background:#f1ece6}.kk-g img{width:100%;height:auto;display:block}.kk-g figcaption{font:600 12.5px var(--ui);color:var(--muted);padding:8px 10px;text-align:center;background:#fff}
+.kk-p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kk-c{display:grid;justify-items:center;text-align:center;gap:2px;padding:12px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.kk-c small{font:700 12.5px var(--ui);color:var(--ink)}.kk-c b{font:900 26px var(--ui);color:var(--green)}.kk-c span{font:500 11px var(--ui);color:var(--muted)}
+.kk-c.on{border-color:#e9c341;background:#fff7df}.kk-c.on b{color:#b3121b}
+.kk-b{margin-top:14px}.kk-b .btn{width:100%;justify-content:center}
 .kmp-kz{margin:0;padding-left:20px;font:500 13px var(--ui)}
 
 .stk{font:600 14px var(--ui);color:var(--green)}.stk.low{color:#b45309}.stk.out{color:var(--red)}
@@ -4965,7 +4972,7 @@ yorumlar:function(){return rvPage();},
   return '<div class="wrap page bup">'+backLink('#tasarla','← Ürün seç')+'<div class="pd"><div class="gal" id="gal">'+galHTML(buGal(b))+'</div><div class="info">'+(isMugB(b)&&!isSubMug(b)?'':'<small class="ptype">'+esc(String(b.name||'').toLocaleUpperCase('tr').replace(/SWEATSHİRT/g,'SWEATSHIRT'))+'</small>')+bcBlock(b)+(function(){var zs=bSizes(b);if(!zs.length||soldOut(b))return '';return szBlock(zs,szTable({tee:'tee',sweat:'sweat',hood:'sweat',zip:'sweat',polo:'polo'}[b.p||b.id]||szKind(b.name),bCut(b),zs));})()+'<div class="ptop pbl"><h1>'+esc(isMugB(b)&&!isSubMug(b)?mugNm(b).replace(/^./,function(c){return c.toLocaleUpperCase('tr');})+(bColors(b)[bcSel]?' · '+(bColors(b)[bcSel].name||''):''):productPageTitle(b.name,({mug:'Kupa',tee:'Tişört',canvas:'Kanvas Tablo'})[b.p||b.id]))+'</h1><div class="pbig">'+(isMugB(b)?'<span class="now">'+tl(kdvNet(b))+'</span><small class="kdvb"><i>KDV dahil</i>'+tl(b.price)+'</small>':prBig(b))+'</div><small class="pcode">'+((isMugB(b)?!+b.wrap:(b.hat===0||b.hat==='0'))?'Baskı dahil fiyat · ön yüz ve kenarlar':'Baskısız fiyat · baskı ücreti tasarımda eklenir · <a href="#fiyatlar">Baskı fiyatları</a>')+'</small></div>'+stk(b)+(soldOut(b)?'<p class="note" style="margin:0">Bu ürün şu an stokta yok. Tasarımını yine de yapabilirsin; kaydederiz, stoğa gelince e-postana haber veririz.</p>':'')+'<a class="btn" data-tasarla="'+b.id+'" href="'+studioURL(b.p||b.rid||b.id,b.cut,b.rid||b.id)+kulpQ(b)+(bColors(b)[bcSel]?'&renk='+encodeURIComponent(bColors(b)[bcSel].hex):'')+'">Tasarla</a>'+'<p style="margin:0 0 10px;color:var(--muted)"><strong>Fotoğraflarını yükle. Tasarımını gör. Beğenirsen sipariş ver.</strong></p>'+(bDesc(b)?'<p style="margin:0;color:var(--muted)">'+esc(bDesc(b))+'</p>':'')+izPromo()+btHTML(btNote(b,btKindB(b),bDesc(b)))+blankInfo(b)+'</div></div></div>';
  },
  biz:function(){return bizGate()?gateHTML():bzView();},
- kurumsal:function(){return '<div class="wrap page">'+kurHTML(true).replace('<section class="kur">','<section class="kur" style="margin-top:0">')+'</div>';},
+ kurumsal:function(){return '<div class="wrap page">'+kurKupaHTML()+kurHTML(true).replace('<section class="kur">','<section class="kur" style="margin-top:0">')+'</div>';},
  iletisim:function(){
   var rows=[[IC.web,'Web sitesi','<a href="https://wolflano.com.tr" target="_blank" rel="noopener">wolflano.com.tr</a>'],[IC.phone,'Telefon',CONTACT.tel?'<a href="tel:'+telNo(CONTACT.tel,0)+'">'+esc(CONTACT.tel)+'</a>':''],[IC.phone,'WhatsApp',CONTACT.whatsapp?'<a href="https://wa.me/'+telNo(CONTACT.whatsapp,1)+'" target="_blank" rel="noopener">'+esc(CONTACT.whatsapp)+' · WhatsApp ile yaz</a>':''],[IC.mail,'E-posta',CONTACT.mail?'<a href="mailto:'+esc(CONTACT.mail)+'">'+esc(CONTACT.mail)+'</a>':''],[IC.pin,'Adres',esc(CONTACT.adres)],[IC.web,'Instagram',(function(){var u=socURL(CONTACT.instagram,'https://www.instagram.com/');return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(String(CONTACT.instagram).replace(/^.*instagram\.com\//i,'').replace(/\/.*$/,'').replace(/^@?/,'@'))+'</a>':'';})()],[IC.web,'TikTok',(function(){var u=socURL(CONTACT.tiktok,'https://www.tiktok.com/@');return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(String(CONTACT.tiktok).replace(/^.*tiktok\.com\/@?/i,'').replace(/[\/?].*$/,'').replace(/^@?/,'@'))+'</a>':'';})()]].filter(function(r){return r[2];});
   var ps=tnPts();return '<div class="wrap page"><p class="eyebrow">Wolflano</p><h1 class="h2">İletişim</h1><p class="lead">Sipariş, baskı ve toplu sipariş için bize ulaş. En hızlı yanıtı WhatsApp\'tan veririz.</p><div class="clist">'+rows.map(function(r){return '<div class="cr">'+r[0]+'<div><b>'+r[1]+'</b><span>'+r[2]+'</span></div></div>';}).join('')+'</div>'+
@@ -5046,6 +5053,16 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='tbFo
   var msg='Merhaba, Wolflano teslim noktası olmak için başvuru yapmak istiyorum.\n\nİşletme: '+v('tbIs')+'\nYetkili: '+v('tbAd')+'\nTelefon: '+v('tbTel')+'\nFaaliyet alanı: '+v('tbAlan')+'\nİlçe / Mahalle: '+v('tbIlce')+'\nAdres: '+v('tbAdr')+'\nÇalışma saatleri: '+v('tbSaat')+(v('tbNot')?'\nNot: '+v('tbNot'):'');
   var u=kurWa(msg);if(!/^https:/.test(u)){out.style.color='#c0392b';out.textContent='WhatsApp numarası tanımlı değil; İletişim sayfasından ulaşabilirsiniz.';return;}
   window.open(u,'_blank');out.style.color='#1e4d3b';out.textContent='WhatsApp açıldı. Mesajı göndermeniz yeterli; ekibimiz en kısa sürede dönüş yapacak.';});
+/* Kurumsal kampanya: logolu kupa (2026-12-05). Fiyatlar adet başına, KDV dahil. Örnek görselde Wolflano'nun kendi logosu iki yüzde. */
+var KUR_KUPA=[['50+ adet',150],['100+ adet',140],['200+ adet',130]];
+function kurKupaHTML(){var wa='#iletisim';try{wa=kurWa('Merhaba, logolu kupa kampanyası için teklif almak istiyoruz. Adet: ');}catch(_){}var wt=/^https?:/.test(wa)?' target="_blank" rel="noopener"':'';
+  return '<section class="kk"><p class="eyebrow">Kurumsal kampanya</p><h2 class="h2">Logolu kupa: logonuz iki yüzde</h2>'+
+   '<p class="lead">Firmanızın logosu kupanın <b>iki yüzüne</b> basılır; kupa hangi elde tutulursa tutulsun logonuz görünür.</p>'+
+   '<div class="kk-g"><figure><img src="img/kurumsal-kupa-kulp-solda.webp" width="800" height="713" alt="Wolflano logolu beyaz kupa, kulp solda" loading="lazy"><figcaption>1. yüz · kulp solda</figcaption></figure>'+
+   '<figure><img src="img/kurumsal-kupa-kulp-sagda.webp" width="800" height="713" alt="Wolflano logolu beyaz kupa, kulp sağda" loading="lazy"><figcaption>2. yüz · kulp sağda</figcaption></figure></div>'+
+   '<div class="kk-p">'+KUR_KUPA.map(function(x,i){return '<div class="kk-c'+(i===KUR_KUPA.length-1?' on':'')+'"><small>'+x[0]+'</small><b>'+tl(x[1])+'</b><span>adet fiyatı · KDV dahil</span></div>';}).join('')+'</div>'+
+   '<p class="note" style="margin:10px 0 0">Örnekte Wolflano\'nun kendi logosu var; kupalarınıza sizin logonuz basılır. Fiyata iki yüze logo baskısı dahildir.</p>'+
+   '<div class="kk-b"><a class="btn" href="'+esc(wa)+'"'+wt+'>Logonu gönder, teklif al</a></div></section>';}
 function kurWa(msg){var w=(CONTACT&&CONTACT.whatsapp)||'';return w?'https://wa.me/'+telNo(w,1)+'?text='+encodeURIComponent(msg):'#iletisim';}
 function kurHTML(full){
   /* Atölye ve diğer sayfalarda kısa bağlantı kartı; ayrıntılar yalnız Kurumsal sayfasında (tekrar olmasın) */
