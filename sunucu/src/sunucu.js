@@ -249,6 +249,10 @@ async function zamanla(bildirim) {
   if (now.getUTCHours() * 60 + now.getUTCMinutes() >= 6 * 60 + 5 && await slotAl('is:dogum-gunu', iso.slice(0, 10))) {
     await isCalistir('dogum-gunu').catch((e) => console.error('dogum-gunu', e.message));
   }
+  // Bekleyen sepet hatırlatması: her saat (dakika 20'den sonra) bir kez; fonksiyon yalnız 09–21 (TR) arası gönderir
+  if (now.getUTCMinutes() >= 20 && await slotAl('is:sepet-hatirlat', iso.slice(0, 13))) {
+    await isCalistir('sepet-hatirlat').catch((e) => console.error('sepet-hatirlat', e.message));
+  }
 }
 let dinleyici = null;
 function dinle() {
