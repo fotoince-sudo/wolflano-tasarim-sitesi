@@ -43,11 +43,13 @@ Deno.serve(async (req) => {
     const cevap = ar.ok ? norm((await ar.json())[0]?.note) : '';
     if (!cevap) return j({ error: 'wait', message: 'Bu haftanın şifresi henüz tamamlanmadı. Harfleri toplamaya devam et.' }, 409);
 
-    // Kural: üye olmalı ve en az bir kupa siparişi vermiş olmalı
-    const or = await fetch(`${SB_URL}/rest/v1/orders?select=items&user_id=eq.${encodeURIComponent(uid)}&limit=50`, { headers: H });
+    // Kural: üye olmalı ve en az bir kupa siparişi vermiş olmalı (üyelik e-postasıyla)
+    // Üye olmadan (misafir) verilen sipariş de sayılır: aynı e-postayla eşleşir
+    const orq = mail ? `or=(user_id.eq.${encodeURIComponent(uid)},mail.eq.${encodeURIComponent(mail)})` : `user_id=eq.${encodeURIComponent(uid)}`;
+    const or = await fetch(`${SB_URL}/rest/v1/orders?select=items&${orq}&limit=50`, { headers: H });
     const orders = or.ok ? await or.json() : [];
     const mug = (orders as any[]).some((o) => (o.items || []).some((x: any) => x?.design?.product === 'mug' || /kupa/i.test(String(x?.n || ''))));
-    if (!mug) return j({ error: 'kupa', message: 'Katılmak için önce bu üyelikle bir kupa siparişi vermiş olman gerekiyor.' }, 403);
+    if (!mug) return j({ error: 'kupa', message: 'Katılmak için önce bir kupa siparişi vermiş olman gerekiyor. Siparişi verdiğin e-postayla üye olduğundan emin ol.' }, 403);
 
     if (kod !== cevap) return j({ ok: false, message: 'Şifre doğru değil. Harfleri bir daha kontrol et.' });
 

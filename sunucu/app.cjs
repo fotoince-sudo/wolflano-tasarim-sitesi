@@ -43621,10 +43621,11 @@ var init_sifre = __esm({
         const ar = await fetch(`${SB_URL5}/rest/v1/wf_kasa?select=note&folder=eq.${encodeURIComponent(KLASOR)}&title=eq.Cevap&order=updated_at.desc&limit=1`, { headers: H });
         const cevap = ar.ok ? norm((await ar.json())[0]?.note) : "";
         if (!cevap) return j10({ error: "wait", message: "Bu haftan\u0131n \u015Fifresi hen\xFCz tamamlanmad\u0131. Harfleri toplamaya devam et." }, 409);
-        const or = await fetch(`${SB_URL5}/rest/v1/orders?select=items&user_id=eq.${encodeURIComponent(uid)}&limit=50`, { headers: H });
+        const orq = mail ? `or=(user_id.eq.${encodeURIComponent(uid)},mail.eq.${encodeURIComponent(mail)})` : `user_id=eq.${encodeURIComponent(uid)}`;
+        const or = await fetch(`${SB_URL5}/rest/v1/orders?select=items&${orq}&limit=50`, { headers: H });
         const orders = or.ok ? await or.json() : [];
         const mug = orders.some((o) => (o.items || []).some((x) => x?.design?.product === "mug" || /kupa/i.test(String(x?.n || ""))));
-        if (!mug) return j10({ error: "kupa", message: "Kat\u0131lmak i\xE7in \xF6nce bu \xFCyelikle bir kupa sipari\u015Fi vermi\u015F olman gerekiyor." }, 403);
+        if (!mug) return j10({ error: "kupa", message: "Kat\u0131lmak i\xE7in \xF6nce bir kupa sipari\u015Fi vermi\u015F olman gerekiyor. Sipari\u015Fi verdi\u011Fin e-postayla \xFCye oldu\u011Fundan emin ol." }, 403);
         if (kod !== cevap) return j10({ ok: false, message: "\u015Eifre do\u011Fru de\u011Fil. Harfleri bir daha kontrol et." });
         const etiket = `${cevap} \xB7 `;
         const wr = await fetch(`${SB_URL5}/rest/v1/wf_kasa?select=title,note&folder=eq.${encodeURIComponent(KAZANAN)}&title=like.${encodeURIComponent(etiket + "*")}&limit=1000`, { headers: H });
