@@ -7088,7 +7088,10 @@ var DATA_P=(async function(){
     return q.then(function(a){var d=a&&a[0]&&a[0].data;if(!d||d.v!==1)throw new Error('veri yok');return d;});}
   var liveOK=false,liveDone=false,shownBak=false,bkTried=false,man={};
   var liveP=liveOnce(true).catch(function(){return tmo(1500).then(function(){return liveOnce(false);});}).then(function(d){liveOK=liveDone=true;return d;},function(){liveDone=true;return null;});
-  var zemP=tJson('zemin/index.json?v='+Math.floor(Date.now()/600000),{},20000).then(function(zm){for(var zk in zm)if(zm[zk])ZEM[zk]=zm[zk];}).catch(function(){});
+  var zemP0=tJson('zemin/index.json?v='+Math.floor(Date.now()/600000),{},20000).then(function(zm){for(var zk in zm)if(zm[zk])ZEM[zk]=zm[zk];}).catch(function(){});
+  /* 2026-12-05: büyük ürün görsellerinin küçük webp kopyaları (kucuk/, .github/kucult.py); zemin eşleşmesi önceliklidir */
+  var kucP=tJson('kucuk/index.json?v='+Math.floor(Date.now()/600000),{},20000).catch(function(){return {};});
+  var zemP=Promise.all([zemP0,kucP]).then(function(r){var k=r[1]||{};for(var kk in k)if(k[kk]&&!ZEM[kk])ZEM[kk]=k[kk];});
   var manP=Promise.race([loadMan(),tmo(15000)]).then(function(m){man=m||{};});
   function put(x){try{cutMerge(x,man);}catch(_){}D=Object.assign(clone(DEF),x);applyData();try{syncCart();}catch(_){}SAVEDTOK=usedTokens(D);}
   function reroute(){if(cur==='yonetim')return;var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&DFETCHED)return;var y=window.scrollY;route();try{if(y)window.scrollTo(0,y);}catch(_){}}

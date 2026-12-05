@@ -7023,10 +7023,13 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function srcOf(t){if(!t)return '';if(/^(https?:|data:|blob:)/.test(t))return t;if(MEDIA==='sb'&&/^(img|vid)\//.test(t))return SBX.url+'/storage/v1/object/public/site/'+t;return t;}
   function vis(l){return (l||[]).filter(function(x){return x&&x.show!==false;});}
-  function itemBtns(list){return (list||[]).map(function(it){var u=srcOf(it.img);return '<button class="clipb" data-sitem="'+esc(u)+'" aria-label="'+esc(it.name||'Görsel')+'"><img alt="" src="'+esc(u)+'" loading="lazy" style="width:100%;height:100%;object-fit:contain"></button>';}).join('');}
+  /* Şablon listelerinde küçük önizleme (kucuk/index.json); tuvale konan görsel her zaman aslıdır (baskı kalitesi) */
+  var KTH=null;function thOf(t){var k=KTH&&KTH[t];return k?k:srcOf(t);}
+  fetch('kucuk/index.json?v='+Math.floor(Date.now()/600000)).then(function(r){return r.ok?r.json():{};}).then(function(j){KTH=j||{};try{renderWolf();renderTpl();renderClipGrid();}catch(_){}}).catch(function(){KTH={};});
+  function itemBtns(list){return (list||[]).map(function(it){var u=srcOf(it.img);return '<button class="clipb" data-sitem="'+esc(u)+'" aria-label="'+esc(it.name||'Görsel')+'"><img alt="" src="'+esc(thOf(it.img))+'" loading="lazy" style="width:100%;height:100%;object-fit:contain"></button>';}).join('');}
   var baseWolf=renderWolf;
   renderWolf=function(){baseWolf();var g=$('#wfGrid');if(!g)return;var l=(WOLF_CAT&&TPL_ITEMS[WOLF_CAT])||[];
-    g.insertAdjacentHTML('afterbegin',l.map(function(it){var u=srcOf(it.img);return '<button class="wcard" data-sitem="'+esc(u)+'"><div class="prev" style="background:'+state.tee+'"><img alt="" src="'+esc(u)+'" loading="lazy" style="position:absolute;left:50%;top:10px;width:139px;height:196px;object-fit:contain;transform:translateX(-50%)"></div><b>'+esc(it.name||'Wolf tasarımı')+'</b><small>A4 dikey · A4 yatay · A3</small></button>';}).join(''));};
+    g.insertAdjacentHTML('afterbegin',l.map(function(it){var u=srcOf(it.img);return '<button class="wcard" data-sitem="'+esc(u)+'"><div class="prev" style="background:'+state.tee+'"><img alt="" src="'+esc(thOf(it.img))+'" loading="lazy" style="position:absolute;left:50%;top:10px;width:139px;height:196px;object-fit:contain;transform:translateX(-50%)"></div><b>'+esc(it.name||'Wolf tasarımı')+'</b><small>A4 dikey · A4 yatay · A3</small></button>';}).join(''));};
   var baseClip=renderClipGrid,baseTpl=renderTpl;
   renderClipGrid=function(){baseClip();var g=$('#clipGrid');if(g)CLIP_KEEP.forEach(function(k){if(CLIP_ITEMS[k])g.insertAdjacentHTML('beforeend',itemBtns(CLIP_ITEMS[k]));});};
   renderTpl=function(){
