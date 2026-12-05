@@ -29,9 +29,6 @@ function stableJson(value: unknown) {
 const SPECIAL: Record<string, { label: string; rate: number }> = {
   sehit: { label: 'Şehit yakını (birinci derece)', rate: 0.20 },
   gazi: { label: 'Gazi veya gazi yakını (birinci derece)', rate: 0.20 },
-  tsk: { label: 'Silahlı Kuvvetler, polis, jandarma (subay, astsubay dahil)', rate: 0.10 },
-  yargi: { label: 'Hâkim veya savcı', rate: 0.10 },
-  doktor: { label: 'Doktor', rate: 0.10 },
 };
 // Okul siparişi: her ücretli 100 adete 10 adet ücretsiz (ihtiyaç sahibi öğrenciler için)
 const SCHOOL = { per: 100, free: 10 };
