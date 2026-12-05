@@ -1189,7 +1189,7 @@ body:has(.ttlanding) #ann{display:none!important}
  .an-steps{flex-direction:row}.an-st{flex:1}
  .an-tp{overflow:visible;flex-wrap:wrap}.an-tp a{width:calc(25% - 9px)}.an-tp i{height:240px}
  .an-dk .an-b1{max-width:320px}
- .an-gc{display:grid;grid-template-columns:1fr 1fr;gap:20px}.an-gift>img{height:340px}
+ .an-gc{display:grid;grid-template-columns:1fr 1fr;gap:20px}.an-gc.an-gc1{grid-template-columns:1fr}.an-gift>img{height:340px}
  .an-kur .an-b2{max-width:320px}
 }
 
@@ -4012,11 +4012,9 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
      ['adim-yerlesir','Saniyeler içinde yerleşir','Parmağınla büyüt, döndür, yazını ekle'],['adim-onizle','Önizle, fiyatı gör','Ön, arka ve logo yerleri tek ekranda'],['adim-sepet','Sepete ekle',(kargoOn()?'Biz basalım, 1–2 iş gününde kargoda':'Biz basalım, hazır olunca haber verelim')]]
     .map(function(a,i,L){return '<a class="an-hc" href="#tasarla" data-imgv="'+i+'" data-imgl="'+esc(JSON.stringify(L.map(function(x){return {u:'assets/ana/'+x[0]+'.webp?v=2',t:x[1],s:x[2]};})))+'"><i><img src="assets/ana/'+a[0]+'.webp?v=2" alt="'+esc(a[1])+'" loading="lazy" width="600" height="1200"></i><em>'+(i+1)+'</em><b>'+a[1]+'</b><small>'+a[2]+'</small></a>';}).join('')+
     '</div><div class="an-hb"><a class="an-b1" href="#tasarla">Hemen tasarla '+ar+'</a><a class="an-b2" href="#hazir">Hazır tasarımlara bak</a></div></div></section>'+
-  '<section class="an-sec"><div class="an-w an-gc">'+
+  '<section class="an-sec"><div class="an-w an-gc an-gc1">'+
     '<div class="an-gift"><img src="img/ana-hediye-trabzon.jpg" alt="Elde tutulan Trabzon Hamsi baskılı kupa" loading="lazy"><div><p class="an-ey">Yılbaşı hediyesi</p><h2>Sevdiklerinin fotoğrafı, her sabah kahvesinde</h2>'+
       '<p class="an-lead">Aile, sevgili, anne, baba: fotoğrafını yükle, hazır yılbaşı tasarımına yerleşsin. Kupan özel Wolflano kutusunda gelir.</p><a class="an-b1" href="#hediye">Hediye seç</a></div></div>'+
-    '<div class="an-camp"><img src="img/ana-kampanya.jpg" alt="Aybüke ve kurt, karlı İstanbul gecesi" loading="lazy"><div><p class="an-ey">TikTok yarışması · 25 Kasım</p><h2>Wolf hangi ilçede?</h2>'+
-      '<p>Her sabah yeni bir ilçe. Doğru bilen ilk 100 kişiye kupada %50 indirim kodu; satın alma zorunluluğu yok.</p><a href="'+esc(tt)+'" target="_blank" rel="noopener">'+esc(tth)+'\'yi takip et</a></div></div>'+
   '</div></section>'+
   rvHome()+
   '<section class="an-sec an-kur"><div class="an-w"><p class="an-ey">Okul · şirket · kulüp</p><h2>Logonuzla toplu baskı</h2>'+
