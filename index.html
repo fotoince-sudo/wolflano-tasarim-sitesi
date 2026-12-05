@@ -3982,14 +3982,14 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   var tt='';try{tt=socURL(CONTACT.tiktok,'https://www.tiktok.com/@');}catch(_){}if(!tt)tt='https://www.tiktok.com/@wolflano.tr';
   var tth='@'+String((CONTACT&&CONTACT.tiktok)||'wolflano.tr').replace(/^.*tiktok\.com\/@?/i,'').replace(/[\/?].*$/,'').replace(/^@/,'');
   var wa='#kurumsal';try{wa=kurWa('Merhaba, kurumumuz için toplu baskı teklifi almak istiyoruz.');}catch(_){}
-  var cats=[['#tasarla','img/ana-kart-tisort.jpg','Tişört','Kadın, erkek, çocuk','Güneş baskılı siyah tişört'],
+  var cats=[['#tasarla','img/ana-kart-tisort.jpg?v=2','Tişört','Kadın, erkek, çocuk','Tanrı Haldi baskılı yeşil tişört'],
     ['#hediye','img/ana-kart-kupa.jpg','Kupa','Fotoğraflı, renkli, sihirli','Suluboya kurt baskılı beyaz kupa'],
     ['#hediye','img/ana-kart-canvas.jpg?v=3','Canvas tablo','35×50 ve 50×70','Simetrik fotoğraf kolajı canvas tablo'],
     ['#tasarla','img/ana-kart-sweatshirt.jpg?v=2','Sweatshirt','Kapüşonlu, fermuarlı','Ride Free motosikletli kurt baskılı lacivert sweatshirt']];
   var tps=[['suluboya-kurt.png','Suluboya kurt'],['retro-gunbatimi.png','Retro gün batımı'],['geometrik-kurt.png','Geometrik kurt'],['tribal-kurt.png','Tribal kurt']];
   var tpl='studyo.html?sablon='+encodeURIComponent('Wolf tasarımları');
   /* Çiçeksepeti düzeni: arama, yuvarlak kategoriler, kampanya alanı, güven şeridi, ürün vitrini */
-  var tc=['img/ana-kart-tisort.jpg','img/ana-kart-kupa.jpg','img/ana-kart-canvas.jpg?v=3','img/ana-kart-sweatshirt.jpg?v=2'];try{tc=['tisort','kupa','canvas','sweat'].map(function(k,i){return anaKartPics(k,tc[i])[0];});}catch(_){}
+  var tc=['img/ana-kart-tisort.jpg?v=2','img/ana-kart-kupa.jpg','img/ana-kart-canvas.jpg?v=3','img/ana-kart-sweatshirt.jpg?v=2'];try{tc=['tisort','kupa','canvas','sweat'].map(function(k,i){return anaKartPics(k,tc[i])[0];});}catch(_){}
   /* 2026-11-28: giyim yuvarlakları Wolflano Koleksiyon'a, kupa ve canvas Hediye & Dekor'un kendi sekmesine gider */
   var hdH=hdHref(),rc=[['#wolflano',tc[0],'Tişört'],[hdH,tc[1],'Kupa','','sub'],['#wolflano',tc[3],'Sweatshirt'],[hdH,tc[2],'Canvas','','canvas'],['#hazir','','Koleksiyon','<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>'],
     ['studyo.html?wolf=1','assets/wolf/wolf-ikon.webp','Wolf çizsin'],['#hediye','','Hediye','<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6 0 6-1.5S14 5 12 9z"/></svg>'],
@@ -4005,9 +4005,9 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   return '<div class="an">'+kmpHero()+top+
   /* Görselli kampanya alanları (Çiçeksepeti gibi): büyük fotoğraf, kısa ve kalın başlık, tek dokunuş */
   '<section class="an-bn"><div class="an-w">'+
-    [['#tasarla','img/ana-kart-tisort.jpg','Kendi tişörtünü','tasarla','Fotoğraf, yazı ya da şablon · 2 dakikada','#eef1ef'],
+    [['#tasarla','img/ana-kart-tisort.jpg?v=2','Kendi tişörtünü','tasarla','Fotoğraf, yazı ya da şablon · 2 dakikada','#eef1ef'],
      ['#hediye','img/ana-kupa-aile.jpg','Fotoğraflı kupa','yılbaşı hediyesi','Özel Wolflano kutusunda','#f6ece4'],
-     ['studyo.html?wolf=1','assets/ana/ban-cizgi.webp','Fotoğrafın','çizgi karakter olsun','Wolf senin için çizsin','#e8f4ee']]
+     ['studyo.html?wolf=1','assets/ana/ban-cizgi.webp?v=2','Fotoğrafın','çizgi karakter olsun','Wolf çizsin, kupa ve tişörte basalım','#e8f4ee']]
     .map(function(b){return '<a class="an-bi" href="'+b[0]+'" style="background:'+b[5]+'"><img src="'+b[1]+'" alt="" loading="lazy"><span><b>'+b[2]+'</b><b>'+b[3]+'</b><small>'+b[4]+'</small></span></a>';}).join('')+
   '</div></section>'+trust+homeReady()+
   '<section class="an-sec an-wh"><div class="an-w"><div class="an-hd"><h2>Ne tasarlamak istersin?</h2><a href="#tasarla">Tümü</a></div><div class="an-cats">'+
