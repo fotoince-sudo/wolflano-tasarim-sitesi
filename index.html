@@ -1678,7 +1678,7 @@ async function crmLoad(){
   try{var tk=await sbToken();if(!tk){C.err='Giriş gerekli.';C.orders=[];C.cust=[];C.notes=[];}
    else{var rs=await Promise.all([sbReq('/rest/v1/orders?select=*&order=created_at.desc&limit=200',{token:tk}),sbReq('/rest/v1/crm_customers?select=*&order=last_order_at.desc.nullslast&limit=500',{token:tk}),sbReq('/rest/v1/crm_notes?select=*&order=created_at.desc&limit=500',{token:tk}),sbReq('/rest/v1/carts?select=*&order=updated_at.desc&limit=300',{token:tk}),sbReq('/rest/v1/toptan_basvuru?select=*&order=created_at.desc&limit=300',{token:tk}),sbReq('/rest/v1/toptan_ayar?select=data&id=eq.main',{token:tk})]);C.tb=rs[4]&&rs[4].ok&&Array.isArray(rs[4].j)?rs[4].j:[];C.tay=rs[5]&&rs[5].ok&&rs[5].j[0]?rs[5].j[0].data:{tiers:[[50,25],[100,30],[250,35]],min:50,blanks:true,products:true,hide:[]};C.carts=rs[3]&&rs[3].ok&&Array.isArray(rs[3].j)?rs[3].j:[];
      if(!rs[0].ok||!rs[1].ok||!rs[2].ok){C.err='Veriler okunamadı.';}
-     C.orders=Array.isArray(rs[0].j)?rs[0].j:[];C.cust=Array.isArray(rs[1].j)?rs[1].j:[];C.notes=Array.isArray(rs[2].j)?rs[2].j:[];}}
+     C.orders=(Array.isArray(rs[0].j)?rs[0].j:[]).filter(function(o){return o.status!=='silindi';});C.cust=Array.isArray(rs[1].j)?rs[1].j:[];C.notes=Array.isArray(rs[2].j)?rs[2].j:[];}}
   catch(_){C.err='Bağlantı kurulamadı.';C.orders=C.orders||[];C.cust=C.cust||[];C.notes=C.notes||[];}
   C.busy=false;crmRender();
 }
@@ -1753,7 +1753,7 @@ function orderLinePrice(x){return x.pricePending?'Fiyat belirlenecek':tl(x.t);}
 function crmOrderCard(o){
   var its=(o.items||[]).map(function(x){return '<div class="sumr"><span>'+orderLineName(x)+' × '+x.q+'</span><span>'+orderLinePrice(x)+'</span></div>'+(x.id!=='tasarim'&&!/^baski-/.test(x.id)?crmProd(x):'')+(x.r&&x.r.length?'<p class="note" style="margin:0 0 6px">İsim/numara: '+esc(x.r.map(function(r){return r.s+' '+([r.n,r.k].filter(Boolean).join(' ')||'(boş)');}).join(', '))+'</p>':'');}).join('');
   var st=ORST.map(function(v){return '<option'+(o.status===v?' selected':'')+'>'+v+'</option>';}).join('');
-  return '<div class="panel crmc"><div class="crmh"><b>'+esc(o.code)+'</b><span class="note" style="margin:0">'+crmDate(o.created_at)+'</span></div>'+tnLights(o)+'<div class="sumr"><span>'+esc(o.ad)+'</span><span><b>'+tl(o.total)+'</b></span></div>'+its+'<p class="note" style="margin:0">'+esc((o.adres||'')+', '+(o.ilce||'')+'/'+(o.il||''))+(o.note?'<br>Not: '+esc(o.note):'')+'</p>'+crmSpecial(o)+crmFiles(o)+crmFf(o)+crmContact(o)+'<label class="crmsel">Durum<select data-crm="ost" data-id="'+esc(o.id)+'">'+st+'</select></label></div>';
+  return '<div class="panel crmc"><div class="crmh"><b>'+esc(o.code)+'</b><span class="note" style="margin:0">'+crmDate(o.created_at)+'</span></div>'+tnLights(o)+'<div class="sumr"><span>'+esc(o.ad)+'</span><span><b>'+tl(o.total)+'</b></span></div>'+its+'<p class="note" style="margin:0">'+esc((o.adres||'')+', '+(o.ilce||'')+'/'+(o.il||''))+(o.note?'<br>Not: '+esc(o.note):'')+'</p>'+crmSpecial(o)+crmFiles(o)+crmFf(o)+crmContact(o)+'<label class="crmsel">Durum<select data-crm="ost" data-id="'+esc(o.id)+'">'+st+'</select></label>'+(o.status==='iptal'?'<div class="crmact"><button type="button" class="btn soft sm" style="color:#b3261e;border-color:#b3261e" data-crm="osil" data-v="'+esc(o.id)+'" data-n="'+esc(o.code)+'">Siparişi sil</button></div>':'')+'</div>';
 }
 /* Baskı dosyaları: müşteri sipariş verince stüdyo her tasarımın 300 dpi PNG baskı dosyasını gönderir (designs/siparis/<no>/). Matbaaya bu dosyalar gider. */
 var CF={};
@@ -1903,6 +1903,9 @@ document.addEventListener('click',async function(e){
     var sr=await fetch(SB.url+'/storage/v1/object/sign/belgeler/'+String(v).split('/').map(encodeURIComponent).join('/'),{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+tkd,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:600})}).then(function(x){return x.json();}).catch(function(){return {};});
     var su=sr&&(sr.signedURL||sr.signedUrl);if(su){var full=SB.url+'/storage/v1'+su;if(w)w.location.href=full;else location.href=full;}else{if(w)w.close();toast('Belge açılamadı');}}
   else if(a==='files'){crmFilesLoad(v);}
+  /* İptal siparişi sil: kayıt "silindi" olarak işaretlenir, panelde ve müşterinin listesinde görünmez (muhasebe izi kalsın diye veritabanından kalıcı silinmez) */
+  else if(a==='osil'){if(!confirm((b.dataset.n||'Bu')+' siparişi silinsin mi? Panelde bir daha görünmez.'))return;var tks=await sbToken();if(!tks)return;var rs2=await sbReq('/rest/v1/orders?id=eq.'+encodeURIComponent(v),{method:'PATCH',token:tks,prefer:'return=representation',body:{status:'silindi'}});
+    if(rs2.ok&&Array.isArray(rs2.j)&&rs2.j.length===1){C.orders=C.orders.filter(function(o){return o.id!==v;});toast('Sipariş silindi');crmRender();}else toast('Sipariş silinemedi. Listeyi yenileyip tekrar dene.');}
   else if(a==='cf'){C.cf=v;crmRender();}
   else if(a==='cclose'){var tkc=await sbToken();if(!tkc)return;var rc=await sbReq('/rest/v1/carts?id=eq.'+encodeURIComponent(v)+'&status=eq.bekliyor',{method:'PATCH',token:tkc,prefer:'return=representation',body:{status:'kapatıldı'}});if(rc.ok&&Array.isArray(rc.j)&&rc.j.length===1){(C.carts||[]).forEach(function(c){if(c.id===v)c.status='kapatıldı';});crmRender();}else toast('Sepet güncellenemedi. Listeyi yenile.');}
   else if(a==='fshare'||a==='fall'){var L=CF[v];if(!Array.isArray(L)||!L.length)return;var pick=a==='fshare'?[L[+b.dataset.i]]:L;
