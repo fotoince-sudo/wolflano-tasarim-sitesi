@@ -2,6 +2,7 @@ import { sendMail, frame, esc, tl, SITE, smtpReady } from "../_shared/posta.ts";
 
 import { CheckoutError, quoteItems, shipping, requireConsent, campaignDiscount } from "../_shared/checkout.ts";
 import { cartOwner } from "../_shared/request-security.ts";
+import { prizeFor, usePrize } from "../_shared/sifre-odul.ts";
 
 const SB_URL = Deno.env.get('SUPABASE_URL')!;
 const SRK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -164,7 +165,8 @@ Deno.serve(async (req) => {
     const ship = shipping(catalog, itemsSum, body.delivery, priced.wholesale, qty);
     // Kupa kampanyası: özel indirimden önce düşülür (özel indirim kampanyalı tutara ayrıca uygulanır)
     // 2026-12-05: kampanya yalnız üye girişiyle verilen siparişlerde
-    const kmp = priced.wholesale || !uid ? null : campaignDiscount(catalog, priced.mugUnits);
+    const prize = !priced.wholesale && uid && priced.mugUnits.length >= 2 ? await prizeFor(SB_URL, SRK, uid) : null;
+    const kmp = priced.wholesale || !uid ? null : campaignDiscount(catalog, priced.mugUnits, new Date(), !!prize);
     const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0));
 
     // Özel indirim (belge zorunlu)
@@ -238,6 +240,7 @@ Deno.serve(async (req) => {
         body: JSON.stringify(row),
       });
       if (r.ok) {
+        if (prize && kmp?.prize) { try { await usePrize(SB_URL, SRK, prize, String(row.code)); } catch (e) { console.error('prize use', String(e)); } }
         // E-postalar arka planda gider; müşteri sipariş onayını beklemez
         const p = orderMails(row, catalog.bank).catch((e) => console.error('order mails', String(e)));
         try { (globalThis as any).EdgeRuntime?.waitUntil(p); } catch { /* yoksa sorun değil */ }
