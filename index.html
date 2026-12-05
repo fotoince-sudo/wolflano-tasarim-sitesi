@@ -652,15 +652,19 @@ textarea.code{font:13px/1.4 ui-monospace,Menlo,monospace;min-height:180px}
 .kiz-a svg{width:16px;height:16px}
 .kiz-not{margin:4px 2px 0;font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}
 /* Hakkımızda: Kurdun İzinde ile aynı düzen (tek yeşil, açık zemin, numaralı kartlar) */
+.abz{gap:12px}
 .abz-h h1{font-style:normal;max-width:14ch}
 .abz-w{margin:4px 0 0;font:600 11px var(--ui)!important;letter-spacing:.3em;color:#7fd6b4!important}
 .abz-mz{border-color:#7fd6b4;color:#eef5f0}
-.abz-c{padding:20px 18px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
-.abz-c h2{margin:0 0 10px;font:600 clamp(24px,6.4vw,32px)/1.12 var(--ui);color:var(--ink)}
-.abz-c .lead,.abz-c>p{margin:0 0 10px;font-size:15px;line-height:1.65;color:var(--muted);text-align:left}
+.abz-c{padding:16px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.abz-s+.abz-s{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.abz-s h3{margin:0 0 6px;font:600 19px/1.25 var(--ui);color:var(--ink)}
+.abz-s .lead:last-child{margin-bottom:0}
+.abz-c h2{margin:0 0 8px;font:600 clamp(21px,5.6vw,28px)/1.15 var(--ui);color:var(--ink)}
+.abz-c .lead,.abz-c>p{margin:0 0 8px;font-size:15px;line-height:1.55;color:var(--muted);text-align:left}
 .abz-c .cpl{margin:0 0 10px;padding-left:18px;color:var(--muted);font-size:15px;line-height:1.6}
 .abz-q{border-left:2px solid var(--green);padding:2px 0 2px 16px;margin-top:6px}
-.abz-q p{margin:0 0 12px;font:500 clamp(20px,5.2vw,25px)/1.35 var(--ui);color:var(--ink)}
+.abz-q p{margin:0 0 8px;font:500 clamp(16px,4.3vw,19px)/1.5 var(--ui);color:var(--ink)}
 .abz-q p:last-child{margin:0}
 .abz-sig{margin:14px 0 0!important;font:700 12px var(--ui)!important;letter-spacing:.32em;text-transform:uppercase;color:var(--green)!important}
 .abz-p{display:grid;gap:10px;margin-top:4px}
@@ -1101,7 +1105,8 @@ body:has(.ttlanding) #ann{display:none!important}
 .an-bi span{position:absolute;right:14px;top:0;bottom:0;width:40%;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;gap:2px}
 .an-bi b{font:800 18px/1.1 var(--ui);letter-spacing:-.01em;text-transform:uppercase}.an-bi b+b{color:#1f7a55}
 .an-bi small{margin-top:6px;font:500 11.5px/1.3 var(--ui);color:#4a5a52}
-@media (min-width:860px){.an-bn .an-w{grid-template-columns:repeat(3,1fr)}.an-bi{height:200px}}
+@media (min-width:860px){.an-bn .an-w{grid-template-columns:repeat(3,1fr)}.an-bi{height:200px}
+.an-mk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:10px;padding:12px 14px;border:1.5px solid var(--green);border-radius:14px;background:#fff;text-decoration:none;color:#101a14;font:500 13px/1.4 var(--ui)}.an-mk b{font-weight:700}.an-mk em{font-style:normal;font-weight:700;color:#1f7a55;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.an-mk em svg{width:14px;height:14px}}
 .an-hw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:18px -20px 0;padding:0 20px 6px;scroll-padding-left:20px}.an-hw::-webkit-scrollbar{display:none}
 .an-hc{flex:0 0 58%;max-width:250px;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:4px;color:#fff;text-decoration:none}
 .an-hc i{display:block;aspect-ratio:1/2;border-radius:22px;overflow:hidden;border:5px solid #2b3a32;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35)}
@@ -3851,12 +3856,18 @@ function aboutHTML(){function L(k){var v=TX(k);if(typeof v==='string')v=v.split(
   function card(eb,h,body,cl){return '<section class="abz-c'+(cl?' '+cl:'')+'">'+no(eb)+(h?'<h2>'+esc(h)+'</h2>':'')+body+'</section>';}
   var h='<div class="kiz abz"><section class="kiz-h abz-h"><img class="kiz-wm" src="img/wolflano-logo.png" alt="" aria-hidden="true"><p class="kiz-eb">'+esc(TX('krEyebrow')||'Wolflano · Hakkımızda')+'</p><h1>'+esc(TX('krTitle'))+'</h1>'+
     (TX('mfWords')?'<p class="abz-w">'+esc(TX('mfWords'))+'</p>':'')+'</section>';
-  if(kt.length)h+=card('Kökler & Ruh','', '<div class="abz-q">'+kt.map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div><p class="abz-sig">Wolflano</p>');
+  /* Kısa satırlar tek tek paragraf olunca sayfa çok uzuyordu: kısa satırlar üçerli akıcı paragraf olur, uzun cümle kendi başına durur */
+  function grp(a){var o=[],c=[];a.forEach(function(x){if(x.length>60){if(c.length)o.push(c.join(' '));c=[];o.push(x);return;}c.push(x);if(c.length===3){o.push(c.join(' '));c=[];}});if(c.length)o.push(c.join(' '));return o;}
+  if(kt.length)h+=card('Kökler & Ruh','', '<div class="abz-q">'+grp(kt).map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div><p class="abz-sig">Wolflano</p>');
   if(kc.length)h+=card('İlkelerimiz','Bizi biz yapan üç ilke','<div class="abz-p">'+kc.map(function(x,i){var q=x.split('|'),t=q.shift().trim(),dd=q.join('|').trim();return '<div><span>'+(RN[i]||'')+'</span><h3>'+esc(t)+'</h3>'+(dd?'<p>'+esc(dd)+'</p>':'')+'</div>';}).join('')+'</div>');
-  if(TX('aboutLead'))h+=card('Hikâyemiz',TX('aboutTitle'),cpBody(TX('aboutLead')));
-  if(TX('aboutPhil'))h+=card('Felsefemiz',TX('aboutPhilTitle'),cpBody(TX('aboutPhil')));
+  function tup(s){return String(s||'').toLocaleUpperCase('tr').replace(/[^A-ZÇĞİÖŞÜ]/g,'');}
+  function noDup(s,ttl){var T=tup(ttl);return String(s||'').split('\n').filter(function(l){var u=tup(l);return !(u&&(u===T||(l.trim()===l.trim().toLocaleUpperCase('tr')&&l.trim().length>8&&T.indexOf(u)>=0)));}).join('\n');}
+  var hk='';
+  if(TX('aboutLead'))hk+='<div class="abz-s"><h3>'+esc(TX('aboutTitle')||'Hikâyemiz')+'</h3>'+cpBody(TX('aboutLead'))+'</div>';
+  if(TX('aboutPhil'))hk+='<div class="abz-s"><h3>'+esc(TX('aboutPhilTitle')||'Felsefemiz')+'</h3>'+cpBody(noDup(TX('aboutPhil'),TX('aboutPhilTitle')))+'</div>';
+  if(TX('aboutProm'))hk+='<div class="abz-s"><h3>'+esc(TX('aboutPromTitle')||'Sözümüz')+'</h3>'+cpBody(TX('aboutProm'))+'</div>';
+  if(hk)h+=card('Hikâyemiz','',hk);
   if(mt.length)h+='<section class="abz-c abz-d">'+no('Manifesto')+'<h2>'+esc(TX('mfTitle'))+'</h2>'+mt.map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+(TX('mfSign')?'<p class="abz-os">'+esc(TX('mfSign'))+'</p>':'')+'</section>';
-  if(TX('aboutProm'))h+=card('Sözümüz',TX('aboutPromTitle'),cpBody(TX('aboutProm')));
   var lg=lgHTML();if(lg)h+='<section class="abz-c abz-lg">'+no('Adil fiyat')+lg+'</section>';
   return h+
     '<div class="abz-cta"><a class="kiz-a abz-f" href="#hazir">'+esc(TX('heroCta'))+' '+IC.arrow+'</a><a class="kiz-a" href="#atolye">Kendin Tasarla '+IC.arrow+'</a></div></div>';}
@@ -4013,7 +4024,9 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   '<section class="an-sec an-wh"><div class="an-w"><div class="an-hd"><h2>Ne tasarlamak istersin?</h2><a href="#tasarla">Tümü</a></div><div class="an-cats">'+
     cats.map(function(c,ci){var L=anaKartPics(['tisort','kupa','canvas','sweat'][ci],c[1]);return '<a class="an-cat" href="'+c[0]+'"><i><img src="'+esc(L[0])+'" alt="'+esc(c[2])+'" loading="lazy"'+(L.length>1?' data-akp="'+esc(JSON.stringify(L))+'"':'')+'></i><b>'+c[2]+'</b><small>'+c[3]+'</small></a>';}).join('')+
   '</div></div></section>'+
-  '<section class="an-sec"><div class="an-w"><div class="an-hd" style="flex-direction:column;align-items:flex-start;gap:6px"><p class="an-ey">Baskı atölyemiz</p><h2>Tasarımın böyle basılıyor</h2></div><div><div class="an-vid"><video src="assets/video/atolye.mp4?v=1" poster="assets/video/atolye-kapak.jpg?v=1" muted loop playsinline preload="none" controls aria-label="Baskın nasıl hazırlanıyor: Wolflano Baskı Atölyesi videosu"></video></div></div></section>'+
+  '<section class="an-sec"><div class="an-w"><div class="an-hd" style="flex-direction:column;align-items:flex-start;gap:6px"><p class="an-ey">Baskı atölyemiz</p><h2>Tasarımın böyle basılıyor</h2></div><div><div class="an-vid"><video src="assets/video/atolye.mp4?v=1" poster="assets/video/atolye-kapak.jpg?v=1" muted loop playsinline preload="none" controls aria-label="Baskın nasıl hazırlanıyor: Wolflano Baskı Atölyesi videosu"></video></div>'+
+    /* Brother makine tanıtımı Baskı Atölyesi sayfasında; menüden kalkınca ana sayfadan da ona yol olsun */
+    ((D.makine||DEF.makine).show!==false?'<a class="an-mk" href="#atolye"><span><b>Japon Brother® GTX DTG</b> · 1200 dpi · OEKO-TEX® boyalar</span><em>Baskı kalitemiz '+ar+'</em></a>':'')+'</div></section>'+
   /* Nasıl çalışır: stüdyonun gerçek ekranlarıyla adım adım (assets/ana) */
   '<section class="an-sec an-dk an-how"><div class="an-w"><p class="an-ey">Nasıl çalışır?</p><h2 style="margin-top:6px">2 dakikada kendi tasarımın</h2>'+
     '<p class="an-lead" style="margin-top:6px">Tasarımcı gerekmez. Ürünü seç, şablonu seç, fotoğrafını yükle; gerisini birlikte yapalım.</p><div class="an-hw">'+
