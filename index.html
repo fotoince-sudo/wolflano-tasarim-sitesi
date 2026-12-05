@@ -402,6 +402,7 @@ th{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute
 .kp-box .note{color:#cfe9e2}
 .kp-f{display:grid;gap:8px}.kp-f label{color:#fff;font:600 13px var(--ui)}.kp-f input{text-transform:uppercase;letter-spacing:4px;font:800 18px var(--ui)}
 .kp-f .msg{margin:0;color:#ffd36b;font:600 14px var(--ui)}.kp-f .msg.ok{color:#9ff0c8}
+.kp-sec{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}.kp-sec .kp-h{margin-top:2px}.kp-son{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:#fff7df;border:1px solid #f0d98a;font:500 14px var(--ui)}.kp-no{margin:0;font:800 11px var(--ui);letter-spacing:1.5px;text-transform:uppercase;color:#b3121b}
 .kp-ku{margin:0;padding-left:18px;display:grid;gap:6px;font:400 13.5px var(--ui);color:var(--muted)}
 .kmp-kz{margin:0;padding-left:20px;font:500 13px var(--ui)}
 
@@ -4574,15 +4575,16 @@ function cartQtyAll(){var n=0;for(var k in cart)n+=cart[k]||0;return n+scQtyAll(
 function schoolFree(){var c=$('#oSc');return c&&c.checked?Math.floor(cartQtyAll()/SCHOOL.per)*SCHOOL.free:0;}
 function readDoc(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.82));};im.onerror=function(){rej(new Error('img'));};im.src=u;});}
 /* Kupa kampanyası (Wolf'un Şifresi): sunucudaki campaignDiscount ile aynı hesap. Yönetim > Kampanya'dan açılır.
-   Sepetteki kupalar pahalıdan ucuza dizilir, her ikinci kupaya oran kadar indirim. Özel indirim kampanyalı tutara ayrıca uygulanır. */
+   Sepette en az 2 kupa varsa yalnız BİR kupaya (en ucuzuna) oran kadar indirim; üçüncü ve sonraki kupalar indirimsiz (2026-12-05 kararı).
+   Hesap sitede görünen güncel (indirimli) fiyattan yapılır, eski fiyattan değil. Özel indirim kampanyalı tutara ayrıca uygulanır. */
 function kmpDay(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());}catch(_){return new Date().toISOString().slice(0,10);}}
-var KMP_DEF={on:true,hero:true,oran:50,bas:'2026-12-07',bit:'2026-12-31'};/* yönetimde hiç kaydedilmediyse (sunucuda da aynı) */
+var KMP_DEF={on:true,hero:true,oran:50,bas:'2026-12-07',bit:''};/* bitiş tarihi yok (2026-12-05); sitede süre yazılmaz *//* yönetimde hiç kaydedilmediyse (sunucuda da aynı) */
 function kmpCfg(){return D.kmp&&typeof D.kmp==='object'&&Object.keys(D.kmp).length?D.kmp:KMP_DEF;}
 function kmpAct(){var k=kmpCfg();if(!k||k.on!==true)return null;var r=(k.oran===''||k.oran==null)?50:+k.oran;if(!(r>0&&r<100))return null;var d=kmpDay();if(k.bas&&d<String(k.bas))return null;if(k.bit&&d>String(k.bit))return null;return {rate:r,label:String(k.ad||('İkinci kupa %'+r+' indirimli')).slice(0,80)};}
 function kmpUnits(){var u=[],r2=function(x){return Math.round(x*100)/100;};
   Object.keys(cart).forEach(function(id){var q=cart[id];if(!(q>0))return;var p=ALLP.filter(function(x){return x.id===ckId(id);})[0];if(!p)return;var bid=(p.pc&&p.pc.b)||(p.dsg&&p.dsg.bid),b=(D.blanks||[]).filter(function(x){return x.id===bid;})[0];if(b&&isMugB(b))for(var i=0;i<q;i++)u.push(r2(p.price));});
   scLive().forEach(function(it){var a;try{a=JSON.parse(it.sig);}catch(_){return;}if(!a||a[0]!=='mug')return;var q=scQty(it);if(!q)return;var t=scTot(it);for(var i=0;i<q;i++)u.push(r2(t/q));});return u;}
-function kmpCalc(){var c=kmpAct();if(!c)return null;var u=kmpUnits();if(u.length<2)return null;u.sort(function(a,b){return b-a;});var n=0;for(var i=1;i<u.length;i+=2)n+=u[i]*c.rate/100;n=Math.round(n*100)/100;return n>0?{label:c.label,rate:c.rate,count:Math.floor(u.length/2),discount:n}:null;}
+function kmpCalc(){var c=kmpAct();if(!c)return null;var u=kmpUnits();if(u.length<2)return null;var n=Math.round(Math.min.apply(null,u)*c.rate)/100;return n>0?{label:c.label,rate:c.rate,count:1,discount:n}:null;}
 
 /* ---------- Wolf'un Şifresi: ana sayfa kampanya alanı, geri sayım ve şifre sayfası (2026-12) ---------- */
 function kmpHarf(){var h=String(kmpCfg().harf||'??????').toLocaleUpperCase('tr').replace(/\s/g,'');if(h.length<6)h=(h+'??????').slice(0,6);return h.slice(0,12).split('');}
@@ -4602,15 +4604,24 @@ function kmpHero(){if(!kmpHeroOn())return '';kmpTick();var r=kmpAct()?kmpAct().r
    '<div class="kh-of"><a class="kh-o" href="#hediye"><small>İkinci kupan</small><b>%'+r+'</b><small>indirimli</small></a><i class="kh-v">VEYA</i><a class="kh-o" href="#sifre"><small>Şifreyi çöz</small><b class="r">ÜCRETSİZ</b><small>kazan</small></a></div>'+
    '<div class="kh-row"><div>'+kmpBoxes()+'<p class="kh-n">6 gizli harf · 1 şifre · her hafta <b>50 kazanan</b></p></div><img class="kh-mug" src="img/kmp-sifre-kupa.webp" width="361" height="385" alt="Yılbaşı temalı fotoğraflı kupa" loading="lazy"></div>'+
    '<div class="kh-bt"><a class="kh-b1" href="#hediye">Kupanı seç</a><a class="kh-b2" href="#sifre">Nasıl katılırım?</a></div></div></section>';}
-function kmpPage(){kmpTick();var k=kmpCfg(),r=(k.oran===''||k.oran==null)?50:+k.oran,act=!!kmpAct(),end=kmpEnd();
-  var st=[['Üye ol ve ilk kupanı satın al','Kupa siparişini üye girişi yaparak ver.','#hediye','Kupalara bak'],['Wolflano\'yu TikTok\'ta takip et','Harfler her gece TikTok videolarımızda gizli.',kmpTT(),'TikTok\'u aç'],['Her gece 00.00\'da yeni harfi bul','Yeni videodaki tasarımda bir harf saklı. Videoyu dikkatle izle.','',''],['6 harfi tamamla, şifreyi gönder','Şifreyi aşağıya yaz. Her hafta ilk 50 doğru cevap bir kupa kazanır.','','']];
+function kmpPage(){kmpTick();var k=kmpCfg(),r=(k.oran===''||k.oran==null)?50:+k.oran,act=!!kmpAct(),end=kmpEnd(),tar=k.bit?esc(kmpTrDate(k.bas)||'')+' – '+esc(kmpTrDate(k.bit)):'';
+  var st=[['Üye ol ve ilk kupanı satın al','Kupa siparişini üye girişi yaparak ver.','#hediye','Kupalara bak'],['Wolflano\'yu TikTok\'ta takip et','Harfler her gece TikTok videolarımızda gizli.',kmpTT(),'TikTok\'u aç'],['Her gece 00.00\'da yeni harfi bul','Yeni videodaki tasarımda bir harf saklı. Videoyu dikkatle izle.','',''],['6 harfi tamamla, şifreyi gönder','Şifreyi aşağıya yaz. Her hafta ilk 50 doğru cevap ikinci kupasını ücretsiz kazanır.','','']];
   return '<div class="wrap page kmp-p"><img class="kp-top" src="img/kmp-sifre-ust.webp" width="1199" height="468" alt="Wolflano · Wolf\'un Şifresi">'+
    (end?'<p class="lead">Wolf\'un Şifresi kampanyası sona erdi. Katılan herkese teşekkürler!</p>':'<p class="kh-cd kp-cd" data-kcd>'+kmpCdTxt()+'</p>')+
-   '<h1 class="h2">Wolf\'un Şifresi</h1><p class="lead">İki yoldan kazanırsın: <b>ikinci kupan %'+r+' indirimli</b> (sepette kendiliğinden düşer) ya da <b>şifreyi çöz, kupanı ücretsiz kazan</b>.</p>'+
-   '<h2 class="kp-h">Nasıl katılırsın?</h2><ol class="kp-st">'+st.map(function(x,i){return '<li><i>'+(i+1)+'</i><div><b>'+x[0]+'</b><span>'+x[1]+'</span>'+(x[2]?'<a class="lk" href="'+esc(x[2])+'"'+(/^https?:/.test(x[2])?' target="_blank" rel="noopener"':'')+'>'+x[3]+'</a>':'')+'</div></li>';}).join('')+'</ol>'+
+   '<h1 class="h2">Wolf\'un Şifresi</h1><p class="lead">Bu kampanyada birbirinden <b>ayrı iki fırsat</b> var'+(tar?' ('+tar+')':'')+'.</p>'+
+   '<section class="kp-sec"><p class="kp-no">1. fırsat</p><h2 class="kp-h">İkinci kupan %'+r+' indirimli</h2><ul class="kp-ku">'+
+     '<li>Bir kupa alana ikinci kupa %'+r+' indirimli.</li>'+
+     '<li>İndirim yalnız bir kupaya uygulanır. Üçüncü ve sonraki kupalarda indirim yoktur.</li>'+
+     '<li>Farklı fiyatlı kupalarda indirim ucuz olan kupaya uygulanır.</li>'+
+     '<li>İndirim, sitede görünen güncel (indirimli) fiyat üzerinden hesaplanır; üstü çizili eski fiyat üzerinden değil.</li>'+
+     '<li>Kod gerekmez: sepette ve ödemede kendiliğinden düşer.</li>'+
+     '<li>Şehit ve gazi yakını indirimi kampanyalı tutara ayrıca uygulanır.</li></ul>'+
+     '<a class="btn" href="#hediye" style="margin-top:12px">Kupalara bak</a></section>'+
+   '<section class="kp-sec"><p class="kp-no">2. fırsat</p><h2 class="kp-h">Şifreyi çöz, ikinci kupan ücretsiz</h2><ol class="kp-st">'+st.map(function(x,i){return '<li><i>'+(i+1)+'</i><div><b>'+x[0]+'</b><span>'+x[1]+'</span>'+(x[2]?'<a class="lk" href="'+esc(x[2])+'"'+(/^https?:/.test(x[2])?' target="_blank" rel="noopener"':'')+'>'+x[3]+'</a>':'')+'</div></li>';}).join('')+'</ol>'+
    '<div class="kp-box"><b>Şu ana kadar açılan harfler</b>'+kmpBoxes()+
    (act?'<form id="kpF" class="kp-f" novalidate><label for="kpK">Şifre<input id="kpK" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="6 harfli şifre"></label><button class="btn" type="submit">Şifreyi gönder</button><p class="msg" id="kpM" hidden></p></form>':'<p class="note" style="margin:8px 0 0">'+(end?'Kampanya sona erdi.':'Şifre gönderme kampanya başlayınca açılır.')+'</p>')+'</div>'+
-   '<h2 class="kp-h">Kurallar</h2><ul class="kp-ku"><li>Kampanya '+esc(kmpTrDate(k.bas)||'')+(k.bit?' – '+esc(kmpTrDate(k.bit)):'')+' tarihleri arasında geçerlidir.</li><li>Sepetteki kupalar pahalıdan ucuza sıralanır; her ikinci kupaya %'+r+' indirim uygulanır.</li><li>Şifre yarışmasına üye girişiyle ve en az bir kupa siparişi vermiş üyeler katılabilir.</li><li>Her hafta yeni bir şifre vardır. O haftanın şifresini doğru gönderen ilk 50 üye bir kupayı ücretsiz kazanır. Her üye bir şifreden bir kez kazanabilir.</li><li>Kazananlarla üyelik e-postası üzerinden iletişime geçilir.</li><li>Özel indirimler (şehit, gazi yakını vb.) kampanyalı tutara ayrıca uygulanır.</li></ul></div>';}
+   '<ul class="kp-ku" style="margin-top:12px"><li>Şifre yarışmasına üye girişiyle ve en az bir kupa siparişi vermiş üyeler katılabilir.</li><li>Her hafta yeni bir şifre vardır. O haftanın şifresini doğru gönderen ilk 50 üye ikinci kupasını ücretsiz kazanır.</li><li>Her üye bir şifreden bir kez kazanabilir.</li><li>Kazananlarla üyelik e-postası üzerinden iletişime geçilir.</li></ul></section>'+
+   '<p class="kp-son"><b>Wolflano büyüdükçe ödüller büyür.</b> Talep arttıkça ödüllerimiz de büyüyecek.</p></div>';}
 document.addEventListener('submit',async function(e){if(!e.target||e.target.id!=='kpF')return;e.preventDefault();var m=$('#kpM'),v=($('#kpK').value||'').trim(),b=e.target.querySelector('button');m.hidden=false;
   if(v.length<3){m.textContent='Şifreyi eksiksiz yaz.';return;}var tk=null;try{tk=await sbToken();}catch(_){}
   if(!tk){m.innerHTML='Şifreyi göndermek için <a class="lk" href="#hesabim">üye girişi yap</a>.';return;}
@@ -4629,8 +4640,8 @@ document.addEventListener('click',async function(e){var b=e.target.closest&&e.ta
   if(id)r=await sbReq('/rest/v1/wf_kasa?id=eq.'+id,{method:'PATCH',token:tk,body:{note:v,updated_at:new Date().toISOString()},prefer:'return=minimal'});
   else r=await sbReq('/rest/v1/wf_kasa',{method:'POST',token:tk,body:{folder:'Wolf şifresi',title:'Cevap',note:v},prefer:'return=minimal'});
   b.disabled=false;toast(r&&r.ok?'Şifre kaydedildi':'Kaydedilemedi');kmpAdmLoad();});
-function kmpHint(){var c=kmpAct();if(!c)return '';var n=kmpUnits().length;if(n%2!==1)return '';return '<p class="kmh"><b>Wolf\'un Şifresi:</b> '+(n===1?'bir kupa daha ekle, ikinci kupan':'bir kupa daha eklersen o kupa da')+' %'+c.rate+' indirimli. <a class="lk" href="#hediye">Kupalara bak</a></p>';}
-function kmpRow(k){return k?'<div class="sumr kmr"><span>'+esc(k.label)+'<small class="note" style="display:block">Wolf\'un Şifresi · '+k.count+' kupada</small></span><span>−'+tl(k.discount)+'</span></div>':'';}
+function kmpHint(){var c=kmpAct();if(!c)return '';if(kmpUnits().length!==1)return '';return '<p class="kmh"><b>Wolf\'un Şifresi:</b> bir kupa daha ekle, ikinci kupan %'+c.rate+' indirimli. <a class="lk" href="#hediye">Kupalara bak</a></p>';}
+function kmpRow(k){return k?'<div class="sumr kmr"><span>'+esc(k.label)+'<small class="note" style="display:block">Wolf\'un Şifresi · sepetteki 1 kupada</small></span><span>−'+tl(k.discount)+'</span></div>':'';}
 function coTotals(){var sub=cartSubtotal(),k=kmpCalc(),base=sub-(k?k.discount:0),sp=spCur(),dsc=sp?Math.round(base*sp[2]*100)/100:0;return {sub:sub,kmp:k,dsc:dsc,sp:sp,net:base-dsc,sh:shipFee(sub)};}
 function syncSpecial(){
   var sp=spCur(),w=$('#oSw');if(!w)return;w.hidden=!sp;w.style.display=sp?'grid':'none';if(sp)$('#oSl').textContent=sp[3];
@@ -6303,9 +6314,9 @@ function adminView(){
     SPEC_DEF.forEach(function(x){var k='spec_'+x[0];h+='<div class="aed" style="max-width:760px"><b>'+esc(x[1])+'</b>'+specTable(specLines(d,x[0]))+'<details><summary style="font:600 14px var(--ui);cursor:pointer">Düzenle</summary><textarea id="'+aid('txt.'+k)+'" aria-label="'+esc(x[1])+' şartnamesi" data-bind="txt.'+k+'" data-t="s" style="min-height:150px;margin-top:8px">'+esc(specLines(d,x[0]).join('\n'))+'</textarea><span class="note">Kaydet’e bastıktan sonra tablo güncellenir.</span></details></div>';});
   }else if(A.tab==='fiyat'){
     if(!d.kmp||typeof d.kmp!=='object'||!Object.keys(d.kmp).length)d.kmp=JSON.parse(JSON.stringify(KMP_DEF));var KD=d.kmp,kchk=function(k,l){return '<div class="chk"><label><input type="checkbox" data-bind="kmp.'+k+'" data-t="b"'+(KD[k]===true?' checked':'')+'>'+l+'</label></div>';},kdt=function(k,l){return '<label for="'+aid('kmp.'+k)+'">'+l+'<input id="'+aid('kmp.'+k)+'" type="date" data-bind="kmp.'+k+'" data-t="s" value="'+esc(KD[k]||'')+'"></label>';};
-    h+='<div class="aed" style="max-width:760px"><b>Kampanya · Wolf\'un Şifresi</b><p class="note" style="margin:0">Açıkken ve tarihler arasındayken sepetteki kupalar pahalıdan ucuza dizilir, her ikinci kupaya indirim uygulanır (sepette, ödemede ve sunucuda aynı hesap). Özel indirim (şehit, gazi vb.) kampanyalı tutara ayrıca uygulanır.</p>'+
+    h+='<div class="aed" style="max-width:760px"><b>Kampanya · Wolf\'un Şifresi</b><p class="note" style="margin:0">Açıkken ve tarihler arasındayken sepette en az 2 kupa varsa yalnız bir kupaya (en ucuzuna) indirim uygulanır; üçüncü ve sonraki kupalar indirimsiz. Hesap sitede görünen güncel fiyattan yapılır (sepette, ödemede ve sunucuda aynı). Özel indirim (şehit, gazi vb.) kampanyalı tutara ayrıca uygulanır.</p>'+
       kchk('on','Kupa kampanyası açık')+kchk('hero','Ana sayfanın en üstünde kampanya alanını göster (başlamadan önce geri sayım gösterir)')+
-      '<div class="three">'+fld('İkinci kupa indirimi %','kmp.oran','n','50')+kdt('bas','Başlangıç')+kdt('bit','Bitiş (bu gün dahil)')+'</div>'+
+      '<div class="three">'+fld('İkinci kupa indirimi %','kmp.oran','n','50')+kdt('bas','Başlangıç')+kdt('bit','Bitiş (boş bırak: bitiş yok)')+'</div>'+
       '<div class="two">'+fld('Kampanya adı (sepette görünür)','kmp.ad','s','İkinci kupa %50 indirimli')+fld('Açılan harfler (bilinmeyen yerine ?)','kmp.harf','s','??????')+'</div>'+
       '<p class="note" style="margin:0">Harfler: her gece yeni harfi açtıkça burayı güncelle, örn. <b>W?L???</b> (sonra en alttaki Kaydet).</p><div id="kmpAdm" style="display:grid;gap:8px"><p class="note">Şifre yükleniyor…</p></div></div>';setTimeout(kmpAdmLoad,0);
     h+='<div class="aed" style="max-width:760px"><b>KDV</b><p class="note" style="margin:0">Sitede tüm fiyatlar KDV dahil gösterilir. Aşağıdaki fiyat alanlarına girdiğin tutarlar KDV hariç ise oran eklenerek gösterilir, KDV dahil ise olduğu gibi gösterilir.</p><label for="f-vat-mode">Girdiğim fiyatlar<select id="f-vat-mode" data-bind="vat.mode" data-t="s"><option value="excl"'+((d.vat||{}).mode!=='incl'?' selected':'')+'>KDV hariç (site oranı ekler)</option><option value="incl"'+((d.vat||{}).mode==='incl'?' selected':'')+'>KDV dahil (olduğu gibi gösterilir)</option></select></label><div class="three">'+fld('Koleksiyon KDV %','vat.ready','n')+fld('Boş ürünler KDV %','vat.blank','n')+fld('Baskı ücreti KDV %','vat.print','n')+'</div></div>';

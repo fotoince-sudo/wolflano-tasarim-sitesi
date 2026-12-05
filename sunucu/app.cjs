@@ -43218,7 +43218,7 @@ function istanbulDay(now = /* @__PURE__ */ new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(now);
 }
 function campaignActive(d, now = /* @__PURE__ */ new Date()) {
-  const k = d?.kmp && typeof d.kmp === "object" && Object.keys(d.kmp).length ? d.kmp : { on: true, oran: 50, bas: "2026-12-07", bit: "2026-12-31" };
+  const k = d?.kmp && typeof d.kmp === "object" && Object.keys(d.kmp).length ? d.kmp : { on: true, oran: 50, bas: "2026-12-07", bit: "" };
   if (!k || k.on !== true) return null;
   const rate = k.oran === "" || k.oran == null ? 50 : Number(k.oran);
   if (!Number.isFinite(rate) || rate <= 0 || rate >= 100) return null;
@@ -43230,11 +43230,8 @@ function campaignActive(d, now = /* @__PURE__ */ new Date()) {
 function campaignDiscount(d, mugUnits, now = /* @__PURE__ */ new Date()) {
   const c = campaignActive(d, now);
   if (!c || mugUnits.length < 2) return null;
-  const s4 = mugUnits.slice().sort((a, b) => b - a);
-  let n = 0;
-  for (let i = 1; i < s4.length; i += 2) n += s4[i] * c.rate / 100;
-  const discount = money(n);
-  return discount > 0 ? { label: c.label, rate: c.rate, count: Math.floor(s4.length / 2), discount } : null;
+  const discount = money(Math.round(Math.min(...mugUnits) * c.rate) / 100);
+  return discount > 0 ? { label: c.label, rate: c.rate, count: 1, discount } : null;
 }
 var CheckoutError, money, ADULT, KID, CUT_SIZES, SIDES;
 var init_checkout = __esm({
@@ -43431,7 +43428,7 @@ var init_order_create = __esm({
           school = { name: s(body.school.name, 160), qty, free: Math.floor(qty / SCHOOL.per) * SCHOOL.free, sizes: s(body.school.sizes, 200) || null };
         }
         const subtotal = r2(afterKmp - (special ? special.discount : 0));
-        if (kmp) items.push({ id: "kampanya", n: "Kampanya: " + kmp.label + " (" + kmp.count + " kupa)", q: 1, t: -kmp.discount });
+        if (kmp) items.push({ id: "kampanya", n: "Kampanya: " + kmp.label, q: 1, t: -kmp.discount });
         const total = r2(subtotal + ship);
         if (typeof body.total !== "number" || !Number.isFinite(body.total) || r2(body.total) !== total) {
           return j8({

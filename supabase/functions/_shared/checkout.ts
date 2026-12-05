@@ -396,7 +396,7 @@ export function requireConsent(body: Row) {
 }
 
 /* Kupa kampanyası (Wolf'un Şifresi, 2026-12): yönetimde açıkken ve tarih aralığındayken
-   sepetteki kupalar pahalıdan ucuza dizilir, her ikinci kupaya oran kadar indirim uygulanır. */
+   en az 2 kupa varsa yalnız bir kupaya (en ucuzuna) oran kadar indirim uygulanır. */
 export function istanbulDay(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(now);
 }
@@ -404,7 +404,7 @@ export function campaignActive(d: Row, now = new Date()) {
   // Yönetimde hiç kaydedilmediyse sitedeki KMP_DEF ile aynı varsayılan
   const k = d?.kmp && typeof d.kmp === "object" && Object.keys(d.kmp).length
     ? d.kmp
-    : { on: true, oran: 50, bas: "2026-12-07", bit: "2026-12-31" };
+    : { on: true, oran: 50, bas: "2026-12-07", bit: "" };
   if (!k || k.on !== true) return null;
   const rate = k.oran === "" || k.oran == null ? 50 : Number(k.oran);
   if (!Number.isFinite(rate) || rate <= 0 || rate >= 100) return null;
@@ -414,11 +414,10 @@ export function campaignActive(d: Row, now = new Date()) {
   return { rate, label: String(k.ad || "İkinci kupa %" + rate + " indirimli").slice(0, 80) };
 }
 export function campaignDiscount(d: Row, mugUnits: number[], now = new Date()) {
+  // 2026-12-05: en az 2 kupa varsa yalnız BİR kupaya (en ucuzuna) indirim; üçüncü ve sonraki kupalar indirimsiz.
+  // Birim fiyatlar sitede görünen güncel fiyattır (eski fiyat kullanılmaz).
   const c = campaignActive(d, now);
   if (!c || mugUnits.length < 2) return null;
-  const s = mugUnits.slice().sort((a, b) => b - a);
-  let n = 0;
-  for (let i = 1; i < s.length; i += 2) n += s[i] * c.rate / 100;
-  const discount = money(n);
-  return discount > 0 ? { label: c.label, rate: c.rate, count: Math.floor(s.length / 2), discount } : null;
+  const discount = money(Math.round(Math.min(...mugUnits) * c.rate) / 100);
+  return discount > 0 ? { label: c.label, rate: c.rate, count: 1, discount } : null;
 }
