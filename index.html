@@ -1325,7 +1325,7 @@ body:has(.ttlanding) #ann{display:none!important}
 <footer><div class="wrap">
   <div class="fbrand"><a class="brand" href="#ana"><img data-logo alt=""><span class="word">WOLF<b>LANO</b></span></a></div>
   <div class="fmin" id="fdyn"></div>
-  <div class="copy"><span>© 2026 WOLFLANO. Tüm hakları saklıdır.</span><a href="#iletisim">İletişim</a><a href="#teslim">Teslim noktaları</a><a href="#atolye">Baskı Atölyesi</a><a href="#yorumlar">Yorumlar</a><a href="#sartlar">Kullanım şartları</a><a href="#mesafeli">Mesafeli satış</a><a href="#iade">İade</a><a href="#kvkk">KVKK</a><a href="#yonetim">Yönetim</a></div>
+  <div class="copy"><span>© 2026 WOLFLANO. Tüm hakları saklıdır.</span><a href="#iletisim">İletişim</a><a href="#teslim">Teslim noktaları</a><a href="#atolye">Baskı Teknolojimiz</a><a href="#yorumlar">Yorumlar</a><a href="#sartlar">Kullanım şartları</a><a href="#mesafeli">Mesafeli satış</a><a href="#iade">İade</a><a href="#kvkk">KVKK</a><a href="#yonetim">Yönetim</a></div>
 </div></footer>
 
 <div id="layer"></div>
@@ -1390,7 +1390,7 @@ var DEF={v:1,
   pages:{
    ana:{t:'Wolflano | Premium Erkek Giyim ve Kişiye Özel Tişört Baskı',d:'Premium kalite, İtalyan estetiği, Wolflano karakteri. Hazır tişört ve sweatshirt koleksiyonu, online tasarla kendin tasarla ile kişiye özel baskı. Yıllarca solmayan, sağlığa uygun baskı.'},
    sifre:{t:'Wolf\'un Şifresi | İkinci Kupa %50 · Şifreyi Çöz Kupanı Kazan | Wolflano',d:'Wolflano kupa kampanyası: ikinci kupan %50 indirimli ya da TikTok videolarımızda gizlenen 6 harfi bul, şifreyi çöz, kupanı ücretsiz kazan. Her hafta 50 kazanan.'},
-   atolye:{t:'Wolflano Baskı Atölyesi | Kişiye Özel ve Toplu Baskı',d:'Kendin tasarla, biz tasarlayalım ya da okulun, şirketin ve kulübün için toplu baskı. Önizlemede gördüğün gibi basıyoruz.'},
+   atolye:{t:'Baskı Teknolojimiz | Japon Brother® DTG | Wolflano',d:'Japon Brother® GTX DTG makinesi, 1200 dpi çözünürlük ve OEKO-TEX® sertifikalı su bazlı boyalarla cilde dost, yıkamaya dayanıklı baskı.'},
    kurdun:{t:'Kurdun İzinde: Asena, Ergenekon, Göktürk Giyimi ve Orhun | Wolflano',d:'Wolflano\'nun ilham aldığı köklerden hikâyeler: Asena, Ergenekon, altın kurt başlı sancak, kaftan ve börk, Orhun Yazıtları ve Selçuklu yıldızı.'},
    wolflano:{t:'Wolflano Koleksiyon | Premium Hazır Giyim',d:'Wolflano Koleksiyon: sessiz güç, İtalyan estetiği ve premium kumaş. 240 gr tişört, 280 gr polo, 380 gr sweatshirt.'},
    hakkimizda:{t:'Hakkımızda | Wolflano',d:'Wolflano: sessiz güç, sabır ve adalet, İtalyan estetiği. Premium kalite pazarlık konusu değil.'},
@@ -3569,7 +3569,7 @@ function szBlock(zs,ch){if(!zs.length)return '';return '<div class="szs" data-ch
 function usedTokens(d){var o={};function add(s){if(s&&(s.indexOf('img/')===0||s.indexOf('vid/')===0))o[s]=1;}d.products.forEach(function(p){(p.imgs||[]).forEach(add);add(p.video);});d.blanks.forEach(function(p){(p.imgs||[]).forEach(add);(p.raw||[]).forEach(add);Object.keys(p.rawcut||{}).forEach(function(r){if((p.raw||[]).indexOf(r)>=0)add(p.rawcut[r].file);});add(p.video);(p.colors||[]).forEach(function(c){if(c){add(c.front);add(c.back);}});});add(d.hero);add(d.hero2);add(d.logo);(d.cpages||[]).forEach(function(p){(p.imgs||[]).forEach(add);});((d.kolban||{}).imgs||[]).forEach(add);((d.makine||{}).imgs||[]).forEach(add);Object.keys(d.detail||{}).forEach(function(k){((d.detail[k]||{}).imgs||[]).forEach(add);});['clipCats','tplCats'].forEach(function(k){((d.studio||{})[k]||[]).forEach(function(c){(c.items||[]).forEach(function(it){add(it.img);});});});return o;}
 applyData();
 /* Menü (2026-11-21): önce satış, sonra hikâye. "Kendin Tasarla" doğrudan Ürün seç'e gider; Baskı Atölyesi bilgi sayfası Ürün seç'ten ve alt bilgiden açılır */
-var PAGES=[['ana','Ana Sayfa'],['wolflano','Wolflano Koleksiyon'],['hazir','Baskı Tasarımları'],['tasarla','Kendin Tasarla'],['kurumsal','Kurumsal'],['hakkimizda','Hakkımızda'],['kurdun','Kurdun İzinde']];
+var PAGES=[['ana','Ana Sayfa'],['wolflano','Wolflano Koleksiyon'],['hazir','Baskı Tasarımları'],['tasarla','Kendin Tasarla'],['atolye','Baskı Teknolojimiz'],['kurumsal','Kurumsal'],['hakkimizda','Hakkımızda'],['kurdun','Kurdun İzinde']];
 function pagesNow(){var l=PAGES.map(function(p){var m={hazir:'menuHazir',tasarla:'menuTasarla',hakkimizda:'menuAbout'}[p[0]],v=m&&TX(m);if(p[0]==='hazir'&&/koleksiyon/i.test(v||''))v='';return [p[0],v?v:p[1]];});
   var cp=(D.cpages||[]).filter(function(x){return x&&x.show!==false&&x.menu!==false&&x.title;}).map(function(x){return ['p-'+x.id,x.title];});
   if(cp.length){var tp=cp.filter(function(x){return /toptan/i.test(x[1]);}),ot=cp.filter(function(x){return !/toptan/i.test(x[1]);});var i=l.map(function(x){return x[0];}).indexOf('hakkimizda');if(i<0)i=l.length;l=l.slice(0,i).concat(ot,l.slice(i)).concat(tp);}
@@ -3722,7 +3722,7 @@ function homeReady(){var n=+TX('featN');if(!(n>=0))n=4;var l=grpP(PRODUCTS).slic
 function alC(){return {'Sola yaslı':'ta-l','Ortalı':'ta-c','Sağa yaslı':'ta-r','İki yana yaslı':'ta-j'}[TX('txtAlign')]||'ta-j';}
 function atolyeIntro(home){return '<section class="intro aint '+alC()+'"><h1 class="h2">'+esc(TX('atolyeTitle'))+'</h1><p>'+esc(TX('atolyePageLead'))+'</p>'+
   '<div class="cta-row">'+tasarlaBtns()+'</div></section>';}
-function homeWelcome(){var b=D.brand||{};return '<section class="wrap welc"><p class="wq">Sessiz güç, sade duruş.</p>'+(b.slogan?'<p class="ws">'+esc(b.slogan)+'</p>':'')+'<div class="wbtn"><a class="btn" href="#hazir">Koleksiyonu keşfet '+IC.arrow+'</a><a class="btn soft" href="#atolye">Baskı Atölyesi</a></div></section>';}
+function homeWelcome(){var b=D.brand||{};return '<section class="wrap welc"><p class="wq">Sessiz güç, sade duruş.</p>'+(b.slogan?'<p class="ws">'+esc(b.slogan)+'</p>':'')+'<div class="wbtn"><a class="btn" href="#hazir">Koleksiyonu keşfet '+IC.arrow+'</a><a class="btn soft" href="#atolye">Baskı Teknolojimiz</a></div></section>';}
 function homeCats(){if(!CATS.length)return '';return '<section class="wrap hsec" style="padding-top:14px"><p class="eyebrow">Kategoriler</p><div class="hcats">'+CATS.map(function(c){return '<a class="hcat" href="#hazir" data-hcat="'+c[0]+'"><span>'+esc(c[1])+'</span><i>'+IC.arrow+'</i></a>';}).join('')+'</div></section>';}
 /* Neden Wolflano: koyu, sade, premium kart. Alıntının 1. satırı büyük başlık; 2. satır "İMZA — söz" ise imza satırı olur.
    Altta markanın üç ilkesi (Sessiz Güç, Sabır ve Adalet, İtalyan Estetiği). */
@@ -4898,9 +4898,10 @@ odeme:function(){
   '<div class="cobar"><div class="tt"><small>Toplam</small><b id="coTT">'+tl(tot+sh)+'</b></div><button class="btn off" id="coGo" type="submit">Siparişi onayla</button></div></form></div>';
  },
  ana:function(){return anaYeni();},
- fiyatlar:function(){return VIEWS.atolye();},
+ fiyatlar:function(){return '<div class="wrap page">'+atolyeIntro(false)+priceHTML()+kurHTML(false)+'</div>'+howHTML();},
+ /* 2026-12-06: Baskı Teknolojimiz sayfası, menüde Kendin Tasarla'dan sonra; yalnız Brother makine ve boya kutusu */
  atolye:function(){
-  return '<div class="wrap page">'+atolyeIntro(false)+makineBox()+atolyeVideo()+atolyePair()+priceHTML()+kurHTML(false)+'</div>'+howHTML();
+  return '<div class="wrap page">'+atolyeIntro(false).replace(/<h1 class="h2">[\s\S]*?<\/h1>/,'<h1 class="h2">Baskı Teknolojimiz</h1>').replace(' ta-j',' ta-c')+makineBox()+'</div>';
  },
  sartlar:function(){var M=(CONTACT&&CONTACT.mail)||'info@wolflano.com.tr';return '<div class="wrap page legal"><p class="eyebrow">Wolflano</p><h1 class="h2">Kullanım şartları ve fikri mülkiyet</h1>'+
   '<p class="lead">Bu sitedeki her şey Wolflano\'nun emeğidir ve yasalarla korunur.</p>'+
