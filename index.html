@@ -1106,6 +1106,7 @@ body:has(.ttlanding) #ann{display:none!important}
 .an-bi b{font:800 18px/1.1 var(--ui);letter-spacing:-.01em;text-transform:uppercase}.an-bi b+b{color:#1f7a55}
 .an-bi small{margin-top:6px;font:500 11.5px/1.3 var(--ui);color:#4a5a52}
 @media (min-width:860px){.an-bn .an-w{grid-template-columns:repeat(3,1fr)}.an-bi{height:200px}
+.wk-hero2{padding:6px 0 0!important}.wk-rc{margin:2px -4px 4px}.wk-rc .an-rc{justify-content:flex-start;padding:10px 4px 8px}@media (min-width:860px){.wk-rc .an-rc{justify-content:center}}
 .an-mk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-top:10px;padding:12px 14px;border:1.5px solid var(--green);border-radius:14px;background:#fff;text-decoration:none;color:#101a14;font:500 13px/1.4 var(--ui)}.an-mk b{font-weight:700}.an-mk em{font-style:normal;font-weight:700;color:#1f7a55;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.an-mk em svg{width:14px;height:14px}}
 .an-hw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:18px -20px 0;padding:0 20px 6px;scroll-padding-left:20px}.an-hw::-webkit-scrollbar{display:none}
 .an-hc{flex:0 0 58%;max-width:250px;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:4px;color:#fff;text-decoration:none}
@@ -1208,7 +1209,7 @@ body:has(.ttlanding) #ann{display:none!important}
 }
 
 /* Koleksiyon: daha fazla göster; ızgara kartlarında büyük Sepete ekle düğmesi yok (karta dokununca ürün sayfası açılır) */
-.kolm{display:flex;justify-content:center;margin:22px 0 6px}.kolm .btn{width:auto;min-width:240px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--ink);font:700 15px var(--ui)}.kolm small{font-weight:500;color:var(--muted)}
+.kolm{display:flex;justify-content:center;margin:22px 0 6px}.kolm .btn{width:auto;min-width:240px;padding:13px 24px;border-radius:999px;border:1.5px solid #000;background:var(--green);color:#fff;font:700 15px var(--ui);box-shadow:0 2px 6px rgba(0,0,0,.12)}.kolm small{font-weight:500;color:rgba(255,255,255,.85)}
 .grid .card>.btn.add{display:none!important}
 
 /* Tüm sayfa banner'ları ana sayfayla aynı: logo (üst çubukta zaten var) ve küçük üst satır gösterilmez */
@@ -3986,6 +3987,14 @@ var AKP=null;function akpStart(){if(AKP)return;var rm=false;try{rm=matchMedia('(
 /* Ana sayfa atölye videosu: ekrana girince sessiz oynar, çıkınca durur (veri harcamasın diye önceden yüklenmez) */
 function anVidWatch(){var v=document.querySelector('.an-vid video');if(!v||v.dataset.w||!('IntersectionObserver' in window))return;v.dataset.w=1;
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});},{threshold:.5}).observe(v);}
+/* Yuvarlak kategoriler: ana sayfa ve Wolflano Koleksiyon aynı listeyi kullanır */
+function anaRC(){var wa='#kurumsal';try{wa=kurWa('Merhaba, kurumumuz için toplu baskı teklifi almak istiyoruz.');}catch(_){}
+  var tc=['img/ana-kart-tisort.jpg?v=2','img/ana-kart-kupa.jpg','img/ana-kart-canvas.jpg?v=3','img/ana-kart-sweatshirt.jpg?v=2'];try{tc=['tisort','kupa','canvas','sweat'].map(function(k,i){return anaKartPics(k,tc[i])[0];});}catch(_){}
+  /* 2026-11-28: giyim yuvarlakları Wolflano Koleksiyon'a, kupa ve canvas Hediye & Dekor'un kendi sekmesine gider */
+  var hdH=hdHref(),rc=[['#wolflano',tc[0],'Tişört'],[hdH,tc[1],'Kupa','','sub'],['#wolflano',tc[3],'Sweatshirt'],[hdH,tc[2],'Canvas','','canvas'],['#hazir','','Koleksiyon','<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>'],
+    ['studyo.html?wolf=1','assets/wolf/wolf-ikon.webp','Wolf çizsin'],['#hediye','','Hediye','<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6 0 6-1.5S14 5 12 9z"/></svg>'],
+    [wa,'','Toplu baskı','<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 1.8-6 4-6 3.3 0 6 2.7 6 6"/></svg>']];
+  return '<nav class="an-rc" aria-label="Kategoriler">'+rc.map(function(c){var ext=/^https?:/.test(c[0]);return '<a href="'+esc(c[0])+'"'+(ext?' target="_blank" rel="noopener"':'')+(c[4]?' data-hdgo="'+c[4]+'"':'')+'><i>'+(c[1]?'<img src="'+esc(c[1])+'" alt="" loading="lazy">':c[3])+'</i><span>'+c[2]+'</span></a>';}).join('')+'</nav>';}
 function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   var ok='<svg viewBox="0 0 24 24" fill="none" stroke="#1d7a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
   var ar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -4000,13 +4009,8 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   var tps=[['suluboya-kurt.png','Suluboya kurt'],['retro-gunbatimi.png','Retro gün batımı'],['geometrik-kurt.png','Geometrik kurt'],['tribal-kurt.png','Tribal kurt']];
   var tpl='studyo.html?sablon='+encodeURIComponent('Wolf tasarımları');
   /* Çiçeksepeti düzeni: arama, yuvarlak kategoriler, kampanya alanı, güven şeridi, ürün vitrini */
-  var tc=['img/ana-kart-tisort.jpg?v=2','img/ana-kart-kupa.jpg','img/ana-kart-canvas.jpg?v=3','img/ana-kart-sweatshirt.jpg?v=2'];try{tc=['tisort','kupa','canvas','sweat'].map(function(k,i){return anaKartPics(k,tc[i])[0];});}catch(_){}
-  /* 2026-11-28: giyim yuvarlakları Wolflano Koleksiyon'a, kupa ve canvas Hediye & Dekor'un kendi sekmesine gider */
-  var hdH=hdHref(),rc=[['#wolflano',tc[0],'Tişört'],[hdH,tc[1],'Kupa','','sub'],['#wolflano',tc[3],'Sweatshirt'],[hdH,tc[2],'Canvas','','canvas'],['#hazir','','Koleksiyon','<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>'],
-    ['studyo.html?wolf=1','assets/wolf/wolf-ikon.webp','Wolf çizsin'],['#hediye','','Hediye','<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6 0 6-1.5S14 5 12 9z"/></svg>'],
-    [wa,'','Toplu baskı','<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12 20c0-3.3 1.8-6 4-6 3.3 0 6 2.7 6 6"/></svg>']];
   var top='<section class="an-top"><div class="an-w"><a class="an-kh" href="#wolflano"><small>Wolflano</small><b>Koleksiyonumuzu inceleyin</b><i aria-hidden="true"></i></a>'+
-    '<nav class="an-rc" aria-label="Kategoriler">'+rc.map(function(c){var ext=/^https?:/.test(c[0]);return '<a href="'+esc(c[0])+'"'+(ext?' target="_blank" rel="noopener"':'')+(c[4]?' data-hdgo="'+c[4]+'"':'')+'><i>'+(c[1]?'<img src="'+esc(c[1])+'" alt="" loading="lazy">':c[3])+'</i><span>'+c[2]+'</span></a>';}).join('')+'</nav></div></section>';
+    anaRC()+'</div></section>';
   var trust='<section class="an-tr"><div class="an-w"><ul>'+
     '<li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span>'+(kargoOn()?'<b>1–2 iş günü</b>kargoda':'<b>İzmir içi</b>teslim noktası')+'</span></li>'+
     '<li><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span><b>'+(fr?tl(fr)+' üzeri':'Özenle')+'</b>'+(fr?'kargo ücretsiz':'paketlenir')+'</span></li>'+
@@ -4831,8 +4835,9 @@ var VIEWS={
     '<div class="grid wk-grid">'+grpP(list).map(card).join('')+'</div>'
    :'<section class="wk-yak"><h2>İlk koleksiyon hazırlanıyor</h2><p>İlk parçalar çıktığında haber almak için bize yaz.</p><div class="wk-act"><a class="wk-b" href="'+wa+'" target="_blank" rel="noopener">WhatsApp ile haber al</a><a class="wk-b o" href="https://www.instagram.com/wolflano.tr" target="_blank" rel="noopener">Instagram · @wolflano.tr</a></div></section>';
   return '<div class="wkp">'+
-   '<section class="wk-hero"><img src="'+esc(lg)+'" alt="Wolflano" class="wk-logo"><div class="wk-word">WOLFLANO</div><p class="wk-ey" style="margin:6px 0 0">Koleksiyon</p><p class="wk-tag">Sessiz güç. İtalyan estetiği, Türk ruhu.</p></section>'+
+   '<section class="wk-hero wk-hero2"><div class="wk-word">WOLFLANO</div><p class="wk-ey" style="margin:6px 0 0">Koleksiyon</p><p class="wk-tag">Sessiz güç. İtalyan estetiği, Türk ruhu.</p></section>'+
    '<div class="wk-man"><span></span><b>LİDER • BAĞIMSIZ • KORKUSUZ</b><span></span></div>'+
+   '<div class="wk-rc">'+anaRC()+'</div>'+
    shop+
    '<section class="wk-kum"><p class="wk-ey">Kumaş sözümüz</p><div class="wk-kg">'+K.map(function(x){return '<div><b>'+x[0]+'<small>'+x[1]+'</small></b><span>'+x[2]+'</span></div>';}).join('')+'</div><p class="wk-q">Logoya değil, kumaşa öde.</p></section>'+
    '<section class="wk-ilk">'+P.map(function(x,i){return '<div><i>0'+(i+1)+'</i><h2>'+x[0]+'</h2><p>'+x[1]+'</p></div>';}).join('')+'</section>'+
