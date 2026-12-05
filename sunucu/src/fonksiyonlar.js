@@ -11,6 +11,7 @@ const KAYNAK = {
   manken: () => require('../../supabase/functions/manken/index.ts'),
   'order-create': () => require('../../supabase/functions/order-create/index.ts'),
   sepet: () => require('../../supabase/functions/sepet/index.ts'),
+  'sepet-hatirlat': () => require('../../supabase/functions/sepet-hatirlat/index.ts'),
   sifre: () => require('../../supabase/functions/sifre/index.ts'),
   'stok-haber': () => require('../../supabase/functions/stok-haber/index.ts'),
   teslim: () => require('../../supabase/functions/teslim/index.ts'),
