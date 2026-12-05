@@ -3178,7 +3178,7 @@ function seoUpdate(){
   var CPg=h.indexOf('p-')===0?(D.cpages||[]).filter(function(x){return x.id===h.slice(2);})[0]:null;
   var TPg=h.indexOf('konu-')===0?topicOf(h.slice(5)):null;
   if(TPg){title=TPg.t+' | Wolflano';desc=TPg.d.slice(0,158);}
-  else if(CPg){title=(CPg.title||'')+' | Wolflano';desc=String(CPg.body||'').replace(/^##\s+/gm,'').replace(/\s+/g,' ').trim().slice(0,155);path=h;}
+  else if(CPg){title=(/hediye|dekor/i.test(CPg.title||'')?'Kupa ve Canvas · Fotoğraflı Kupa ve Canvas Tablo':(CPg.title||''))+' | Wolflano';desc=String(CPg.body||'').replace(/^##\s+/gm,'').replace(/\s+/g,' ').trim().slice(0,155);path=h;}
   else if(P){var sn=seoName(P);title=productPageTitle(sn,P.type)+' | Wolflano';desc=(P.desc&&P.desc.trim())||(sn+' - premium kalite, İtalyan estetiği, Wolflano karakteri. KDV dahil '+tl(P.price)+'.');path='urun/'+slug(sn)+'-'+P.id;}
   else{title=pg.t||'Wolflano';desc=pg.d||'';path=SL[h]!==undefined?SL[h]:h;}
   document.title=title;
@@ -3565,10 +3565,10 @@ function pagesNow(){var l=PAGES.map(function(p){var m={hazir:'menuHazir',tasarla
   /* "Hediye & Dekor" kategorisi yönetimde "Sitede göster" açılınca menüde Koleksiyon'dan sonra kendiliğinden çıkar */
   /* Koleksiyon'da sekme olarak görünmez; menüden kendi sayfasına (Hediye & Dekor) gider */
   var hd=(D.cats||[]).filter(function(c){return c.show!==false&&/hediye|dekor/i.test(c.name||'')&&PRODUCTS.some(function(p){return (p.cat||[]).indexOf(c.id)>=0;});})[0];
-  if(hd&&!cp.some(function(x){return /hediye|dekor/i.test(x[1]);}))l.push(['hediye',hd.name||'Hediye & Dekor']);
+  if(hd&&!cp.some(function(x){return /hediye|dekor/i.test(x[1]);}))l.push(['hediye','Kupa ve Canvas']);
   /* Hediye & Dekor (kategori ya da yönetimde açılan sayfa) menüde hep Koleksiyon ile Baskı Atölyesi arasında durur */
   var hi=-1;l.forEach(function(x,k){if(hi<0&&(x[0]==='hediye'||/hediye|dekor/i.test(x[1])))hi=k;});
-  if(hi>=0){var it=l.splice(hi,1)[0],ki=-1;l.forEach(function(x,k){if(x[0]==='hazir')ki=k;});l.splice(ki+1,0,it);}
+  if(hi>=0){var it=l.splice(hi,1)[0],ki=-1;it=[it[0],'Kupa ve Canvas'];/* menü adı 2026-12-05: Kupa ve Canvas (veri adı Hediye & Dekor kalır, sayfa onunla bulunur) */l.forEach(function(x,k){if(x[0]==='hazir')ki=k;});l.splice(ki+1,0,it);}
   /* Hakkımızda menüde en sonda */
   var ab=-1;l.forEach(function(x,k){if(x[0]==='hakkimizda')ab=k;});if(ab>=0)l.push(l.splice(ab,1)[0]);
   /* İletişim menüde en sonda (30.11) */
@@ -3954,7 +3954,7 @@ function pdView(p){try{if(RV.list===null&&!RV.busy)rvLoad();}catch(_){}
    (ad?'<div class="pdadm">'+((p.adesign||p.dsg)&&sbAdmin()?'<a href="studyo.html?duzenle='+encodeURIComponent(p.id)+'">✎ Stüdyoda düzenle</a>':'')+'<button type="button" class="pdel" data-pdel="'+esc(p.id)+'" data-pback="1">🗑 Bu ürünü sil</button><small>yalnız sen görürsün</small></div>':'')+
    '</div>'+pdInfoHTML(p)+'</div></div>'+
    '<div class="sbar pbar"><div class="in"><div class="pbp">'+(p.old&&p.old>p.price?'<s>'+tl(p.old)+'</s>':'')+'<b>'+tl(p.price)+'</b></div>'+add+'</div></div>';}
-function pdBack(p){var hd=(p.cat||[]).some(isHdCat);return backLink(hd?hdHref():'#hazir',hd?'← Hediye & Dekor':'← Koleksiyon');}
+function pdBack(p){var hd=(p.cat||[]).some(isHdCat);return backLink(hd?hdHref():'#hazir',hd?'← Kupa ve Canvas':'← Koleksiyon');}
 function backLink(def,lbl){return '<a class="link back" href="'+def+'" data-goback>'+(NAVPREV&&NAVPREV!==def?'← Geri':esc(lbl))+'</a>';}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-goback]');if(!a||!NAVPREV)return;e.preventDefault();history.back();});
 /* Ana sayfa ürün kartları: Koleksiyon ve Hediye & Dekor'daki baskılı ürünlerden fotoğraf çekip birkaç saniyede bir değiştirir.
@@ -4180,7 +4180,7 @@ var KBA=null;function kbAnimStart(){if(KBA)return;var rm=false;try{rm=matchMedia
     [].forEach.call(im,function(e,i){var pos=(i+st)%n;e.className='kbp kbq'+kbSlot(pos,n);});});},3600);}
 var WBAN_DEF={
   hazir:{e:'Yeni sezon',t:'Paranı savurma, logo algısına değil kumaşa öde.',x:'240 gr tişört · 280 gr polo · 380 gr sweatshirt',l:'İtalyan estetiği · Wolflano karakteri'},
-  hediye:{e:'Wolflano',h1:'Hediye & Dekor',t:'',x:'Anıların, kupada ve duvarda.',l:'Kolajını Wolf hazırlasın'},
+  hediye:{e:'Wolflano',h1:'Kupa ve Canvas',t:'',x:'Anıların, kupada ve duvarda.',l:'Kolajını Wolf hazırlasın'},
   tasarla:{e:'Kendin tasarla',t:'Fikrin senin, kalitesi bizim.',x:'Tişört · Sweatshirt · Şapka · Kupa · Canvas',l:'Wolf seninle tasarlar',anim:true},
   ana:{e:'',t:'Fotoğrafın, tasarımın. 2 dakikada ürünün.',x:'Tişört · Sweatshirt · Kupa · Canvas tablo',l:'Ekranda ne görüyorsan onu basıyoruz',anim:true},
   sayfa:{e:'Wolflano',t:'',x:'',l:'İtalyan estetiği · Wolflano karakteri'}};
@@ -6283,7 +6283,7 @@ function stokPanel(d){
       '<div class="stkf"><input type="number" inputmode="numeric" min="0" step="1" id="stkv-'+L+'" placeholder="Adet"><select id="stkm-'+L+'"><option value="bos">Stoğu boş olanlara</option><option value="hepsi">Hepsine</option><option value="ekle">Hepsine ekle (+)</option></select><button type="button" class="btn soft sm" data-ad="stkfill" data-l="'+L+'">Uygula</button></div>'+
       list.map(function(x,i){return row(L,i,x);}).join('')+'</div>';};
   return '<p class="note" style="margin:0 0 10px">Adetleri buradan yaz, alttaki <b>Kaydet</b>\'e bas. Boş bırakılan ürün Ürün seç sayfasında görünmez; 0 yazılan ürün "Tükendi · yakında gelecek" olarak görünür.</p>'+
-    sec('blanks','Ürün seç sayfasındaki ürünler',d.blanks||[])+'<p class="note">Koleksiyon ve Hediye & Dekor ürünlerine stok girmene gerek yok: her biri bağlı olduğu boş ürünün stoğuna bakar. O ürün tükenince ya da stoğu girilmemişse hazır ürün de "stokta yok" görünür.</p>';
+    sec('blanks','Ürün seç sayfasındaki ürünler',d.blanks||[])+'<p class="note">Koleksiyon ve Kupa ve Canvas ürünlerine stok girmene gerek yok: her biri bağlı olduğu boş ürünün stoğuna bakar. O ürün tükenince ya da stoğu girilmemişse hazır ürün de "stokta yok" görünür.</p>';
 }
 function adminView(){
   if(!ready)return '<div class="wrap page"><p class="eyebrow">Wolflano</p><h1 class="h2">Yönetim</h1><p class="lead">Yükleniyor…</p></div>';
@@ -6429,7 +6429,7 @@ function adminView(){
     /* Wolf banner'ları: her sayfa için aynı kalıp; fotoğrafları Wolf o sayfanın ürünlerinden seçer */
     d.banners=d.banners||{};['hediye','tasarla'].forEach(function(k){d.banners[k]=d.banners[k]||{};});
     h+='<div class="aed" style="max-width:760px"><b>Wolf banner\'ları (sayfa başları)</b><span class="note">Her sayfanın başındaki banner. Fotoğrafları Wolf o sayfanın ürünlerinden kendisi seçer, ürün değişince banner da yenilenir. Yazıları boş bırakırsan Wolf\'un hazır metni çıkar. Koleksiyon banner\'ı yukarıda; kendi eklediğin sayfalarda da "Sayfalar" bölümünden açabilirsin.</span>'+
-      [['hediye','Hediye & Dekor'],['tasarla','Kendin tasarla · Ürün seç']].map(function(q){var pa='banners.'+q[0],bb=d.banners[q[0]],df=WBAN_DEF[q[0]];
+      [['hediye','Kupa ve Canvas'],['tasarla','Kendin tasarla · Ürün seç']].map(function(q){var pa='banners.'+q[0],bb=d.banners[q[0]],df=WBAN_DEF[q[0]];
         return '<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:6px"><b style="font-size:14px">'+q[1]+'</b><div class="chk"><label><input type="checkbox" data-bind="'+pa+'.show" data-t="b"'+(bb.show!==false?' checked':'')+'>Banner\'ı göster</label></div>'+
           fld('Üst küçük yazı',pa+'.eyebrow','s',df.e)+fld('Başlık',pa+'.title','s',df.t)+fld('Kısa yazı',pa+'.text','s',df.x)+fld('Alt satır',pa+'.line','s',df.l)+'</div>';}).join('')+'</div>';
     h+='<div class="aed" style="max-width:760px"><b>Hakkımızda</b>'+fld('Başlık','txt.aboutTitle')+ta('Giriş','aboutLead',110)+fld('Felsefe başlığı','txt.aboutPhilTitle')+ta('Felsefe metni','aboutPhil',110)+fld('Söz başlığı','txt.aboutPromTitle')+ta('Söz metni','aboutProm',100)+'</div>';
@@ -7131,7 +7131,7 @@ function ayHazir(IMG,FB){
   /* Konular: [soru, cevap (fonksiyon olabilir), düğmeler [[yazı, adres, ikinci?]]] */
   var K={
     tasarla:['Nasıl tasarlarım?','Baskı Atölyesi\'nde önce ürünü ve rengini seç. Stüdyoda fotoğraf, yazı ya da hazır şablon ekle, ürünün üzerinde nasıl duracağını anında gör. Bitince "Sepete ekle"ye dokun; istersen başka bir ürün de tasarlayabilirsin.',[['Tasarlamaya başla','#tasarla']]],
-    hediye:['Hediye önerisi','Fotoğraflı kupa ve canvas tablo en sevilen hediyelerimiz. Hazır tasarımlardan birini seçip sadece kendi fotoğrafını eklemen yeterli. Sevdiğin birinin fotoğrafıyla tişört de hazırlayabilirsin.',[['Hediye & Dekor\'a bak','#hediye'],['Tişört tasarla','#tasarla',1]]],
+    hediye:['Hediye önerisi','Fotoğraflı kupa ve canvas tablo en sevilen hediyelerimiz. Hazır tasarımlardan birini seçip sadece kendi fotoğrafını eklemen yeterli. Sevdiğin birinin fotoğrafıyla tişört de hazırlayabilirsin.',[['Kupa ve Canvas\'a bak','#hediye'],['Tişört tasarla','#tasarla',1]]],
     urun:['Ürün bulamadım','Hazır ürünlerimiz Koleksiyon\'da, baskı yaptırabileceğin ürünler Baskı Atölyesi\'nde. Aradığını bulamazsan WhatsApp\'tan yaz, birlikte bulalım.',[['Koleksiyona göz at','#hazir'],['WhatsApp\'tan yaz','wa',1]]],
     fiyat:['Fiyatlar ve kargo',function(){return 'Tüm fiyatlara KDV dahildir. Baskılı ürünlerde fiyat; ürünün fiyatı ile seçtiğin baskının (logo, ön, arka, A3) toplamıdır. '+kargo();},[['Baskı fiyatları','#fiyatlar']]],
     giydir:['Yazıyı / Şekli giydir nedir?','Stüdyoda kalın harfli bir yazı ya da bir şekil seçip içini fotoğrafınla veya bir desenle doldurabilirsin. Fotoğraf yalnız harflerin ya da şeklin içinde görünür; isimlerde ve özel günlerde çok güzel duruyor.',[['Stüdyoda dene','studyo.html']]],
@@ -7250,7 +7250,7 @@ function ayHazir(IMG,FB){
   function money(n){try{return tl(n);}catch(_){return Math.round(n)+' TL';}}
   function pimg(p){try{return src((p.imgs||[])[0]||p.img||'');}catch(_){return '';}}
   function waUrl(msg){try{return kurWa(msg||'Merhaba, Aybüke yönlendirdi. Bilgi almak istiyorum.');}catch(_){return 'https://wa.me/905307641717';}}
-  var GO={koleksiyon:['#hazir','Koleksiyona göz at'],atolye:['#tasarla','Baskı Atölyesi\'ne git'],studyo:['studyo.html','Tasarım stüdyosunu aç'],hediye:['#hediye','Hediye & Dekor\'a bak'],whatsapp:['','WhatsApp\'tan yaz']};
+  var GO={koleksiyon:['#hazir','Koleksiyona göz at'],atolye:['#tasarla','Baskı Atölyesi\'ne git'],studyo:['studyo.html','Tasarım stüdyosunu aç'],hediye:['#hediye','Kupa ve Canvas\'a bak'],whatsapp:['','WhatsApp\'tan yaz']};
   function goHTML(g){var x=GO[g];if(!x)return '';var u=g==='whatsapp'?waUrl():x[0];return '<a class="aygo" href="'+e(u)+'"'+(g==='whatsapp'?' target="_blank" rel="noopener"':'')+' data-aygo>'+x[1]+' →</a>';}
   function cardsHTML(ids){var h='';(ids||[]).forEach(function(id){var p=byId(id);if(!p||out(p))return;var n='';try{n=pName(p);}catch(_){n=p.name||'';}
     h+='<a href="#urun-'+encodeURIComponent(p.id)+'" data-aygo>'+(pimg(p)?'<img src="'+e(pimg(p))+'" alt="" loading="lazy">':'')+'<span>'+e(n)+'<em>'+e(money(p.price))+'</em></span></a>';});return h?'<div class="ayc">'+h+'</div>':'';}
@@ -7266,7 +7266,7 @@ function ayHazir(IMG,FB){
     '<form class="ayi">'+(SR?'<button type="button" class="mic" data-ay="mic" aria-label="Konuşarak sor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>':'')+
     '<input maxlength="400" placeholder="Örn. Babama hediye tişört" autocomplete="off" enterkeyhint="send" aria-label="Sorun"><button type="submit" class="snd">Sor</button></form>';paint();}
   function ctx(){var c=[],h=(location.hash||'#ana').slice(1);if(voiceSession)c.push('Sesli sohbet: açık');
-    try{var pg={ana:'Ana sayfa',hazir:'Wolflano Koleksiyonu',tasarla:'Baskı Atölyesi',hediye:'Hediye & Dekor',sepet:'Sepet',odeme:'Ödeme',hakkimizda:'Hakkımızda',fiyatlar:'Baskı fiyatları'};
+    try{var pg={ana:'Ana sayfa',hazir:'Wolflano Koleksiyonu',tasarla:'Baskı Atölyesi',hediye:'Kupa ve Canvas',sepet:'Sepet',odeme:'Ödeme',hakkimizda:'Hakkımızda',fiyatlar:'Baskı fiyatları'};
       var cp=h.indexOf('urun-')===0?byId(h.slice(5)):null;c.push('Sayfa: '+(cp?'Ürün sayfası, baktığı ürün: '+cp.id+' '+(cp.name||'')+' '+money(cp.price):(pg[h]||h)));}catch(_){}
     try{var cq=0;for(var k in cart)cq+=cart[k]||0;cq+=scQtyAll();if(cq)c.push('Sepetinde '+cq+' ürün var');}catch(_){}
     try{var tr=(TIERS||[]).filter(function(t){return t[0]>0&&t[1]>0;}).map(function(t){return t[0]+' adet ve üzeri %'+t[1];});if(tr.length)c.push('Adet indirimi: '+tr.join(', '));}catch(_){}
