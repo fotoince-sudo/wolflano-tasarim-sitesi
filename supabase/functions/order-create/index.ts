@@ -29,9 +29,6 @@ function stableJson(value: unknown) {
 const SPECIAL: Record<string, { label: string; rate: number }> = {
   sehit: { label: 'Şehit yakını (birinci derece)', rate: 0.20 },
   gazi: { label: 'Gazi veya gazi yakını (birinci derece)', rate: 0.20 },
-  tsk: { label: 'Silahlı Kuvvetler, polis, jandarma (subay, astsubay dahil)', rate: 0.10 },
-  yargi: { label: 'Hâkim veya savcı', rate: 0.10 },
-  doktor: { label: 'Doktor', rate: 0.10 },
 };
 // Okul siparişi: her ücretli 100 adete 10 adet ücretsiz (ihtiyaç sahibi öğrenciler için)
 const SCHOOL = { per: 100, free: 10 };
@@ -187,7 +184,7 @@ Deno.serve(async (req) => {
       school = { name: s(body.school.name, 160), qty, free: Math.floor(qty / SCHOOL.per) * SCHOOL.free, sizes: s(body.school.sizes, 200) || null };
     }
     const subtotal = r2(afterKmp - (special ? (special.discount as number) : 0));
-    if (kmp) items.push({ id: 'kampanya', n: 'Kampanya: ' + kmp.label + ' (' + kmp.count + ' kupa)', q: 1, t: -kmp.discount });
+    if (kmp) items.push({ id: 'kampanya', n: 'Kampanya: ' + kmp.label, q: 1, t: -kmp.discount });
     const total = r2(subtotal + ship);
     // Reject a stale quote before any write; don't silently charge a different amount.
     if (typeof body.total !== 'number' || !Number.isFinite(body.total) || r2(body.total) !== total) {

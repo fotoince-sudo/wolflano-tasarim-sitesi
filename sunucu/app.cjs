@@ -43218,7 +43218,7 @@ function istanbulDay(now = /* @__PURE__ */ new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(now);
 }
 function campaignActive(d, now = /* @__PURE__ */ new Date()) {
-  const k = d?.kmp && typeof d.kmp === "object" && Object.keys(d.kmp).length ? d.kmp : { on: true, oran: 50, bas: "2026-12-07", bit: "2026-12-31" };
+  const k = d?.kmp && typeof d.kmp === "object" && Object.keys(d.kmp).length ? d.kmp : { on: true, oran: 50, bas: "2026-12-07", bit: "" };
   if (!k || k.on !== true) return null;
   const rate = k.oran === "" || k.oran == null ? 50 : Number(k.oran);
   if (!Number.isFinite(rate) || rate <= 0 || rate >= 100) return null;
@@ -43230,11 +43230,8 @@ function campaignActive(d, now = /* @__PURE__ */ new Date()) {
 function campaignDiscount(d, mugUnits, now = /* @__PURE__ */ new Date()) {
   const c = campaignActive(d, now);
   if (!c || mugUnits.length < 2) return null;
-  const s4 = mugUnits.slice().sort((a, b) => b - a);
-  let n = 0;
-  for (let i = 1; i < s4.length; i += 2) n += s4[i] * c.rate / 100;
-  const discount = money(n);
-  return discount > 0 ? { label: c.label, rate: c.rate, count: Math.floor(s4.length / 2), discount } : null;
+  const discount = money(Math.round(Math.min(...mugUnits) * c.rate) / 100);
+  return discount > 0 ? { label: c.label, rate: c.rate, count: 1, discount } : null;
 }
 var CheckoutError, money, ADULT, KID, CUT_SIZES, SIDES;
 var init_checkout = __esm({
@@ -43363,10 +43360,7 @@ var init_order_create = __esm({
     r2 = (x) => Math.round(x * 100) / 100;
     SPECIAL = {
       sehit: { label: "\u015Eehit yak\u0131n\u0131 (birinci derece)", rate: 0.2 },
-      gazi: { label: "Gazi veya gazi yak\u0131n\u0131 (birinci derece)", rate: 0.2 },
-      tsk: { label: "Silahl\u0131 Kuvvetler, polis, jandarma (subay, astsubay dahil)", rate: 0.1 },
-      yargi: { label: "H\xE2kim veya savc\u0131", rate: 0.1 },
-      doktor: { label: "Doktor", rate: 0.1 }
+      gazi: { label: "Gazi veya gazi yak\u0131n\u0131 (birinci derece)", rate: 0.2 }
     };
     SCHOOL = { per: 100, free: 10 };
     roster = (v) => Array.isArray(v) && v.length ? v.slice(0, 999).map((y) => ({ s: s(y?.s, 10), n: s(y?.n, 30), k: s(y?.k, 4) })) : void 0;
@@ -43434,7 +43428,7 @@ var init_order_create = __esm({
           school = { name: s(body.school.name, 160), qty, free: Math.floor(qty / SCHOOL.per) * SCHOOL.free, sizes: s(body.school.sizes, 200) || null };
         }
         const subtotal = r2(afterKmp - (special ? special.discount : 0));
-        if (kmp) items.push({ id: "kampanya", n: "Kampanya: " + kmp.label + " (" + kmp.count + " kupa)", q: 1, t: -kmp.discount });
+        if (kmp) items.push({ id: "kampanya", n: "Kampanya: " + kmp.label, q: 1, t: -kmp.discount });
         const total = r2(subtotal + ship);
         if (typeof body.total !== "number" || !Number.isFinite(body.total) || r2(body.total) !== total) {
           return j8({
@@ -44254,7 +44248,7 @@ Wolflano: \u0130zmir'den, sportif-g\xFCnl\xFCk giyim markas\u0131. S\xF6z\xFC: "
 - "Bask\u0131 At\xF6lyesi": m\xFC\u015Fteri tasar\u0131m st\xFCdyosunda kendi ti\u015F\xF6rt, sweatshirt, kap\xFC\u015Fonlu, polo, \u015Fapka tasar\u0131m\u0131n\u0131 yapar (yaz\u0131, \u015Fablon, foto\u011Fraf, logo; Wolf adl\u0131 yapay zek\xE2 \xE7izer, g\xFCnde 5 \xFCcretsiz). Ba\u011Flant\u0131: atolye ya da studyo.
 - "Hediye & Dekor": bask\u0131l\u0131 kupa ve canvas tablo (35 \xD7 50, 50 \xD7 70); haz\u0131r tasar\u0131mlar ya da m\xFC\u015Fterinin foto\u011Fraf\u0131/kolaj\u0131. Kupa \xFCcretsiz Wolflano kutusunda gelir. Ba\u011Flant\u0131: hediye.
 Bask\u0131 fiyat\u0131: \xFCr\xFCn\xFCn bask\u0131s\u0131z fiyat\u0131 + kullan\u0131lan bask\u0131 alanlar\u0131 (sol/sa\u011F g\xF6\u011F\xFCs logo, \xF6n A4/A3, arka A4/A3). Rakamlar\u0131 yaln\u0131z sana verilen listeden al.
-Adet indirimi ve kal\u0131c\u0131 \xF6zel indirim: \u015Fehit ve gazi yak\u0131n\u0131 (birinci derece) %20; Silahl\u0131 Kuvvetler, polis, jandarma, subay, astsubay, savc\u0131, h\xE2kim ve doktorlar %10 (belge ister; \xF6deme sayfas\u0131nda "\xD6zel indirim"den se\xE7ilir). Okul sipari\u015Flerinde her 100 adete 10 adet ihtiya\xE7 sahibi \xF6\u011Frenciler i\xE7in \xFCcretsiz eklenir.
+Adet indirimi ve kal\u0131c\u0131 \xF6zel indirim: \u015Fehit ve gazi yak\u0131n\u0131 (birinci derece) %20 (belge ister; \xF6deme sayfas\u0131nda "\xD6zel indirim"den se\xE7ilir). Okul sipari\u015Flerinde her 100 adete 10 adet ihtiya\xE7 sahibi \xF6\u011Frenciler i\xE7in \xFCcretsiz eklenir.
 Okul, \u015Firket, spor kul\xFCb\xFC ve gruplar: okul/\u015Firket renginde ti\u015F\xF6rt, \xF6nde ve arkada logo, isim ve numaral\u0131 forma, e\u015Fofman, etkinlik ti\u015F\xF6rtleri. Bunlar i\xE7in tasar\u0131m st\xFCdyosunu ya da teklif i\xE7in WhatsApp'\u0131 \xF6ner.
 
 Nas\u0131l cevap verirsin:
