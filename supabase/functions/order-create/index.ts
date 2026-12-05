@@ -163,7 +163,8 @@ Deno.serve(async (req) => {
     const itemsSum = priced.sum, qty = priced.qty;
     const ship = shipping(catalog, itemsSum, body.delivery, priced.wholesale, qty);
     // Kupa kampanyası: özel indirimden önce düşülür (özel indirim kampanyalı tutara ayrıca uygulanır)
-    const kmp = priced.wholesale ? null : campaignDiscount(catalog, priced.mugUnits);
+    // 2026-12-05: kampanya yalnız üye girişiyle verilen siparişlerde
+    const kmp = priced.wholesale || !uid ? null : campaignDiscount(catalog, priced.mugUnits);
     const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0));
 
     // Özel indirim (belge zorunlu)
