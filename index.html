@@ -5057,11 +5057,11 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='tbFo
 var KUR_KUPA=[['50+ adet',150],['100+ adet',140],['200+ adet',130]];
 function kurKupaHTML(){var wa='#iletisim';try{wa=kurWa('Merhaba, logolu kupa kampanyası için teklif almak istiyoruz. Adet: ');}catch(_){}var wt=/^https?:/.test(wa)?' target="_blank" rel="noopener"':'';
   return '<section class="kk"><p class="eyebrow">Kurumsal kampanya</p><h2 class="h2">Logolu kupa: logonuz iki yüzde</h2>'+
-   '<p class="lead">Firmanızın logosu kupanın <b>iki yüzüne</b> basılır; kupa hangi elde tutulursa tutulsun logonuz görünür.</p>'+
+   '<p class="lead">Firmanızın logosu <b>tamamen beyaz kupanın</b> iki yüzüne basılır; kupa hangi elde tutulursa tutulsun logonuz görünür.</p>'+
    '<div class="kk-g"><figure><img src="img/kurumsal-kupa-kulp-solda.webp" width="800" height="713" alt="Wolflano logolu beyaz kupa, kulp solda" loading="lazy"><figcaption>1. yüz · kulp solda</figcaption></figure>'+
    '<figure><img src="img/kurumsal-kupa-kulp-sagda.webp" width="800" height="713" alt="Wolflano logolu beyaz kupa, kulp sağda" loading="lazy"><figcaption>2. yüz · kulp sağda</figcaption></figure></div>'+
    '<div class="kk-p">'+KUR_KUPA.map(function(x,i){return '<div class="kk-c'+(i===KUR_KUPA.length-1?' on':'')+'"><small>'+x[0]+'</small><b>'+tl(x[1])+'</b><span>adet fiyatı · KDV dahil</span></div>';}).join('')+'</div>'+
-   '<p class="note" style="margin:10px 0 0">Örnekte Wolflano\'nun kendi logosu var; kupalarınıza sizin logonuz basılır. Fiyata iki yüze logo baskısı dahildir.</p>'+
+   '<p class="note" style="margin:10px 0 0">Örnekte Wolflano\'nun kendi logosu var; kupalarınıza sizin logonuz basılır. Fiyata iki yüze logo baskısı dahildir. Kampanya tamamen beyaz kupa için geçerlidir; renkli kupalar için fiyat sorun.</p>'+
    '<div class="kk-b"><a class="btn" href="'+esc(wa)+'"'+wt+'>Logonu gönder, teklif al</a></div></section>';}
 function kurWa(msg){var w=(CONTACT&&CONTACT.whatsapp)||'';return w?'https://wa.me/'+telNo(w,1)+'?text='+encodeURIComponent(msg):'#iletisim';}
 function kurHTML(full){
