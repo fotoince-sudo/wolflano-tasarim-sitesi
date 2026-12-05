@@ -11,6 +11,7 @@ const KAYNAK = {
   manken: () => require('../../supabase/functions/manken/index.ts'),
   'order-create': () => require('../../supabase/functions/order-create/index.ts'),
   sepet: () => require('../../supabase/functions/sepet/index.ts'),
+  sifre: () => require('../../supabase/functions/sifre/index.ts'),
   'stok-haber': () => require('../../supabase/functions/stok-haber/index.ts'),
   teslim: () => require('../../supabase/functions/teslim/index.ts'),
   'toptan-basvuru': () => require('../../supabase/functions/toptan-basvuru/index.ts'),
@@ -18,7 +19,7 @@ const KAYNAK = {
   yardim: () => require('../../supabase/functions/yardim/index.ts'),
 };
 // Supabase'de "verify_jwt: true" olanlar: geçerli bir oturum anahtarı olmadan çağrılamaz
-const JWT_GEREK = new Set(['bz-image', 'wolf-sohbet', 'manken', 'kur', 'mail-gonder', 'hosgeldin', 'toptan-basvuru']);
+const JWT_GEREK = new Set(['bz-image', 'wolf-sohbet', 'manken', 'kur', 'mail-gonder', 'hosgeldin', 'toptan-basvuru', 'sifre']);
 
 const cache = new Map();
 let yakalanan = null;
