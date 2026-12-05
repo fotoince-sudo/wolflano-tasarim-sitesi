@@ -17434,7 +17434,7 @@ var require_auth = __commonJS({
       if (rel === "signup" && method === "POST") {
         const email = String(b.email || "").trim().toLowerCase(), pw = String(b.password || "");
         if (!EMAIL.test(email) || email.length > 200) return err(400, "validation_failed", "Unable to validate email address: invalid format");
-        if (pw.length < 6 || pw.length > 72) return err(422, "weak_password", "Password should be at least 6 characters.");
+        if (pw.length < 8 || pw.length > 72) return err(422, "weak_password", "Password should be at least 8 characters.");
         if (!limit("su:" + ip, 8, 36e5)) return err(429, "over_request_rate_limit", "For security purposes, you can only request this after 60 seconds.");
         const data = b.data && typeof b.data === "object" && !Array.isArray(b.data) ? b.data : {};
         const ex = await byEmail(email);
@@ -17516,7 +17516,7 @@ var require_auth = __commonJS({
           if (b.email && String(b.email).toLowerCase() !== u.email) return err(422, "email_change_not_supported", "E-posta de\u011Fi\u015Fikli\u011Fi \u015Fu an yap\u0131lam\u0131yor.");
           if (b.password !== void 0) {
             const pw = String(b.password);
-            if (pw.length < 6 || pw.length > 72) return err(422, "weak_password", "Password should be at least 6 characters.");
+            if (pw.length < 8 || pw.length > 72) return err(422, "weak_password", "Password should be at least 8 characters.");
             await owner.query("update public.auth_users set encrypted_password = $2, email_confirmed_at = coalesce(email_confirmed_at, now()), updated_at = now() where id = $1", [u.id, await hashPw(pw)]);
             await owner.query("update public.auth_tokens set used_at = now() where user_id = $1 and kind in ('recovery', 'signup') and used_at is null", [u.id]);
           }

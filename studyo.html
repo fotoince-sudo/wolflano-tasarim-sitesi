@@ -4654,7 +4654,7 @@ function aiPaywall(){var t=toastEl();t.classList.add('long','tap');t.style.point
 var SA={mode:'login',busy:false,msg:'',ok:false,email:''};
 function saErr(j){var m=String((j&&(j.error_description||j.msg||j.message||j.error))||'');
   if(/invalid login|invalid_credentials/i.test(m))return 'E-posta ya da şifre yanlış. Şifreni hatırlamıyorsan "Şifremi unuttum"a dokun.';if(/not confirmed/i.test(m))return 'Önce e-postandaki doğrulama bağlantısına dokun.';if(/already|registered/i.test(m))return 'Bu e-postayla zaten bir hesap var. Giriş yapmayı dene.';
-  if(/password/i.test(m)&&/(short|least|weak)/i.test(m))return 'Şifre en az 6 karakter olmalı.';if(/rate|too many|seconds/i.test(m))return 'Çok sık denedin, biraz bekleyip tekrar dene.';if(/valid email|invalid.*email/i.test(m))return 'Geçerli bir e-posta yaz.';return m||'İşlem yapılamadı, tekrar dene.';}
+  if(/password/i.test(m)&&/(short|least|weak)/i.test(m))return 'Şifre en az 8 karakter olmalı.';if(/rate|too many|seconds/i.test(m))return 'Çok sık denedin, biraz bekleyip tekrar dene.';if(/valid email|invalid.*email/i.test(m))return 'Geçerli bir e-posta yaz.';return m||'İşlem yapılamadı, tekrar dene.';}
 function saBack(){return location.origin+location.pathname+'?devam=1';}
 async function saReq(path,body,tok){var r=await fetch(SB.url+path,{method:body?'POST':'GET',headers:Object.assign({apikey:SB.key,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:body?JSON.stringify(body):undefined});var j={};try{j=await r.json();}catch(_){}return {ok:r.ok,j:j};}
 function saStore(j){var n={access:j.access_token,refresh:j.refresh_token,exp:Date.now()+((+j.expires_in||3600)-60)*1000,user:j.user||null,adm:null};try{localStorage.setItem('wf_sb',JSON.stringify(n));}catch(_){}return n;}
@@ -4665,7 +4665,7 @@ function saRender(){var w=document.getElementById('stAuth');if(!w){w=document.cr
   var f='';
   if(m==='register')f+='<label class="fld"><span>Ad soyad</span><input type="text" id="saAd" autocomplete="name"></label>';
   if(m!=='newpw')f+='<label class="fld"><span>E-posta</span><input type="email" id="saMail" autocomplete="email" inputmode="email" value="'+escX(SA.email||'')+'"></label>';
-  if(m!=='forgot')f+='<label class="fld"><span>'+(m==='newpw'?'Yeni şifre':'Şifre')+'</span><input type="password" id="saPw" autocomplete="'+(m==='login'?'current-password':'new-password')+'" minlength="6"></label>';
+  if(m!=='forgot')f+='<label class="fld"><span>'+(m==='newpw'?'Yeni şifre':'Şifre')+'</span><input type="password" id="saPw" autocomplete="'+(m==='login'?'current-password':'new-password')+'"'+(m==='login'?'':' minlength="8"')+'></label>';
   if(m==='register')f+='<label class="sa-kv"><input type="checkbox" id="saKv"> <span><a href="index.html#kvkk" target="_blank" rel="noopener">KVKK aydınlatma metnini</a> okudum, kişisel verilerimin üyelik için işlenmesini onaylıyorum.</span></label>';
   w.innerHTML='<div class="ad-scrim" data-sax></div><form class="ad-card" role="dialog" aria-modal="true" aria-labelledby="saT" novalidate><div class="ad-h"><div><b id="saT">'+t+'</b><small>'+sub+'</small></div></div>'+
     (SA.msg?'<p class="sa-msg '+(SA.ok?'ok':'err')+'" role="status">'+escX(SA.msg)+'</p>':'')+f+
@@ -4677,7 +4677,7 @@ function saClose(){var w=document.getElementById('stAuth');if(w)w.hidden=true;}
 function saClick(e){if(e.target.closest('[data-sax]')){if(SA.mode!=='newpw')saClose();return;}var b=e.target.closest('[data-sam]');if(b){var mi=document.getElementById('saMail');if(mi)SA.email=mi.value.trim();saOpen(b.dataset.sam);}}
 async function saSubmit(){if(SA.busy)return;var g=function(i){var e=document.getElementById(i);return e?String(e.value||'').trim():'';},m=SA.mode,mail=g('saMail').toLowerCase(),pw=(document.getElementById('saPw')||{}).value||'';
   if(m!=='newpw'){SA.email=mail;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return saOpen(m,'Geçerli bir e-posta yaz.');}
-  if(m!=='forgot'&&pw.length<6)return saOpen(m,'Şifre en az 6 karakter olmalı.');
+  if(m!=='forgot'&&m!=='login'&&pw.length<8)return saOpen(m,'Şifre en az 8 karakter olmalı.');
   if(m==='register'&&!(document.getElementById('saKv')||{}).checked)return saOpen(m,'Devam etmek için KVKK onay kutusunu işaretle.');
   SA.busy=true;saRender();var r;
   try{
