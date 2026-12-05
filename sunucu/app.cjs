@@ -43227,11 +43227,12 @@ function campaignActive(d, now = /* @__PURE__ */ new Date()) {
   if (k.bit && day2 > String(k.bit)) return null;
   return { rate, label: String(k.ad || "\u0130kinci kupa %" + rate + " indirimli").slice(0, 80) };
 }
-function campaignDiscount(d, mugUnits, now = /* @__PURE__ */ new Date()) {
+function campaignDiscount(d, mugUnits, now = /* @__PURE__ */ new Date(), prize = false) {
   const c = campaignActive(d, now);
   if (!c || mugUnits.length < 2) return null;
-  const discount = money(Math.round(Math.min(...mugUnits) * c.rate) / 100);
-  return discount > 0 ? { label: c.label, rate: c.rate, count: 1, discount } : null;
+  const rate = prize ? 100 : c.rate;
+  const discount = money(Math.round(Math.min(...mugUnits) * rate) / 100);
+  return discount > 0 ? { label: prize ? "\u015Eifre \xF6d\xFCl\xFC: ikinci kupa \xFCcretsiz" : c.label, rate, count: 1, discount, prize } : null;
 }
 var CheckoutError, money, ADULT, KID, CUT_SIZES, SIDES;
 var init_checkout = __esm({
@@ -43274,6 +43275,38 @@ var init_checkout = __esm({
       mug: { front: ["mug"], back: ["mug"] },
       canvas: { front: ["cv3550", "cv5070"] }
     };
+  }
+});
+
+// ../supabase/functions/_shared/sifre-odul.ts
+async function prizeFor(sbUrl, srk, uid) {
+  if (!uid) return null;
+  const H3 = { apikey: srk, Authorization: `Bearer ${srk}` };
+  const r = await fetch(`${sbUrl}/rest/v1/wf_kasa?select=id,note&folder=eq.${encodeURIComponent(KAZANAN)}&order=created_at.asc&limit=1000`, { headers: H3 });
+  if (!r.ok) return null;
+  for (const row of await r.json()) {
+    let n;
+    try {
+      n = JSON.parse(row.note);
+    } catch {
+      continue;
+    }
+    if (n && n.uid === uid && !n.used) return { id: row.id, note: n };
+  }
+  return null;
+}
+async function usePrize(sbUrl, srk, prize, code) {
+  const note = JSON.stringify({ ...prize.note, used: code, usedAt: (/* @__PURE__ */ new Date()).toISOString() });
+  await fetch(`${sbUrl}/rest/v1/wf_kasa?id=eq.${encodeURIComponent(prize.id)}`, {
+    method: "PATCH",
+    headers: { apikey: srk, Authorization: `Bearer ${srk}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ note, updated_at: (/* @__PURE__ */ new Date()).toISOString() })
+  });
+}
+var KAZANAN;
+var init_sifre_odul = __esm({
+  "../supabase/functions/_shared/sifre-odul.ts"() {
+    KAZANAN = "Wolf \u015Fifresi kazananlar";
   }
 });
 
@@ -43348,6 +43381,7 @@ var init_order_create = __esm({
     init_posta();
     init_checkout();
     init_request_security();
+    init_sifre_odul();
     SB_URL3 = Deno.env.get("SUPABASE_URL");
     SRK3 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     cors3 = {
@@ -43410,7 +43444,8 @@ var init_order_create = __esm({
         }
         const itemsSum = priced.sum, qty = priced.qty;
         const ship = shipping(catalog, itemsSum, body.delivery, priced.wholesale, qty);
-        const kmp = priced.wholesale ? null : campaignDiscount(catalog, priced.mugUnits);
+        const prize = !priced.wholesale && uid && priced.mugUnits.length >= 2 ? await prizeFor(SB_URL3, SRK3, uid) : null;
+        const kmp = priced.wholesale || !uid ? null : campaignDiscount(catalog, priced.mugUnits, /* @__PURE__ */ new Date(), !!prize);
         const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0));
         let special = null;
         let doc = null;
@@ -43495,6 +43530,13 @@ var init_order_create = __esm({
             body: JSON.stringify(row)
           });
           if (r.ok) {
+            if (prize && kmp?.prize) {
+              try {
+                await usePrize(SB_URL3, SRK3, prize, String(row.code));
+              } catch (e) {
+                console.error("prize use", String(e));
+              }
+            }
             const p = orderMails(row, catalog.bank).catch((e) => console.error("order mails", String(e)));
             try {
               globalThis.EdgeRuntime?.waitUntil(p);
@@ -43579,15 +43621,16 @@ var init_sepet = __esm({
 // ../supabase/functions/sifre/index.ts
 var sifre_exports = {};
 __export(sifre_exports, {
-  KAZANAN: () => KAZANAN,
+  KAZANAN: () => KAZANAN2,
   KLASOR: () => KLASOR,
   LIMIT: () => LIMIT,
   norm: () => norm
 });
-var SB_URL5, SRK5, cors5, j10, H, KLASOR, KAZANAN, LIMIT, norm;
+var SB_URL5, SRK5, cors5, j10, H, KLASOR, KAZANAN2, LIMIT, norm;
 var init_sifre = __esm({
   "../supabase/functions/sifre/index.ts"() {
     init_checkout();
+    init_sifre_odul();
     SB_URL5 = Deno.env.get("SUPABASE_URL");
     SRK5 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     cors5 = {
@@ -43598,7 +43641,7 @@ var init_sifre = __esm({
     j10 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors5, "Content-Type": "application/json" } });
     H = { apikey: SRK5, Authorization: `Bearer ${SRK5}` };
     KLASOR = "Wolf \u015Fifresi";
-    KAZANAN = "Wolf \u015Fifresi kazananlar";
+    KAZANAN2 = "Wolf \u015Fifresi kazananlar";
     LIMIT = 50;
     norm = (v) => String(v ?? "").toLocaleUpperCase("tr").replace(/[^A-ZÇĞİÖŞÜ]/g, "").slice(0, 20);
     Deno.serve(async (req) => {
@@ -43613,6 +43656,7 @@ var init_sifre = __esm({
         const user = await ur.json();
         const uid = user?.id, mail = String(user?.email || "").toLowerCase();
         if (!uid) return j10({ error: "auth", message: "\u015Eifreyi g\xF6ndermek i\xE7in \xFCye giri\u015Fi yap." }, 401);
+        if (body?.durum === true) return j10({ odul: !!await prizeFor(SB_URL5, SRK5, uid) });
         const cr = await fetch(`${SB_URL5}/rest/v1/site_content?select=data&id=eq.main`, { headers: H });
         const catalog = cr.ok ? (await cr.json())[0]?.data : null;
         if (!catalog || !campaignActive(catalog)) return j10({ error: "closed", message: "Kampanya \u015Fu an a\xE7\u0131k de\u011Fil." }, 409);
@@ -43621,13 +43665,14 @@ var init_sifre = __esm({
         const ar = await fetch(`${SB_URL5}/rest/v1/wf_kasa?select=note&folder=eq.${encodeURIComponent(KLASOR)}&title=eq.Cevap&order=updated_at.desc&limit=1`, { headers: H });
         const cevap = ar.ok ? norm((await ar.json())[0]?.note) : "";
         if (!cevap) return j10({ error: "wait", message: "Bu haftan\u0131n \u015Fifresi hen\xFCz tamamlanmad\u0131. Harfleri toplamaya devam et." }, 409);
-        const or = await fetch(`${SB_URL5}/rest/v1/orders?select=items&user_id=eq.${encodeURIComponent(uid)}&limit=50`, { headers: H });
+        const orq = mail ? `or=(user_id.eq.${encodeURIComponent(uid)},mail.eq.${encodeURIComponent(mail)})` : `user_id=eq.${encodeURIComponent(uid)}`;
+        const or = await fetch(`${SB_URL5}/rest/v1/orders?select=items&${orq}&limit=50`, { headers: H });
         const orders = or.ok ? await or.json() : [];
         const mug = orders.some((o) => (o.items || []).some((x) => x?.design?.product === "mug" || /kupa/i.test(String(x?.n || ""))));
-        if (!mug) return j10({ error: "kupa", message: "Kat\u0131lmak i\xE7in \xF6nce bu \xFCyelikle bir kupa sipari\u015Fi vermi\u015F olman gerekiyor." }, 403);
+        if (!mug) return j10({ error: "kupa", message: "Kat\u0131lmak i\xE7in \xF6nce bir kupa sipari\u015Fi vermi\u015F olman gerekiyor. Sipari\u015Fi verdi\u011Fin e-postayla \xFCye oldu\u011Fundan emin ol." }, 403);
         if (kod !== cevap) return j10({ ok: false, message: "\u015Eifre do\u011Fru de\u011Fil. Harfleri bir daha kontrol et." });
         const etiket = `${cevap} \xB7 `;
-        const wr = await fetch(`${SB_URL5}/rest/v1/wf_kasa?select=title,note&folder=eq.${encodeURIComponent(KAZANAN)}&title=like.${encodeURIComponent(etiket + "*")}&limit=1000`, { headers: H });
+        const wr = await fetch(`${SB_URL5}/rest/v1/wf_kasa?select=title,note&folder=eq.${encodeURIComponent(KAZANAN2)}&title=like.${encodeURIComponent(etiket + "*")}&limit=1000`, { headers: H });
         const list = wr.ok ? await wr.json() : [];
         if (list.some((r) => {
           try {
@@ -43636,17 +43681,17 @@ var init_sifre = __esm({
             return false;
           }
         })) {
-          return j10({ ok: true, already: true, message: "Bu \u015Fifreyle zaten kazand\u0131n. Seninle ileti\u015Fime ge\xE7ece\u011Fiz." });
+          return j10({ ok: true, already: true, message: "Bu \u015Fifreyle zaten kazand\u0131n. \xD6d\xFCl\xFCn: 2 kupa sipari\u015Finde ucuz olan kupa \xFCcretsiz." });
         }
         if (list.length >= LIMIT) return j10({ ok: false, full: true, message: `\u015Eifre do\u011Fru, ama bu haftan\u0131n ${LIMIT} kazanan\u0131 doldu. Yeni \u015Fifre i\xE7in takipte kal.` });
         const sira = list.length + 1;
         const ins = await fetch(`${SB_URL5}/rest/v1/wf_kasa`, {
           method: "POST",
           headers: { ...H, "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify({ folder: KAZANAN, title: `${etiket}${String(sira).padStart(2, "0")} \xB7 ${mail}`, note: JSON.stringify({ uid, mail, sira, at: (/* @__PURE__ */ new Date()).toISOString() }), created_by: "sifre" })
+          body: JSON.stringify({ folder: KAZANAN2, title: `${etiket}${String(sira).padStart(2, "0")} \xB7 ${mail}`, note: JSON.stringify({ uid, mail, sira, at: (/* @__PURE__ */ new Date()).toISOString() }), created_by: "sifre" })
         });
         if (!ins.ok) return j10({ error: "save", message: "Kaydedilemedi, birazdan tekrar dene." }, 503);
-        return j10({ ok: true, sira, message: `Tebrikler! \u015Eifreyi \xE7\xF6zen ${sira}. ki\u015Fisin, bir kupa kazand\u0131n. Seninle e-postayla ileti\u015Fime ge\xE7ece\u011Fiz.` });
+        return j10({ ok: true, sira, message: `Tebrikler! \u015Eifreyi \xE7\xF6zen ${sira}. ki\u015Fisin. Bu \xFCyelikle 2 kupa sipari\u015Finde ucuz olan kupa \xFCcretsiz; sepette kendili\u011Finden d\xFC\u015Fer.` });
       } catch (_e) {
         return j10({ error: "server", message: "Bir sorun oldu, tekrar dene." }, 500);
       }

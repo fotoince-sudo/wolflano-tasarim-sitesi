@@ -413,11 +413,15 @@ export function campaignActive(d: Row, now = new Date()) {
   if (k.bit && day > String(k.bit)) return null;
   return { rate, label: String(k.ad || "İkinci kupa %" + rate + " indirimli").slice(0, 80) };
 }
-export function campaignDiscount(d: Row, mugUnits: number[], now = new Date()) {
+export function campaignDiscount(d: Row, mugUnits: number[], now = new Date(), prize = false) {
   // 2026-12-05: en az 2 kupa varsa yalnız BİR kupaya (en ucuzuna) indirim; üçüncü ve sonraki kupalar indirimsiz.
   // Birim fiyatlar sitede görünen güncel fiyattır (eski fiyat kullanılmaz).
   const c = campaignActive(d, now);
   if (!c || mugUnits.length < 2) return null;
-  const discount = money(Math.round(Math.min(...mugUnits) * c.rate) / 100);
-  return discount > 0 ? { label: c.label, rate: c.rate, count: 1, discount } : null;
+  // Şifre ödülü: %50 yerine ucuz kupa ücretsiz (ikisi birleşmez)
+  const rate = prize ? 100 : c.rate;
+  const discount = money(Math.round(Math.min(...mugUnits) * rate) / 100);
+  return discount > 0
+    ? { label: prize ? "Şifre ödülü: ikinci kupa ücretsiz" : c.label, rate, count: 1, discount, prize }
+    : null;
 }
