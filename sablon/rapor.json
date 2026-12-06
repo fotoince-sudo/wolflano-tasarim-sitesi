@@ -1989,6 +1989,54 @@
   "tamam": true,
   "yon": "yatay"
  },
+ "meslek-zemin": {
+  "ad": "Kahraman Wolf'lar · ortak kupa zemini",
+  "baski": [
+   2362,
+   1063
+  ],
+  "buyutulmus": [
+   9448,
+   4252
+  ],
+  "dolgu": true,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   2362,
+   1063
+  ],
+  "kirpilmis": [
+   2362,
+   1063
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
+ "meslek-zemin-ogretmen": {
+  "ad": "Wolf Öğretmen · kupa zemini",
+  "baski": [
+   2362,
+   1063
+  ],
+  "buyutulmus": [
+   9448,
+   4252
+  ],
+  "dolgu": true,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   2362,
+   1063
+  ],
+  "kirpilmis": [
+   2362,
+   1063
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
  "monogram-as": {
   "ad": "Monogram · baş harf ve tarih",
   "alfa": true,

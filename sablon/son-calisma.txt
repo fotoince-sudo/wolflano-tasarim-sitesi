@@ -1,1 +1,2 @@
-meslek-ogretmen kaynak (1264, 1264) -> 3000 x 3000
+meslek-zemin kaynak (2362, 1063) -> 2362 x 1063
+meslek-zemin-ogretmen kaynak (2362, 1063) -> 2362 x 1063
