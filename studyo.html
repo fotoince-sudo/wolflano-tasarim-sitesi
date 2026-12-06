@@ -5905,9 +5905,16 @@ function syncChips(){
 var KAB={};
 function kidRescale(){['front','back','logo','logo2'].forEach(function(sd){var c=sd==='front'||sd==='back'?state[sd]:SS(sd);if(!c||!c.area||!AREAS[c.area])return;var nb;try{nb=areaBox(sd,c.area);}catch(_){return;}var key=c.area+'|'+(!!c.land),ob=KAB[sd];KAB[sd]={k:key,b:nb};
   if(!ob||ob.k!==key||(Math.abs(ob.b.w-nb.w)<0.5&&Math.abs(ob.b.cx-nb.cx)<0.5&&Math.abs(ob.b.t-nb.t)<0.5))return;var k=nb.w/ob.b.w;(c.objs||[]).forEach(function(o){o.x=nb.cx+(o.x-ob.b.cx)*k;o.y=nb.t+(o.y-ob.b.t)*k;o.w*=k;o.h*=k;if(o.size)o.size*=k;});});}
+/* Geniş ön baskı uyarısı (2026-12-06): baskı eni göğüs eninin %58'ini geçerse (ör. erkek S, kadın XS–L'de A4 yatay / A3)
+   baskı koltuk altına yaklaşır; müşteri yine de devam edebilir. Her alan+beden için bir kez söylenir. Arka ve çocuk hariç. */
+var WIDE_SEEN={};
+function wideWarn(){if(view.side!=='front'||state.cut==='cocuk'||!/^(tee|polo|sweat|hood)$/.test(state.product))return;var c=cur();if(!c||!/^(a4|a3)$/.test(c.area))return;
+  var d=phDims(state.product,state.cut);if(!d||!d[0])return;var w=dimsNom(c.area,!!c.land)[0];if(w/d[0]<=.58)return;
+  var k=state.product+'|'+state.cut+'|'+phSize()+'|'+c.area+'|'+(c.land?1:0);if(WIDE_SEEN[k])return;WIDE_SEEN[k]=1;
+  longToast('Bu bedende '+(c.area==='a3'?'A3':'A4 yatay')+' baskı göğsün genişçe kısmını kaplar, kenarları koltuk altına yaklaşır. Daha temiz duruş için A4 dikey önerilir; istersen böyle devam edebilirsin.');}
 function renderAll(){
   kidDropFix();try{kidRescale();}catch(_){}
-  renderShirt();updateArea();renderObjects();renderPassive();buildSel();syncCtx();syncTextInput();syncChips();syncTeeUI();syncProduct();layout();try{livePrice();}catch(_){}
+  renderShirt();updateArea();renderObjects();renderPassive();buildSel();syncCtx();syncTextInput();syncChips();syncTeeUI();syncProduct();layout();try{livePrice();}catch(_){}try{wideWarn();}catch(_){}
   if(tplLastGroup&&tplLastGroup!==tplGroup()){$('#tplQ').value='';renderTpl();}
   if(view.tab==='tpl')renderTplPreviews();
 }
