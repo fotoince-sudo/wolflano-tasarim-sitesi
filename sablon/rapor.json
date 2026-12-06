@@ -2061,6 +2061,30 @@
   "tamam": true,
   "yon": "dikey"
  },
+ "meslek-mehmetcik": {
+  "ad": "Wolf Mehmetçik",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5056,
+   4788
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1264,
+   1197
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
  "meslek-ogretmen": {
   "ad": "Wolf Öğretmen",
   "baski": [
