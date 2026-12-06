@@ -11,7 +11,7 @@ export function smtpReady() {
   return !!(Deno.env.get("SMTP_HOST") && Deno.env.get("SMTP_USER") && Deno.env.get("SMTP_PASS"));
 }
 
-export async function sendMail(m: { to: string | string[]; subject: string; text?: string; html?: string; replyTo?: string }) {
+export async function sendMail(m: { to: string | string[]; subject: string; text?: string; html?: string; replyTo?: string; attachments?: { filename: string; content: Uint8Array; contentType?: string }[] }) {
   const host = Deno.env.get("SMTP_HOST"), user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
   if (!host || !user || !pass) throw Object.assign(new Error("SMTP ayarları eksik"), { code: "not_connected" });
   const port = +(Deno.env.get("SMTP_PORT") || 465);
@@ -21,7 +21,7 @@ export async function sendMail(m: { to: string | string[]; subject: string; text
   for (const h of hosts) {
     try {
       const tx = nodemailer.createTransport({ host: h, port, secure: port === 465, auth: { user, pass }, connectionTimeout: 15000 });
-      return await tx.sendMail({ from: { name: "Wolflano", address: user }, replyTo: m.replyTo || user, to: m.to, subject: m.subject, text: m.text, html: m.html });
+      return await tx.sendMail({ from: { name: "Wolflano", address: user }, replyTo: m.replyTo || user, to: m.to, subject: m.subject, text: m.text, html: m.html, attachments: m.attachments });
     } catch (e) {
       last = e;
       const s = String((e as any)?.message) + String((e as any)?.code);

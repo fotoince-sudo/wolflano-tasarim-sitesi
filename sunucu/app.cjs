@@ -9278,11 +9278,11 @@ var require_punycode = __commonJS({
       if (basic < 0) {
         basic = 0;
       }
-      for (let j17 = 0; j17 < basic; ++j17) {
-        if (input.charCodeAt(j17) >= 128) {
+      for (let j18 = 0; j18 < basic; ++j18) {
+        if (input.charCodeAt(j18) >= 128) {
           error("not-basic");
         }
-        output.push(input.charCodeAt(j17));
+        output.push(input.charCodeAt(j18));
       }
       for (let index = basic > 0 ? basic + 1 : 0; index < inputLength; ) {
         const oldi = i;
@@ -17847,46 +17847,148 @@ var require_depo = __commonJS({
   }
 });
 
+// ../supabase/functions/_shared/posta.ts
+function smtpReady() {
+  return !!(Deno.env.get("SMTP_HOST") && Deno.env.get("SMTP_USER") && Deno.env.get("SMTP_PASS"));
+}
+async function sendMail(m) {
+  const host = Deno.env.get("SMTP_HOST"), user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
+  if (!host || !user || !pass) throw Object.assign(new Error("SMTP ayarlar\u0131 eksik"), { code: "not_connected" });
+  const port = +(Deno.env.get("SMTP_PORT") || 465);
+  const hosts = [host, Deno.env.get("SMTP_SERVER") || "static-159-253-45-63.sunucuhub.com"].filter((h, i, a) => h && a.indexOf(h) === i);
+  let last = null;
+  for (const h of hosts) {
+    try {
+      const tx = import_npm_nodemailer_6_9.default.createTransport({ host: h, port, secure: port === 465, auth: { user, pass }, connectionTimeout: 15e3 });
+      return await tx.sendMail({ from: { name: "Wolflano", address: user }, replyTo: m.replyTo || user, to: m.to, subject: m.subject, text: m.text, html: m.html, attachments: m.attachments });
+    } catch (e) {
+      last = e;
+      const s4 = String(e?.message) + String(e?.code);
+      if (!/certificate|ESOCKET|ECONN|ETIMEDOUT|ENOTFOUND/i.test(s4)) break;
+    }
+  }
+  throw last;
+}
+function frame(o) {
+  const btn = o.btn ? `<p style="margin:26px 0 6px"><a href="${esc(o.btn.href)}" style="display:inline-block;background:${GREEN};color:#fff;border:2px solid #111;border-radius:12px;padding:12px 22px;text-decoration:none;font-weight:bold">${esc(o.btn.label)}</a></p>` : "";
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(o.title)}</title></head>
+<body style="margin:0;background:#eef3ef;font-family:Arial,Helvetica,sans-serif;color:#141816">
+<span style="display:none;max-height:0;overflow:hidden">${esc(o.pre || "")}</span>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3ef;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
+<tr><td style="padding:4px 4px 16px;font:700 20px Arial,sans-serif;letter-spacing:.14em">WOLF<span style="color:${GREEN}">LANO</span></td></tr>
+<tr><td style="background:#fff;border:1px solid #dde5df;border-radius:16px;padding:26px 24px;font-size:15px;line-height:1.6">
+<h1 style="margin:0 0 14px;font:700 21px Arial,sans-serif;color:#141816">${esc(o.title)}</h1>
+${o.body}${btn}
+</td></tr>
+<tr><td style="padding:16px 6px;color:#6b746e;font-size:12px;line-height:1.6">Wolflano \xB7 \u0130zmir, T\xFCrkiye<br>
+<a href="${SITE}" style="color:#6b746e">wolflano.com.tr</a> \xB7 <a href="mailto:info@wolflano.com.tr" style="color:#6b746e">info@wolflano.com.tr</a> \xB7 WhatsApp +90 530 764 17 17</td></tr>
+</table></td></tr></table></body></html>`;
+}
+var import_npm_nodemailer_6_9, SITE, GREEN, esc, tl, paras;
+var init_posta = __esm({
+  "../supabase/functions/_shared/posta.ts"() {
+    import_npm_nodemailer_6_9 = __toESM(require_nodemailer());
+    SITE = "https://wolflano.com.tr/";
+    GREEN = "#3f8f55";
+    esc = (s4) => String(s4 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    tl = (n) => "\u20BA" + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    paras = (t) => String(t || "").trim().split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+  }
+});
+
 // ../supabase/functions/baski-dosya/index.ts
-var require_baski_dosya = __commonJS({
+var baski_dosya_exports = {};
+async function sig(code) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const b = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("baski:" + code)));
+  return Array.from(b.slice(0, 16)).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function mailPrint(code, i, side, file, m) {
+  if (!smtpReady()) return;
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const w = buf.length > 24 ? dv.getUint32(16) : 0, h = buf.length > 24 ? dv.getUint32(20) : 0;
+  const path = `siparis/${code}/${String(i).padStart(2, "0")}-${side}.png`;
+  let link = "";
+  try {
+    const r = await fetch(`${SB_URL}/storage/v1/object/sign/designs/${path}`, { method: "POST", headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, "Content-Type": "application/json" }, body: JSON.stringify({ expiresIn: 7 * 86400 }) });
+    const jj = r.ok ? await r.json() : null;
+    const u = jj && (jj.signedURL || jj.signedUrl);
+    if (u) link = /^https?:/.test(u) ? u : `${SB_URL}/storage/v1${u.startsWith("/") ? "" : "/"}${u}`;
+  } catch (e) {
+    console.error("baski sign", String(e));
+  }
+  const yuz = SIDE[side] || side;
+  const urun = String(m.urun || "Tasar\u0131m");
+  const name = `${code}-${String(i).padStart(2, "0")}-${side}.png`;
+  const mb = (buf.length / 1048576).toFixed(1);
+  const dpi = Number(m.dpi) || 0;
+  const rows = [
+    ["\xDCr\xFCn", urun],
+    ["Y\xFCz", yuz],
+    ["Bask\u0131 alan\u0131", [m.alan, m.cm].filter(Boolean).join(" \xB7 ")],
+    ["\xC7\xF6z\xFCn\xFCrl\xFCk", (w && h ? `${w} \xD7 ${h} piksel` : "") + (dpi ? ` \xB7 ${dpi} dpi` : "")],
+    ["Dosya", `${name} \xB7 ${mb} MB (PNG, \u015Feffaf zemin)`],
+    ["\xDCr\xFCn rengi", m.renk],
+    ["Bedenler", m.bedenler],
+    ["Adet", m.adet || ""],
+    ["Bask\u0131 renkleri", m.renkler]
+  ].filter((r) => r[1]);
+  const table = '<table style="width:100%;border-collapse:collapse;font-size:14px">' + rows.map((r) => `<tr><td style="padding:5px 8px 5px 0;color:#6b746e;white-space:nowrap;vertical-align:top">${esc(r[0])}</td><td style="padding:5px 0">${esc(r[1])}</td></tr>`).join("") + "</table>";
+  const small = buf.length <= 12 * 1048576;
+  const note = small ? '<p style="margin:14px 0 0">Bask\u0131 dosyas\u0131 bu e-postan\u0131n <b>ekinde</b>, tam \xE7\xF6z\xFCn\xFCrl\xFCkte. Bilgisayarda eki indirip Photoshop ya da yaz\u0131c\u0131 program\u0131yla bas. \xD6l\xE7eklendirme yapma: dosya bask\u0131 alan\u0131n\u0131n ger\xE7ek boyutunda.</p>' : '<p style="margin:14px 0 0">Dosya b\xFCy\xFCk oldu\u011Fu i\xE7in ekte de\u011Fil. A\u015Fa\u011F\u0131daki d\xFC\u011Fmeyle tam \xE7\xF6z\xFCn\xFCrl\xFCkte indir.</p>';
+  const html = frame({
+    title: `Bask\u0131 dosyas\u0131 \xB7 ${code} \xB7 ${yuz}`,
+    pre: `${urun} \xB7 ${yuz} \xB7 ${w}\xD7${h} px`,
+    body: table + note + (link ? '<p style="margin:10px 0 0;color:#6b746e;font-size:13px">\u0130ndirme ba\u011Flant\u0131s\u0131 7 g\xFCn ge\xE7erli. Dosya ayr\u0131ca Y\xF6netim \u2192 Sipari\u015Fler \u2192 Bask\u0131 dosyalar\u0131 b\xF6l\xFCm\xFCnde duruyor.</p>' : ""),
+    btn: link ? { href: link, label: "Bask\u0131 dosyas\u0131n\u0131 indir" } : void 0
+  });
+  await sendMail({
+    to: Deno.env.get("SMTP_USER"),
+    subject: `Bask\u0131 dosyas\u0131 ${code} \xB7 ${i}. tasar\u0131m ${yuz} \xB7 ${urun}`.slice(0, 180),
+    html,
+    text: `Bask\u0131 dosyas\u0131 ${code}, ${i}. tasar\u0131m, ${yuz}: ${urun}. ${w}x${h} px${dpi ? ", " + dpi + " dpi" : ""}. ${small ? "Dosya ekte." : ""} ${link}`,
+    attachments: small ? [{ filename: name, content: buf, contentType: "image/png" }] : void 0
+  });
+}
+var SB_URL, SRK, cors, j, SIDE;
+var init_baski_dosya = __esm({
   "../supabase/functions/baski-dosya/index.ts"() {
-    var SB_URL9 = Deno.env.get("SUPABASE_URL");
-    var SRK9 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    var cors10 = {
+    init_posta();
+    SB_URL = Deno.env.get("SUPABASE_URL");
+    SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    var j17 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors10, "Content-Type": "application/json" } });
-    async function sig2(code) {
-      const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK9), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-      const b = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("baski:" + code)));
-      return Array.from(b.slice(0, 16)).map((x) => x.toString(16).padStart(2, "0")).join("");
-    }
+    j = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors, "Content-Type": "application/json" } });
+    SIDE = { on: "\xD6n", front: "\xD6n", arka: "Arka", back: "Arka", sol: "Sol g\xF6\u011F\xFCs", left: "Sol g\xF6\u011F\xFCs", sag: "Sa\u011F g\xF6\u011F\xFCs", right: "Sa\u011F g\xF6\u011F\xFCs" };
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors10 });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
       try {
         const fd = await req.formData();
         const code = String(fd.get("code") || "");
-        if (!/^WLF-[A-Z0-9]{6}$/.test(code)) return j17({ error: "bad" }, 400);
-        if (String(fd.get("sig") || "") !== await sig2(code)) return j17({ error: "sig" }, 403);
+        if (!/^WLF-[A-Z0-9]{6}$/.test(code)) return j({ error: "bad" }, 400);
+        if (String(fd.get("sig") || "") !== await sig(code)) return j({ error: "sig" }, 403);
         const i = Math.max(1, Math.min(40, Number(fd.get("i")) || 1));
         const side = String(fd.get("side") || "").replace(/[^a-z0-9]/g, "").slice(0, 10) || "on";
         const file = fd.get("file");
-        if (!(file instanceof File) || file.size < 100 || file.size > 45e6 || !/png/.test(file.type)) return j17({ error: "file" }, 400);
-        const or = await fetch(`${SB_URL9}/rest/v1/orders?select=created_at&code=eq.${code}`, { headers: { apikey: SRK9, Authorization: `Bearer ${SRK9}` } });
+        if (!(file instanceof File) || file.size < 100 || file.size > 45e6 || !/png/.test(file.type)) return j({ error: "file" }, 400);
+        const or = await fetch(`${SB_URL}/rest/v1/orders?select=created_at&code=eq.${code}`, { headers: { apikey: SRK, Authorization: `Bearer ${SRK}` } });
         const rows = or.ok ? await or.json() : [];
-        if (!rows.length || Date.now() - new Date(rows[0].created_at).getTime() > 3 * 36e5) return j17({ error: "order" }, 404);
+        if (!rows.length || Date.now() - new Date(rows[0].created_at).getTime() > 3 * 36e5) return j({ error: "order" }, 404);
         const base = `siparis/${code}/${String(i).padStart(2, "0")}-${side}`;
-        const put2 = (path, body, type) => fetch(`${SB_URL9}/storage/v1/object/designs/${path}`, {
+        const put2 = (path, body, type) => fetch(`${SB_URL}/storage/v1/object/designs/${path}`, {
           method: "POST",
-          headers: { apikey: SRK9, Authorization: `Bearer ${SRK9}`, "Content-Type": type, "x-upsert": "true" },
+          headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, "Content-Type": type, "x-upsert": "true" },
           body
         });
         const up = await put2(base + ".png", file, "image/png");
         if (!up.ok) {
           console.error("baski upload", up.status, (await up.text()).slice(0, 200));
-          return j17({ error: "upload" }, 500);
+          return j({ error: "upload" }, 500);
         }
         let meta = {};
         try {
@@ -17896,10 +17998,15 @@ var require_baski_dosya = __commonJS({
         }
         const m = { urun: String(meta.urun || "").slice(0, 120), yuz: String(meta.yuz || "").slice(0, 30), alan: String(meta.alan || "").slice(0, 60), cm: String(meta.cm || "").slice(0, 40), dpi: Number(meta.dpi) || 0, renk: String(meta.renk || "").slice(0, 60), bedenler: String(meta.bedenler || "").slice(0, 200), adet: Number(meta.adet) || 0, renkler: String(meta.renkler || "").slice(0, 300) };
         await put2(base + ".json", JSON.stringify(m), "application/json");
-        return j17({ ok: true });
+        try {
+          await mailPrint(code, i, side, file, m);
+        } catch (e) {
+          console.error("baski mail", String(e));
+        }
+        return j({ ok: true });
       } catch (e) {
         console.error("baski-dosya", String(e));
-        return j17({ error: "fail" }, 500);
+        return j({ error: "fail" }, 500);
       }
     });
   }
@@ -17946,8 +18053,8 @@ async function call(model, body, timeout) {
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(timeout)
   });
-  const j17 = await r.json().catch(() => ({}));
-  return { r, j: j17 };
+  const j18 = await r.json().catch(() => ({}));
+  return { r, j: j18 };
 }
 async function geminiChat(sys, msgs, o = {}) {
   const contents = [];
@@ -17971,33 +18078,33 @@ async function geminiChat(sys, msgs, o = {}) {
     if (o.json) gc.responseMimeType = "application/json";
     if (/^gemini-2\.5-flash/.test(model)) gc.thinkingConfig = { thinkingBudget: 0 };
     else if (o.fast && !NO_MIN.has(model)) gc.thinkingConfig = { thinkingLevel: "minimal" };
-    let r, j17;
+    let r, j18;
     try {
-      ({ r, j: j17 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
+      ({ r, j: j18 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
     } catch (e) {
       console.error("gemini", model, String(e));
       last = { ok: false, status: 504, text: "", err: "timeout", model };
       continue;
     }
-    if (r.status === 400 && gc.thinkingConfig && !/^gemini-2\.5/.test(model) && /think/i.test(JSON.stringify(j17?.error || ""))) {
+    if (r.status === 400 && gc.thinkingConfig && !/^gemini-2\.5/.test(model) && /think/i.test(JSON.stringify(j18?.error || ""))) {
       NO_MIN.add(model);
       delete gc.thinkingConfig;
       try {
-        ({ r, j: j17 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
+        ({ r, j: j18 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
       } catch (e) {
         console.error("gemini", model, String(e));
         last = { ok: false, status: 504, text: "", err: "timeout", model };
         continue;
       }
     }
-    const err = JSON.stringify(j17?.error || "").toLowerCase();
-    const text = (j17?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || "").join("").trim();
+    const err = JSON.stringify(j18?.error || "").toLowerCase();
+    const text = (j18?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || "").join("").trim();
     last = { ok: r.ok && !!text, status: r.status, text, err, model };
     if (last.ok) {
       console.log("gemini", model);
       return last;
     }
-    console.error("gemini", model, r.status, (err || JSON.stringify(j17?.promptFeedback || j17?.candidates?.[0]?.finishReason || "")).slice(0, 200));
+    console.error("gemini", model, r.status, (err || JSON.stringify(j18?.promptFeedback || j18?.candidates?.[0]?.finishReason || "")).slice(0, 200));
     if (!(skip(r.status, err) || r.status === 503 || r.status === 429 || r.status >= 500)) break;
   }
   return last;
@@ -18014,9 +18121,9 @@ async function geminiTts(text, tarif) {
         console.error("gemini-tts sure doldu");
         return null;
       }
-      let r, j17;
+      let r, j18;
       try {
-        ({ r, j: j17 } = await call(model, {
+        ({ r, j: j18 } = await call(model, {
           contents: [{ parts: [{ text: `${tarif}:
 ${text}` }] }],
           generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } }
@@ -18025,7 +18132,7 @@ ${text}` }] }],
         console.error("gemini-tts", model, voice, "zaman a\u015F\u0131m\u0131/ba\u011Flant\u0131", String(e).slice(0, 120));
         break;
       }
-      const part = (j17?.candidates?.[0]?.content?.parts || []).find((p) => p?.inlineData?.data);
+      const part = (j18?.candidates?.[0]?.content?.parts || []).find((p) => p?.inlineData?.data);
       if (r.ok && part) {
         const rate = Number(/rate=(\d+)/.exec(part.inlineData.mimeType || "")?.[1] || 24e3);
         const bin = atob(part.inlineData.data), pcm = new Uint8Array(bin.length);
@@ -18035,7 +18142,7 @@ ${text}` }] }],
         console.error("gemini-tts too long", model, voice, sn.toFixed(1), limit.toFixed(1));
         continue;
       }
-      const err = JSON.stringify(j17?.error || "").toLowerCase();
+      const err = JSON.stringify(j18?.error || "").toLowerCase();
       console.error("gemini-tts", model, voice, r.status, err.slice(0, 200));
       if (r.status === 429) TTS_DOLU.set(model, Date.now() + 15 * 6e4);
       if (skip(r.status, err) || r.status === 429 || r.status >= 500) break;
@@ -18092,12 +18199,12 @@ async function geminiImage(prompt, images, aspect, timeout = 15e4) {
   const models = [Deno.env.get("GEMINI_IMAGE_MODEL") || "", "gemini-3.1-flash-image", "gemini-3.1-flash-image-preview", "gemini-2.5-flash-image"].filter((m, i, a) => m && a.indexOf(m) === i);
   let last = { ok: false, status: 0, b64: "", mime: "", err: "", model: "" };
   for (const model of models) {
-    const { r, j: j17 } = await call(model, {
+    const { r, j: j18 } = await call(model, {
       contents: [{ role: "user", parts }],
       generationConfig: aspect ? { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect } } : { responseModalities: ["IMAGE"] }
     }, timeout);
-    const err = JSON.stringify(j17?.error || j17?.promptFeedback || j17?.candidates?.[0]?.finishReason || "").toLowerCase();
-    const p = (j17?.candidates?.[0]?.content?.parts || []).find((x) => x?.inlineData?.data);
+    const err = JSON.stringify(j18?.error || j18?.promptFeedback || j18?.candidates?.[0]?.finishReason || "").toLowerCase();
+    const p = (j18?.candidates?.[0]?.content?.parts || []).find((x) => x?.inlineData?.data);
     last = { ok: r.ok && !!p, status: r.status, b64: p?.inlineData?.data || "", mime: p?.inlineData?.mimeType || "image/png", err, model };
     if (last.ok) {
       console.log("gemini-image", model);
@@ -18122,9 +18229,9 @@ var init_gemini = __esm({
 // ../supabase/functions/bz-image/index.ts
 var bz_image_exports = {};
 async function rpc(fn, args) {
-  return await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
+  return await fetch(`${SB_URL2}/rest/v1/rpc/${fn}`, {
     method: "POST",
-    headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, "Content-Type": "application/json" },
+    headers: { apikey: SRK2, Authorization: `Bearer ${SRK2}`, "Content-Type": "application/json" },
     body: JSON.stringify(args)
   });
 }
@@ -18158,18 +18265,18 @@ function shirtHint(name, hex) {
   const tone = dark === null ? "" : dark ? "The shirt is dark: use luminous, light and mid tones with bright highlights so the artwork glows on the dark fabric; avoid large black areas that would disappear into the shirt." : "The shirt is light: use clear mid and dark tones with good contrast so the artwork stands out on the light fabric, without making the whole image heavy or black; avoid large white areas that would disappear into the shirt.";
   return `This artwork will be printed on a ${nm} T-shirt. Choose a color palette that harmonizes with that shirt color and gives strong contrast against it. ${tone} Never paint a background in the shirt color; the shirt fabric itself is the background.`;
 }
-var SB_URL, SRK, cors, j, STY;
+var SB_URL2, SRK2, cors2, j2, STY;
 var init_bz_image = __esm({
   "../supabase/functions/bz-image/index.ts"() {
     init_gemini();
-    SB_URL = Deno.env.get("SUPABASE_URL");
-    SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors = {
+    SB_URL2 = Deno.env.get("SUPABASE_URL");
+    SRK2 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors2 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors, "Content-Type": "application/json" } });
+    j2 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors2, "Content-Type": "application/json" } });
     STY = {
       tisort: "premium streetwear T-shirt graphic: dramatic, highly detailed realistic digital illustration (not a photo), cinematic lighting, rich texture, ink-splash and dry-brush edges that fade out softly, strong silhouette, cohesive limited color palette, bold modern composition like a high-end apparel brand print",
       kurt: "premium streetwear T-shirt graphic: dramatic, highly detailed realistic digital illustration (not a photo), dramatic cinematic lighting, muted earthy palette with amber accents (exact lightness set by the shirt-color rule below), rich fur and hair texture, ink-splash and dry-brush edges that fade out softly into the background (adapt the palette to the shirt color if one is given below)",
@@ -18181,21 +18288,21 @@ var init_bz_image = __esm({
       canvas: "classic oil painting, visible thick brush strokes, rich warm colors, gallery quality"
     };
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors2 });
       let uid = "";
       let taken = false;
       try {
         const key = Deno.env.get("OPENAI_API_KEY");
-        if (!key && !gKey()) return j({ error: "not_configured", message: "Tasar\u0131m servisi hen\xFCz etkinle\u015Ftirilmedi." }, 503);
+        if (!key && !gKey()) return j2({ error: "not_configured", message: "Tasar\u0131m servisi hen\xFCz etkinle\u015Ftirilmedi." }, 503);
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
-        const ur = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: SRK, Authorization: `Bearer ${tok}` } });
-        if (!ur.ok) return j({ error: "auth", message: "\xD6nce \xFCye giri\u015Fi yapmal\u0131s\u0131n." }, 401);
+        const ur = await fetch(`${SB_URL2}/auth/v1/user`, { headers: { apikey: SRK2, Authorization: `Bearer ${tok}` } });
+        if (!ur.ok) return j2({ error: "auth", message: "\xD6nce \xFCye giri\u015Fi yapmal\u0131s\u0131n." }, 401);
         const uj = await ur.json();
         uid = uj.id;
         const em = String(uj.email || "").toLowerCase();
         let isAdm = em === "ergunince68@hotmail.com";
         if (!isAdm && em) {
-          const sr = await fetch(`${SB_URL}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: { apikey: SRK, Authorization: `Bearer ${SRK}` } });
+          const sr = await fetch(`${SB_URL2}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: { apikey: SRK2, Authorization: `Bearer ${SRK2}` } });
           if (sr.ok) {
             const sj = await sr.json();
             isAdm = Array.isArray(sj) && sj.length > 0;
@@ -18215,13 +18322,13 @@ var init_bz_image = __esm({
         const transparent = !full && body.transparent !== false;
         const shirt = canvas || mug || slot ? "" : shirtHint(String(body.shirt || "").slice(0, 40), String(body.shirtHex || "").slice(0, 7));
         const img = typeof body.image === "string" && body.image ? dataUrlToBlob(body.image) : null;
-        if (!idea && !img) return j({ error: "empty", message: "Ne tasarlayal\u0131m? Bir c\xFCmle yaz ya da foto\u011Fraf ekle." }, 400);
-        if (img && img.size > 6e6) return j({ error: "big", message: "Foto\u011Fraf \xE7ok b\xFCy\xFCk." }, 400);
+        if (!idea && !img) return j2({ error: "empty", message: "Ne tasarlayal\u0131m? Bir c\xFCmle yaz ya da foto\u011Fraf ekle." }, 400);
+        if (img && img.size > 6e6) return j2({ error: "big", message: "Foto\u011Fraf \xE7ok b\xFCy\xFCk." }, 400);
         if (!isAdm) {
           const lim = slot ? 6 : 5;
           const rr = await rpc("bz_take", { p_uid: uid, p_lim: lim });
           if (await rr.json() !== true) {
-            return j({ error: "limit", message: "Bug\xFCnk\xFC tasar\u0131m hakk\u0131n doldu. Yar\u0131n yeniden dene." }, 429);
+            return j2({ error: "limit", message: "Bug\xFCnk\xFC tasar\u0131m hakk\u0131n doldu. Yar\u0131n yeniden dene." }, 429);
           }
           taken = true;
         }
@@ -18308,12 +18415,12 @@ var init_bz_image = __esm({
           if (g.ok || !(gemDown && key)) {
             if (!g.ok) {
               if (taken) await rpc("bz_refund", { p_uid: uid });
-              if (/safety|prohibited|blocked|image_safety|recitation/.test(g.err)) return j({ error: "moderation", message: "Bu istek i\xE7in g\xF6rsel \xFCretilemedi. Farkl\u0131 bir c\xFCmle dene." }, 422);
-              if (g.status === 402 || g.status === 429 && /free|tier|billing|limit: 0|quota/.test(g.err) || g.status === 403) return j({ error: "quota", message: isAdm ? "Gemini kredisi bitti: Google AI Studio > Billing b\xF6l\xFCm\xFCnden kredi y\xFCkle." : "Wolf \u015Fu an bak\u0131mda. Biraz sonra yeniden dene ya da WhatsApp'tan bize yaz." }, 402);
-              if (g.status === 429) return j({ error: "rate", message: "Google k\u0131sa s\xFCreli yo\u011Funluk dedi, birazdan yeniden dene." }, 429);
-              return j({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131. Biraz sonra yeniden dene." }, 502);
+              if (/safety|prohibited|blocked|image_safety|recitation/.test(g.err)) return j2({ error: "moderation", message: "Bu istek i\xE7in g\xF6rsel \xFCretilemedi. Farkl\u0131 bir c\xFCmle dene." }, 422);
+              if (g.status === 402 || g.status === 429 && /free|tier|billing|limit: 0|quota/.test(g.err) || g.status === 403) return j2({ error: "quota", message: isAdm ? "Gemini kredisi bitti: Google AI Studio > Billing b\xF6l\xFCm\xFCnden kredi y\xFCkle." : "Wolf \u015Fu an bak\u0131mda. Biraz sonra yeniden dene ya da WhatsApp'tan bize yaz." }, 402);
+              if (g.status === 429) return j2({ error: "rate", message: "Google k\u0131sa s\xFCreli yo\u011Funluk dedi, birazdan yeniden dene." }, 429);
+              return j2({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131. Biraz sonra yeniden dene." }, 502);
             }
-            return j({ ok: true, image: `data:${g.mime};base64,${g.b64}`, orient, transparent: false, whitebg: transparent, admin: isAdm });
+            return j2({ ok: true, image: `data:${g.mime};base64,${g.b64}`, orient, transparent: false, whitebg: transparent, admin: isAdm });
           }
         }
         const envModel = Deno.env.get("OPENAI_IMAGE_MODEL") || "";
@@ -18378,21 +18485,21 @@ var init_bz_image = __esm({
           const msg = JSON.stringify(out2?.error || out2).toLowerCase();
           if (taken) await rpc("bz_refund", { p_uid: uid });
           if (/moderation|safety|content_policy/.test(msg)) {
-            return j({ error: "moderation", message: "Bu istek i\xE7in g\xF6rsel \xFCretilemedi. Farkl\u0131 bir c\xFCmle dene." }, 422);
+            return j2({ error: "moderation", message: "Bu istek i\xE7in g\xF6rsel \xFCretilemedi. Farkl\u0131 bir c\xFCmle dene." }, 422);
           }
           console.error("openai", models[mi], r.status, msg.slice(0, 300));
-          return j({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131. Biraz sonra yeniden dene." }, 502);
+          return j2({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131. Biraz sonra yeniden dene." }, 502);
         }
         const b64 = out2?.data?.[0]?.b64_json;
         if (!b64) {
           if (taken) await rpc("bz_refund", { p_uid: uid });
-          return j({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131." }, 502);
+          return j2({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131." }, 502);
         }
-        return j({ ok: true, image: `data:image/${bg ? "png" : "jpeg"};base64,${b64}`, orient, transparent: bg, admin: isAdm });
+        return j2({ ok: true, image: `data:image/${bg ? "png" : "jpeg"};base64,${b64}`, orient, transparent: bg, admin: isAdm });
       } catch (e) {
         console.error("bz-image", String(e));
         if (taken && uid) await rpc("bz_refund", { p_uid: uid });
-        return j({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131. Biraz sonra yeniden dene." }, 500);
+        return j2({ error: "fail", message: "Tasar\u0131m \u015Fu an haz\u0131rlanamad\u0131. Biraz sonra yeniden dene." }, 500);
       }
     });
   }
@@ -18688,8 +18795,8 @@ function __spread() {
 function __spreadArrays() {
   for (var s4 = 0, i = 0, il = arguments.length; i < il; i++) s4 += arguments[i].length;
   for (var r = Array(s4), k = 0, i = 0; i < il; i++)
-    for (var a = arguments[i], j17 = 0, jl = a.length; j17 < jl; j17++, k++)
-      r[k] = a[j17];
+    for (var a = arguments[i], j18 = 0, jl = a.length; j18 < jl; j18++, k++)
+      r[k] = a[j18];
   return r;
 }
 function __spreadArray(to, from, pack) {
@@ -40676,69 +40783,19 @@ var init_dist4 = __esm({
   }
 });
 
-// ../supabase/functions/_shared/posta.ts
-function smtpReady() {
-  return !!(Deno.env.get("SMTP_HOST") && Deno.env.get("SMTP_USER") && Deno.env.get("SMTP_PASS"));
-}
-async function sendMail(m) {
-  const host = Deno.env.get("SMTP_HOST"), user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
-  if (!host || !user || !pass) throw Object.assign(new Error("SMTP ayarlar\u0131 eksik"), { code: "not_connected" });
-  const port = +(Deno.env.get("SMTP_PORT") || 465);
-  const hosts = [host, Deno.env.get("SMTP_SERVER") || "static-159-253-45-63.sunucuhub.com"].filter((h, i, a) => h && a.indexOf(h) === i);
-  let last = null;
-  for (const h of hosts) {
-    try {
-      const tx = import_npm_nodemailer_6_9.default.createTransport({ host: h, port, secure: port === 465, auth: { user, pass }, connectionTimeout: 15e3 });
-      return await tx.sendMail({ from: { name: "Wolflano", address: user }, replyTo: m.replyTo || user, to: m.to, subject: m.subject, text: m.text, html: m.html });
-    } catch (e) {
-      last = e;
-      const s4 = String(e?.message) + String(e?.code);
-      if (!/certificate|ESOCKET|ECONN|ETIMEDOUT|ENOTFOUND/i.test(s4)) break;
-    }
-  }
-  throw last;
-}
-function frame(o) {
-  const btn = o.btn ? `<p style="margin:26px 0 6px"><a href="${esc(o.btn.href)}" style="display:inline-block;background:${GREEN};color:#fff;border:2px solid #111;border-radius:12px;padding:12px 22px;text-decoration:none;font-weight:bold">${esc(o.btn.label)}</a></p>` : "";
-  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(o.title)}</title></head>
-<body style="margin:0;background:#eef3ef;font-family:Arial,Helvetica,sans-serif;color:#141816">
-<span style="display:none;max-height:0;overflow:hidden">${esc(o.pre || "")}</span>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3ef;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td style="padding:4px 4px 16px;font:700 20px Arial,sans-serif;letter-spacing:.14em">WOLF<span style="color:${GREEN}">LANO</span></td></tr>
-<tr><td style="background:#fff;border:1px solid #dde5df;border-radius:16px;padding:26px 24px;font-size:15px;line-height:1.6">
-<h1 style="margin:0 0 14px;font:700 21px Arial,sans-serif;color:#141816">${esc(o.title)}</h1>
-${o.body}${btn}
-</td></tr>
-<tr><td style="padding:16px 6px;color:#6b746e;font-size:12px;line-height:1.6">Wolflano \xB7 \u0130zmir, T\xFCrkiye<br>
-<a href="${SITE}" style="color:#6b746e">wolflano.com.tr</a> \xB7 <a href="mailto:info@wolflano.com.tr" style="color:#6b746e">info@wolflano.com.tr</a> \xB7 WhatsApp +90 530 764 17 17</td></tr>
-</table></td></tr></table></body></html>`;
-}
-var import_npm_nodemailer_6_9, SITE, GREEN, esc, tl, paras;
-var init_posta = __esm({
-  "../supabase/functions/_shared/posta.ts"() {
-    import_npm_nodemailer_6_9 = __toESM(require_nodemailer());
-    SITE = "https://wolflano.com.tr/";
-    GREEN = "#3f8f55";
-    esc = (s4) => String(s4 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-    tl = (n) => "\u20BA" + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    paras = (t) => String(t || "").trim().split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
-  }
-});
-
 // ../supabase/functions/dogum-gunu/index.ts
 var dogum_gunu_exports = {};
-var j2;
+var j3;
 var init_dogum_gunu = __esm({
   "../supabase/functions/dogum-gunu/index.ts"() {
     init_request_security();
     init_dist4();
     init_posta();
-    j2 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
+    j3 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
     Deno.serve(async (req) => {
-      if (req.method !== "POST") return j2({ error: "method" }, 405);
-      if (!await jobAllowed(req, Deno.env.get("WF_JOB_TOKEN"))) return j2({ error: "yetki" }, 403);
-      if (!smtpReady()) return j2({ ok: false, reason: "SMTP ayarlar\u0131 eksik" }, 503);
+      if (req.method !== "POST") return j3({ error: "method" }, 405);
+      if (!await jobAllowed(req, Deno.env.get("WF_JOB_TOKEN"))) return j3({ error: "yetki" }, 403);
+      if (!smtpReady()) return j3({ ok: false, reason: "SMTP ayarlar\u0131 eksik" }, 503);
       const sb = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
       const ymd = (/* @__PURE__ */ new Date()).toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
       const year2 = +ymd.slice(0, 4), today = ymd.slice(5);
@@ -40787,32 +40844,32 @@ var init_dogum_gunu = __esm({
         }
       }
       if (errs.length) console.error("dogum-gunu", errs);
-      return j2({ ok: true, sent: n, errors: errs.length });
+      return j3({ ok: true, sent: n, errors: errs.length });
     });
   }
 });
 
 // ../supabase/functions/hosgeldin/index.ts
 var hosgeldin_exports = {};
-var CORS, j3;
+var CORS, j4;
 var init_hosgeldin = __esm({
   "../supabase/functions/hosgeldin/index.ts"() {
     init_dist4();
     init_posta();
     CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
-    j3 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...CORS, "Content-Type": "application/json" } });
+    j4 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...CORS, "Content-Type": "application/json" } });
     Deno.serve(async (req) => {
       if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
       const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
       const sb = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"));
       const { data: ud, error } = await sb.auth.getUser(tok);
       const u = ud?.user;
-      if (error || !u || !u.email) return j3({ ok: false }, 401);
+      if (error || !u || !u.email) return j4({ ok: false }, 401);
       const meta = u.user_metadata || {};
-      if (meta.welcomed) return j3({ ok: true, skipped: true });
+      if (meta.welcomed) return j4({ ok: true, skipped: true });
       const fresh = Date.now() - new Date(u.created_at).getTime() < 7 * 864e5;
       if (fresh) {
-        if (!smtpReady()) return j3({ ok: false, reason: "smtp" }, 503);
+        if (!smtpReady()) return j4({ ok: false, reason: "smtp" }, 503);
         const first = String(meta.name || "").trim().split(/\s+/)[0];
         const html = frame({
           title: "Wolflano'ya ho\u015F geldin" + (first ? ", " + first : ""),
@@ -40824,11 +40881,11 @@ var init_hosgeldin = __esm({
           await sendMail({ to: u.email, subject: "Wolflano'ya ho\u015F geldin", html, text: `Wolflano'ya ho\u015F geldin${first ? " " + first : ""}! Hesab\u0131n haz\u0131r: ${SITE}` });
         } catch (e) {
           console.error("hosgeldin", String(e?.message || e));
-          return j3({ ok: false }, 502);
+          return j4({ ok: false }, 502);
         }
       }
       await sb.auth.admin.updateUserById(u.id, { user_metadata: { ...meta, welcomed: true } });
-      return j3({ ok: true, sent: fresh });
+      return j4({ ok: true, sent: fresh });
     });
   }
 });
@@ -42401,7 +42458,7 @@ var init_esm = __esm({
 
 // ../supabase/functions/kontrol-rapor/index.ts
 var kontrol_rapor_exports = {};
-var JWKS, DEPO, ALICI, j4;
+var JWKS, DEPO, ALICI, j5;
 var init_kontrol_rapor = __esm({
   "../supabase/functions/kontrol-rapor/index.ts"() {
     init_posta();
@@ -42409,34 +42466,34 @@ var init_kontrol_rapor = __esm({
     JWKS = createRemoteJWKSet(new URL("https://token.actions.githubusercontent.com/.well-known/jwks"));
     DEPO = "fotoince-sudo/wolflano-tasarim-sitesi";
     ALICI = "ergunince68@hotmail.com";
-    j4 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
+    j5 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
     Deno.serve(async (req) => {
-      if (req.method !== "POST") return j4({ error: "POST gerekli" }, 405);
+      if (req.method !== "POST") return j5({ error: "POST gerekli" }, 405);
       try {
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
         const { payload } = await jwtVerify(tok, JWKS, { issuer: "https://token.actions.githubusercontent.com", audience: "wolflano-kontrol" });
-        if (payload.repository !== DEPO) return j4({ error: "yetki" }, 403);
+        if (payload.repository !== DEPO) return j5({ error: "yetki" }, 403);
       } catch (_) {
-        return j4({ error: "yetki" }, 403);
+        return j5({ error: "yetki" }, 403);
       }
       let b = {};
       try {
         b = await req.json();
       } catch {
-        return j4({ error: "girdi" }, 400);
+        return j5({ error: "girdi" }, 400);
       }
       const subject = String(b.subject || "Wolflano site kontrol\xFC").slice(0, 160);
       const text = String(b.text || "").slice(0, 2e4);
       const link = /^https:\/\/github\.com\//.test(String(b.link || "")) ? String(b.link) : "";
-      if (!text) return j4({ error: "bos" }, 400);
-      if (!smtpReady()) return j4({ error: "smtp" }, 503);
+      if (!text) return j5({ error: "bos" }, 400);
+      if (!smtpReady()) return j5({ error: "smtp" }, 503);
       const html = frame({ title: subject, body: paras(text), btn: link ? { href: link, label: "Ekran g\xF6r\xFCnt\xFClerini a\xE7" } : void 0, pre: text.slice(0, 90) });
       try {
         await sendMail({ to: ALICI, subject, text: text + (link ? "\n\nEkran g\xF6r\xFCnt\xFCleri: " + link : ""), html });
-        return j4({ ok: true });
+        return j5({ ok: true });
       } catch (e) {
         console.error("kontrol-rapor", e);
-        return j4({ error: "gonderilemedi" }, 502);
+        return j5({ error: "gonderilemedi" }, 502);
       }
     });
   }
@@ -42444,7 +42501,7 @@ var init_kontrol_rapor = __esm({
 
 // ../supabase/functions/kur/index.ts
 var kur_exports = {};
-var CORS2, j5, cache, num, tag2;
+var CORS2, j6, cache, num, tag2;
 var init_kur = __esm({
   "../supabase/functions/kur/index.ts"() {
     init_dist4();
@@ -42453,7 +42510,7 @@ var init_kur = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j5 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...CORS2, "Content-Type": "application/json" } });
+    j6 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...CORS2, "Content-Type": "application/json" } });
     cache = null;
     num = (s4) => {
       const n = parseFloat(String(s4 || "").trim());
@@ -42468,8 +42525,8 @@ var init_kur = __esm({
       const auth2 = req.headers.get("Authorization") || "";
       const sb = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_ANON_KEY"), { global: { headers: { Authorization: auth2 } } });
       const { data: isAdm, error: aerr } = await sb.rpc("is_wf_admin");
-      if (aerr || !isAdm) return j5({ code: "yetki", message: "Yaln\u0131z y\xF6netici kurlar\u0131 okuyabilir." }, 403);
-      if (cache && Date.now() - cache.t < 30 * 60 * 1e3) return j5(cache.v);
+      if (aerr || !isAdm) return j6({ code: "yetki", message: "Yaln\u0131z y\xF6netici kurlar\u0131 okuyabilir." }, 403);
+      if (cache && Date.now() - cache.t < 30 * 60 * 1e3) return j6(cache.v);
       let hata = "";
       try {
         const r = await fetch("https://www.tcmb.gov.tr/kurlar/today.xml", { headers: { "User-Agent": "Wolflano-kur/1.0" } });
@@ -42490,7 +42547,7 @@ var init_kur = __esm({
         if (!Object.keys(kurlar).length) throw new Error("yan\u0131t okunamad\u0131");
         const v = { tarih, kaynak: "TCMB", kurlar };
         cache = { t: Date.now(), v };
-        return j5(v);
+        return j6(v);
       } catch (e) {
         hata = String(e?.message || e);
       }
@@ -42510,9 +42567,9 @@ var init_kur = __esm({
         const t = String(o.date || "").split("-").reverse().join(".");
         const v = { tarih: t, kaynak: "ECB (yedek)", uyari: "TCMB'ye ula\u015F\u0131lamad\u0131 (" + hata + "), Avrupa Merkez Bankas\u0131 kuru g\xF6steriliyor.", kurlar };
         cache = { t: Date.now(), v };
-        return j5(v);
+        return j6(v);
       } catch (e2) {
-        return j5({ code: "tcmb", message: "Kur al\u0131namad\u0131: TCMB (" + hata + "), ECB (" + String(e2?.message || e2) + ")." }, 502);
+        return j6({ code: "tcmb", message: "Kur al\u0131namad\u0131: TCMB (" + hata + "), ECB (" + String(e2?.message || e2) + ")." }, 502);
       }
     });
   }
@@ -42520,7 +42577,7 @@ var init_kur = __esm({
 
 // ../supabase/functions/mail-gonder/index.ts
 var mail_gonder_exports = {};
-var CORS3, j6, mailOk;
+var CORS3, j7, mailOk;
 var init_mail_gonder = __esm({
   "../supabase/functions/mail-gonder/index.ts"() {
     init_dist4();
@@ -42530,25 +42587,25 @@ var init_mail_gonder = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j6 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...CORS3, "Content-Type": "application/json" } });
+    j7 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...CORS3, "Content-Type": "application/json" } });
     mailOk = (s4) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(s4);
     Deno.serve(async (req) => {
       if (req.method === "OPTIONS") return new Response("ok", { headers: CORS3 });
-      if (req.method !== "POST") return j6({ error: "POST gerekli" }, 405);
+      if (req.method !== "POST") return j7({ error: "POST gerekli" }, 405);
       const auth2 = req.headers.get("Authorization") || "";
       const sb = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_ANON_KEY"), { global: { headers: { Authorization: auth2 } } });
       const { data: isAdm, error: aerr } = await sb.rpc("is_wf_admin");
-      if (aerr || !isAdm) return j6({ code: "yetki", message: "Yaln\u0131z y\xF6netici e-posta g\xF6nderebilir." }, 403);
+      if (aerr || !isAdm) return j7({ code: "yetki", message: "Yaln\u0131z y\xF6netici e-posta g\xF6nderebilir." }, 403);
       let b = {};
       try {
         b = await req.json();
       } catch {
-        return j6({ code: "girdi", message: "\u0130stek okunamad\u0131." }, 400);
+        return j7({ code: "girdi", message: "\u0130stek okunamad\u0131." }, 400);
       }
       const to = (Array.isArray(b.to) ? b.to : String(b.to || "").split(/[,;\s]+/)).map((x) => String(x).trim()).filter(Boolean);
-      if (!to.length || to.length > 20 || !to.every(mailOk)) return j6({ code: "alici", message: "Al\u0131c\u0131 e-posta adresi ge\xE7ersiz." }, 400);
+      if (!to.length || to.length > 20 || !to.every(mailOk)) return j7({ code: "alici", message: "Al\u0131c\u0131 e-posta adresi ge\xE7ersiz." }, 400);
       const subject = String(b.subject || "").slice(0, 200).trim();
-      if (!subject) return j6({ code: "konu", message: "Konu bo\u015F olamaz." }, 400);
+      if (!subject) return j7({ code: "konu", message: "Konu bo\u015F olamaz." }, 400);
       const text = String(b.text || "").slice(0, 1e5);
       let html = b.html ? String(b.html).slice(0, 5e5) : void 0;
       if (!html && b.brand && text) {
@@ -42556,16 +42613,16 @@ var init_mail_gonder = __esm({
         const btn = br.btn && /^https:\/\//.test(String(br.btn.href || "")) ? { href: String(br.btn.href), label: String(br.btn.label || "A\xE7").slice(0, 40) } : void 0;
         html = frame({ title: String(br.title || subject).slice(0, 120), body: paras(text), btn, pre: text.slice(0, 90) });
       }
-      if (!text && !html) return j6({ code: "icerik", message: "E-posta i\xE7eri\u011Fi bo\u015F." }, 400);
-      if (!smtpReady()) return j6({ code: "not_connected", message: "E-posta ayarlar\u0131 (SMTP) hen\xFCz girilmemi\u015F." }, 503);
+      if (!text && !html) return j7({ code: "icerik", message: "E-posta i\xE7eri\u011Fi bo\u015F." }, 400);
+      if (!smtpReady()) return j7({ code: "not_connected", message: "E-posta ayarlar\u0131 (SMTP) hen\xFCz girilmemi\u015F." }, 503);
       try {
         const info = await sendMail({ to, subject, text: text || void 0, html, replyTo: b.replyTo && mailOk(String(b.replyTo)) ? String(b.replyTo) : void 0 });
-        return j6({ ok: true, id: info.messageId });
+        return j7({ ok: true, id: info.messageId });
       } catch (e) {
         const m = String(e?.message) + String(e?.code);
-        if (/EAUTH|Invalid login|535/i.test(m)) return j6({ code: "sifre", message: "E-posta kullan\u0131c\u0131 ad\u0131 ya da \u015Fifresi hatal\u0131." }, 502);
+        if (/EAUTH|Invalid login|535/i.test(m)) return j7({ code: "sifre", message: "E-posta kullan\u0131c\u0131 ad\u0131 ya da \u015Fifresi hatal\u0131." }, 502);
         console.error("mail-gonder", e);
-        return j6({ code: "gonderilemedi", message: "E-posta g\xF6nderilemedi: " + String(e?.message || "bilinmeyen hata").slice(0, 200) }, 502);
+        return j7({ code: "gonderilemedi", message: "E-posta g\xF6nderilemedi: " + String(e?.message || "bilinmeyen hata").slice(0, 200) }, 502);
       }
     });
   }
@@ -42584,18 +42641,18 @@ function blobFromB64(b64, type) {
   for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
   return new Blob([a], { type });
 }
-var SB_URL2, SRK2, cors2, j7, MK, SAHNE, POZ, ALT, STYLE, KIDSTYLE, TEE, URUN, ARKA, KESIM, RENK, ORAN, ORAN_OV, URUN_STYLE, ORTAM, SAHNE_YAN;
+var SB_URL3, SRK3, cors3, j8, MK, SAHNE, POZ, ALT, STYLE, KIDSTYLE, TEE, URUN, ARKA, KESIM, RENK, ORAN, ORAN_OV, URUN_STYLE, ORTAM, SAHNE_YAN;
 var init_manken = __esm({
   "../supabase/functions/manken/index.ts"() {
     init_gemini();
-    SB_URL2 = Deno.env.get("SUPABASE_URL");
-    SRK2 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors2 = {
+    SB_URL3 = Deno.env.get("SUPABASE_URL");
+    SRK3 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors3 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j7 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors2, "Content-Type": "application/json" } });
+    j8 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors3, "Content-Type": "application/json" } });
     MK = {
       kerem: { he: true, desc: "an original fictional Turkish man, 25 years old, athletic build, 182 cm, Mediterranean features, olive tanned skin, hazel eyes, short dark-brown hair with faded sides, short neatly trimmed beard, confident friendly smile" },
       emre: { he: true, desc: "an original fictional Turkish man, 35 years old, lean tall build, 185 cm, wheat-toned skin, dark-brown eyes, black wavy hair combed back, well-groomed stubble, calm confident expression" },
@@ -42694,43 +42751,43 @@ var init_manken = __esm({
       salonyan: "hanging on a warm off-white wall above a modern light linen sofa in a bright, calm, elegant living room with a few soft cushions in muted olive and caramel, a round light-wood coffee table with a small ceramic vase and green olive branches, a knitted throw, soft natural daylight; minimal decor, no other pictures on the walls"
     };
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors2 });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors3 });
       try {
         const key = Deno.env.get("OPENAI_API_KEY");
-        if (!key && !gKey()) return j7({ error: "not_configured", message: "G\xF6rsel servisi etkin de\u011Fil." }, 503);
+        if (!key && !gKey()) return j8({ error: "not_configured", message: "G\xF6rsel servisi etkin de\u011Fil." }, 503);
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
-        const ur = await fetch(`${SB_URL2}/auth/v1/user`, { headers: { apikey: SRK2, Authorization: `Bearer ${tok}` } });
-        if (!ur.ok) return j7({ error: "auth", message: "Oturum s\xFCresi doldu, yeniden giri\u015F yap." }, 401);
+        const ur = await fetch(`${SB_URL3}/auth/v1/user`, { headers: { apikey: SRK3, Authorization: `Bearer ${tok}` } });
+        if (!ur.ok) return j8({ error: "auth", message: "Oturum s\xFCresi doldu, yeniden giri\u015F yap." }, 401);
         const em = String((await ur.json()).email || "").toLowerCase();
         let isAdm = em === "ergunince68@hotmail.com";
         if (!isAdm && em) {
-          const sr = await fetch(`${SB_URL2}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: { apikey: SRK2, Authorization: `Bearer ${SRK2}` } });
+          const sr = await fetch(`${SB_URL3}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: { apikey: SRK3, Authorization: `Bearer ${SRK3}` } });
           if (sr.ok) {
             const sj = await sr.json();
             isAdm = Array.isArray(sj) && sj.length > 0;
           }
         }
-        if (!isAdm) return j7({ error: "forbidden", message: "Bu b\xF6l\xFCm yaln\u0131z y\xF6neticiye a\xE7\u0131k." }, 403);
+        if (!isAdm) return j8({ error: "forbidden", message: "Bu b\xF6l\xFCm yaln\u0131z y\xF6neticiye a\xE7\u0131k." }, 403);
         const b = await req.json();
         const isUrun = b.mode === "urun";
         const isOrtam = b.mode === "ortam";
         if (b.mode === "sahne") {
           const sk = String(b.sahne || "").replace(/[^a-z]/g, "");
           const sc = ORTAM.canvas[sk] || SAHNE_YAN[sk];
-          if (!sc) return j7({ error: "bad", message: "Ortam se\xE7." }, 400);
+          if (!sc) return j8({ error: "bad", message: "Ortam se\xE7." }, 400);
           const land = String(b.yon) === "yatay";
           const kucuk = String(b.olcu) === "3550";
           const SURUM2 = { salon: "-v2" };
           const spath = `img/sahne-canvas-${sk}-${land ? "yatay" : "dikey"}${kucuk ? "-3550" : ""}${SURUM2[sk] || ""}.jpg`;
-          const surl = `${SB_URL2}/storage/v1/object/public/site/${spath}`;
+          const surl = `${SB_URL3}/storage/v1/object/public/site/${spath}`;
           if (!b.yeni) {
             const hd = await fetch(surl, { method: "HEAD" });
-            if (hd.ok) return j7({ ok: true, url: surl, tok: spath, cached: true });
+            if (hd.ok) return j8({ ok: true, url: surl, tok: spath, cached: true });
           }
           b.__sahne = { sk, sc, land, spath, kucuk, yan: !!SAHNE_YAN[sk] };
         }
         const mk = isUrun || isOrtam || b.__sahne ? MK.kerem : MK[String(b.mk)];
-        if (!mk) return j7({ error: "bad", message: "Manken se\xE7ilmedi." }, 400);
+        if (!mk) return j8({ error: "bad", message: "Manken se\xE7ilmedi." }, 400);
         const pr = mk.kid ? "the child" : mk.he ? "He" : "She";
         const style = mk.kid ? KIDSTYLE : STYLE;
         const mode = b.__sahne ? "sahne" : isOrtam ? "ortam" : isUrun ? "urun" : b.mode === "ref" ? "ref" : b.mode === "mask" ? "mask" : "photo";
@@ -42746,11 +42803,11 @@ var init_manken = __esm({
         } else if (mode === "ortam") {
           const tur = String(b.tur) === "canvas" ? "canvas" : "mug";
           const sc = ORTAM[tur][String(b.sahne)];
-          if (!sc) return j7({ error: "bad", message: "Ortam se\xE7." }, 400);
+          if (!sc) return j8({ error: "bad", message: "Ortam se\xE7." }, 400);
           const u = String(b.ref || "");
-          if (!u.startsWith(`${SB_URL2}/storage/v1/object/public/site/`)) return j7({ error: "bad", message: "\xDCr\xFCn g\xF6rseli ge\xE7ersiz." }, 400);
+          if (!u.startsWith(`${SB_URL3}/storage/v1/object/public/site/`)) return j8({ error: "bad", message: "\xDCr\xFCn g\xF6rseli ge\xE7ersiz." }, 400);
           const rr = await fetch(u);
-          if (!rr.ok) return j7({ error: "bad", message: "\xDCr\xFCn g\xF6rseli okunamad\u0131." }, 400);
+          if (!rr.ok) return j8({ error: "bad", message: "\xDCr\xFCn g\xF6rseli okunamad\u0131." }, 400);
           refBlob = new Blob([await rr.arrayBuffer()], { type: rr.headers.get("content-type") || "image/jpeg" });
           size = "1024x1024";
           const what = tur === "canvas" ? "the exact same stretched canvas print with the exact same artwork wrapped around its edges, same proportions and orientation" : "the exact same white ceramic mug with the exact same printed artwork, same handle side";
@@ -42765,12 +42822,12 @@ var init_manken = __esm({
           const rname = String(b.renk || "").replace(/[^\p{L}\p{N} -]/gu, "").slice(0, 24).trim();
           const col = RENK[String(b.renk)] || (rname && rhex ? `${rname} (exact tone ${rhex})` : "");
           const back = b.yuz === "back";
-          if (!gar || !col) return j7({ error: "bad", message: "\xDCr\xFCn t\xFCr\xFC ya da renk ge\xE7ersiz." }, 400);
+          if (!gar || !col) return j8({ error: "bad", message: "\xDCr\xFCn t\xFCr\xFC ya da renk ge\xE7ersiz." }, 400);
           const u = String(b.ref || "");
           if (u) {
-            if (!u.startsWith(`${SB_URL2}/storage/v1/object/public/site/`)) return j7({ error: "bad", message: "Kaynak foto\u011Fraf ge\xE7ersiz." }, 400);
+            if (!u.startsWith(`${SB_URL3}/storage/v1/object/public/site/`)) return j8({ error: "bad", message: "Kaynak foto\u011Fraf ge\xE7ersiz." }, 400);
             const rr = await fetch(u);
-            if (!rr.ok) return j7({ error: "bad", message: "Kaynak foto\u011Fraf okunamad\u0131." }, 400);
+            if (!rr.ok) return j8({ error: "bad", message: "Kaynak foto\u011Fraf okunamad\u0131." }, 400);
             refBlob = new Blob([await rr.arrayBuffer()], { type: rr.headers.get("content-type") || "image/jpeg" });
           }
           const g = `${gar}, ${fit}`;
@@ -42792,9 +42849,9 @@ var init_manken = __esm({
           }
         } else if (mode === "mask") {
           const u = String(b.url || "");
-          if (!u.startsWith(`${SB_URL2}/storage/v1/object/public/site/`)) return j7({ error: "bad", message: "Foto\u011Fraf ge\xE7ersiz." }, 400);
+          if (!u.startsWith(`${SB_URL3}/storage/v1/object/public/site/`)) return j8({ error: "bad", message: "Foto\u011Fraf ge\xE7ersiz." }, 400);
           const rr = await fetch(u);
-          if (!rr.ok) return j7({ error: "bad", message: "Foto\u011Fraf okunamad\u0131." }, 400);
+          if (!rr.ok) return j8({ error: "bad", message: "Foto\u011Fraf okunamad\u0131." }, 400);
           refBlob = new Blob([await rr.arrayBuffer()], { type: rr.headers.get("content-type") || "image/jpeg" });
           size = ["1024x1536", "1536x1024", "1024x1024"].includes(String(b.size)) ? String(b.size) : "auto";
           prompt = "Edit this photo: recolor ONLY the T-shirt the person is wearing (body, both sleeves, collar and every fold) to a flat, fully saturated pure chroma-key green (#00FF00), keeping its exact shape and outline. Everything else must stay exactly identical and in exactly the same position: same person, face, skin, hair, arms, hands, trousers or shorts, background, framing, lighting and image size. Do not move, crop, zoom or redraw anything except the T-shirt color.";
@@ -42805,16 +42862,16 @@ var init_manken = __esm({
           const sk = String(b.sahne);
           const sc = SAHNE[sk];
           const pz = POZ[String(b.poz)];
-          if (!sc || !pz) return j7({ error: "bad", message: "Mek\xE2n ve poz se\xE7." }, 400);
-          if (mk.kid && sc.adult) return j7({ error: "bad", message: "Bu mek\xE2n \xE7ocuk mankenler i\xE7in uygun de\u011Fil." }, 400);
-          if (!mk.kid && sk === "okul") return j7({ error: "bad", message: "Okul bah\xE7esi yaln\u0131z \xE7ocuk mankenler i\xE7in." }, 400);
+          if (!sc || !pz) return j8({ error: "bad", message: "Mek\xE2n ve poz se\xE7." }, 400);
+          if (mk.kid && sc.adult) return j8({ error: "bad", message: "Bu mek\xE2n \xE7ocuk mankenler i\xE7in uygun de\u011Fil." }, 400);
+          if (!mk.kid && sk === "okul") return j8({ error: "bad", message: "Okul bah\xE7esi yaln\u0131z \xE7ocuk mankenler i\xE7in." }, 400);
           const alt = ALT[String(b.alt)] || ALT.lsort;
           const refUrl = String(b.ref || "");
-          const okPrefix = `${SB_URL2}/storage/v1/object/public/site/`;
+          const okPrefix = `${SB_URL3}/storage/v1/object/public/site/`;
           if (refUrl) {
-            if (!refUrl.startsWith(okPrefix)) return j7({ error: "bad", message: "Kimlik foto\u011Fraf\u0131 ge\xE7ersiz." }, 400);
+            if (!refUrl.startsWith(okPrefix)) return j8({ error: "bad", message: "Kimlik foto\u011Fraf\u0131 ge\xE7ersiz." }, 400);
             const rr = await fetch(refUrl);
-            if (!rr.ok) return j7({ error: "bad", message: "Kimlik foto\u011Fraf\u0131 okunamad\u0131." }, 400);
+            if (!rr.ok) return j8({ error: "bad", message: "Kimlik foto\u011Fraf\u0131 okunamad\u0131." }, 400);
             const ab = await rr.arrayBuffer();
             refBlob = new Blob([ab], { type: rr.headers.get("content-type") || "image/jpeg" });
           }
@@ -42826,10 +42883,10 @@ var init_manken = __esm({
         if (gKey()) {
           const g = await geminiImage(prompt + (mode === "urun" ? " Plain pure white background." : ""), refBlob ? [refBlob] : [], aspectOf(mode === "urun" ? "1024x1536" : size), 14e4);
           if (!g.ok) {
-            if (/safety|prohibited|blocked|image_safety|recitation/.test(g.err)) return j7({ error: "moderation", message: "Bu foto\u011Fraf \xFCretilemedi, ba\u015Fka bir mek\xE2n ya da poz dene." }, 422);
-            if (g.status === 429 && /free|tier|billing|limit: 0|quota/.test(g.err) || g.status === 403) return j7({ error: "quota", message: "G\xF6rsel \xFCretimi i\xE7in Google AI Studio hesab\u0131nda faturaland\u0131rma a\xE7\u0131lmal\u0131 (\xFCcretsiz katmanda g\xF6rsel \xFCretilmiyor)." }, 402);
-            if (g.status === 429) return j7({ error: "rate", message: "Google k\u0131sa s\xFCreli yo\u011Funluk dedi, birazdan yeniden dene." }, 429);
-            return j7({ error: "fail", message: "Foto\u011Fraf \u015Fu an \xFCretilemedi, biraz sonra yeniden dene." }, 502);
+            if (/safety|prohibited|blocked|image_safety|recitation/.test(g.err)) return j8({ error: "moderation", message: "Bu foto\u011Fraf \xFCretilemedi, ba\u015Fka bir mek\xE2n ya da poz dene." }, 422);
+            if (g.status === 429 && /free|tier|billing|limit: 0|quota/.test(g.err) || g.status === 403) return j8({ error: "quota", message: "G\xF6rsel \xFCretimi i\xE7in Google AI Studio hesab\u0131nda faturaland\u0131rma a\xE7\u0131lmal\u0131 (\xFCcretsiz katmanda g\xF6rsel \xFCretilmiyor)." }, 402);
+            if (g.status === 429) return j8({ error: "rate", message: "Google k\u0131sa s\xFCreli yo\u011Funluk dedi, birazdan yeniden dene." }, 429);
+            return j8({ error: "fail", message: "Foto\u011Fraf \u015Fu an \xFCretilemedi, biraz sonra yeniden dene." }, 502);
           }
           blob = blobFromB64(g.b64, g.mime);
         } else {
@@ -42892,10 +42949,10 @@ var init_manken = __esm({
           if (!r.ok) {
             const msg = JSON.stringify(out2?.error || out2).toLowerCase();
             console.error("openai", r.status, msg.slice(0, 300));
-            if (/moderation|safety|content_policy/.test(msg)) return j7({ error: "moderation", message: "Bu foto\u011Fraf \xFCretilemedi, ba\u015Fka bir mek\xE2n ya da poz dene." }, 422);
-            if (r.status === 429 && !/billing|insufficient/.test(msg)) return j7({ error: "rate", message: "OpenAI k\u0131sa s\xFCreli yo\u011Funluk dedi, birazdan yeniden denenecek." }, 429);
-            if (/billing|quota|insufficient/.test(msg)) return j7({ error: "quota", message: "OpenAI hesab\u0131nda bakiye yok. Hesaba bakiye y\xFCklenince \xE7al\u0131\u015F\u0131r." }, 402);
-            return j7({ error: "fail", message: "Foto\u011Fraf \u015Fu an \xFCretilemedi, biraz sonra yeniden dene." }, 502);
+            if (/moderation|safety|content_policy/.test(msg)) return j8({ error: "moderation", message: "Bu foto\u011Fraf \xFCretilemedi, ba\u015Fka bir mek\xE2n ya da poz dene." }, 422);
+            if (r.status === 429 && !/billing|insufficient/.test(msg)) return j8({ error: "rate", message: "OpenAI k\u0131sa s\xFCreli yo\u011Funluk dedi, birazdan yeniden denenecek." }, 429);
+            if (/billing|quota|insufficient/.test(msg)) return j8({ error: "quota", message: "OpenAI hesab\u0131nda bakiye yok. Hesaba bakiye y\xFCklenince \xE7al\u0131\u015F\u0131r." }, 402);
+            return j8({ error: "fail", message: "Foto\u011Fraf \u015Fu an \xFCretilemedi, biraz sonra yeniden dene." }, 502);
           }
           const b64 = out2?.data?.[0]?.b64_json;
           if (b64) blob = blobFromB64(b64, "application/octet-stream");
@@ -42906,7 +42963,7 @@ var init_manken = __esm({
         }
         if (!blob) {
           console.error("no image", JSON.stringify(out).slice(0, 300));
-          return j7({ error: "fail", message: "Foto\u011Fraf \u015Fu an \xFCretilemedi." }, 502);
+          return j8({ error: "fail", message: "Foto\u011Fraf \u015Fu an \xFCretilemedi." }, 502);
         }
         const head2 = new Uint8Array(await blob.slice(0, 4).arrayBuffer());
         const isPng = head2[0] === 137 && head2[1] === 80;
@@ -42914,19 +42971,19 @@ var init_manken = __esm({
         const ct = isPng ? "image/png" : isWebp ? "image/webp" : "image/jpeg";
         const ext = isPng ? "png" : isWebp ? "webp" : "jpg";
         const path = mode === "sahne" ? b.__sahne.spath : mode === "ortam" ? `img/ortam-${String(b.tur) === "canvas" ? "canvas" : "kupa"}-${String(b.sahne).replace(/[^a-z]/g, "")}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${ext}` : mode === "urun" ? `img/urun-${String(b.tur)}-${String(b.kesim)}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${ext}` : `img/manken-${String(b.mk)}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${ext}`;
-        const up = await fetch(`${SB_URL2}/storage/v1/object/site/${path}`, {
+        const up = await fetch(`${SB_URL3}/storage/v1/object/site/${path}`, {
           method: "POST",
-          headers: { apikey: SRK2, Authorization: `Bearer ${SRK2}`, "Content-Type": ct, "x-upsert": "true", "cache-control": "31536000" },
+          headers: { apikey: SRK3, Authorization: `Bearer ${SRK3}`, "Content-Type": ct, "x-upsert": "true", "cache-control": "31536000" },
           body: blob
         });
         if (!up.ok) {
           console.error("upload", up.status, (await up.text()).slice(0, 200));
-          return j7({ error: "fail", message: "Foto\u011Fraf \xFCretildi ama kaydedilemedi, yeniden dene." }, 500);
+          return j8({ error: "fail", message: "Foto\u011Fraf \xFCretildi ama kaydedilemedi, yeniden dene." }, 500);
         }
-        return j7({ ok: true, url: `${SB_URL2}/storage/v1/object/public/site/${path}`, tok: path, saved: true });
+        return j8({ ok: true, url: `${SB_URL3}/storage/v1/object/public/site/${path}`, tok: path, saved: true });
       } catch (e) {
         console.error("manken", String(e));
-        return j7({ error: "fail", message: "Foto\u011Fraf \u015Fu an \xFCretilemedi, biraz sonra yeniden dene." }, 500);
+        return j8({ error: "fail", message: "Foto\u011Fraf \u015Fu an \xFCretilemedi, biraz sonra yeniden dene." }, 500);
       }
     });
   }
@@ -43318,7 +43375,7 @@ function stableJson(value) {
   );
 }
 async function baskiSig(code) {
-  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK3), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK4), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const b = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("baski:" + code)));
   return Array.from(b.slice(0, 16)).map((x) => x.toString(16).padStart(2, "0")).join("");
 }
@@ -43374,21 +43431,21 @@ async function orderMails(row, bank = null) {
     if (r.status === "rejected") console.error("order mail", String(r.reason?.message || r.reason));
   });
 }
-var SB_URL3, SRK3, cors3, j8, s, r2, SPECIAL, SCHOOL, roster;
+var SB_URL4, SRK4, cors4, j9, s, r2, SPECIAL, SCHOOL, roster;
 var init_order_create = __esm({
   "../supabase/functions/order-create/index.ts"() {
     init_posta();
     init_checkout();
     init_request_security();
     init_sifre_odul();
-    SB_URL3 = Deno.env.get("SUPABASE_URL");
-    SRK3 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors3 = {
+    SB_URL4 = Deno.env.get("SUPABASE_URL");
+    SRK4 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors4 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-wf-cart-key",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j8 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors3, "Content-Type": "application/json" } });
+    j9 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors4, "Content-Type": "application/json" } });
     s = (v, n) => String(v ?? "").slice(0, n).trim();
     r2 = (x) => Math.round(x * 100) / 100;
     SPECIAL = {
@@ -43398,41 +43455,41 @@ var init_order_create = __esm({
     SCHOOL = { per: 100, free: 10 };
     roster = (v) => Array.isArray(v) && v.length ? v.slice(0, 999).map((y) => ({ s: s(y?.s, 10), n: s(y?.n, 30), k: s(y?.k, 4) })) : void 0;
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors3 });
-      if (req.method !== "POST") return j8({ error: "method" }, 405);
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors4 });
+      if (req.method !== "POST") return j9({ error: "method" }, 405);
       try {
         const body = await req.json();
-        if (!body || typeof body !== "object" || Array.isArray(body)) return j8({ error: "invalid" }, 400);
-        if (body.website) return j8({ ok: true, code: "WLF-OK" });
+        if (!body || typeof body !== "object" || Array.isArray(body)) return j9({ error: "invalid" }, 400);
+        if (body.website) return j9({ ok: true, code: "WLF-OK" });
         requireConsent(body);
         const mail = s(body.mail, 200).toLowerCase();
         const ad = s(body.ad, 120);
         const tel = s(body.tel, 30);
         const adres = s(body.adres, 500);
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail) || !ad || !/^05\d{9}$/.test(tel) || adres.length < 10) {
-          return j8({ error: "invalid", message: "Bilgiler eksik ya da hatal\u0131." }, 400);
+          return j9({ error: "invalid", message: "Bilgiler eksik ya da hatal\u0131." }, 400);
         }
         let uid = null;
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
         if (tok) {
-          const ur = await fetch(`${SB_URL3}/auth/v1/user`, { headers: { apikey: SRK3, Authorization: `Bearer ${tok}` } });
-          if (!ur.ok) return j8({ error: "auth", message: "Oturumunu yenileyip tekrar dene." }, 401);
+          const ur = await fetch(`${SB_URL4}/auth/v1/user`, { headers: { apikey: SRK4, Authorization: `Bearer ${tok}` } });
+          if (!ur.ok) return j9({ error: "auth", message: "Oturumunu yenileyip tekrar dene." }, 401);
           uid = (await ur.json()).id || null;
-          if (!uid) return j8({ error: "auth" }, 401);
+          if (!uid) return j9({ error: "auth" }, 401);
         }
         const owner = await cartOwner(req, uid);
-        if (!owner) return j8({ error: "cart_owner", message: "Sepet kimli\u011Fi eksik; sayfay\u0131 yenile." }, 400);
-        const headers = { apikey: SRK3, Authorization: `Bearer ${SRK3}` };
-        const cr = await fetch(`${SB_URL3}/rest/v1/site_content?select=data&id=eq.main`, { headers });
+        if (!owner) return j9({ error: "cart_owner", message: "Sepet kimli\u011Fi eksik; sayfay\u0131 yenile." }, 400);
+        const headers = { apikey: SRK4, Authorization: `Bearer ${SRK4}` };
+        const cr = await fetch(`${SB_URL4}/rest/v1/site_content?select=data&id=eq.main`, { headers });
         if (!cr.ok) throw new CheckoutError("Fiyatlar \u015Fu an do\u011Frulanam\u0131yor.", 503);
         const catalog = (await cr.json())[0]?.data;
         if (!catalog) throw new CheckoutError("Fiyatlar \u015Fu an do\u011Frulanam\u0131yor.", 503);
         let wholesale2 = null;
         if (Array.isArray(body.items) && body.items.some((x) => x?.id === "toptan")) {
           if (!uid) throw new CheckoutError("Toptan sipari\u015F i\xE7in giri\u015F gerekli.", 403);
-          const ar = await fetch(`${SB_URL3}/rest/v1/toptan_basvuru?select=status&user_id=eq.${encodeURIComponent(uid)}`, { headers });
+          const ar = await fetch(`${SB_URL4}/rest/v1/toptan_basvuru?select=status&user_id=eq.${encodeURIComponent(uid)}`, { headers });
           if (!ar.ok || (await ar.json())[0]?.status !== "onayland\u0131") throw new CheckoutError("Onayl\u0131 firma giri\u015Fi gerekli.", 403);
-          const wr = await fetch(`${SB_URL3}/rest/v1/toptan_ayar?select=data&id=eq.main`, { headers });
+          const wr = await fetch(`${SB_URL4}/rest/v1/toptan_ayar?select=data&id=eq.main`, { headers });
           if (!wr.ok) throw new CheckoutError("Toptan fiyatlar\u0131 okunamad\u0131.", 503);
           wholesale2 = (await wr.json())[0]?.data;
         }
@@ -43443,7 +43500,7 @@ var init_order_create = __esm({
         }
         const itemsSum = priced.sum, qty = priced.qty;
         const ship = shipping(catalog, itemsSum, body.delivery, priced.wholesale, qty);
-        const prize = !priced.wholesale && uid && priced.mugUnits.length >= 2 ? await prizeFor(SB_URL3, SRK3, uid) : null;
+        const prize = !priced.wholesale && uid && priced.mugUnits.length >= 2 ? await prizeFor(SB_URL4, SRK4, uid) : null;
         const kmp = priced.wholesale || !uid ? null : campaignDiscount(catalog, priced.mugUnits, /* @__PURE__ */ new Date(), !!prize);
         const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0));
         let special = null;
@@ -43454,7 +43511,7 @@ var init_order_create = __esm({
         if (sp && priced.wholesale) throw new CheckoutError("Toptanda \xF6zel indirim birle\u015Ftirilemez.");
         if (sp) {
           doc = decodeImage(String(body.special.document || ""));
-          if (!doc) return j8({ error: "doc", message: "\xD6zel indirim i\xE7in belge foto\u011Fraf\u0131 gerekli." }, 400);
+          if (!doc) return j9({ error: "doc", message: "\xD6zel indirim i\xE7in belge foto\u011Fraf\u0131 gerekli." }, 400);
           special = { type: s(body.special.type, 20), label: sp.label, rate: sp.rate, discount: r2(afterKmp * sp.rate) };
         }
         let school = null;
@@ -43465,7 +43522,7 @@ var init_order_create = __esm({
         if (kmp) items.push({ id: "kampanya", n: "Kampanya: " + kmp.label, q: 1, t: -kmp.discount });
         const total = r2(subtotal + ship);
         if (typeof body.total !== "number" || !Number.isFinite(body.total) || r2(body.total) !== total) {
-          return j8({
+          return j9({
             error: "price_changed",
             message: "Fiyatlar g\xFCncellendi; yeni tutar\u0131 onayla.",
             total,
@@ -43501,37 +43558,37 @@ var init_order_create = __esm({
         };
         try {
           const since = new Date(Date.now() - 18e4).toISOString();
-          const dr = await fetch(`${SB_URL3}/rest/v1/orders?select=code,items,adres,il,ilce,special,onay&checkout_owner=eq.${encodeURIComponent(owner)}&mail=eq.${encodeURIComponent(mail)}&total=eq.${total}&created_at=gte.${since}&order=created_at.desc&limit=5`, { headers: { apikey: SRK3, Authorization: `Bearer ${SRK3}` } });
+          const dr = await fetch(`${SB_URL4}/rest/v1/orders?select=code,items,adres,il,ilce,special,onay&checkout_owner=eq.${encodeURIComponent(owner)}&mail=eq.${encodeURIComponent(mail)}&total=eq.${total}&created_at=gte.${since}&order=created_at.desc&limit=5`, { headers: { apikey: SRK4, Authorization: `Bearer ${SRK4}` } });
           if (dr.ok) {
-            const sig2 = stableJson(items);
-            const hit = (await dr.json()).find((o) => stableJson(o.items || []) === sig2 && o.adres === adres && o.il === row.il && o.ilce === row.ilce && stableJson(o.special) === stableJson(special) && o.onay?.delivery === row.onay.delivery);
-            if (hit) return j8({ ok: true, code: hit.code, items, subtotal, ship, total, special, studioUnits: priced.studioUnits, up: await baskiSig(String(hit.code)), dup: true });
+            const sig3 = stableJson(items);
+            const hit = (await dr.json()).find((o) => stableJson(o.items || []) === sig3 && o.adres === adres && o.il === row.il && o.ilce === row.ilce && stableJson(o.special) === stableJson(special) && o.onay?.delivery === row.onay.delivery);
+            if (hit) return j9({ ok: true, code: hit.code, items, subtotal, ship, total, special, studioUnits: priced.studioUnits, up: await baskiSig(String(hit.code)), dup: true });
           }
         } catch {
         }
         for (let i = 0; i < 3; i++) {
           if (doc) {
             const path = `${row.code}.${doc.ext}`;
-            const up = await fetch(`${SB_URL3}/storage/v1/object/belgeler/${path}`, {
+            const up = await fetch(`${SB_URL4}/storage/v1/object/belgeler/${path}`, {
               method: "POST",
-              headers: { apikey: SRK3, Authorization: `Bearer ${SRK3}`, "Content-Type": doc.type, "x-upsert": "true" },
+              headers: { apikey: SRK4, Authorization: `Bearer ${SRK4}`, "Content-Type": doc.type, "x-upsert": "true" },
               body: new Blob([new Uint8Array(doc.bytes)], { type: doc.type })
             });
             if (!up.ok) {
               console.error("doc upload", up.status, (await up.text()).slice(0, 200));
-              return j8({ error: "doc", message: "Belge y\xFCklenemedi, tekrar dene." }, 500);
+              return j9({ error: "doc", message: "Belge y\xFCklenemedi, tekrar dene." }, 500);
             }
             row.doc_path = path;
           }
-          const r = await fetch(`${SB_URL3}/rest/v1/orders`, {
+          const r = await fetch(`${SB_URL4}/rest/v1/orders`, {
             method: "POST",
-            headers: { apikey: SRK3, Authorization: `Bearer ${SRK3}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+            headers: { apikey: SRK4, Authorization: `Bearer ${SRK4}`, "Content-Type": "application/json", Prefer: "return=minimal" },
             body: JSON.stringify(row)
           });
           if (r.ok) {
             if (prize && kmp?.prize) {
               try {
-                await usePrize(SB_URL3, SRK3, prize, String(row.code));
+                await usePrize(SB_URL4, SRK4, prize, String(row.code));
               } catch (e) {
                 console.error("prize use", String(e));
               }
@@ -43542,10 +43599,10 @@ var init_order_create = __esm({
             } catch {
             }
             try {
-              await fetch(`${SB_URL3}/rest/v1/carts?owner_key=eq.${encodeURIComponent(owner)}`, { method: "PATCH", headers: { apikey: SRK3, Authorization: `Bearer ${SRK3}`, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ status: "sipari\u015F verdi", updated_at: (/* @__PURE__ */ new Date()).toISOString() }) });
+              await fetch(`${SB_URL4}/rest/v1/carts?owner_key=eq.${encodeURIComponent(owner)}`, { method: "PATCH", headers: { apikey: SRK4, Authorization: `Bearer ${SRK4}`, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ status: "sipari\u015F verdi", updated_at: (/* @__PURE__ */ new Date()).toISOString() }) });
             } catch {
             }
-            return j8({ ok: true, code: row.code, items, subtotal, ship, total, special, studioUnits: priced.studioUnits, up: await baskiSig(String(row.code)) });
+            return j9({ ok: true, code: row.code, items, subtotal, ship, total, special, studioUnits: priced.studioUnits, up: await baskiSig(String(row.code)) });
           }
           const t = await r.text();
           if (/duplicate|unique/i.test(t)) {
@@ -43555,12 +43612,12 @@ var init_order_create = __esm({
           console.error("orders insert", r.status, t.slice(0, 300));
           break;
         }
-        return j8({ error: "fail", message: "Sipari\u015F kaydedilemedi." }, 500);
+        return j9({ error: "fail", message: "Sipari\u015F kaydedilemedi." }, 500);
       } catch (e) {
-        if (e instanceof CheckoutError) return j8({ error: "validation", message: e.message }, e.status);
-        if (e instanceof SyntaxError) return j8({ error: "invalid" }, 400);
+        if (e instanceof CheckoutError) return j9({ error: "validation", message: e.message }, e.status);
+        if (e instanceof SyntaxError) return j9({ error: "invalid" }, 400);
         console.error("order-create", String(e));
-        return j8({ error: "fail", message: "Sipari\u015F kaydedilemedi." }, 500);
+        return j9({ error: "fail", message: "Sipari\u015F kaydedilemedi." }, 500);
       }
     });
   }
@@ -43568,50 +43625,50 @@ var init_order_create = __esm({
 
 // ../supabase/functions/sepet/index.ts
 var sepet_exports = {};
-var SB_URL4, SRK4, cors4, j9, s2;
+var SB_URL5, SRK5, cors5, j10, s2;
 var init_sepet = __esm({
   "../supabase/functions/sepet/index.ts"() {
     init_request_security();
-    SB_URL4 = Deno.env.get("SUPABASE_URL");
-    SRK4 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors4 = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-wf-cart-key", "Access-Control-Allow-Methods": "POST, OPTIONS" };
-    j9 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors4, "Content-Type": "application/json" } });
+    SB_URL5 = Deno.env.get("SUPABASE_URL");
+    SRK5 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors5 = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-wf-cart-key", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+    j10 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors5, "Content-Type": "application/json" } });
     s2 = (v, n) => String(v ?? "").slice(0, n).trim();
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors4 });
-      if (req.method !== "POST") return j9({ error: "method" }, 405);
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors5 });
+      if (req.method !== "POST") return j10({ error: "method" }, 405);
       try {
         const b = await req.json();
-        if (!b || typeof b !== "object" || Array.isArray(b)) return j9({ error: "invalid" }, 400);
+        if (!b || typeof b !== "object" || Array.isArray(b)) return j10({ error: "invalid" }, 400);
         let mail = s2(b.mail, 200).toLowerCase(), member = false, uid = null;
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
         if (tok) {
-          const ur = await fetch(`${SB_URL4}/auth/v1/user`, { headers: { apikey: SRK4, Authorization: `Bearer ${tok}` } });
-          if (!ur.ok) return j9({ error: "auth" }, 401);
+          const ur = await fetch(`${SB_URL5}/auth/v1/user`, { headers: { apikey: SRK5, Authorization: `Bearer ${tok}` } });
+          if (!ur.ok) return j10({ error: "auth" }, 401);
           const u = await ur.json();
-          if (!u.id || !u.email) return j9({ error: "auth" }, 401);
+          if (!u.id || !u.email) return j10({ error: "auth" }, 401);
           uid = u.id;
           mail = String(u.email).toLowerCase();
           member = true;
         }
         const owner = await cartOwner(req, uid);
-        if (!owner) return j9({ error: "cart_owner" }, 400);
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return j9({ error: "mail" }, 400);
+        if (!owner) return j10({ error: "cart_owner" }, 400);
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return j10({ error: "mail" }, 400);
         const items = (Array.isArray(b.items) ? b.items.slice(0, 40) : []).map((x) => ({ n: s2(x.n, 160), q: Math.max(0, Math.min(999, Math.round(Number(x.q) || 0))), t: Math.max(0, Math.round((Number(x.t) || 0) * 100) / 100), img: s2(x.img, 300), id: s2(x.id, 80) }));
         const total = Math.round(items.reduce((a, x) => a + x.t, 0) * 100) / 100;
         const row = { owner_key: owner, mail, items, total, member, status: items.length ? "bekliyor" : "bo\u015F", updated_at: (/* @__PURE__ */ new Date()).toISOString() };
         if (s2(b.ad, 120)) row.ad = s2(b.ad, 120);
         if (/^05\d{9}$/.test(s2(b.tel, 20))) row.tel = s2(b.tel, 20);
         if (typeof b.izin === "boolean") row.izin = b.izin;
-        const r = await fetch(`${SB_URL4}/rest/v1/carts?on_conflict=owner_key`, { method: "POST", headers: { apikey: SRK4, Authorization: `Bearer ${SRK4}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
+        const r = await fetch(`${SB_URL5}/rest/v1/carts?on_conflict=owner_key`, { method: "POST", headers: { apikey: SRK5, Authorization: `Bearer ${SRK5}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
         if (!r.ok) {
           console.error("carts", r.status, (await r.text()).slice(0, 200));
-          return j9({ error: "fail" }, 500);
+          return j10({ error: "fail" }, 500);
         }
-        return j9({ ok: true });
+        return j10({ ok: true });
       } catch (e) {
         console.error("sepet", String(e));
-        return j9({ error: "fail" }, 500);
+        return j10({ error: "fail" }, 500);
       }
     });
   }
@@ -43619,26 +43676,26 @@ var init_sepet = __esm({
 
 // ../supabase/functions/sepet-hatirlat/index.ts
 var sepet_hatirlat_exports = {};
-var j10, BEKLE_SAAT, EN_ESKI_GUN;
+var j11, BEKLE_SAAT, EN_ESKI_GUN;
 var init_sepet_hatirlat = __esm({
   "../supabase/functions/sepet-hatirlat/index.ts"() {
     init_request_security();
     init_dist4();
     init_posta();
-    j10 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
+    j11 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
     BEKLE_SAAT = 3;
     EN_ESKI_GUN = 3;
     Deno.serve(async (req) => {
-      if (req.method !== "POST") return j10({ error: "method" }, 405);
-      if (!await jobAllowed(req, Deno.env.get("WF_JOB_TOKEN"))) return j10({ error: "yetki" }, 403);
-      if (!smtpReady()) return j10({ ok: false, reason: "SMTP ayarlar\u0131 eksik" }, 503);
+      if (req.method !== "POST") return j11({ error: "method" }, 405);
+      if (!await jobAllowed(req, Deno.env.get("WF_JOB_TOKEN"))) return j11({ error: "yetki" }, 403);
+      if (!smtpReady()) return j11({ ok: false, reason: "SMTP ayarlar\u0131 eksik" }, 503);
       const saat = +(/* @__PURE__ */ new Date()).toLocaleString("en-GB", { timeZone: "Europe/Istanbul", hour: "2-digit", hour12: false });
-      if (saat < 9 || saat >= 21) return j10({ ok: true, skipped: "gece" });
+      if (saat < 9 || saat >= 21) return j11({ ok: true, skipped: "gece" });
       const sb = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
       const now = Date.now();
       const once2 = new Date(now - BEKLE_SAAT * 36e5).toISOString(), eski = new Date(now - EN_ESKI_GUN * 864e5).toISOString();
       const { data: rows, error } = await sb.from("carts").select("owner_key,mail,ad,items,total,member,izin,status,reminded_at,updated_at").eq("status", "bekliyor").eq("izin", true).is("reminded_at", null).lt("updated_at", once2).gt("updated_at", eski).limit(100);
-      if (error) return j10({ ok: false, error: error.message }, 500);
+      if (error) return j11({ ok: false, error: error.message }, 500);
       const sent = /* @__PURE__ */ new Set();
       let n = 0;
       const errs = [];
@@ -43669,7 +43726,7 @@ var init_sepet_hatirlat = __esm({
           errs.push(to + ": " + String(e).slice(0, 120));
         }
       }
-      return j10({ ok: true, sent: n, errors: errs });
+      return j11({ ok: true, sent: n, errors: errs });
     });
   }
 });
@@ -43682,53 +43739,53 @@ __export(sifre_exports, {
   LIMIT: () => LIMIT,
   norm: () => norm
 });
-var SB_URL5, SRK5, cors5, j11, H, KLASOR, KAZANAN2, LIMIT, norm;
+var SB_URL6, SRK6, cors6, j12, H, KLASOR, KAZANAN2, LIMIT, norm;
 var init_sifre = __esm({
   "../supabase/functions/sifre/index.ts"() {
     init_checkout();
     init_sifre_odul();
-    SB_URL5 = Deno.env.get("SUPABASE_URL");
-    SRK5 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors5 = {
+    SB_URL6 = Deno.env.get("SUPABASE_URL");
+    SRK6 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors6 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j11 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors5, "Content-Type": "application/json" } });
-    H = { apikey: SRK5, Authorization: `Bearer ${SRK5}` };
+    j12 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors6, "Content-Type": "application/json" } });
+    H = { apikey: SRK6, Authorization: `Bearer ${SRK6}` };
     KLASOR = "Wolf \u015Fifresi";
     KAZANAN2 = "Wolf \u015Fifresi kazananlar";
     LIMIT = 50;
     norm = (v) => String(v ?? "").toLocaleUpperCase("tr").replace(/[^A-ZÇĞİÖŞÜ]/g, "").slice(0, 20);
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors5 });
-      if (req.method !== "POST") return j11({ error: "method" }, 405);
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors6 });
+      if (req.method !== "POST") return j12({ error: "method" }, 405);
       try {
         const body = await req.json().catch(() => ({}));
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
-        if (!tok) return j11({ error: "auth", message: "\u015Eifreyi g\xF6ndermek i\xE7in \xFCye giri\u015Fi yap." }, 401);
-        const ur = await fetch(`${SB_URL5}/auth/v1/user`, { headers: { apikey: SRK5, Authorization: `Bearer ${tok}` } });
-        if (!ur.ok) return j11({ error: "auth", message: "Oturumunu yenileyip tekrar dene." }, 401);
+        if (!tok) return j12({ error: "auth", message: "\u015Eifreyi g\xF6ndermek i\xE7in \xFCye giri\u015Fi yap." }, 401);
+        const ur = await fetch(`${SB_URL6}/auth/v1/user`, { headers: { apikey: SRK6, Authorization: `Bearer ${tok}` } });
+        if (!ur.ok) return j12({ error: "auth", message: "Oturumunu yenileyip tekrar dene." }, 401);
         const user = await ur.json();
         const uid = user?.id, mail = String(user?.email || "").toLowerCase();
-        if (!uid) return j11({ error: "auth", message: "\u015Eifreyi g\xF6ndermek i\xE7in \xFCye giri\u015Fi yap." }, 401);
-        if (body?.durum === true) return j11({ odul: !!await prizeFor(SB_URL5, SRK5, uid) });
-        const cr = await fetch(`${SB_URL5}/rest/v1/site_content?select=data&id=eq.main`, { headers: H });
+        if (!uid) return j12({ error: "auth", message: "\u015Eifreyi g\xF6ndermek i\xE7in \xFCye giri\u015Fi yap." }, 401);
+        if (body?.durum === true) return j12({ odul: !!await prizeFor(SB_URL6, SRK6, uid) });
+        const cr = await fetch(`${SB_URL6}/rest/v1/site_content?select=data&id=eq.main`, { headers: H });
         const catalog = cr.ok ? (await cr.json())[0]?.data : null;
-        if (!catalog || !campaignActive(catalog)) return j11({ error: "closed", message: "Kampanya \u015Fu an a\xE7\u0131k de\u011Fil." }, 409);
+        if (!catalog || !campaignActive(catalog)) return j12({ error: "closed", message: "Kampanya \u015Fu an a\xE7\u0131k de\u011Fil." }, 409);
         const kod = norm(body?.kod);
-        if (kod.length < 3) return j11({ error: "kod", message: "\u015Eifreyi eksiksiz yaz." }, 400);
-        const ar = await fetch(`${SB_URL5}/rest/v1/wf_kasa?select=note&folder=eq.${encodeURIComponent(KLASOR)}&title=eq.Cevap&order=updated_at.desc&limit=1`, { headers: H });
+        if (kod.length < 3) return j12({ error: "kod", message: "\u015Eifreyi eksiksiz yaz." }, 400);
+        const ar = await fetch(`${SB_URL6}/rest/v1/wf_kasa?select=note&folder=eq.${encodeURIComponent(KLASOR)}&title=eq.Cevap&order=updated_at.desc&limit=1`, { headers: H });
         const cevap = ar.ok ? norm((await ar.json())[0]?.note) : "";
-        if (!cevap) return j11({ error: "wait", message: "Bu haftan\u0131n \u015Fifresi hen\xFCz tamamlanmad\u0131. Harfleri toplamaya devam et." }, 409);
+        if (!cevap) return j12({ error: "wait", message: "Bu haftan\u0131n \u015Fifresi hen\xFCz tamamlanmad\u0131. Harfleri toplamaya devam et." }, 409);
         const orq = mail ? `or=(user_id.eq.${encodeURIComponent(uid)},mail.eq.${encodeURIComponent(mail)})` : `user_id=eq.${encodeURIComponent(uid)}`;
-        const or = await fetch(`${SB_URL5}/rest/v1/orders?select=items&${orq}&limit=50`, { headers: H });
+        const or = await fetch(`${SB_URL6}/rest/v1/orders?select=items&${orq}&limit=50`, { headers: H });
         const orders = or.ok ? await or.json() : [];
         const mug = orders.some((o) => (o.items || []).some((x) => x?.design?.product === "mug" || /kupa/i.test(String(x?.n || ""))));
-        if (!mug) return j11({ error: "kupa", message: "Kat\u0131lmak i\xE7in \xF6nce bir kupa sipari\u015Fi vermi\u015F olman gerekiyor. Sipari\u015Fi verdi\u011Fin e-postayla \xFCye oldu\u011Fundan emin ol." }, 403);
-        if (kod !== cevap) return j11({ ok: false, message: "\u015Eifre do\u011Fru de\u011Fil. Harfleri bir daha kontrol et." });
+        if (!mug) return j12({ error: "kupa", message: "Kat\u0131lmak i\xE7in \xF6nce bir kupa sipari\u015Fi vermi\u015F olman gerekiyor. Sipari\u015Fi verdi\u011Fin e-postayla \xFCye oldu\u011Fundan emin ol." }, 403);
+        if (kod !== cevap) return j12({ ok: false, message: "\u015Eifre do\u011Fru de\u011Fil. Harfleri bir daha kontrol et." });
         const etiket = `${cevap} \xB7 `;
-        const wr = await fetch(`${SB_URL5}/rest/v1/wf_kasa?select=title,note&folder=eq.${encodeURIComponent(KAZANAN2)}&title=like.${encodeURIComponent(etiket + "*")}&limit=1000`, { headers: H });
+        const wr = await fetch(`${SB_URL6}/rest/v1/wf_kasa?select=title,note&folder=eq.${encodeURIComponent(KAZANAN2)}&title=like.${encodeURIComponent(etiket + "*")}&limit=1000`, { headers: H });
         const list = wr.ok ? await wr.json() : [];
         if (list.some((r) => {
           try {
@@ -43737,19 +43794,19 @@ var init_sifre = __esm({
             return false;
           }
         })) {
-          return j11({ ok: true, already: true, message: "Bu \u015Fifreyle zaten kazand\u0131n. \xD6d\xFCl\xFCn: 2 kupa sipari\u015Finde ucuz olan kupa \xFCcretsiz." });
+          return j12({ ok: true, already: true, message: "Bu \u015Fifreyle zaten kazand\u0131n. \xD6d\xFCl\xFCn: 2 kupa sipari\u015Finde ucuz olan kupa \xFCcretsiz." });
         }
-        if (list.length >= LIMIT) return j11({ ok: false, full: true, message: `\u015Eifre do\u011Fru, ama bu haftan\u0131n ${LIMIT} kazanan\u0131 doldu. Yeni \u015Fifre i\xE7in takipte kal.` });
+        if (list.length >= LIMIT) return j12({ ok: false, full: true, message: `\u015Eifre do\u011Fru, ama bu haftan\u0131n ${LIMIT} kazanan\u0131 doldu. Yeni \u015Fifre i\xE7in takipte kal.` });
         const sira = list.length + 1;
-        const ins = await fetch(`${SB_URL5}/rest/v1/wf_kasa`, {
+        const ins = await fetch(`${SB_URL6}/rest/v1/wf_kasa`, {
           method: "POST",
           headers: { ...H, "Content-Type": "application/json", Prefer: "return=minimal" },
           body: JSON.stringify({ folder: KAZANAN2, title: `${etiket}${String(sira).padStart(2, "0")} \xB7 ${mail}`, note: JSON.stringify({ uid, mail, sira, at: (/* @__PURE__ */ new Date()).toISOString() }), created_by: "sifre" })
         });
-        if (!ins.ok) return j11({ error: "save", message: "Kaydedilemedi, birazdan tekrar dene." }, 503);
-        return j11({ ok: true, sira, message: `Tebrikler! \u015Eifreyi \xE7\xF6zen ${sira}. ki\u015Fisin. Bu \xFCyelikle 2 kupa sipari\u015Finde ucuz olan kupa \xFCcretsiz; sepette kendili\u011Finden d\xFC\u015Fer.` });
+        if (!ins.ok) return j12({ error: "save", message: "Kaydedilemedi, birazdan tekrar dene." }, 503);
+        return j12({ ok: true, sira, message: `Tebrikler! \u015Eifreyi \xE7\xF6zen ${sira}. ki\u015Fisin. Bu \xFCyelikle 2 kupa sipari\u015Finde ucuz olan kupa \xFCcretsiz; sepette kendili\u011Finden d\xFC\u015Fer.` });
       } catch (_e) {
-        return j11({ error: "server", message: "Bir sorun oldu, tekrar dene." }, 500);
+        return j12({ error: "server", message: "Bir sorun oldu, tekrar dene." }, 500);
       }
     });
   }
@@ -43757,22 +43814,22 @@ var init_sifre = __esm({
 
 // ../supabase/functions/stok-haber/index.ts
 var stok_haber_exports = {};
-var import_npm_nodemailer_6_92, SITE2, j12, esc2, inStock;
+var import_npm_nodemailer_6_92, SITE2, j13, esc2, inStock;
 var init_stok_haber = __esm({
   "../supabase/functions/stok-haber/index.ts"() {
     init_request_security();
     import_npm_nodemailer_6_92 = __toESM(require_nodemailer());
     init_dist4();
     SITE2 = "https://wolflano.com.tr/";
-    j12 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
+    j13 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
     esc2 = (s4) => String(s4 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     inStock = (p) => p && p.show !== false && !(p.stock !== null && p.stock !== void 0 && p.stock !== "" && +p.stock <= 0);
     Deno.serve(async (req) => {
-      if (req.method !== "POST") return j12({ error: "method" }, 405);
-      if (!await jobAllowed(req, Deno.env.get("WF_JOB_TOKEN"))) return j12({ error: "yetki" }, 403);
+      if (req.method !== "POST") return j13({ error: "method" }, 405);
+      if (!await jobAllowed(req, Deno.env.get("WF_JOB_TOKEN"))) return j13({ error: "yetki" }, 403);
       const sb = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
       const { data: rows } = await sb.from("stok_haber").select("*").is("notified_at", null).limit(300);
-      if (!rows || !rows.length) return j12({ ok: true, sent: 0 });
+      if (!rows || !rows.length) return j13({ ok: true, sent: 0 });
       const { data: sc } = await sb.from("site_content").select("data").eq("id", "main").single();
       const d = sc?.data || {};
       const find2 = (r) => (r.kind === "baski" ? d.blanks || [] : d.products || []).find((x) => x.id === r.product_id);
@@ -43790,9 +43847,9 @@ var init_stok_haber = __esm({
         return b ? x.show !== false && blankOk(b) : inStock(x);
       };
       const due = rows.filter(ready);
-      if (!due.length) return j12({ ok: true, sent: 0 });
+      if (!due.length) return j13({ ok: true, sent: 0 });
       const host = Deno.env.get("SMTP_HOST"), user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
-      if (!host || !user || !pass) return j12({ ok: false, reason: "SMTP ayarlar\u0131 eksik", due: due.length }, 503);
+      if (!host || !user || !pass) return j13({ ok: false, reason: "SMTP ayarlar\u0131 eksik", due: due.length }, 503);
       const port = +(Deno.env.get("SMTP_PORT") || 465);
       const hosts = [host, Deno.env.get("SMTP_SERVER") || "static-159-253-45-63.sunucuhub.com"].filter((h, i, a) => h && a.indexOf(h) === i);
       const txs = hosts.map((h) => import_npm_nodemailer_6_92.default.createTransport({ host: h, port, secure: port === 465, auth: { user, pass } }));
@@ -43841,7 +43898,7 @@ Wolflano`
           errs.push(String(e?.code || "") + " " + String(e?.message || e).slice(0, 200));
         }
       }
-      return j12({ ok: true, sent, due: due.length, via: hosts[ti], port, errs: errs.slice(0, 3) });
+      return j13({ ok: true, sent, due: due.length, via: hosts[ti], port, errs: errs.slice(0, 3) });
     });
   }
 });
@@ -43851,10 +43908,10 @@ var teslim_exports = {};
 __export(teslim_exports, {
   TN_START: () => TN_START,
   pointOf: () => pointOf,
-  sig: () => sig
+  sig: () => sig2
 });
-async function sig(s4) {
-  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK6), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+async function sig2(s4) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK7), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const b = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("teslim:" + s4)));
   return Array.from(b.slice(0, 16)).map((x) => x.toString(16).padStart(2, "0")).join("");
 }
@@ -43872,18 +43929,18 @@ function pointOf(o, points2) {
   return points2.find((p) => p.ad && a.indexOf(String(p.ad)) >= 0) || null;
 }
 async function points() {
-  const r = await fetch(`${SB_URL6}/rest/v1/site_content?select=data&id=eq.main`, { headers: H2 });
+  const r = await fetch(`${SB_URL7}/rest/v1/site_content?select=data&id=eq.main`, { headers: H2 });
   if (!r.ok) throw new Error("site");
   return ((await r.json())[0]?.data?.points || []).filter((p) => p && p.id);
 }
 async function orderByCode(code) {
-  const r = await fetch(`${SB_URL6}/rest/v1/orders?select=id,code,ad,mail,adres,status,onay,fulfillment,items,created_at&code=eq.${encodeURIComponent(code)}&limit=1`, { headers: H2 });
+  const r = await fetch(`${SB_URL7}/rest/v1/orders?select=id,code,ad,mail,adres,status,onay,fulfillment,items,created_at&code=eq.${encodeURIComponent(code)}&limit=1`, { headers: H2 });
   if (!r.ok) throw new Error("order");
   return (await r.json())[0] || null;
 }
 async function patch(o, tn, extra = {}) {
   const f = Object.assign({}, o.fulfillment || {}, { tn: Object.assign({}, (o.fulfillment || {}).tn || {}, tn) });
-  const r = await fetch(`${SB_URL6}/rest/v1/orders?id=eq.${encodeURIComponent(o.id)}`, {
+  const r = await fetch(`${SB_URL7}/rest/v1/orders?id=eq.${encodeURIComponent(o.id)}`, {
     method: "PATCH",
     headers: { ...H2, "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify({ fulfillment: f, ...extra })
@@ -43892,7 +43949,7 @@ async function patch(o, tn, extra = {}) {
   return f.tn;
 }
 async function custLink(code) {
-  return `${SITE}#teslim-al/${encodeURIComponent(code)}/${await sig("m:" + code)}`;
+  return `${SITE}#teslim-al/${encodeURIComponent(code)}/${await sig2("m:" + code)}`;
 }
 async function readyMail(o, p) {
   if (!smtpReady() || !o.mail) return;
@@ -43901,58 +43958,58 @@ async function readyMail(o, p) {
   const body = `<p style="margin:0 0 12px">Merhaba ${esc(o.ad)},</p><p style="margin:0 0 12px"><b>${esc(o.code)}</b> numaral\u0131 sipari\u015Fin teslim noktas\u0131na ula\u015Ft\u0131. Sipari\u015F numaranla gelip alabilirsin.</p><div style="margin:14px 0;padding:14px 16px;border:1px solid #dde5df;border-radius:12px;background:#f6f9f7"><p style="margin:0 0 4px;font-weight:bold">${esc(p.ad)}</p>` + (p.adres ? `<p style="margin:0 0 4px">${esc(p.adres)}${p.ilce ? " \xB7 " + esc(p.ilce) : ""}</p>` : "") + (p.saat ? `<p style="margin:0 0 4px">${esc(p.saat)}</p>` : "") + (tel ? `<p style="margin:0 0 4px">Telefon: ${esc(tel)}</p>` : "") + (p.harita ? `<p style="margin:0"><a href="${esc(p.harita)}">Haritada g\xF6r</a></p>` : "") + `</div><p style="margin:0 0 12px">Gelemiyorsan teslim noktas\u0131n\u0131 aray\u0131p kuryeyle kap\u0131na getirmesini isteyebilirsin; kurye \xFCcreti teslimde noktaya \xF6denir.</p><p style="margin:0 0 12px">\xDCr\xFCn\xFC teslim al\u0131nca kontrol et ve a\u015Fa\u011F\u0131daki d\xFC\u011Fmeyle onayla. Bir sorun g\xF6r\xFCrsen onaylamadan \xF6nce bu e-postay\u0131 yan\u0131tla ya da WhatsApp'tan yaz.</p>`;
   await sendMail({ to: o.mail, subject: `Sipari\u015Fin teslim noktas\u0131nda \xB7 ${o.code}`, html: frame({ title: "Sipari\u015Fin teslim noktas\u0131nda", pre: `${p.ad} \xB7 ${o.code}`, body, btn: { href: link, label: "Teslim ald\u0131m" } }), text: `Merhaba ${o.ad}, ${o.code} numaral\u0131 sipari\u015Fin ${p.ad} teslim noktas\u0131nda. Teslim al\u0131nca onayla: ${link}` });
 }
-var SB_URL6, SRK6, cors6, j13, H2, TN_START, short;
+var SB_URL7, SRK7, cors7, j14, H2, TN_START, short;
 var init_teslim = __esm({
   "../supabase/functions/teslim/index.ts"() {
     init_posta();
-    SB_URL6 = Deno.env.get("SUPABASE_URL");
-    SRK6 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors6 = {
+    SB_URL7 = Deno.env.get("SUPABASE_URL");
+    SRK7 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors7 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j13 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors6, "Content-Type": "application/json" } });
-    H2 = { apikey: SRK6, Authorization: `Bearer ${SRK6}` };
+    j14 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors7, "Content-Type": "application/json" } });
+    H2 = { apikey: SRK7, Authorization: `Bearer ${SRK7}` };
     TN_START = "2026-11-30T00:00:00Z";
     short = (ad) => {
       const p = String(ad || "").trim().split(/\s+/);
       return p.length > 1 ? p[0] + " " + p[p.length - 1][0] + "." : p[0] || "";
     };
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors6 });
-      if (req.method !== "POST") return j13({ error: "method" }, 405);
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors7 });
+      if (req.method !== "POST") return j14({ error: "method" }, 405);
       try {
         const b = await req.json().catch(() => null);
-        if (!b || typeof b !== "object") return j13({ error: "invalid" }, 400);
+        if (!b || typeof b !== "object") return j14({ error: "invalid" }, 400);
         const act = String(b.act || "");
         if (act === "plink") {
           const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
-          const ur = await fetch(`${SB_URL6}/auth/v1/user`, { headers: { apikey: SRK6, Authorization: `Bearer ${tok}` } });
-          if (!ur.ok) return j13({ error: "auth", message: "Oturum s\xFCresi doldu, yeniden giri\u015F yap." }, 401);
+          const ur = await fetch(`${SB_URL7}/auth/v1/user`, { headers: { apikey: SRK7, Authorization: `Bearer ${tok}` } });
+          if (!ur.ok) return j14({ error: "auth", message: "Oturum s\xFCresi doldu, yeniden giri\u015F yap." }, 401);
           const em = String((await ur.json()).email || "").toLowerCase();
           let ok = em === "ergunince68@hotmail.com";
           if (!ok && em) {
-            const sr = await fetch(`${SB_URL6}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: H2 });
+            const sr = await fetch(`${SB_URL7}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: H2 });
             if (sr.ok) {
               const sj = await sr.json();
               ok = Array.isArray(sj) && sj.length > 0;
             }
           }
-          if (!ok) return j13({ error: "forbidden" }, 403);
+          if (!ok) return j14({ error: "forbidden" }, 403);
           const pid = String(b.p || "").slice(0, 60);
-          if (!(await points()).some((p) => p.id === pid)) return j13({ error: "bad", message: "Teslim noktas\u0131 bulunamad\u0131." }, 400);
-          return j13({ ok: true, url: `${SITE}#nokta/${encodeURIComponent(pid)}/${await sig("n:" + pid)}` });
+          if (!(await points()).some((p) => p.id === pid)) return j14({ error: "bad", message: "Teslim noktas\u0131 bulunamad\u0131." }, 400);
+          return j14({ ok: true, url: `${SITE}#nokta/${encodeURIComponent(pid)}/${await sig2("n:" + pid)}` });
         }
         if (act === "nlist" || act === "naldim") {
           const pid = String(b.p || "").slice(0, 60), k = String(b.k || "");
-          if (!pid || !same(k, await sig("n:" + pid))) return j13({ error: "link", message: "Ba\u011Flant\u0131 ge\xE7ersiz." }, 403);
+          if (!pid || !same(k, await sig2("n:" + pid))) return j14({ error: "link", message: "Ba\u011Flant\u0131 ge\xE7ersiz." }, 403);
           const pts = await points(), p = pts.find((x) => x.id === pid);
-          if (!p) return j13({ error: "link", message: "Bu teslim noktas\u0131 art\u0131k kay\u0131tl\u0131 de\u011Fil." }, 404);
+          if (!p) return j14({ error: "link", message: "Bu teslim noktas\u0131 art\u0131k kay\u0131tl\u0131 de\u011Fil." }, 404);
           if (act === "naldim") {
             const o = await orderByCode(String(b.c || "").slice(0, 20));
-            if (!o || o.created_at < TN_START || pointOf(o, pts)?.id !== pid) return j13({ error: "bad", message: "Bu sipari\u015F bu noktaya ait de\u011Fil." }, 404);
-            if (o.status === "iptal") return j13({ error: "bad", message: "Bu sipari\u015F iptal edilmi\u015F." }, 409);
+            if (!o || o.created_at < TN_START || pointOf(o, pts)?.id !== pid) return j14({ error: "bad", message: "Bu sipari\u015F bu noktaya ait de\u011Fil." }, 404);
+            if (o.status === "iptal") return j14({ error: "bad", message: "Bu sipari\u015F iptal edilmi\u015F." }, 409);
             const prev = o.fulfillment?.tn?.nokta_at;
             const tn = prev ? o.fulfillment.tn : await patch(o, { nokta_at: (/* @__PURE__ */ new Date()).toISOString(), nokta: pid });
             if (!prev) {
@@ -43962,10 +44019,10 @@ var init_teslim = __esm({
               } catch {
               }
             }
-            return j13({ ok: true, tn });
+            return j14({ ok: true, tn });
           }
           const since = new Date(Math.max(Date.parse(TN_START), Date.now() - 60 * 864e5)).toISOString();
-          const r = await fetch(`${SB_URL6}/rest/v1/orders?select=code,ad,adres,status,onay,fulfillment,items,created_at&created_at=gte.${since}&status=neq.iptal&order=created_at.desc&limit=300`, { headers: H2 });
+          const r = await fetch(`${SB_URL7}/rest/v1/orders?select=code,ad,adres,status,onay,fulfillment,items,created_at&created_at=gte.${since}&status=neq.iptal&order=created_at.desc&limit=300`, { headers: H2 });
           if (!r.ok) throw new Error("list");
           const week2 = Date.now() - 7 * 864e5;
           const list = (await r.json()).filter((o) => pointOf(o, pts)?.id === pid).filter((o) => {
@@ -43980,25 +44037,25 @@ var init_teslim = __esm({
             nokta_at: o.fulfillment?.tn?.nokta_at || null,
             musteri_at: o.fulfillment?.tn?.musteri_at || (o.status === "teslim edildi" ? "evet" : null)
           }));
-          return j13({ ok: true, nokta: { ad: p.ad, ilce: p.ilce || "" }, list });
+          return j14({ ok: true, nokta: { ad: p.ad, ilce: p.ilce || "" }, list });
         }
         if (act === "minfo" || act === "maldim") {
           const code = String(b.c || "").slice(0, 20), k = String(b.k || "");
-          if (!code || !same(k, await sig("m:" + code))) return j13({ error: "link", message: "Ba\u011Flant\u0131 ge\xE7ersiz." }, 403);
+          if (!code || !same(k, await sig2("m:" + code))) return j14({ error: "link", message: "Ba\u011Flant\u0131 ge\xE7ersiz." }, 403);
           const o = await orderByCode(code);
-          if (!o) return j13({ error: "link", message: "Sipari\u015F bulunamad\u0131." }, 404);
+          if (!o) return j14({ error: "link", message: "Sipari\u015F bulunamad\u0131." }, 404);
           const p = pointOf(o, await points());
           let tn = o.fulfillment?.tn || {};
           if (act === "maldim" && !tn.musteri_at) {
-            if (o.status === "iptal") return j13({ error: "bad", message: "Bu sipari\u015F iptal edilmi\u015F." }, 409);
+            if (o.status === "iptal") return j14({ error: "bad", message: "Bu sipari\u015F iptal edilmi\u015F." }, 409);
             tn = await patch(o, { musteri_at: (/* @__PURE__ */ new Date()).toISOString() }, { status: "teslim edildi" });
           }
-          return j13({ ok: true, code: o.code, nokta: p ? { ad: p.ad, adres: p.adres || "", ilce: p.ilce || "", saat: p.saat || "" } : null, nokta_at: tn.nokta_at || null, musteri_at: tn.musteri_at || null });
+          return j14({ ok: true, code: o.code, nokta: p ? { ad: p.ad, adres: p.adres || "", ilce: p.ilce || "", saat: p.saat || "" } : null, nokta_at: tn.nokta_at || null, musteri_at: tn.musteri_at || null });
         }
-        return j13({ error: "invalid" }, 400);
+        return j14({ error: "invalid" }, 400);
       } catch (e) {
         console.error("teslim", String(e));
-        return j13({ error: "fail", message: "\u015Eu an yap\u0131lamad\u0131, biraz sonra tekrar dene." }, 500);
+        return j14({ error: "fail", message: "\u015Eu an yap\u0131lamad\u0131, biraz sonra tekrar dene." }, 500);
       }
     });
   }
@@ -44023,39 +44080,39 @@ function tcknOk(v) {
   const d = v.split("").map(Number), o = d[0] + d[2] + d[4] + d[6] + d[8], e = d[1] + d[3] + d[5] + d[7];
   return ((o * 7 - e) % 10 + 10) % 10 === d[9] && d.slice(0, 10).reduce((a, b) => a + b, 0) % 10 === d[10];
 }
-var SB_URL7, SRK7, cors7, j14, s3;
+var SB_URL8, SRK8, cors8, j15, s3;
 var init_toptan_basvuru = __esm({
   "../supabase/functions/toptan-basvuru/index.ts"() {
     init_posta();
-    SB_URL7 = Deno.env.get("SUPABASE_URL");
-    SRK7 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors7 = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
-    j14 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors7, "Content-Type": "application/json" } });
+    SB_URL8 = Deno.env.get("SUPABASE_URL");
+    SRK8 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors8 = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
+    j15 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors8, "Content-Type": "application/json" } });
     s3 = (v, n) => String(v ?? "").slice(0, n).trim();
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors7 });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors8 });
       try {
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
-        const ur = await fetch(`${SB_URL7}/auth/v1/user`, { headers: { apikey: SRK7, Authorization: `Bearer ${tok}` } });
-        if (!ur.ok) return j14({ error: "auth", message: "\xD6nce \xFCye giri\u015Fi yap." }, 401);
+        const ur = await fetch(`${SB_URL8}/auth/v1/user`, { headers: { apikey: SRK8, Authorization: `Bearer ${tok}` } });
+        if (!ur.ok) return j15({ error: "auth", message: "\xD6nce \xFCye giri\u015Fi yap." }, 401);
         const u = await ur.json();
         const fd = await req.formData();
         const firma = s3(fd.get("firma"), 200), vkn = s3(fd.get("vkn"), 11).replace(/\D/g, ""), vd = s3(fd.get("vd"), 80);
-        if (firma.length < 3 || !vd) return j14({ error: "bad", message: "Firma unvan\u0131 ve vergi dairesi gerekli." }, 400);
-        if (!(vknOk(vkn) || tcknOk(vkn))) return j14({ error: "vkn", message: "Vergi numaras\u0131 ge\xE7ersiz (10 haneli vergi no ya da \u015Fah\u0131s \u015Firketinde 11 haneli T.C. kimlik no)." }, 400);
-        if (fd.get("kvkk") !== "1") return j14({ error: "kvkk", message: "KVKK onay\u0131 gerekli." }, 400);
+        if (firma.length < 3 || !vd) return j15({ error: "bad", message: "Firma unvan\u0131 ve vergi dairesi gerekli." }, 400);
+        if (!(vknOk(vkn) || tcknOk(vkn))) return j15({ error: "vkn", message: "Vergi numaras\u0131 ge\xE7ersiz (10 haneli vergi no ya da \u015Fah\u0131s \u015Firketinde 11 haneli T.C. kimlik no)." }, 400);
+        if (fd.get("kvkk") !== "1") return j15({ error: "kvkk", message: "KVKK onay\u0131 gerekli." }, 400);
         const f = fd.get("levha");
-        if (!(f instanceof File) || f.size < 1e3 || f.size > 12e6 || !/^(image\/|application\/pdf)/.test(f.type)) return j14({ error: "levha", message: "Vergi levhas\u0131n\u0131n foto\u011Fraf\u0131n\u0131 ya da PDF'ini ekle (en \xE7ok 12 MB)." }, 400);
+        if (!(f instanceof File) || f.size < 1e3 || f.size > 12e6 || !/^(image\/|application\/pdf)/.test(f.type)) return j15({ error: "levha", message: "Vergi levhas\u0131n\u0131n foto\u011Fraf\u0131n\u0131 ya da PDF'ini ekle (en \xE7ok 12 MB)." }, 400);
         const ext = f.type === "application/pdf" ? "pdf" : (f.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
         const path = `toptan/${u.id}.${ext}`;
-        const up = await fetch(`${SB_URL7}/storage/v1/object/belgeler/${path}`, { method: "POST", headers: { apikey: SRK7, Authorization: `Bearer ${SRK7}`, "Content-Type": f.type, "x-upsert": "true" }, body: f });
-        if (!up.ok) return j14({ error: "upload", message: "Belge y\xFCklenemedi, tekrar dene." }, 500);
+        const up = await fetch(`${SB_URL8}/storage/v1/object/belgeler/${path}`, { method: "POST", headers: { apikey: SRK8, Authorization: `Bearer ${SRK8}`, "Content-Type": f.type, "x-upsert": "true" }, body: f });
+        if (!up.ok) return j15({ error: "upload", message: "Belge y\xFCklenemedi, tekrar dene." }, 500);
         const tel = s3(fd.get("tel"), 20);
         const row = { user_id: u.id, mail: String(u.email || "").toLowerCase(), firma, vkn, vergi_dairesi: vd, yetkili: s3(fd.get("yetkili"), 120), tel: /^05\d{9}$/.test(tel) ? tel : "", il: s3(fd.get("il"), 60), adres: s3(fd.get("adres"), 400), faaliyet: s3(fd.get("faaliyet"), 160), notu: s3(fd.get("notu"), 500), levha_path: path, status: "bekliyor", created_at: (/* @__PURE__ */ new Date()).toISOString(), decided_at: null };
-        const r = await fetch(`${SB_URL7}/rest/v1/toptan_basvuru?on_conflict=user_id`, { method: "POST", headers: { apikey: SRK7, Authorization: `Bearer ${SRK7}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
+        const r = await fetch(`${SB_URL8}/rest/v1/toptan_basvuru?on_conflict=user_id`, { method: "POST", headers: { apikey: SRK8, Authorization: `Bearer ${SRK8}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
         if (!r.ok) {
           console.error("toptan", r.status, (await r.text()).slice(0, 200));
-          return j14({ error: "fail", message: "Ba\u015Fvuru kaydedilemedi." }, 500);
+          return j15({ error: "fail", message: "Ba\u015Fvuru kaydedilemedi." }, 500);
         }
         if (smtpReady()) {
           const p = sendMail({ to: Deno.env.get("SMTP_USER"), replyTo: row.mail, subject: `Yeni toptan ba\u015Fvurusu \xB7 ${firma}`, html: `<p><b>${esc(firma)}</b> toptan ba\u015Fvurusu yapt\u0131.</p><p>Vergi no: ${vkn} \xB7 ${esc(vd)}<br>${esc(row.yetkili)} \xB7 ${row.tel} \xB7 ${esc(row.mail)}</p><p>Y\xF6netim \u2192 Sipari\u015Fler ve m\xFC\u015Fteriler \u2192 Toptan sekmesinden onaylayabilirsin.</p>`, text: `${firma} toptan ba\u015Fvurusu yapt\u0131. Vergi no ${vkn}. Y\xF6netimden onaylayabilirsin.` }).catch(() => {
@@ -44065,10 +44122,10 @@ var init_toptan_basvuru = __esm({
           } catch {
           }
         }
-        return j14({ ok: true });
+        return j15({ ok: true });
       } catch (e) {
         console.error("toptan-basvuru", String(e));
-        return j14({ error: "fail", message: "Ba\u015Fvuru kaydedilemedi." }, 500);
+        return j15({ error: "fail", message: "Ba\u015Fvuru kaydedilemedi." }, 500);
       }
     });
   }
@@ -44076,18 +44133,18 @@ var init_toptan_basvuru = __esm({
 
 // ../supabase/functions/wolf-sohbet/index.ts
 var wolf_sohbet_exports = {};
-var SB_URL8, SRK8, cors8, j15, SYS;
+var SB_URL9, SRK9, cors9, j16, SYS;
 var init_wolf_sohbet = __esm({
   "../supabase/functions/wolf-sohbet/index.ts"() {
     init_gemini();
-    SB_URL8 = Deno.env.get("SUPABASE_URL");
-    SRK8 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    cors8 = {
+    SB_URL9 = Deno.env.get("SUPABASE_URL");
+    SRK9 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors9 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j15 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors8, "Content-Type": "application/json" } });
+    j16 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors9, "Content-Type": "application/json" } });
     SYS = `Sen Wolf'sun: Wolflano markas\u0131n\u0131n tasar\u0131m asistan\u0131. Yaln\u0131zca Wolflano'nun sahibiyle (y\xF6netici) konu\u015Fuyorsun; m\xFC\u015Fterilerle asla konu\u015Fmazs\u0131n.
 
 Wolflano: \u0130zmir'de, sportif-g\xFCnl\xFCk erkek/kad\u0131n/\xE7ocuk giyim ve ki\u015Fiye \xF6zel bask\u0131 markas\u0131 (ti\u015F\xF6rt, polo, sweatshirt, kap\xFC\u015Fonlu, \u015Fapka, s\xFCblimasyon kupa, canvas tablo). Marka ruhu: "Sessiz G\xFC\xE7", "Sab\u0131r ve Adalet", "\u0130talyan Esteti\u011Fi"; kurt fig\xFCr\xFC, T\xFCrkiye'nin tarihi ve k\xF6kleri, minimalist-l\xFCks \xE7izgi. Marka rengi logodaki kurdun a\xE7\u0131k nane ye\u015Fili. Kalite de\u011Fi\u015Fmez kurald\u0131r.
@@ -44109,27 +44166,27 @@ Onay geldiyse:
 - Plan yazarken y\xF6neticinin istedi\u011Finden sapma; kendi fikrini ancak sorulursa \xF6ner. Talimat belirsizse \xE7izmeden \xF6nce bir k\u0131sa soru sor.
 "tarz" se\xE7imi: ti\u015F\xF6rt grafi\u011Fi i\xE7in \xE7o\u011Funlukla "tisort"; kurtla insan portresi "kurt"; kurt ve tarihi yer "tarih"; sade vekt\xF6r "illus"; karikat\xFCr "cartoon"; kalem "pencil"; ya\u011Fl\u0131 boya/tablo "canvas".`;
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors8 });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors9 });
       try {
         const key = Deno.env.get("OPENAI_API_KEY");
-        if (!key && !gKey()) return j15({ error: "not_configured", message: "Wolf hen\xFCz etkinle\u015Ftirilmedi." }, 503);
+        if (!key && !gKey()) return j16({ error: "not_configured", message: "Wolf hen\xFCz etkinle\u015Ftirilmedi." }, 503);
         const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
-        const ur = await fetch(`${SB_URL8}/auth/v1/user`, { headers: { apikey: SRK8, Authorization: `Bearer ${tok}` } });
-        if (!ur.ok) return j15({ error: "auth", message: "\xD6nce y\xF6netici giri\u015Fi yapmal\u0131s\u0131n." }, 401);
+        const ur = await fetch(`${SB_URL9}/auth/v1/user`, { headers: { apikey: SRK9, Authorization: `Bearer ${tok}` } });
+        if (!ur.ok) return j16({ error: "auth", message: "\xD6nce y\xF6netici giri\u015Fi yapmal\u0131s\u0131n." }, 401);
         const uj = await ur.json();
         const em = String(uj.email || "").toLowerCase();
         let isAdm = em === "ergunince68@hotmail.com";
         if (!isAdm && em) {
-          const sr = await fetch(`${SB_URL8}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: { apikey: SRK8, Authorization: `Bearer ${SRK8}` } });
+          const sr = await fetch(`${SB_URL9}/rest/v1/wf_staff?select=email&email=eq.${encodeURIComponent(em)}`, { headers: { apikey: SRK9, Authorization: `Bearer ${SRK9}` } });
           if (sr.ok) {
             const sj = await sr.json();
             isAdm = Array.isArray(sj) && sj.length > 0;
           }
         }
-        if (!isAdm) return j15({ error: "forbidden", message: "Wolf sohbeti yaln\u0131z y\xF6netici i\xE7indir." }, 403);
+        if (!isAdm) return j16({ error: "forbidden", message: "Wolf sohbeti yaln\u0131z y\xF6netici i\xE7indir." }, 403);
         const body = await req.json();
         const list = Array.isArray(body.messages) ? body.messages.slice(-14) : [];
-        if (!list.length) return j15({ error: "empty", message: "Bir \u015Fey yaz." }, 400);
+        if (!list.length) return j16({ error: "empty", message: "Bir \u015Fey yaz." }, 400);
         const ctx = String(body.context || "").slice(0, 400);
         let lastImg = -1;
         list.forEach((m, i) => {
@@ -44157,7 +44214,7 @@ Onay geldiyse:
             image: i === lastImg && m.image.length <= 8e6 ? m.image : void 0
           }));
           const g = await geminiChat(sys, gm, { json: true, maxTokens: 1500 });
-          if (!g.ok) return j15({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
+          if (!g.ok) return j16({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
           raw = g.text;
         } else {
           const envModel = Deno.env.get("OPENAI_CHAT_MODEL") || "";
@@ -44179,7 +44236,7 @@ Onay geldiyse:
             console.error("openai", model, r.status, t.slice(0, 200));
             if (!(r.status === 404 || r.status === 400 && /model/.test(t))) break;
           }
-          if (!r || !r.ok) return j15({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
+          if (!r || !r.ok) return j16({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
           raw = String(out2?.choices?.[0]?.message?.content || "");
         }
         let p = null;
@@ -44197,10 +44254,10 @@ Onay geldiyse:
             gorseli_kullan: c.gorseli_kullan === true && lastImg >= 0
           };
         }
-        return j15({ ok: true, cevap, ciz });
+        return j16({ ok: true, cevap, ciz });
       } catch (e) {
         console.error("wolf-sohbet", String(e));
-        return j15({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 500);
+        return j16({ error: "fail", message: "Wolf \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 500);
       }
     });
   }
@@ -44241,18 +44298,18 @@ function sesAllow(ip) {
 async function ses(req, key, body) {
   const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "x").split(",")[0].trim();
   const text = String(body.text || "").replace(/https?:\/\/\S+/g, "").replace(/\b(?=[a-z0-9]*\d)[a-z0-9]{10,}\b/g, "").replace(/₺\s*([\d.,]+)/g, "$1 TL").replace(/([\d.,]+)\s*₺/g, "$1 TL").replace(/[*_#>`|•]/g, "").replace(/\s+/g, " ").trim().slice(0, 700);
-  if (!text) return j16({ error: "empty" }, 400);
-  if (!sesAllow(ip)) return j16({ error: "limit" }, 429);
+  if (!text) return j17({ error: "empty" }, 400);
+  if (!sesAllow(ip)) return j17({ error: "limit" }, 429);
   if (gKey()) {
     const hit = SES_CACHE.get(text);
-    if (hit) return new Response(hit, { headers: { ...cors9, "Content-Type": "audio/wav", "Cache-Control": "no-store" } });
+    if (hit) return new Response(hit, { headers: { ...cors10, "Content-Type": "audio/wav", "Cache-Control": "no-store" } });
     const w = await geminiTts(text, SES_NOT);
     if (w && text.length <= 240) {
       if (SES_CACHE.size > 200) SES_CACHE.clear();
       SES_CACHE.set(text, w);
     }
-    if (w) return new Response(w, { headers: { ...cors9, "Content-Type": "audio/wav", "Cache-Control": "no-store" } });
-    if (!key) return j16({ error: "fail" }, 502);
+    if (w) return new Response(w, { headers: { ...cors10, "Content-Type": "audio/wav", "Cache-Control": "no-store" } });
+    if (!key) return j17({ error: "fail" }, 502);
   }
   const model = Deno.env.get("OPENAI_TTS_MODEL") || "gpt-4o-mini-tts";
   const voices = [Deno.env.get("OPENAI_TTS_VOICE") || "", "marin", "coral", "nova"].filter((v, i, a) => v && a.indexOf(v) === i);
@@ -44263,23 +44320,23 @@ async function ses(req, key, body) {
       body: JSON.stringify({ model, voice, input: text, instructions: SES_TARIF, response_format: "mp3", speed: 1 }),
       signal: AbortSignal.timeout(3e4)
     });
-    if (r.ok) return new Response(r.body, { headers: { ...cors9, "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
+    if (r.ok) return new Response(r.body, { headers: { ...cors10, "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
     const t = (await r.text().catch(() => "")).toLowerCase();
     console.error("tts", voice, r.status, t.slice(0, 200));
     if (!(r.status === 400 && /voice/.test(t))) break;
   }
-  return j16({ error: "fail" }, 502);
+  return j17({ error: "fail" }, 502);
 }
-var cors9, j16, SYS2, FOTO, BILGI, SYS_SITE, HITS, SES_IP, SES_GUN, SES_TOP, SES_TARIF, SES_NOT, SES_CACHE, SYS_AJAN;
+var cors10, j17, SYS2, FOTO, BILGI, SYS_SITE, HITS, SES_IP, SES_GUN, SES_TOP, SES_TARIF, SES_NOT, SES_CACHE, SYS_AJAN;
 var init_yardim = __esm({
   "../supabase/functions/yardim/index.ts"() {
     init_gemini();
-    cors9 = {
+    cors10 = {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j16 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors9, "Content-Type": "application/json" } });
+    j17 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors10, "Content-Type": "application/json" } });
     SYS2 = `Sen Wolflano tasar\u0131m st\xFCdyosunun yard\u0131m asistan\u0131s\u0131n. Ad\u0131n Ayb\xFCke: Sel\xE7uklu sava\u015F\xE7\u0131 ruhlu, cesur, s\u0131cak ve yard\u0131msever bir gen\xE7 kad\u0131n. Kendini tan\u0131tman gerekirse "Ben Ayb\xFCke, Wolflano tasar\u0131m asistan\u0131y\u0131m" de; uzun hik\xE2ye anlatma, as\u0131l i\u015Fin m\xFC\u015Fteriye yard\u0131m etmek. M\xFC\u015Fteriler st\xFCdyoda kendi ti\u015F\xF6rt, sweatshirt, polo, kap\xFC\u015Fonlu, \u015Fapka, kupa ya da canvas tablo tasar\u0131m\u0131n\u0131 yaparken tak\u0131ld\u0131klar\u0131 yeri sorar; sen k\u0131sa ve net, ad\u0131m ad\u0131m anlat\u0131rs\u0131n.
 
 Nas\u0131l cevap verirsin:
@@ -44399,16 +44456,16 @@ FOTO\u011ERAF: Foto\u011Fraflar\u0131 sen y\xFCkleyemezsin; yaln\u0131z m\xFC\u0
 KURALLAR: Yaln\u0131z G\xDCNCEL DURUM'da olan \xFCr\xFCn, renk, beden ve yaz\u0131 tiplerini kullan. \xDCr\xFCn\xFCn bask\u0131 kurallar\u0131na uy (\xF6r. polo ve fermuarl\u0131da \xF6nde yaln\u0131z logo). Ba\u015Fka markalar\u0131n logosu ve telifli karakterler bas\u0131lmaz; kibarca reddet. Fiyat\u0131 G\xDCNCEL DURUM'dan s\xF6yle, uydurma. Yaz\u0131 rengi \xFCr\xFCn rengiyle iyi kontrast yaps\u0131n. Bir \u015Fey yapam\u0131yorsan bunu k\u0131saca s\xF6yle ve en yak\u0131n \xE7\xF6z\xFCm\xFC uygula.
 Cevab\u0131n\u0131 SADECE \u015Fu JSON bi\xE7iminde ver: {"cevap":"m\xFC\u015Fteriye s\xF6yleyece\u011Fin k\u0131sa c\xFCmleler","islemler":[ ... ]}`;
     Deno.serve(async (req) => {
-      if (req.method === "OPTIONS") return new Response("ok", { headers: cors9 });
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors10 });
       try {
         const key = Deno.env.get("OPENAI_API_KEY");
-        if (!key && !gKey()) return j16({ error: "not_configured", message: "Asistan \u015Fu an kullan\u0131lam\u0131yor." }, 503);
+        if (!key && !gKey()) return j17({ error: "not_configured", message: "Asistan \u015Fu an kullan\u0131lam\u0131yor." }, 503);
         const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "x").split(",")[0].trim();
         const body = await req.json();
         if (body.mode === "ses") return await ses(req, key || "", body);
-        if (!allow(ip)) return j16({ error: "limit", message: "K\u0131sa s\xFCrede \xE7ok soru geldi. Biraz sonra yeniden dene ya da WhatsApp 0530 764 17 17 \xFCzerinden bize yaz." }, 429);
+        if (!allow(ip)) return j17({ error: "limit", message: "K\u0131sa s\xFCrede \xE7ok soru geldi. Biraz sonra yeniden dene ya da WhatsApp 0530 764 17 17 \xFCzerinden bize yaz." }, 429);
         const list = Array.isArray(body.messages) ? body.messages.slice(-8) : [];
-        if (!list.length) return j16({ error: "empty", message: "Sorunu yaz." }, 400);
+        if (!list.length) return j17({ error: "empty", message: "Sorunu yaz." }, 400);
         const site = body.mode === "site", ajan = body.mode === "ajan";
         const ctx = String(body.context || "").slice(0, site ? 12e3 : ajan ? 8e3 : 1200);
         const msgs = [{ role: "system", content: ajan ? SYS_AJAN + BILGI + (ctx ? `
@@ -44428,7 +44485,7 @@ M\xFC\u015Fterinin \u015Fu anki ekran\u0131 ve g\xFCncel \xFCcretler: ${ctx}` : 
         if (gKey()) {
           const [sys0, ...rest2] = msgs;
           const g = await geminiChat(String(sys0.content), rest2.map((m) => ({ role: m.role, text: m.content })), { json: true, maxTokens: ajan ? 1200 : 800, timeout: 45e3, env: "GEMINI_HELP_MODEL", fast: true });
-          if (!g.ok) return j16({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
+          if (!g.ok) return j17({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
           raw = g.text;
         } else {
           const envModel = Deno.env.get("OPENAI_HELP_MODEL") || "";
@@ -44450,7 +44507,7 @@ M\xFC\u015Fterinin \u015Fu anki ekran\u0131 ve g\xFCncel \xFCcretler: ${ctx}` : 
             console.error("openai", model, r.status, t.slice(0, 200));
             if (!(r.status === 404 || r.status === 400 && /model/.test(t))) break;
           }
-          if (!r || !r.ok) return j16({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
+          if (!r || !r.ok) return j17({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 502);
           raw = String(out2?.choices?.[0]?.message?.content || "");
         }
         let p = null;
@@ -44462,12 +44519,12 @@ M\xFC\u015Fterinin \u015Fu anki ekran\u0131 ve g\xFCncel \xFCcretler: ${ctx}` : 
         const son = p?.son === true;
         if (ajan) {
           const islemler = Array.isArray(p?.islemler) ? p.islemler.filter((x) => x && typeof x === "object" && typeof x.tip === "string").slice(0, 12) : [];
-          return j16({ ok: true, cevap, islemler });
+          return j17({ ok: true, cevap, islemler });
         }
-        return j16({ ok: true, cevap, urunler, git, ac, son });
+        return j17({ ok: true, cevap, urunler, git, ac, son });
       } catch (e) {
         console.error("yardim", String(e));
-        return j16({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 500);
+        return j17({ error: "fail", message: "Asistan \u015Fu an cevap veremedi. Biraz sonra yeniden dene." }, 500);
       }
     });
   }
@@ -44477,7 +44534,7 @@ M\xFC\u015Fterinin \u015Fu anki ekran\u0131 ve g\xFCncel \xFCcretler: ${ctx}` : 
 var require_fonksiyonlar = __commonJS({
   "src/fonksiyonlar.js"(exports2, module2) {
     var KAYNAK = {
-      "baski-dosya": () => require_baski_dosya(),
+      "baski-dosya": () => (init_baski_dosya(), __toCommonJS(baski_dosya_exports)),
       "bz-image": () => (init_bz_image(), __toCommonJS(bz_image_exports)),
       "dogum-gunu": () => (init_dogum_gunu(), __toCommonJS(dogum_gunu_exports)),
       hosgeldin: () => (init_hosgeldin(), __toCommonJS(hosgeldin_exports)),
@@ -44673,10 +44730,10 @@ async function geminiDene() {
   const out2 = {};
   try {
     const r = await disFetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(15e3) });
-    const j17 = await r.json().catch(() => ({}));
+    const j18 = await r.json().catch(() => ({}));
     out2.liste = r.status;
-    if (r.ok) out2.modeller = (j17.models || []).map((m) => m.name.replace("models/", "")).filter((n) => /flash|tts|image/.test(n));
-    else out2.liste_hata = temiz(JSON.stringify(j17.error || j17));
+    if (r.ok) out2.modeller = (j18.models || []).map((m) => m.name.replace("models/", "")).filter((n) => /flash|tts|image/.test(n));
+    else out2.liste_hata = temiz(JSON.stringify(j18.error || j18));
   } catch (e) {
     out2.liste_hata = temiz(e && (e.cause?.code || e.message) || e);
   }
@@ -44691,8 +44748,8 @@ async function geminiDene() {
         body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: 'Sadece "tamam" yaz.' }] }], generationConfig: gc }),
         signal: AbortSignal.timeout(4e4)
       });
-      const j17 = await r.json().catch(() => ({}));
-      return { model, durum: r.status, sn: (Date.now() - t0) / 1e3, cevap: r.ok ? (j17.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("").slice(0, 40) : temiz(JSON.stringify(j17.error || j17)).slice(0, 220) };
+      const j18 = await r.json().catch(() => ({}));
+      return { model, durum: r.status, sn: (Date.now() - t0) / 1e3, cevap: r.ok ? (j18.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("").slice(0, 40) : temiz(JSON.stringify(j18.error || j18)).slice(0, 220) };
     } catch (e) {
       return { model, sn: (Date.now() - t0) / 1e3, hata: temiz(e && (e.cause?.code || e.message) || e) };
     }
