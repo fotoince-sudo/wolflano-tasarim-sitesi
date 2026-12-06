@@ -43286,9 +43286,12 @@ function campaignActive(d, now = /* @__PURE__ */ new Date()) {
 function campaignDiscount(d, mugUnits, now = /* @__PURE__ */ new Date(), prize = false) {
   const c = campaignActive(d, now);
   if (!c || mugUnits.length < 2) return null;
+  const units = mugUnits.slice().sort((x, y) => x - y), count = Math.floor(units.length / 2);
+  let discount = 0;
+  for (let i = 0; i < count; i++) discount += Math.round(units[i] * (prize && i === 0 ? 100 : c.rate)) / 100;
+  discount = money(discount);
   const rate = prize ? 100 : c.rate;
-  const discount = money(Math.round(Math.min(...mugUnits) * rate) / 100);
-  return discount > 0 ? { label: prize ? "\u015Eifre \xF6d\xFCl\xFC: ikinci kupa \xFCcretsiz" : c.label, rate, count: 1, discount, prize } : null;
+  return discount > 0 ? { label: prize ? "\u015Eifre \xF6d\xFCl\xFC: ikinci kupa \xFCcretsiz" : c.label, rate, count, discount, prize } : null;
 }
 var CheckoutError, money, ADULT, KID, CUT_SIZES, SIDES;
 var init_checkout = __esm({

@@ -505,6 +505,7 @@ body.odak .sidebar{display:none!important}
 .ad-ok .i{width:24px;height:24px;stroke-width:2.4}
 .ad-h b{display:block;font:700 19px var(--ui)}.ad-h small{display:block;color:var(--muted);font:500 13px var(--ui);margin-top:2px}
 .ad-b{width:100%;height:50px;font-size:16px}
+.ad-kmp{display:grid;gap:10px;margin:0 0 4px}.ad-kmp p{margin:0;font-size:16px;font-weight:600;line-height:1.35}.ad-k2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ad-k2 button{height:48px;font-size:16px}.ad-kmp [hidden],#added [hidden]{display:none!important}
 .ad-link{border:0;background:none;color:var(--muted);font:600 14px var(--ui);padding:8px;text-decoration:underline}
 .cartb{position:relative}
 .cartb .cnt{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 11px/20px var(--ui);text-align:center}
@@ -1068,6 +1069,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
     <div class="ad-h"><span class="ad-ok" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b id="adT">Sepete eklendi</b><small id="adS"></small></div></div>
     <p class="ad-warn" id="adW" hidden></p>
     <p class="ad-tk">✓ Basmadan önce tasarımını kontrol ediyoruz; bir sorun görürsek seni arayıp birlikte düzeltiriz.</p>
+    <div class="ad-kmp" id="adK" hidden><p id="adKq">İkinci kupa <b>%50 indirimli</b>. İster misin?</p><div class="ad-k2" id="adK1"><button class="primary" id="adKy">Evet</button><button class="ghost" id="adKn">Hayır</button></div><div class="ad-k2" id="adK2" hidden><button class="primary" id="adKh">Hazır kupalar</button><button class="ghost" id="adKd">Kendin tasarla</button></div></div>
     <button class="primary ad-b" id="adNew">Yeni tasarıma başla</button>
     <button class="ghost ad-b" id="adSame">Bu tasarımı başka ürüne de ekle</button>
     <button class="ghost ad-b" id="adPay">Sepete git</button>
@@ -6829,8 +6831,16 @@ function showAdded(already){
   $('#adT').textContent=already?'Bu tasarım zaten sepette':'Sepete eklendi';
   $('#adS').textContent='Sepette '+n+' tasarım · '+fmt(t);
   var w=issueText(),aw=$('#adW');aw.hidden=!w;aw.textContent=w?w+' Düzeltmek istersen "Bu tasarıma geri dön".':'';
-  $('#added').hidden=false;setTimeout(function(){$('#adNew').focus();},60);
+  /* İlk kupa sepete eklenince: ikinci kupa %50 sorusu (2026-12-06) */
+  var ka=!already&&kmpAskOn();$('#adK').hidden=!ka;['#adNew','#adSame','#adPay'].forEach(function(q){$(q).hidden=ka;});
+  if(ka){$('#adK1').hidden=false;$('#adK2').hidden=true;$('#adKq').innerHTML='İkinci kupa <b>%'+kmpRate()+' indirimli</b>. İster misin?';}
+  $('#added').hidden=false;setTimeout(function(){(ka?$('#adKy'):$('#adNew')).focus();},60);
 }
+function kmpCfgS(){var k=PH.site&&PH.site.kmp;return k&&typeof k==='object'&&Object.keys(k).length?k:{on:true,oran:50,bit:''};}
+function kmpRate(){var r=kmpCfgS().oran;r=(r===''||r==null)?50:+r;return r>0&&r<100?r:50;}
+function kmpAskOn(){try{var k=kmpCfgS();if(k.on!==true||state.product!=='mug')return false;var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());if(k.bit&&d>String(k.bit))return false;
+  var n=0;cartItems.forEach(function(it){var a;try{a=JSON.parse(it.sig);}catch(_){return;}if(!a||a[0]!=='mug')return;var z=it.sizes||{};for(var q in z)n+=+z[q]||0;});return n===1;}catch(_){return false;}}
+function kmpAskDone(){$('#adK').hidden=true;['#adNew','#adSame','#adPay'].forEach(function(q){$(q).hidden=false;});}
 function hideAdded(){$('#added').hidden=true;}
 /* ---------- Stokta olmayan ürün: tasarım favorilere kaydedilir, üyeye stoğa gelince e-posta gider ---------- */
 function blobToData(b){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=function(){res('');};r.readAsDataURL(b);});}
@@ -6889,6 +6899,10 @@ async function saveSoldDesign(pb){
 function freshDesign(){['front','logo','logo2','back'].forEach(function(s){SS(s).objs=[];});view.sel=null;view.grp=false;view.side='front';}
 $('#addCart').addEventListener('click',function(){addToCart();});
 $('#added').addEventListener('click',function(e){if(e.target.closest('[data-adx]'))hideAdded();});
+$('#adKy').addEventListener('click',function(){$('#adK1').hidden=true;$('#adK2').hidden=false;$('#adKq').textContent='İkinci kupanı nasıl seçmek istersin?';});
+$('#adKn').addEventListener('click',kmpAskDone);
+$('#adKh').addEventListener('click',function(){saveCart();location.href='index.html#hediye';});
+$('#adKd').addEventListener('click',function(){kmpAskDone();$('#adNew').click();});
 $('#adNew').addEventListener('click',function(){
   hideAdded();leaveOrder();closeOrder();freshDesign();renderAll();pushHist();
   openProdPage();toast('Yeni tasarım için ürününü seç. Sepetin duruyor.');
