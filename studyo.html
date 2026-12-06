@@ -5871,9 +5871,9 @@ var TPL_HEAD={giyim:'Wolflano şablonları',sapka:'Wolflano şapka şablonları'
 function tplPhoto(t){return !!(t&&(t.oil||t.mugVehicle||t.petPhoto||t.vehiclePhoto||t.teePhoto||(t.items||[]).some(function(it){return it.t==='ph';})));}
 function tplGrpOf(c){for(var i=1;i<TPL_GRPS.length-1;i++)if(TPL_GRPS[i][1].indexOf(c)>=0)return TPL_GRPS[i][0];return 'Diğer';}
 /* Şablon kategorileri (ürünün altında sade üç başlık): Fotoğraf ekle · Kurt teması · Grafikler. İçinde şablon olmayan başlık hiç görünmez. */
-var TPL_KAT=[['Fotoğraflı','Fotoğraf ekle'],['Kurt','Kurt teması'],['Grafik','Grafikler']];
+var TPL_KAT=[['Kahraman','Kahraman Wolf\'lar'],['Fotoğraflı','Fotoğraf ekle'],['Kurt','Kurt teması'],['Grafik','Grafikler']]; /* Kahraman Wolf'lar (meslek serisi) kendi sekmesinde, en başta */
 var TPL_KURT_C=['Kurt geziyor','Wolf tasarımları','İmza koleksiyonu','Baskı serisi'];
-function tplKat(t){if(!t||t.c==='Zemin')return '';if(tplPhoto(t))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(t.c)>=0||/kurt|wolf/i.test(String(t.n||'')))return 'Kurt';return 'Grafik';}
+function tplKat(t){if(!t||t.c==='Zemin')return '';if(t.c===TPL_CAT_KAHRAMAN)return 'Kahraman';if(tplPhoto(t))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(t.c)>=0||/kurt|wolf/i.test(String(t.n||'')))return 'Kurt';return 'Grafik';}
 function tplKatAny(c,t){if(t&&t.items)return tplKat(t);
   if(t&&t.data){var j='';try{j=JSON.stringify(t.data);}catch(_){}if(/"slot":(1|true)|"phEmpty"|"teePhotoBg"|"oilBg"/.test(j)||/foto[gğ]raf/i.test(String(t.title||'')))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(c)>=0||/kurt|wolf/i.test(String(t.title||'')))return 'Kurt';return 'Grafik';}
   if(c==='Zemin')return '';return (TPL_KURT_C.indexOf(c)>=0||/kurt|wolf/i.test(String(c||'')))?'Kurt':'Grafik';}
