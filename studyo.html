@@ -2243,7 +2243,11 @@ var TPLS=[
      2) Dışa aktarma linkini sablon/is.json'a ekle: {"ad":"meslek-<id>","baslik":"Wolf <Meslek>","kat":"Kahraman Wolf'lar","sigdir":[3000,3000],"url":"..."}
         GitHub işi görseli büyütür, zemini saydam yapar, sablon/web/meslek-<id>.webp ve 300 dpi baskı dosyasını üretir.
      3) Tablodaki satırda hazir:1 yap. Şablonlar stüdyoda görünür; "Ürün yap" ile tişört ve kupa ürünleri tek dokunuşla çıkar.
-   Söz iki satıra bölünecekse '|' ile ayrılır. */
+   Söz iki satıra bölünecekse '|' ile ayrılır.
+   Kupa zemini: seri için ortak zemin (MESLEK_ZEMIN:1 → sablon/web/meslek-zemin.webp) ya da mesleğe özel zemin
+   (satırda zem:1 → sablon/web/meslek-zemin-<id>.webp; ortak zeminin önüne geçer). Zemin is.json'a "tuval":[2362,1063] ile eklenir
+   (kupa ölçüsüne boşluksuz oturur). Tişörtte zemin yok, tişörtün rengi zemindir. */
+var MESLEK_ZEMIN=0;
 var MESLEKLER=[
   {id:'ogretmen', ad:'Öğretmen',  bas:'ÖĞRETMENİM',  soz:'Yolumu aydınlatan|öğretmenime'},
   {id:'doktor',   ad:'Doktor',    bas:'DOKTORUM',    soz:'Şifa ellerinde,|cesaret yüreğinde'},
@@ -2267,6 +2271,8 @@ function meslekTpls(m){
     T(m.bas,'Cinzel','ink',150,470,-300),
     T(L[0],'Cormorant Garamond','ink',118,470,(L[1]?-80:-20))].concat(L[1]?[T(L[1],'Cormorant Garamond','ink',118,470,60)]:[]).concat([
     T('WOLFLANO','Manrope','ink',52,470,300)])};
+  var zu=m.zem?'sablon/web/meslek-zemin-'+m.id+'.webp':(MESLEK_ZEMIN?'sablon/web/meslek-zemin.webp':'');
+  if(zu)mug.items.unshift({t:'img',u:zu,aw:2362,ah:1063,w:2362,h:1063,dx:0,dy:0,fixed:1});
   return [tee,mug];
 }
 MESLEKLER.forEach(function(m){if(m.hazir)meslekTpls(m).forEach(function(t){TPLS.push(t);});});
