@@ -68,7 +68,9 @@ function split(html) {
   const h = (t) => crypto.createHash('md5').update(t).digest('hex').slice(0, 10);
   const jf = 'app-' + h(js[1]) + '.js', cf = 'app-' + h(css[1]) + '.css';
   fs.writeFileSync(path.join(root, jf), js[1]); fs.writeFileSync(path.join(root, cf), css[1]);
-  return html.replace(js[0], () => '<script src="/' + jf + '"></script>').replace(css[0], () => '<link rel="stylesheet" href="/' + cf + '">');
+  // 2026-12-06: tarayıcı önbelleğindeki eski sayfa artık sunucuda olmayan bir kod/stil dosyasını isterse sayfa bir kez taze yüklenir (stilsiz "Yükleniyor…" ekranı kalmasın)
+  const heal = " onerror=\"try{var t=+sessionStorage.wfR||0;if(Date.now()-t>60000){sessionStorage.wfR=Date.now();location.replace(location.pathname+'?r='+Date.now()+location.hash)}}catch(e){location.reload()}\"";
+  return html.replace(js[0], () => '<script src="/' + jf + '"' + heal + '></script>').replace(css[0], () => '<link rel="stylesheet" href="/' + cf + '"' + heal + '>');
 }
 const sp = split(tpl);
 if (sp) { tpl = sp; fs.writeFileSync(path.join(root, 'index.html'), tpl); }

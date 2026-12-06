@@ -41,12 +41,23 @@ jobs:
       - name: Arama motoru sayfalarını üret
         run: node .github/onizle.mjs
       - name: Önceki ortak kod dosyalarını koru
-        # Önbellekteki eski sayfa birkaç dakika eski kod dosyasını isteyebilir; bir önceki yayının dosyaları da kalsın
+        # Önbellekteki eski sayfa (açık kalmış sekme, geri tuşu) eski kod dosyasını isteyebilir.
+        # 2026-12-06: yalnız bir önceki yayın değil, son 14 günde yayında olan tüm kod/stil dosyaları kalır (varliklar.txt: dosya + en son yayında olduğu an)
         run: |
-          git fetch -q --depth 1 origin yayin || exit 0
+          now=$(date +%s)
+          ls dist | grep -E '^(app|st)-[a-f0-9]+\.(js|css)$' | sed "s/$/ $now/" > /tmp/new.txt || true
+          git fetch -q --depth 1 origin yayin || { cp /tmp/new.txt dist/varliklar.txt; exit 0; }
+          git show FETCH_HEAD:varliklar.txt > /tmp/old.txt 2>/dev/null || : > /tmp/old.txt
           for f in $( (git show FETCH_HEAD:index.html; git show FETCH_HEAD:studyo.html) 2>/dev/null | grep -o '\(app\|st\)-[a-f0-9]*\.\(js\|css\)' | sort -u); do
-            [ -f "dist/$f" ] || git show "FETCH_HEAD:$f" > "dist/$f" 2>/dev/null || true
+            grep -q "^$f " /tmp/old.txt || echo "$f $now" >> /tmp/old.txt
           done
+          sort -u /tmp/old.txt | while read f t; do
+            [ -n "$f" ] && [ ! -f "dist/$f" ] || continue
+            [ $((now - t)) -lt 1209600 ] || continue
+            git show "FETCH_HEAD:$f" > "dist/$f" 2>/dev/null && echo "$f $t" >> /tmp/new.txt || rm -f "dist/$f"
+          done
+          cp /tmp/new.txt dist/varliklar.txt
+          echo "Korunan kod dosyası: $(wc -l < dist/varliklar.txt)"
       - name: yayin dalına koy
         run: |
           cd dist
