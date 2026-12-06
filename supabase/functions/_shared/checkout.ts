@@ -409,7 +409,7 @@ export function campaignActive(d: Row, now = new Date()) {
   const rate = k.oran === "" || k.oran == null ? 50 : Number(k.oran);
   if (!Number.isFinite(rate) || rate <= 0 || rate >= 100) return null;
   const day = istanbulDay(now);
-  if (k.bas && day < String(k.bas)) return null;
+  // 2026-12-06: ikinci kupa %50 hemen geçerli; başlangıç tarihi (bas) yalnız şifre harfleri için
   if (k.bit && day > String(k.bit)) return null;
   return { rate, label: String(k.ad || "İkinci kupa %" + rate + " indirimli").slice(0, 80) };
 }
