@@ -754,5 +754,15 @@
   "kat": "__adm",
   "url": "",
   "alfa": true
+ },
+ {
+  "ad": "meslek-ogretmen",
+  "baslik": "Wolf Öğretmen",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak/meslek-ogretmen.png)"
  }
 ]
