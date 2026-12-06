@@ -1029,6 +1029,15 @@ body.cko #nav,body.cko .menu-btn,body.cko .lang,body.cko #cartBtn,body.cko #ann{
 .ci .scm{display:inline;font:600 13px var(--ui);color:var(--ink)}
 /* Uzun açıklamalı özet satırı (teslim noktası notu) ekrandan taşmasın (2026-12-06) */
 .sumr>span:first-child{flex:1 1 auto!important;min-width:0!important;overflow-wrap:anywhere}
+/* Ana sayfa bağlantısı ve sözleşme penceresi */
+.hml{padding-top:10px;margin-bottom:-12px}
+.hml a{display:inline-flex;align-items:center;gap:6px;color:var(--green);font:600 14px var(--ui);text-decoration:none;padding:4px 0}
+.hml a svg{width:18px;height:18px}
+.lgs{position:fixed;left:0;right:0;bottom:0;top:6vh;z-index:90;background:var(--bg,#f7f9f8);border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.lgs .lgh{display:flex;justify-content:flex-end;padding:10px 14px;border-bottom:1px solid var(--line)}
+.lgs .lgh .btn{width:auto}
+.lgs .lgb{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;padding-bottom:24px}
+.lgs .lgb .wrap.page{padding-top:12px}
 /* İkinci kupa sorusu */
 .kask .kq1,.kask .kq2{padding:4px 0 2px;display:grid;gap:8px}
 .kask .kqt{margin:0;font:600 16px/1.35 var(--ui);color:var(--ink)}
@@ -5574,6 +5583,8 @@ function route(){try{document.documentElement.classList.remove('wfpg');}catch(_)
       status.innerHTML=ldWait();
     }
   }else main.innerHTML=VIEWS[h](pid);
+  /* Her sayfada üstte "Ana sayfa" (logoya basınca ana sayfaya gidildiğini herkes bilmiyor, 2026-12-06) */
+  try{var oh=main.querySelector(':scope>.hml');if(oh)oh.remove();if(h!=='ana'&&h!=='yonetim'&&h!=='crm')main.insertAdjacentHTML('afterbegin','<div class="wrap hml"><a href="#ana"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Ana sayfa</a></div>');}catch(_){}
   try{stPage(h,pid);}catch(_){}
   if(h==='tasarla')calc('p');if(h!=='hesabim')accMode='login';if(h==='yonetim'){if(!A||!A.dirty)A=newA();}
   var links=pagesNow().map(function(p){return '<a href="#'+p[0]+'"'+(p[0]===act?' class="on" aria-current="page"':'')+'>'+p[1]+'</a>';}).join('');
@@ -5630,8 +5641,13 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function addedSheet(p,k){$('#layer').innerHTML='<div class="scrim" data-close></div><div class="ats" role="dialog" aria-label="Ürün sepetine eklendi"><div class="hd"><b><i>✓</i>Ürün sepetine eklendi</b><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div><div class="it"><img src="'+IMG(p)+'" alt=""><div><small class="ty">'+pTypeColor(p)+'</small><b>'+esc(p.name)+'</b>'+(k&&ckSz(k)?'<span class="asz">Beden: '+esc(ckSz(k))+'</span>':'')+'<span class="pz">'+tl(p.price)+'</span></div></div><div class="acts"><a class="btn" href="#sepet" data-close>Sepeti gör ('+cartCount()+')</a><button class="btn soft" type="button" data-close>Alışverişe devam et</button></div></div>';}
 function openMenu(){
   $('#layer').innerHTML='<div class="scrim" data-close></div><nav class="drawer" aria-label="Menü"><div class="hd"><span class="word">WOLF<b>LANO</b></span><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div>'+
-  pagesNow().map(function(p){return '<a href="#'+p[0]+'"'+(p[0]===cur?' class="on"':'')+'>'+esc(p[1])+'</a>';}).join('')+'</nav>';
+  (pagesNow().some(function(p){return p[0]==='ana';})?'':'<a href="#ana"'+(cur==='ana'?' class="on"':'')+'>Ana sayfa</a>')+pagesNow().map(function(p){return '<a href="#'+p[0]+'"'+(p[0]===cur?' class="on"':'')+'>'+esc(p[1])+'</a>';}).join('')+'</nav>';
 }
+/* Sözleşmeler (KVKK, mesafeli satış, iade, şartlar) ödeme/onay ekranından açılınca sayfadan çıkmadan üstte açılır (2026-12-06) */
+var LG_P={kvkk:1,mesafeli:1,iade:1,sartlar:1};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.closest('footer,.copy,.lgs'))return;var k=a.getAttribute('href').slice(1);if(!LG_P[k]||!VIEWS[k])return;
+  e.preventDefault();e.stopPropagation();
+  $('#layer').innerHTML='<div class="scrim" data-close></div><div class="lgs" role="dialog" aria-modal="true"><div class="lgh"><button type="button" class="btn sm" data-close>Kapat</button></div><div class="lgb">'+VIEWS[k]()+'</div></div>';},true);
 function cartCount(){var n=0;for(var k in cart)n+=cart[k];return n+scItems().length;}
 /* Bekleyen sepet kaydı: e-postası bilinen müşterinin (üye ya da ödeme ekranında e-posta yazmış) sepeti Wolflano'ya kaydedilir (sunucu: sepet) */
 var CP={t:null,last:''};
