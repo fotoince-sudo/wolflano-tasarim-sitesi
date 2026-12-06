@@ -1825,6 +1825,30 @@
   "tamam": true,
   "yon": "yatay"
  },
+ "kupa-wolf-ogretmen-sinifta": {
+  "ad": "Wolf Öğretmen · Sınıfta · kupa",
+  "baski": [
+   2362,
+   1063
+  ],
+  "buyutulmus": [
+   9448,
+   4252
+  ],
+  "dolgu": true,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   2362,
+   1063
+  ],
+  "kirpilmis": [
+   2362,
+   1063
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
  "kupa-yemek-adana": {
   "ad": "Adana · Adana kebap",
   "baski": [
@@ -2060,6 +2084,54 @@
   ],
   "tamam": true,
   "yon": "yatay"
+ },
+ "meslek-ogretmen-kizilelma": {
+  "ad": "Wolf Öğretmen · Kızılelma",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   4924,
+   4876
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1231,
+   1219
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
+ "meslek-ogretmen-sevgiyle": {
+  "ad": "Wolf Öğretmen · Sevgiyle",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   4996,
+   5024
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1249,
+   1256
+  ],
+  "tamam": true,
+  "yon": "dikey"
  },
  "meslek-zemin": {
   "ad": "Kahraman Wolf'lar · ortak kupa zemini",

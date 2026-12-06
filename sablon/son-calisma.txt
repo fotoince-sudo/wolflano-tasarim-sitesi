@@ -1,2 +1,3 @@
-meslek-doktor kaynak (1264, 1264) -> 3000 x 3000
-meslek-hemsire kaynak (1264, 1264) -> 3000 x 3000
+meslek-ogretmen-kizilelma kaynak (1264, 1264) -> 3000 x 3000
+meslek-ogretmen-sevgiyle kaynak (1264, 1264) -> 3000 x 3000
+kupa-wolf-ogretmen-sinifta kaynak (2362, 1063) -> 2362 x 1063
