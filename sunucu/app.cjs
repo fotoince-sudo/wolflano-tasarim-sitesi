@@ -43223,7 +43223,6 @@ function campaignActive(d, now = /* @__PURE__ */ new Date()) {
   const rate = k.oran === "" || k.oran == null ? 50 : Number(k.oran);
   if (!Number.isFinite(rate) || rate <= 0 || rate >= 100) return null;
   const day2 = istanbulDay(now);
-  if (k.bas && day2 < String(k.bas)) return null;
   if (k.bit && day2 > String(k.bit)) return null;
   return { rate, label: String(k.ad || "\u0130kinci kupa %" + rate + " indirimli").slice(0, 80) };
 }
