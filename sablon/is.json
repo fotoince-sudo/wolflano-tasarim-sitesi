@@ -814,5 +814,35 @@
    3000
   ],
   "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-ogretmen-kizilelma",
+  "baslik": "Wolf Öğretmen · Kızılelma",
+  "kat": "Kahraman Wolf'lar",
+  "url": "(kaynak)",
+  "sigdir": [
+   3000,
+   3000
+  ]
+ },
+ {
+  "ad": "meslek-ogretmen-sevgiyle",
+  "baslik": "Wolf Öğretmen · Sevgiyle",
+  "kat": "Kahraman Wolf'lar",
+  "url": "(kaynak)",
+  "sigdir": [
+   3000,
+   3000
+  ]
+ },
+ {
+  "ad": "kupa-wolf-ogretmen-sinifta",
+  "baslik": "Wolf Öğretmen · Sınıfta · kupa",
+  "kat": "Kahraman Wolf'lar",
+  "url": "(kaynak)",
+  "tuval": [
+   2362,
+   1063
+  ]
  }
 ]
