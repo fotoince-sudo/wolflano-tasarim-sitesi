@@ -83,7 +83,8 @@ for j in jobs:
         crop = im.size
         big = up4(im)
         land = big.width > big.height
-        W, H = tuple(j['tuval']) if j.get('tuval') else ((A3[1], A3[0]) if land else A3)
+        W, H = tuple(j['tuval']) if j.get('tuval') else (tuple(j['sigdir']) if j.get('sigdir') else ((A3[1], A3[0]) if land else A3))
+        # sigdir: verilen tuvale esnetmeden, %96 sığdırarak ortalar (meslek serisi: kare tuval, yazılar stüdyoda ayrı durur)
         if j.get('tuval'):
             # Kupa: kenarda boşluk kalmasın. En fazla %5 yatay esnetme (göze batmaz), kalan fark üstten/alttan eşit kırpılır.
             st = min(max((W / H) / (big.width / big.height), 1.0), 1.05)
