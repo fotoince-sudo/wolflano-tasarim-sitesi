@@ -2251,6 +2251,8 @@ var TPLS=[
 var MESLEK_ZEMIN=1; /* 2026-12-06: ortak zemin seçildi */
 var MESLEKLER=[
   {id:'ogretmen', ad:'Öğretmen',  bas:'ÖĞRETMENİM',  soz:'Yolumu aydınlatan|öğretmenime', hazir:1},
+  {id:'ogretmen-kizilelma', ad:'Öğretmen', v:'Kızılelma', bas:'ÖĞRETMENİM', soz:'Geleceğe yol gösteren|kahramanım', hazir:1},
+  {id:'ogretmen-sevgiyle',  ad:'Öğretmen', v:'Sevgiyle',  bas:'ÖĞRETMENİM', soz:'İyi ki|öğretmenimsin', hazir:1},
   {id:'doktor',   ad:'Doktor',    bas:'DOKTORUM',    soz:'Şifa ellerinde,|cesaret yüreğinde', hazir:1},
   {id:'hemsire',  ad:'Hemşire',   bas:'HEMŞİREM',    soz:'Gece demeden,|yorgun demeden', hazir:1},
   {id:'polis',    ad:'Polis',     bas:'POLİSİM',     soz:'Biz uyurken|o nöbette'},
@@ -2286,6 +2288,8 @@ function meslekTpls(m){
 }
 MESLEKLER.forEach(function(m){if(m.hazir)meslekTpls(m).forEach(function(t){TPLS.push(t);});});
 /* Sahne tasarımları (hikâyeli, tam kupa çevresi; yazı yok, müşteri isterse ekler) */
+TPLS.push({c:TPL_CAT_KAHRAMAN,n:'Wolf Öğretmen · Sınıfta · kupa',p:'kupa',product:'mug',cut:'sub',area:'mugw',cm:[20,9],yon:'yatay',box:[2362,1063],items:[
+  {t:'img',u:'sablon/web/kupa-wolf-ogretmen-sinifta.webp',aw:2362,ah:1063,w:2362,h:1063,dx:0,dy:0,fixed:1}]});
 TPLS.push({c:TPL_CAT_KAHRAMAN,n:'Wolf Okul Müdürü · tören · kupa',p:'kupa',product:'mug',cut:'sub',area:'mugw',cm:[20,9],yon:'yatay',box:[2362,1063],items:[
   {t:'img',u:'sablon/web/kupa-wolf-mudur.webp',aw:2362,ah:1063,w:2362,h:1063,dx:0,dy:0,fixed:1}]});
 /* Seri sırt baskısı: "Hedef Kızılelma" (yalnız yazı + simgemiz siyah-yeşil-siyah üç çizgi); her tişörtün arkasına */
