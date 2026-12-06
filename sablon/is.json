@@ -794,5 +794,25 @@
    1063
   ],
   "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-doktor",
+  "baslik": "Wolf Doktor",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-hemsire",
+  "baslik": "Wolf Hemşire",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
  }
 ]

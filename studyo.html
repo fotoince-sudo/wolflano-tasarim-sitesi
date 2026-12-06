@@ -2243,7 +2243,8 @@ var TPLS=[
      2) Dışa aktarma linkini sablon/is.json'a ekle: {"ad":"meslek-<id>","baslik":"Wolf <Meslek>","kat":"Kahraman Wolf'lar","sigdir":[3000,3000],"url":"..."}
         GitHub işi görseli büyütür, zemini saydam yapar, sablon/web/meslek-<id>.webp ve 300 dpi baskı dosyasını üretir.
      3) Tablodaki satırda hazir:1 yap. Şablonlar stüdyoda görünür; "Ürün yap" ile tişört ve kupa ürünleri tek dokunuşla çıkar.
-   Söz iki satıra bölünecekse '|' ile ayrılır.
+   Söz iki satıra bölünecekse '|' ile ayrılır. Bir mesleğin başka çeşitleri (4–5 çeşit) ayrı satırdır: id benzersiz
+   (ör. 'ogretmen-2'), v:'Sınıfta' gibi çeşit adı şablon adına eklenir ("Wolf Öğretmen · Sınıfta"); söz ve başlık çeşide göre değişebilir.
    Kupa zemini: seri için ortak zemin (MESLEK_ZEMIN:1 → sablon/web/meslek-zemin.webp) ya da mesleğe özel zemin
    (satırda zem:1 → sablon/web/meslek-zemin-<id>.webp; ortak zeminin önüne geçer). Zemin is.json'a "tuval":[2362,1063] ile eklenir
    (kupa ölçüsüne boşluksuz oturur). Tişörtte zemin yok, tişörtün rengi zemindir. */
@@ -2261,12 +2262,13 @@ var MESLEKLER=[
 ];
 function meslekTpls(m){
   var art='sablon/web/meslek-'+m.id+'.webp',L=m.soz.split('|'),T=function(v,f,c,z,dx,dy){return {t:'text',v:v,f:f,c:c,z:z,dx:dx,dy:dy,r:0,fx:null};};
-  var tee={c:TPL_CAT_KAHRAMAN,n:'Wolf '+m.ad,p:'giyim',product:'tee',area:'a4',yon:'dikey',box:[2100,2970],meslek:m.id,items:[
+  var nm='Wolf '+m.ad+(m.v?' · '+m.v:'');
+  var tee={c:TPL_CAT_KAHRAMAN,n:nm,p:'giyim',product:'tee',area:'a4',yon:'dikey',box:[2100,2970],meslek:m.id,items:[
     {t:'img',u:art,aw:1600,ah:1600,w:1980,h:1980,dx:0,dy:-470},
     T(m.bas,'Cinzel','ink',250,0,690),
     T(L[0],'Cormorant Garamond','ink',150,0,(L[1]?915:960))].concat(L[1]?[T(L[1],'Cormorant Garamond','ink',150,0,1085)]:[]).concat([
     T('WOLFLANO','Manrope','ink',72,0,1290)])};
-  var mug={c:TPL_CAT_KAHRAMAN,n:'Wolf '+m.ad+' · kupa',p:'kupa',product:'mug',cut:'sub',area:'mugw',cm:[20,9],yon:'yatay',box:[2362,1063],meslek:m.id,items:[
+  var mug={c:TPL_CAT_KAHRAMAN,n:nm+' · kupa',p:'kupa',product:'mug',cut:'sub',area:'mugw',cm:[20,9],yon:'yatay',box:[2362,1063],meslek:m.id,items:[
     {t:'img',u:art,aw:1600,ah:1600,w:1063,h:1063,dx:-610,dy:0},
     T(m.bas,'Cinzel','ink',150,470,-300),
     T(L[0],'Cormorant Garamond','ink',118,470,(L[1]?-80:-20))].concat(L[1]?[T(L[1],'Cormorant Garamond','ink',118,470,60)]:[]).concat([
