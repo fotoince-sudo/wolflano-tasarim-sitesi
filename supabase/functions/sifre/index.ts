@@ -39,12 +39,20 @@ Deno.serve(async (req) => {
     const catalog = cr.ok ? (await cr.json())[0]?.data : null;
     if (!catalog || !campaignActive(catalog)) return j({ error: 'closed', message: 'Kampanya şu an açık değil.' }, 409);
 
+    // 2026-12-06: tahminler her pazar 12.00'de (Türkiye saati) kapanır; sonuçlar ardından açıklanır, yeni hafta pazartesi 00.00'da başlar
+    const tr = new Date(Date.now() + 3 * 3600e3);
+    if (tr.getUTCDay() === 0 && tr.getUTCHours() >= 12)
+      return j({ error: 'closed', message: "Bu haftanın tahminleri pazar 12.00'de kapandı. Sonuçlar birazdan açıklanacak; yeni şifrenin ilk harfi pazartesi 00.00'da TikTok'ta." }, 409);
     const kod = norm(body?.kod);
     if (kod.length < 3) return j({ error: 'kod', message: 'Şifreyi eksiksiz yaz.' }, 400);
 
     const ar = await fetch(`${SB_URL}/rest/v1/wf_kasa?select=note&folder=eq.${encodeURIComponent(KLASOR)}&title=eq.Cevap&order=updated_at.desc&limit=1`, { headers: H });
     const cevap = ar.ok ? norm((await ar.json())[0]?.note) : '';
     if (!cevap) return j({ error: 'wait', message: 'Bu haftanın şifresi henüz tamamlanmadı. Harfleri toplamaya devam et.' }, 409);
+    // 2026-12-06: tüm harfler açılmadan gönderim yok (doğru tahmin bile kabul edilmez). Açılan harfler yönetimde kmp.harf ("W?L???")
+    const harf = String((catalog as any)?.kmp?.harf || '').toLocaleUpperCase('tr').replace(/\s/g, '');
+    if (!harf || harf.includes('?') || norm(harf).length < cevap.length)
+      return j({ error: 'wait', message: 'Harfler henüz tamamlanmadı. Altı harfin hepsi açılınca şifreni gönderebilirsin.' }, 409);
 
     // Kural: üye olmalı ve en az bir kupa siparişi vermiş olmalı (üyelik e-postasıyla)
     // Üye olmadan (misafir) verilen sipariş de sayılır: aynı e-postayla eşleşir
