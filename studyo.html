@@ -2276,13 +2276,13 @@ function meslekTpls(m){
     T(m.bas,'Cinzel','ink',150,470,-300),
     T(L[0],'Cormorant Garamond','ink',118,470,(L[1]?-80:-20))].concat(L[1]?[T(L[1],'Cormorant Garamond','ink',118,470,60)]:[]).concat([
     T('WOLFLANO','Manrope','ink',52,470,300)])};
-  /* Fotoğraflı kupa (her meslekte kendiliğinden): solda kurt, ortada başlık ve söz, sağda müşterinin fotoğrafı (öğretmeninin, doktorunun…) */
+  /* Fotoğraflı kupa (her meslekte kendiliğinden; foto yeri kareye yakın, hafif dikey 690 × 790 — yerleştirmesi rahat; beyaz kontur, hafif yuvarlak köşe): solda kurt, ortada başlık ve söz, sağda müşterinin fotoğrafı (öğretmeninin, doktorunun…) */
   var ph={c:TPL_CAT_KAHRAMAN,n:nm+' · fotoğraflı kupa',p:'kupa',product:'mug',cut:'sub',area:'mugw',cm:[20,9],yon:'yatay',box:[2362,1063],meslek:m.id,items:[
-    {t:'ph',e:'none',w:620,h:840,dx:830,dy:0,r:0},
+    {t:'ph',e:'none',w:690,h:790,dx:800,dy:0,r:0,bw:22,bc:'#ffffff',br:16},
     {t:'img',u:art,aw:1600,ah:1600,w:900,h:900,dx:-730,dy:30},
-    T(m.bas,'Cinzel','ink',100,90,-270),
-    T(L[0],'Cormorant Garamond','ink',84,90,(L[1]?-90:-40))].concat(L[1]?[T(L[1],'Cormorant Garamond','ink',84,90,15)]:[]).concat([
-    T('WOLFLANO','Manrope','ink',42,90,290)])};
+    T(m.bas,'Cinzel','ink',92,60,-270),
+    T(L[0],'Cormorant Garamond','ink',84,60,(L[1]?-90:-40))].concat(L[1]?[T(L[1],'Cormorant Garamond','ink',84,60,15)]:[]).concat([
+    T('WOLFLANO','Manrope','ink',42,60,290)])};
   var zu=m.zem?'sablon/web/meslek-zemin-'+m.id+'.webp':(MESLEK_ZEMIN?'sablon/web/meslek-zemin.webp':'');
   if(zu){mug.items.unshift({t:'img',u:zu,aw:2362,ah:1063,w:2362,h:1063,dx:0,dy:0,fixed:1});ph.items.unshift({t:'img',u:zu,aw:2362,ah:1063,w:2362,h:1063,dx:0,dy:0,fixed:1});}
   return [tee,mug,ph];
@@ -5210,6 +5210,8 @@ function tplObjects(t,A,sc,ink){
     }
     if(t.teePhoto&&it.t==='img'){o.fitPrintArea=true;o.teePhotoBg=true;o.lock=true;o.thru=1;}
     if(t.teePhoto&&it.t==='ph'){o.teePhoto=true;o.bw=2*sc;o.br=3*sc;o.bc='#ffffff';}
+    /* Şablondan çerçeve (kontur): bw kalınlık, bc renk, br köşe yuvarlaklığı (şablon birimiyle) */
+    if(it.bw){o.bw=it.bw*sc;o.bc=it.bc||'#ffffff';if(it.br)o.br=it.br*sc;}
     if(it.musicRadius)o.br=it.musicRadius*sc;
     if(it.visorRadius)o.visorRadius=it.visorRadius;
     if(it.zem)o.zem=1;
