@@ -2276,6 +2276,9 @@ function meslekTpls(m){
   return [tee,mug];
 }
 MESLEKLER.forEach(function(m){if(m.hazir)meslekTpls(m).forEach(function(t){TPLS.push(t);});});
+/* Sahne tasarımları (hikâyeli, tam kupa çevresi; yazı yok, müşteri isterse ekler) */
+TPLS.push({c:TPL_CAT_KAHRAMAN,n:'Wolf Okul Müdürü · tören · kupa',p:'kupa',product:'mug',cut:'sub',area:'mugw',cm:[20,9],yon:'yatay',box:[2362,1063],items:[
+  {t:'img',u:'sablon/web/kupa-wolf-mudur.webp',aw:2362,ah:1063,w:2362,h:1063,dx:0,dy:0,fixed:1}]});
 /* Seri sırt baskısı: "Hedef Kızılelma" (yalnız yazı + simgemiz siyah-yeşil-siyah üç çizgi); her tişörtün arkasına */
 TPLS.push({c:TPL_CAT_KAHRAMAN,n:'Hedef Kızılelma · sırt',p:'giyim',product:'tee',area:'a4',yon:'yatay',box:[2970,2100],items:[
   {t:'text',v:'Türkiye\'nin kahraman Wolf\'ları varken',f:'Cormorant Garamond',c:'ink',z:150,dx:0,dy:-470,r:0,fx:null},
