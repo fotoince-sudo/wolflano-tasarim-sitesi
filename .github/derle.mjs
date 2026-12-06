@@ -44,7 +44,7 @@ for (const f of ['index.html', 'studyo.html']) {
     if (best && best[1].length > 100000) {
       const jf = 'st-' + crypto.createHash('md5').update(best[1]).digest('hex').slice(0, 10) + '.js';
       fs.writeFileSync(path.join(out, jf), best[1]);
-      html = html.replace(best[0], () => '<script src="/' + jf + '"></script>');
+      html = html.replace(best[0], () => '<script src="/' + jf + '"' + " onerror=\"try{var t=+sessionStorage.wfR||0;if(Date.now()-t>60000){sessionStorage.wfR=Date.now();location.replace(location.pathname+'?r='+Date.now()+location.hash)}}catch(e){location.reload()}\"" + '></script>');
       console.log('studyo kodu ayrıldı:', jf, (best[1].length / 1024).toFixed(0) + ' KB');
     }
   }
