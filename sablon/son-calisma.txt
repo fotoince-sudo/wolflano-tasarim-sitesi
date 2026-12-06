@@ -1,1 +1,2 @@
-kupa-wolf-mudur kaynak (2362, 1063) -> 2362 x 1063
+meslek-doktor kaynak (1264, 1264) -> 3000 x 3000
+meslek-hemsire kaynak (1264, 1264) -> 3000 x 3000

@@ -1989,6 +1989,54 @@
   "tamam": true,
   "yon": "dikey"
  },
+ "meslek-doktor": {
+  "ad": "Wolf Doktor",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5048,
+   4824
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1262,
+   1206
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
+ "meslek-hemsire": {
+  "ad": "Wolf Hemşire",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   4892,
+   4916
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1223,
+   1229
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
  "meslek-ogretmen": {
   "ad": "Wolf Öğretmen",
   "baski": [
