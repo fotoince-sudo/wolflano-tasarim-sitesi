@@ -1801,6 +1801,30 @@
   "tamam": true,
   "yon": "yatay"
  },
+ "kupa-wolf-mudur": {
+  "ad": "Wolf Okul Müdürü · tören · kupa",
+  "baski": [
+   2362,
+   1063
+  ],
+  "buyutulmus": [
+   9448,
+   4252
+  ],
+  "dolgu": true,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   2362,
+   1063
+  ],
+  "kirpilmis": [
+   2362,
+   1063
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
  "kupa-yemek-adana": {
   "ad": "Adana · Adana kebap",
   "baski": [

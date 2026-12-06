@@ -1,2 +1,1 @@
-meslek-zemin kaynak (2362, 1063) -> 2362 x 1063
-meslek-zemin-ogretmen kaynak (2362, 1063) -> 2362 x 1063
+kupa-wolf-mudur kaynak (2362, 1063) -> 2362 x 1063
