@@ -3,6 +3,9 @@
 <head>
 <link rel="preconnect" href="https://api.wolflano.com.tr" crossorigin>
 <script>
+/* TikTok reklamından gelen (bağlantıda ttclid olan) ziyaretçi, reklamın linki hangi sayfayı gösterirse göstersin ana sayfadan başlar.
+   Reklamda hedef link değiştirilemediği için sitede çözüldü (2026-12-06). Oturumda bir kez; sonraki gezinmeye karışmaz. */
+try{if(/[?&]ttclid=/.test(location.search)&&!sessionStorage.getItem('wf_tt')){sessionStorage.setItem('wf_tt','1');var tp=location.pathname;if(!/^\/(index\.html)?$/.test(tp)||(location.hash&&location.hash!=='#ana')){var sq=location.search.indexOf('utm_source=')<0?location.search+'&utm_source=tiktok&utm_medium=reklam':location.search;location.replace('/'+sq);}}}catch(_){}
 /* Mağaza verisi (2026-12-01): sitenin büyük kodu inerken ürün verisi de aynı anda istenir (yavaş bağlantıda açılış kısalır).
    Yalnız sunucu 25 sn içinde hiç cevap vermezse istek kesilir. Cevap gelmeye başladıysa yavaş da olsa sonuna kadar beklenir
    (önceki sürüm 30 sn'de kesiyordu; yavaş telefon bağlantısında veri hiç gelmiyor, sayfalar boş kalıyordu). */
