@@ -43776,11 +43776,17 @@ var init_sifre = __esm({
         const cr = await fetch(`${SB_URL6}/rest/v1/site_content?select=data&id=eq.main`, { headers: H });
         const catalog = cr.ok ? (await cr.json())[0]?.data : null;
         if (!catalog || !campaignActive(catalog)) return j12({ error: "closed", message: "Kampanya \u015Fu an a\xE7\u0131k de\u011Fil." }, 409);
+        const tr = new Date(Date.now() + 3 * 36e5);
+        if (tr.getUTCDay() === 0 && tr.getUTCHours() >= 12)
+          return j12({ error: "closed", message: "Bu haftan\u0131n tahminleri pazar 12.00'de kapand\u0131. Sonu\xE7lar birazdan a\xE7\u0131klanacak; yeni \u015Fifrenin ilk harfi pazartesi 00.00'da TikTok'ta." }, 409);
         const kod = norm(body?.kod);
         if (kod.length < 3) return j12({ error: "kod", message: "\u015Eifreyi eksiksiz yaz." }, 400);
         const ar = await fetch(`${SB_URL6}/rest/v1/wf_kasa?select=note&folder=eq.${encodeURIComponent(KLASOR)}&title=eq.Cevap&order=updated_at.desc&limit=1`, { headers: H });
         const cevap = ar.ok ? norm((await ar.json())[0]?.note) : "";
         if (!cevap) return j12({ error: "wait", message: "Bu haftan\u0131n \u015Fifresi hen\xFCz tamamlanmad\u0131. Harfleri toplamaya devam et." }, 409);
+        const harf = String(catalog?.kmp?.harf || "").toLocaleUpperCase("tr").replace(/\s/g, "");
+        if (!harf || harf.includes("?") || norm(harf).length < cevap.length)
+          return j12({ error: "wait", message: "Harfler hen\xFCz tamamlanmad\u0131. Alt\u0131 harfin hepsi a\xE7\u0131l\u0131nca \u015Fifreni g\xF6nderebilirsin." }, 409);
         const orq = mail ? `or=(user_id.eq.${encodeURIComponent(uid)},mail.eq.${encodeURIComponent(mail)})` : `user_id=eq.${encodeURIComponent(uid)}`;
         const or = await fetch(`${SB_URL6}/rest/v1/orders?select=items&${orq}&limit=50`, { headers: H });
         const orders = or.ok ? await or.json() : [];
