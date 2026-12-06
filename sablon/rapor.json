@@ -1965,6 +1965,30 @@
   "tamam": true,
   "yon": "dikey"
  },
+ "meslek-ogretmen": {
+  "ad": "Wolf Öğretmen",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   4872,
+   4664
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1218,
+   1166
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
  "monogram-as": {
   "ad": "Monogram · baş harf ve tarih",
   "alfa": true,
