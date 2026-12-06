@@ -4901,7 +4901,7 @@ odeme:function(){
  fiyatlar:function(){return '<div class="wrap page">'+atolyeIntro(false)+priceHTML()+kurHTML(false)+'</div>'+howHTML();},
  /* 2026-12-06: Baskı Teknolojimiz sayfası, menüde Kendin Tasarla'dan sonra; yalnız Brother makine ve boya kutusu */
  atolye:function(){
-  return '<div class="wrap page">'+atolyeIntro(false).replace(/<h1 class="h2">[\s\S]*?<\/h1>/,'<h1 class="h2">Baskı Teknolojimiz</h1>').replace(' ta-j',' ta-c')+makineBox()+'</div>';
+  return '<div class="wrap page">'+'<section class="intro aint ta-c"><h1 class="h2">Baskı Teknolojimiz</h1></section>'+makineBox()+'</div>';
  },
  sartlar:function(){var M=(CONTACT&&CONTACT.mail)||'info@wolflano.com.tr';return '<div class="wrap page legal"><p class="eyebrow">Wolflano</p><h1 class="h2">Kullanım şartları ve fikri mülkiyet</h1>'+
   '<p class="lead">Bu sitedeki her şey Wolflano\'nun emeğidir ve yasalarla korunur.</p>'+
