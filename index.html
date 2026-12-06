@@ -5286,8 +5286,10 @@ async function stSend(keys){
     return response.ok;
   }catch(_){return false;}
 }
-function stPage(h){if(h==='yonetim'||h==='crm')return;var hs=location.hash||'#ana';if(hs===ST.last)return;ST.last=hs;
-  var pg={ana:'ana',hazir:'koleksiyon',urun:'urun',tasarla:'atolye',atolye:'atolye',fiyatlar:'fiyatlar',kurumsal:'atolye',bu:'atolye-urun',sepet:'sepet',odeme:'odeme',hesabim:'hesabim',favoriler:'favoriler',hakkimizda:'hakkimizda',yorumlar:'yorumlar',cp:'sayfa',siparis:'siparis',sartlar:'sartlar'}[h]||'diger';
+/* 2026-12-06: her sayfa kendi adıyla sayılır ("Diğer" yığını yok); özel sayfalar s-<kimlik> */
+function stSlug(x){return String(x||'').toLocaleLowerCase('tr').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'');}
+function stPage(h,pid){if(h==='yonetim'||h==='crm')return;var hs=location.hash||'#ana';if(hs===ST.last)return;ST.last=hs;
+  var pg={hazir:'koleksiyon',tasarla:'atolye',atolye:'teknoloji',bu:'atolye-urun'}[h]||(h==='cp'?('s-'+stSlug(pid)).slice(0,20):stSlug(h).slice(0,20))||'ana';
   var k=['pv','p:'+pg];
   if(stOff())return;
   if(ST.pending||ST.day===stDay()){stSend(k);return;}
@@ -5296,7 +5298,7 @@ function stPage(h){if(h==='yonetim'||h==='crm')return;var hs=location.hash||'#an
     var day=stDay(),seen='';
     try{seen=localStorage.getItem('wf_vday')||'';}catch(_){}
     if(seen===day){ST.day=day;await stSend(k);return;}
-    var keys=k.concat('v','r:'+stSrc(),'d:'+(/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||'')?'mobil':'masaustu'));
+    var keys=k.concat('v','e:g-'+pg.slice(0,18),'r:'+stSrc(),'d:'+(/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||'')?'mobil':'masaustu'));
     if(await stSend(keys)){
       ST.day=day;
       try{localStorage.setItem('wf_vday',day);}catch(_){}
@@ -5317,7 +5319,9 @@ async function vsLoad(){if(VS.busy)return;VS.busy=true;VS.err='';
       var ra=await sbReq('/rest/v1/site_search?select=day,q,n,c&day=gte.'+new Date(Date.now()+3*3600e3-30*864e5).toISOString().slice(0,10)+'&order=day.asc&limit=5000',{token:tk});VS.ara=ra.ok&&Array.isArray(ra.j)?ra.j:[];}}
   catch(_){VS.err='Bağlantı kurulamadı.';VS.rows=[];}
   VS.busy=false;if(cur==='yonetim'&&A&&A.tab==='ziyaret'){var y=window.scrollY;adRender();window.scrollTo(0,y);}}
-var VS_PG={ana:'Ana sayfa',koleksiyon:'Koleksiyon',urun:'Ürün sayfaları',atolye:'Baskı Atölyesi · ürün seçme sayfası','atolye-urun':'Baskı ürün sayfaları',fiyatlar:'Baskı fiyatları',studyo:'Tasarım stüdyosu · tasarım ekranı',sepet:'Sepet',odeme:'Ödeme',hesabim:'Hesabım',favoriler:'Favoriler',hakkimizda:'Hakkımızda',yorumlar:'Yorumlar',sayfa:'Özel sayfalar (Hediye, Toptan…)',siparis:'Sipariş takibi',sartlar:'Kullanım şartları',diger:'Diğer (iletişim, KVKK, iade…)'};
+var VS_PG={ana:'Ana sayfa',koleksiyon:'Koleksiyon',urun:'Ürün sayfaları',atolye:'Baskı Atölyesi · ürün seçme sayfası','atolye-urun':'Baskı ürün sayfaları',fiyatlar:'Baskı fiyatları',studyo:'Tasarım stüdyosu · tasarım ekranı',sepet:'Sepet',odeme:'Ödeme',hesabim:'Hesabım',favoriler:'Favoriler',hakkimizda:'Hakkımızda',yorumlar:'Yorumlar',sayfa:'Özel sayfalar (6 Aralık öncesi, toplu)',siparis:'Sipariş takibi',sartlar:'Kullanım şartları',diger:'Diğer sayfalar (6 Aralık öncesi, toplu)',
+  sifre:'Wolf\'un Şifresi kampanya sayfası',hediye:'Kupa ve Canvas',kurdun:'Kurdun İzinde',iletisim:'İletişim',kvkk:'KVKK',mesafeli:'Mesafeli satış sözleşmesi',iade:'İade ve değişim',wolflano:'Wolflano',nokta:'Teslim noktası sayfası',teslimal:'Teslim alma',teslim:'Teslim noktaları',konu:'Konu sayfaları',ara:'Arama',kurumsal:'Kurumsal',teknoloji:'Baskı teknolojimiz',biz:'Wolf tasarlasın'};
+function vsNames(){var o={};for(var k in VS_PG)o[k]=VS_PG[k];(D.cpages||[]).forEach(function(x){o[('s-'+stSlug(x.id)).slice(0,20)]='Özel sayfa · '+(x.title||x.id);});return o;}
 var VS_SRC={direkt:'Doğrudan / yer imi',google:'Google',instagram:'Instagram',facebook:'Facebook',whatsapp:'WhatsApp',tiktok:'TikTok',youtube:'YouTube',x:'X (Twitter)',diger:'Diğer siteler'};
 function vsView(){
   if(VS.rows===null&&!VS.busy)vsLoad();
@@ -5354,7 +5358,8 @@ function vsView(){
     [['Ziyaretçi',vN],['Tasarım stüdyosunu açma',st],['Sepete ekleme',sp],['WhatsApp\'tan sipariş yazma',wa],['Sipariş',sg]].map(function(x,j){return '<div class="vs-f"><span>'+x[0]+'</span><b>'+x[1].toLocaleString('tr-TR')+(j&&vN?' <small>%'+(Math.round(x[1]/vN*1000)/10)+'</small>':'')+'</b></div>';}).join('')+'</section>'+
     '<section><h3>WhatsApp kataloğu</h3><div class="vs-f"><span>Katalog linkine tıklama</span><b>'+sum('e:katalog',N,OF).toLocaleString('tr-TR')+'</b></div><p class="note" style="margin:6px 0 0">wolflano.com.tr/katalog linkine tıklayıp WhatsApp kataloğunu açanlar. Kim olduğu değil, kaç kez açıldığı sayılır.</p></section>'+
     '<section><h3>Nereden geldiler</h3>'+top('r:',VS_SRC)+'</section>'+
-    '<section><h3>En çok bakılan sayfalar</h3>'+top('p:',VS_PG)+'</section>'+
+    '<section><h3>Siteye ilk girdikleri sayfa</h3><p class="note" style="margin:0 0 8px">Reklam ya da linkten gelen ziyaretçinin açtığı ilk sayfa (6 Aralık\'tan itibaren).</p>'+top('e:g-',vsNames())+'</section>'+
+    '<section><h3>En çok bakılan sayfalar</h3>'+top('p:',vsNames())+'</section>'+
     '<section><h3>Cihaz</h3>'+top('d:',{mobil:'Telefon / tablet',masaustu:'Bilgisayar'})+'</section></div>';
   (function(){var by={};(VS.ara||[]).forEach(function(r){var x=by[r.q]=by[r.q]||{q:r.q,c:0,n:0};x.c+=+r.c||0;x.n=+r.n||0;});var L=Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return b.c-a.c;});
     var row=function(x){return '<div class="sumr"><span>'+esc(x.q)+'</span><span>'+x.c+' kez'+(x.n?' · '+x.n+' sonuç':'')+'</span></div>';};
@@ -5569,7 +5574,7 @@ function route(){try{document.documentElement.classList.remove('wfpg');}catch(_)
       status.innerHTML=ldWait();
     }
   }else main.innerHTML=VIEWS[h](pid);
-  try{stPage(h);}catch(_){}
+  try{stPage(h,pid);}catch(_){}
   if(h==='tasarla')calc('p');if(h!=='hesabim')accMode='login';if(h==='yonetim'){if(!A||!A.dirty)A=newA();}
   var links=pagesNow().map(function(p){return '<a href="#'+p[0]+'"'+(p[0]===act?' class="on" aria-current="page"':'')+'>'+p[1]+'</a>';}).join('');
   document.body.classList.toggle('cko',/^(sepet|odeme)$/.test(h));if(h==='odeme')setTimeout(function(){try{coInit();}catch(_){}},60);
