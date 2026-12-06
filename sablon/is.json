@@ -764,5 +764,25 @@
    3000
   ],
   "url": "(kaynak/meslek-ogretmen.png)"
+ },
+ {
+  "ad": "meslek-zemin",
+  "baslik": "Kahraman Wolf'lar · ortak kupa zemini",
+  "kat": "Kahraman Wolf'lar",
+  "tuval": [
+   2362,
+   1063
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-zemin-ogretmen",
+  "baslik": "Wolf Öğretmen · kupa zemini",
+  "kat": "Kahraman Wolf'lar",
+  "tuval": [
+   2362,
+   1063
+  ],
+  "url": "(kaynak)"
  }
 ]
