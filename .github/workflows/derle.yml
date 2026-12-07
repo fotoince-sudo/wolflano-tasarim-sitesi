@@ -32,6 +32,15 @@ jobs:
           npm i --no-audit --no-fund html-minifier-terser@7 playwright@1.48.2
           npx playwright install chromium
           node -e 'require("playwright").chromium.launch().then(browser => browser.close()).catch(error => { console.error(error); process.exitCode = 1; })' || npx playwright install-deps chromium
+      - name: Ürün görsellerinin küçük kopyaları (kucuk/ ve kart/)
+        # Yönetimden eklenen yeni ürünlerin büyük görselleri yerine hafif kopyalar gösterilsin.
+        # Her gönderimde ve her gece çalışır; yalnız eksik olanlar yapılır. Hata olursa yayın durmaz.
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          python3 -c 'import PIL' 2>/dev/null || pip install -q pillow
+          python3 .github/kucult.py || true
+          python3 .github/kart.py || true
       - name: Küçült
         run: node .github/derle.mjs
       - name: Katalog yedeğini canlı veriden yenile
