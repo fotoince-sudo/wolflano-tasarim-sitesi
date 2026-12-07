@@ -18,6 +18,7 @@ const KAYNAK = {
   'toptan-basvuru': () => require('../../supabase/functions/toptan-basvuru/index.ts'),
   'wolf-sohbet': () => require('../../supabase/functions/wolf-sohbet/index.ts'),
   yardim: () => require('../../supabase/functions/yardim/index.ts'),
+  'yorum-kod': () => require('../../supabase/functions/yorum-kod/index.ts'),
 };
 // Supabase'de "verify_jwt: true" olanlar: geçerli bir oturum anahtarı olmadan çağrılamaz
 const JWT_GEREK = new Set(['bz-image', 'wolf-sohbet', 'manken', 'kur', 'mail-gonder', 'hosgeldin', 'toptan-basvuru', 'sifre']);

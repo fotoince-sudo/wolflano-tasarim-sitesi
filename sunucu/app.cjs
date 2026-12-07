@@ -46,7 +46,7 @@ var require_ayar = __commonJS({
       publicUrl: String(e("PUBLIC_URL", "https://api.wolflano.com.tr")).replace(/\/+$/, ""),
       // Siteler: e-posta bağlantıları ve CORS için
       siteUrl: String(e("SITE_URL", "https://wolflano.com.tr")).replace(/\/+$/, ""),
-      origins: String(e("CORS_ORIGINS", "https://wolflano.com.tr,https://www.wolflano.com.tr,https://ince-tasarim.wolflano.com.tr,https://wolflano.com,https://www.wolflano.com")).split(",").map((s4) => s4.trim().replace(/\/+$/, "")).filter(Boolean),
+      origins: String(e("CORS_ORIGINS", "https://wolflano.com.tr,https://www.wolflano.com.tr,https://ince-tasarim.wolflano.com.tr,https://wolflano.com,https://www.wolflano.com")).split(",").map((s5) => s5.trim().replace(/\/+$/, "")).filter(Boolean),
       oldUrl: "https://wgovwmeirlzwalelazfj.supabase.co",
       db: {
         host: e("DB_HOST", "127.0.0.1"),
@@ -2207,12 +2207,12 @@ var require_query = __commonJS({
       handlePortalSuspended(connection) {
         this._getRows(connection, this.rows);
       }
-      _getRows(connection, rows) {
+      _getRows(connection, rows2) {
         connection.execute({
           portal: this.portal,
-          rows
+          rows: rows2
         });
-        if (!rows) {
+        if (!rows2) {
           connection.sync();
         } else {
           connection.flush();
@@ -2657,7 +2657,7 @@ var require_serializer = __commonJS({
         return emptyExecute;
       }
       const portal = config.portal || "";
-      const rows = config.rows || 0;
+      const rows2 = config.rows || 0;
       const portalLength = Buffer.byteLength(portal);
       const len = 4 + portalLength + 1 + 4;
       const buff = Buffer.allocUnsafe(1 + len);
@@ -2665,7 +2665,7 @@ var require_serializer = __commonJS({
       buff.writeInt32BE(len, 1);
       buff.write(portal, 5, "utf-8");
       buff[portalLength + 5] = 0;
-      buff.writeUInt32BE(rows, buff.length - 4);
+      buff.writeUInt32BE(rows2, buff.length - 4);
       return buff;
     };
     var cancel = (processID, secretKey) => {
@@ -4913,7 +4913,7 @@ var require_query2 = __commonJS({
       const self2 = this;
       this.native = client.native;
       client.native.arrayMode = this._arrayMode;
-      let after = function(err, rows, results) {
+      let after = function(err, rows2, results) {
         client.native.arrayMode = false;
         setImmediate(function() {
           self2.emit("_done");
@@ -4923,13 +4923,13 @@ var require_query2 = __commonJS({
         }
         if (self2._emitRowEvents) {
           if (results.length > 1) {
-            rows.forEach((rowOfRows, i) => {
+            rows2.forEach((rowOfRows, i) => {
               rowOfRows.forEach((row) => {
                 self2.emit("row", row, results[i]);
               });
             });
           } else {
-            rows.forEach(function(row) {
+            rows2.forEach(function(row) {
               self2.emit("row", row, results);
             });
           }
@@ -5445,14 +5445,14 @@ var require_jwt = __commonJS({
     var crypto6 = require("crypto");
     var b64u = (b) => Buffer.from(b).toString("base64url");
     var SECRET = null;
-    var setSecret = (s4) => {
-      SECRET = Buffer.from(s4, "utf8");
+    var setSecret = (s5) => {
+      SECRET = Buffer.from(s5, "utf8");
     };
     function sign3(payload) {
       const h = b64u(JSON.stringify({ alg: "HS256", typ: "JWT" }));
       const p = b64u(JSON.stringify(payload));
-      const s4 = crypto6.createHmac("sha256", SECRET).update(h + "." + p).digest("base64url");
-      return h + "." + p + "." + s4;
+      const s5 = crypto6.createHmac("sha256", SECRET).update(h + "." + p).digest("base64url");
+      return h + "." + p + "." + s5;
     }
     function verify3(tok) {
       if (!SECRET || typeof tok !== "string") return null;
@@ -5664,7 +5664,7 @@ var require_kurulum = __commonJS({
       }
       return rapor;
     }
-    var q = (s4) => '"' + String(s4).replace(/"/g, '""') + '"';
+    var q = (s5) => '"' + String(s5).replace(/"/g, '""') + '"';
     module2.exports = { kurulum: kurulum2, INTERNAL };
   }
 });
@@ -5732,7 +5732,7 @@ var require_rest = __commonJS({
     var bad = (message2, code = "PGRST100") => new HttpErr(400, { code, message: message2, details: null, hint: null });
     var RESERVED = /* @__PURE__ */ new Set(["select", "order", "limit", "offset", "on_conflict", "columns"]);
     var OPS = { eq: "=", neq: "<>", gt: ">", gte: ">=", lt: "<", lte: "<=" };
-    var qi = (s4) => '"' + String(s4).replace(/"/g, '""') + '"';
+    var qi = (s5) => '"' + String(s5).replace(/"/g, '""') + '"';
     var KEY = /^[A-Za-z0-9_\- ]{1,64}$/;
     var ANON_NONE = /* @__PURE__ */ new Set(["wf_agenda", "wf_support_case"]);
     var RPC = {
@@ -5744,9 +5744,9 @@ var require_rest = __commonJS({
       if (!t) throw new HttpErr(404, { code: "42P01", message: `relation "public.${name}" does not exist`, details: null, hint: null });
       return t;
     }
-    function field(t, s4, alias) {
-      const m = /^([A-Za-z_][A-Za-z0-9_]*)((?:->>?[A-Za-z0-9_\-]+)*)$/.exec(s4);
-      if (!m) throw bad(`"${s4}" anla\u015F\u0131lamad\u0131`);
+    function field(t, s5, alias) {
+      const m = /^([A-Za-z_][A-Za-z0-9_]*)((?:->>?[A-Za-z0-9_\-]+)*)$/.exec(s5);
+      if (!m) throw bad(`"${s5}" anla\u015F\u0131lamad\u0131`);
       const col = m[1];
       if (!t.cols.has(col)) throw bad(`column ${t.name}.${col} does not exist`, "42703");
       let sql = (alias ? alias + "." : "") + qi(col), name = col, text = false;
@@ -5759,10 +5759,10 @@ var require_rest = __commonJS({
       }
       return { sql, name, col, text, type: m[2] ? text ? "text" : "jsonb" : t.cols.get(col) };
     }
-    function splitTop(s4) {
+    function splitTop(s5) {
       const out2 = [];
       let depth = 0, quote = false, cur = "";
-      for (const ch of s4) {
+      for (const ch of s5) {
         if (ch === '"') quote = !quote;
         if (!quote && ch === "(") depth++;
         if (!quote && ch === ")") depth--;
@@ -5779,23 +5779,23 @@ var require_rest = __commonJS({
     function selectList(t, sel, alias) {
       if (!sel || sel === "*") return alias + ".*";
       return splitTop(sel).map((raw) => {
-        let s4 = raw.trim();
-        if (s4 === "*") return alias + ".*";
-        if (s4.includes("(")) throw bad("\u0130li\u015Fkili tablo se\xE7imi desteklenmiyor.");
+        let s5 = raw.trim();
+        if (s5 === "*") return alias + ".*";
+        if (s5.includes("(")) throw bad("\u0130li\u015Fkili tablo se\xE7imi desteklenmiyor.");
         let as = null;
-        const ci = s4.indexOf(":");
-        if (ci > 0 && s4[ci + 1] !== ":") {
-          as = s4.slice(0, ci);
-          s4 = s4.slice(ci + 1);
+        const ci = s5.indexOf(":");
+        if (ci > 0 && s5[ci + 1] !== ":") {
+          as = s5.slice(0, ci);
+          s5 = s5.slice(ci + 1);
         }
         let cast = null;
-        const k = s4.indexOf("::");
+        const k = s5.indexOf("::");
         if (k > 0) {
-          cast = s4.slice(k + 2);
-          s4 = s4.slice(0, k);
+          cast = s5.slice(k + 2);
+          s5 = s5.slice(0, k);
           if (!/^[a-z0-9_]+$/.test(cast)) throw bad("Ge\xE7ersiz d\xF6n\xFC\u015F\xFCm");
         }
-        const f = field(t, s4, alias);
+        const f = field(t, s5, alias);
         const name = as || f.name;
         if (!KEY.test(name)) throw bad("Ge\xE7ersiz ad");
         return `${cast ? `(${f.sql})::${cast}` : f.sql} AS ${qi(name)}`;
@@ -5861,15 +5861,15 @@ var require_rest = __commonJS({
       const m = /^\((.*)\)$/s.exec(body);
       if (!m) throw bad(`${kind}=(...) bekleniyor`);
       const parts = splitTop(m[1]).map((p) => {
-        const s4 = p.trim();
-        const lm = /^(not\.)?(and|or)(\(.*\))$/s.exec(s4);
+        const s5 = p.trim();
+        const lm = /^(not\.)?(and|or)(\(.*\))$/s.exec(s5);
         if (lm) {
           const r = logic(t, lm[2], lm[3], P, alias);
           return lm[1] ? `NOT ${r}` : r;
         }
-        const d = s4.indexOf(".");
-        if (d < 0) throw bad(`"${s4}" anla\u015F\u0131lamad\u0131`);
-        return cond(t, s4.slice(0, d), s4.slice(d + 1), P, alias);
+        const d = s5.indexOf(".");
+        if (d < 0) throw bad(`"${s5}" anla\u015F\u0131lamad\u0131`);
+        return cond(t, s5.slice(0, d), s5.slice(d + 1), P, alias);
       });
       return "(" + parts.join(kind === "or" ? " OR " : " AND ") + ")";
     }
@@ -5887,9 +5887,9 @@ var require_rest = __commonJS({
       }
       return w.length ? " WHERE " + w.join(" AND ") : "";
     }
-    function orderBy(t, s4, alias) {
-      if (!s4) return "";
-      return " ORDER BY " + splitTop(s4).map((p) => {
+    function orderBy(t, s5, alias) {
+      if (!s5) return "";
+      return " ORDER BY " + splitTop(s5).map((p) => {
         const bits = p.trim().split(".");
         let i = bits.length;
         const mods = [];
@@ -5944,20 +5944,20 @@ var require_rest = __commonJS({
           sql = `SELECT ${sel} FROM public.${qi(t.name)} _t${w}${orderBy(t, p.get("order"), "_t")}` + (lim != null ? ` LIMIT ${lim}` : "") + (off != null ? ` OFFSET ${off}` : "");
           if (pref.count) countSql = `SELECT count(*)::int n FROM public.${qi(t.name)} _t${w}`;
         } else if (m === "POST") {
-          let rows = req.body;
-          if (rows && !Array.isArray(rows)) rows = [rows];
-          if (!Array.isArray(rows) || !rows.length || rows.some((r) => !r || typeof r !== "object" || Array.isArray(r))) throw bad("G\xF6vde nesne ya da nesne dizisi olmal\u0131", "PGRST102");
-          const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+          let rows2 = req.body;
+          if (rows2 && !Array.isArray(rows2)) rows2 = [rows2];
+          if (!Array.isArray(rows2) || !rows2.length || rows2.some((r) => !r || typeof r !== "object" || Array.isArray(r))) throw bad("G\xF6vde nesne ya da nesne dizisi olmal\u0131", "PGRST102");
+          const cols = [...new Set(rows2.flatMap((r) => Object.keys(r)))];
           cols.forEach((c) => {
             if (!t.cols.has(c)) throw bad(`Could not find the '${c}' column of '${t.name}'`, "PGRST204");
           });
-          P.push(JSON.stringify(rows));
+          P.push(JSON.stringify(rows2));
           const cl = cols.map(qi).join(", ");
           sql = `INSERT INTO public.${qi(t.name)} AS _t (${cl}) SELECT ${cl} FROM json_populate_recordset(null::public.${qi(t.name)}, $1::json)`;
           const res = pref.resolution;
           const oc = p.get("on_conflict");
           if (res || oc) {
-            const target = oc ? oc.split(",").map((s4) => s4.trim()) : t.pk;
+            const target = oc ? oc.split(",").map((s5) => s5.trim()) : t.pk;
             target.forEach((c) => {
               if (!t.cols.has(c)) throw bad(`on_conflict s\xFCtunu yok: ${c}`);
             });
@@ -9278,11 +9278,11 @@ var require_punycode = __commonJS({
       if (basic < 0) {
         basic = 0;
       }
-      for (let j18 = 0; j18 < basic; ++j18) {
-        if (input.charCodeAt(j18) >= 128) {
+      for (let j19 = 0; j19 < basic; ++j19) {
+        if (input.charCodeAt(j19) >= 128) {
           error("not-basic");
         }
-        output.push(input.charCodeAt(j18));
+        output.push(input.charCodeAt(j19));
       }
       for (let index = basic > 0 ? basic + 1 : 0; index < inputLength; ) {
         const oldi = i;
@@ -10040,9 +10040,9 @@ var require_mime_funcs = __commonJS({
           if (response.params[key2] && Array.isArray(response.params[key2].values)) {
             value2 = response.params[key2].values.map((val) => val || "").join("");
             if (response.params[key2].charset) {
-              response.params[key2] = "=?" + response.params[key2].charset + "?Q?" + value2.replace(/[=?_\s]/g, (s4) => {
-                let c = s4.charCodeAt(0).toString(16);
-                if (s4 === " ") {
+              response.params[key2] = "=?" + response.params[key2].charset + "?Q?" + value2.replace(/[=?_\s]/g, (s5) => {
+                let c = s5.charCodeAt(0).toString(16);
+                if (s5 === " ") {
                   return "_";
                 } else {
                   return "%" + (c.length < 2 ? "0" : "") + c;
@@ -17261,7 +17261,7 @@ var require_posta = __commonJS({
     var nodemailer3 = require_nodemailer();
     var ayar2 = require_ayar();
     var GREEN2 = "#3f8f55";
-    var esc3 = (s4) => String(s4 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    var esc3 = (s5) => String(s5 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     var hazir2 = () => !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
     async function gonder(m) {
       const host = process.env.SMTP_HOST, user = process.env.SMTP_USER, pass = process.env.SMTP_PASS;
@@ -17324,7 +17324,7 @@ var require_auth = __commonJS({
     var posta = require_posta();
     var ayar2 = require_ayar();
     var scrypt = promisify3(crypto6.scrypt);
-    var sha = (s4) => crypto6.createHash("sha256").update(s4).digest("hex");
+    var sha = (s5) => crypto6.createHash("sha256").update(s5).digest("hex");
     var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
     async function hashPw(pw) {
       const salt = crypto6.randomBytes(16);
@@ -17333,9 +17333,9 @@ var require_auth = __commonJS({
     }
     async function checkPw(pw, stored) {
       if (!stored || !stored.startsWith("s1$")) return false;
-      const [, s4, h] = stored.split("$");
+      const [, s5, h] = stored.split("$");
       const want = Buffer.from(h, "base64");
-      const got = await scrypt(pw, Buffer.from(s4, "base64"), want.length, { N: 16384, r: 8, p: 1 });
+      const got = await scrypt(pw, Buffer.from(s5, "base64"), want.length, { N: 16384, r: 8, p: 1 });
       return crypto6.timingSafeEqual(got, want);
     }
     var hits = /* @__PURE__ */ new Map();
@@ -17469,8 +17469,8 @@ var require_auth = __commonJS({
         const uid = await useToken(params.get("token"), kind, false);
         if (!uid) return { status: 303, headers: { Location: to.split("#")[0] + "#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired" }, body: null };
         if (kind === "signup") await owner.query("update public.auth_users set email_confirmed_at = coalesce(email_confirmed_at, now()) where id = $1", [uid]);
-        const s4 = await session(await byId(uid));
-        const hash = `access_token=${s4.access_token}&expires_at=${s4.expires_at}&expires_in=${s4.expires_in}&refresh_token=${s4.refresh_token}&token_type=bearer&type=${kind}`;
+        const s5 = await session(await byId(uid));
+        const hash = `access_token=${s5.access_token}&expires_at=${s5.expires_at}&expires_in=${s5.expires_in}&refresh_token=${s5.refresh_token}&token_type=bearer&type=${kind}`;
         return { status: 303, headers: { Location: to.split("#")[0] + "#" + hash }, body: null };
       }
       if (rel === "token" && method === "POST") {
@@ -17595,15 +17595,15 @@ var require_depo = __commonJS({
     var fail = (status, error, message2) => json(status, { statusCode: String(status), error, message: message2 });
     function cleanName(n) {
       if (typeof n !== "string") return null;
-      let s4;
+      let s5;
       try {
-        s4 = decodeURIComponent(n);
+        s5 = decodeURIComponent(n);
       } catch {
         return null;
       }
-      s4 = s4.replace(/^\/+/, "");
-      if (!s4 || s4.length > 1024 || /[\\\0]/.test(s4)) return null;
-      const parts = s4.split("/");
+      s5 = s5.replace(/^\/+/, "");
+      if (!s5 || s5.length > 1024 || /[\\\0]/.test(s5)) return null;
+      const parts = s5.split("/");
       if (parts.some((p) => !p || p === "." || p === "..")) return null;
       return parts.join("/");
     }
@@ -17812,7 +17812,7 @@ var require_depo = __commonJS({
           sayi[b] = c.rows[0].n;
           continue;
         }
-        const rows = [];
+        const rows2 = [];
         const walk = async (dir, pre) => {
           let ents;
           try {
@@ -17826,20 +17826,20 @@ var require_depo = __commonJS({
             if (e.isDirectory()) await walk(full, n);
             else if (e.isFile()) {
               const st = await fsp.stat(full);
-              rows.push([n, st.size, st.mtime]);
+              rows2.push([n, st.size, st.mtime]);
             }
           }
         };
         await walk(base, "");
-        for (let i = 0; i < rows.length; i += 500) {
-          const part = rows.slice(i, i + 500);
+        for (let i = 0; i < rows2.length; i += 500) {
+          const part = rows2.slice(i, i + 500);
           await owner.query(
             `insert into public.storage_objects(bucket_id, name, size, mimetype, created_at, updated_at)
         select $1, x.n, x.s, x.m, x.t, x.t from json_to_recordset($2::json) as x(n text, s bigint, m text, t timestamptz) on conflict do nothing`,
-            [b, JSON.stringify(part.map(([n, s4, t]) => ({ n, s: s4, m: mimeOf(n), t })))]
+            [b, JSON.stringify(part.map(([n, s5, t]) => ({ n, s: s5, m: mimeOf(n), t })))]
           );
         }
-        sayi[b] = rows.length;
+        sayi[b] = rows2.length;
       }
       return sayi;
     }
@@ -17863,8 +17863,8 @@ async function sendMail(m) {
       return await tx.sendMail({ from: { name: "Wolflano", address: user }, replyTo: m.replyTo || user, to: m.to, subject: m.subject, text: m.text, html: m.html, attachments: m.attachments });
     } catch (e) {
       last = e;
-      const s4 = String(e?.message) + String(e?.code);
-      if (!/certificate|ESOCKET|ECONN|ETIMEDOUT|ENOTFOUND/i.test(s4)) break;
+      const s5 = String(e?.message) + String(e?.code);
+      if (!/certificate|ESOCKET|ECONN|ETIMEDOUT|ENOTFOUND/i.test(s5)) break;
     }
   }
   throw last;
@@ -17891,7 +17891,7 @@ var init_posta = __esm({
     import_npm_nodemailer_6_9 = __toESM(require_nodemailer());
     SITE = "https://wolflano.com.tr/";
     GREEN = "#3f8f55";
-    esc = (s4) => String(s4 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    esc = (s5) => String(s5 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     tl = (n) => "\u20BA" + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
     paras = (t) => String(t || "").trim().split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
   }
@@ -17924,7 +17924,7 @@ async function mailPrint(code, i, side, file, m) {
   const name = `${code}-${String(i).padStart(2, "0")}-${side}.png`;
   const mb = (buf.length / 1048576).toFixed(1);
   const dpi = Number(m.dpi) || 0;
-  const rows = [
+  const rows2 = [
     ["\xDCr\xFCn", urun],
     ["Y\xFCz", yuz],
     ["Bask\u0131 alan\u0131", [m.alan, m.cm].filter(Boolean).join(" \xB7 ")],
@@ -17935,7 +17935,7 @@ async function mailPrint(code, i, side, file, m) {
     ["Adet", m.adet || ""],
     ["Bask\u0131 renkleri", m.renkler]
   ].filter((r) => r[1]);
-  const table = '<table style="width:100%;border-collapse:collapse;font-size:14px">' + rows.map((r) => `<tr><td style="padding:5px 8px 5px 0;color:#6b746e;white-space:nowrap;vertical-align:top">${esc(r[0])}</td><td style="padding:5px 0">${esc(r[1])}</td></tr>`).join("") + "</table>";
+  const table = '<table style="width:100%;border-collapse:collapse;font-size:14px">' + rows2.map((r) => `<tr><td style="padding:5px 8px 5px 0;color:#6b746e;white-space:nowrap;vertical-align:top">${esc(r[0])}</td><td style="padding:5px 0">${esc(r[1])}</td></tr>`).join("") + "</table>";
   const small = buf.length <= 12 * 1048576;
   const note = small ? '<p style="margin:14px 0 0">Bask\u0131 dosyas\u0131 bu e-postan\u0131n <b>ekinde</b>, tam \xE7\xF6z\xFCn\xFCrl\xFCkte. Bilgisayarda eki indirip Photoshop ya da yaz\u0131c\u0131 program\u0131yla bas. \xD6l\xE7eklendirme yapma: dosya bask\u0131 alan\u0131n\u0131n ger\xE7ek boyutunda.</p>' : '<p style="margin:14px 0 0">Dosya b\xFCy\xFCk oldu\u011Fu i\xE7in ekte de\u011Fil. A\u015Fa\u011F\u0131daki d\xFC\u011Fmeyle tam \xE7\xF6z\xFCn\xFCrl\xFCkte indir.</p>';
   const html = frame({
@@ -17963,7 +17963,7 @@ var init_baski_dosya = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors, "Content-Type": "application/json" } });
+    j = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors, "Content-Type": "application/json" } });
     SIDE = { on: "\xD6n", front: "\xD6n", arka: "Arka", back: "Arka", sol: "Sol g\xF6\u011F\xFCs", left: "Sol g\xF6\u011F\xFCs", sag: "Sa\u011F g\xF6\u011F\xFCs", right: "Sa\u011F g\xF6\u011F\xFCs" };
     Deno.serve(async (req) => {
       if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -17977,8 +17977,8 @@ var init_baski_dosya = __esm({
         const file = fd.get("file");
         if (!(file instanceof File) || file.size < 100 || file.size > 45e6 || !/png/.test(file.type)) return j({ error: "file" }, 400);
         const or = await fetch(`${SB_URL}/rest/v1/orders?select=created_at&code=eq.${code}`, { headers: { apikey: SRK, Authorization: `Bearer ${SRK}` } });
-        const rows = or.ok ? await or.json() : [];
-        if (!rows.length || Date.now() - new Date(rows[0].created_at).getTime() > 3 * 36e5) return j({ error: "order" }, 404);
+        const rows2 = or.ok ? await or.json() : [];
+        if (!rows2.length || Date.now() - new Date(rows2[0].created_at).getTime() > 3 * 36e5) return j({ error: "order" }, 404);
         const base = `siparis/${code}/${String(i).padStart(2, "0")}-${side}`;
         const put2 = (path, body, type) => fetch(`${SB_URL}/storage/v1/object/designs/${path}`, {
           method: "POST",
@@ -18053,8 +18053,8 @@ async function call(model, body, timeout) {
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(timeout)
   });
-  const j18 = await r.json().catch(() => ({}));
-  return { r, j: j18 };
+  const j19 = await r.json().catch(() => ({}));
+  return { r, j: j19 };
 }
 async function geminiChat(sys, msgs, o = {}) {
   const contents = [];
@@ -18078,33 +18078,33 @@ async function geminiChat(sys, msgs, o = {}) {
     if (o.json) gc.responseMimeType = "application/json";
     if (/^gemini-2\.5-flash/.test(model)) gc.thinkingConfig = { thinkingBudget: 0 };
     else if (o.fast && !NO_MIN.has(model)) gc.thinkingConfig = { thinkingLevel: "minimal" };
-    let r, j18;
+    let r, j19;
     try {
-      ({ r, j: j18 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
+      ({ r, j: j19 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
     } catch (e) {
       console.error("gemini", model, String(e));
       last = { ok: false, status: 504, text: "", err: "timeout", model };
       continue;
     }
-    if (r.status === 400 && gc.thinkingConfig && !/^gemini-2\.5/.test(model) && /think/i.test(JSON.stringify(j18?.error || ""))) {
+    if (r.status === 400 && gc.thinkingConfig && !/^gemini-2\.5/.test(model) && /think/i.test(JSON.stringify(j19?.error || ""))) {
       NO_MIN.add(model);
       delete gc.thinkingConfig;
       try {
-        ({ r, j: j18 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
+        ({ r, j: j19 } = await call(model, { systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: gc }, Math.min(o.timeout || 6e4, 25e3)));
       } catch (e) {
         console.error("gemini", model, String(e));
         last = { ok: false, status: 504, text: "", err: "timeout", model };
         continue;
       }
     }
-    const err = JSON.stringify(j18?.error || "").toLowerCase();
-    const text = (j18?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || "").join("").trim();
+    const err = JSON.stringify(j19?.error || "").toLowerCase();
+    const text = (j19?.candidates?.[0]?.content?.parts || []).map((p) => p?.text || "").join("").trim();
     last = { ok: r.ok && !!text, status: r.status, text, err, model };
     if (last.ok) {
       console.log("gemini", model);
       return last;
     }
-    console.error("gemini", model, r.status, (err || JSON.stringify(j18?.promptFeedback || j18?.candidates?.[0]?.finishReason || "")).slice(0, 200));
+    console.error("gemini", model, r.status, (err || JSON.stringify(j19?.promptFeedback || j19?.candidates?.[0]?.finishReason || "")).slice(0, 200));
     if (!(skip(r.status, err) || r.status === 503 || r.status === 429 || r.status >= 500)) break;
   }
   return last;
@@ -18121,9 +18121,9 @@ async function geminiTts(text, tarif) {
         console.error("gemini-tts sure doldu");
         return null;
       }
-      let r, j18;
+      let r, j19;
       try {
-        ({ r, j: j18 } = await call(model, {
+        ({ r, j: j19 } = await call(model, {
           contents: [{ parts: [{ text: `${tarif}:
 ${text}` }] }],
           generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } }
@@ -18132,7 +18132,7 @@ ${text}` }] }],
         console.error("gemini-tts", model, voice, "zaman a\u015F\u0131m\u0131/ba\u011Flant\u0131", String(e).slice(0, 120));
         break;
       }
-      const part = (j18?.candidates?.[0]?.content?.parts || []).find((p) => p?.inlineData?.data);
+      const part = (j19?.candidates?.[0]?.content?.parts || []).find((p) => p?.inlineData?.data);
       if (r.ok && part) {
         const rate = Number(/rate=(\d+)/.exec(part.inlineData.mimeType || "")?.[1] || 24e3);
         const bin = atob(part.inlineData.data), pcm = new Uint8Array(bin.length);
@@ -18142,7 +18142,7 @@ ${text}` }] }],
         console.error("gemini-tts too long", model, voice, sn.toFixed(1), limit.toFixed(1));
         continue;
       }
-      const err = JSON.stringify(j18?.error || "").toLowerCase();
+      const err = JSON.stringify(j19?.error || "").toLowerCase();
       console.error("gemini-tts", model, voice, r.status, err.slice(0, 200));
       if (r.status === 429) TTS_DOLU.set(model, Date.now() + 15 * 6e4);
       if (skip(r.status, err) || r.status === 429 || r.status >= 500) break;
@@ -18153,8 +18153,8 @@ ${text}` }] }],
 }
 function wav(pcm, rate) {
   const b = new Uint8Array(44 + pcm.length), v = new DataView(b.buffer);
-  const w = (o, s4) => {
-    for (let i = 0; i < s4.length; i++) b[o + i] = s4.charCodeAt(i);
+  const w = (o, s5) => {
+    for (let i = 0; i < s5.length; i++) b[o + i] = s5.charCodeAt(i);
   };
   w(0, "RIFF");
   v.setUint32(4, 36 + pcm.length, true);
@@ -18189,9 +18189,9 @@ function aspectOf(size) {
 }
 async function blobPart(b) {
   const u = new Uint8Array(await b.arrayBuffer());
-  let s4 = "";
-  for (let i = 0; i < u.length; i += 32768) s4 += String.fromCharCode(...u.subarray(i, i + 32768));
-  return { inlineData: { mimeType: b.type || "image/png", data: btoa(s4) } };
+  let s5 = "";
+  for (let i = 0; i < u.length; i += 32768) s5 += String.fromCharCode(...u.subarray(i, i + 32768));
+  return { inlineData: { mimeType: b.type || "image/png", data: btoa(s5) } };
 }
 async function geminiImage(prompt, images, aspect, timeout = 15e4) {
   const parts = [{ text: prompt }];
@@ -18199,12 +18199,12 @@ async function geminiImage(prompt, images, aspect, timeout = 15e4) {
   const models = [Deno.env.get("GEMINI_IMAGE_MODEL") || "", "gemini-3.1-flash-image", "gemini-3.1-flash-image-preview", "gemini-2.5-flash-image"].filter((m, i, a) => m && a.indexOf(m) === i);
   let last = { ok: false, status: 0, b64: "", mime: "", err: "", model: "" };
   for (const model of models) {
-    const { r, j: j18 } = await call(model, {
+    const { r, j: j19 } = await call(model, {
       contents: [{ role: "user", parts }],
       generationConfig: aspect ? { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect } } : { responseModalities: ["IMAGE"] }
     }, timeout);
-    const err = JSON.stringify(j18?.error || j18?.promptFeedback || j18?.candidates?.[0]?.finishReason || "").toLowerCase();
-    const p = (j18?.candidates?.[0]?.content?.parts || []).find((x) => x?.inlineData?.data);
+    const err = JSON.stringify(j19?.error || j19?.promptFeedback || j19?.candidates?.[0]?.finishReason || "").toLowerCase();
+    const p = (j19?.candidates?.[0]?.content?.parts || []).find((x) => x?.inlineData?.data);
     last = { ok: r.ok && !!p, status: r.status, b64: p?.inlineData?.data || "", mime: p?.inlineData?.mimeType || "image/png", err, model };
     if (last.ok) {
       console.log("gemini-image", model);
@@ -18276,7 +18276,7 @@ var init_bz_image = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j2 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors2, "Content-Type": "application/json" } });
+    j2 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors2, "Content-Type": "application/json" } });
     STY = {
       tisort: "premium streetwear T-shirt graphic: dramatic, highly detailed realistic digital illustration (not a photo), cinematic lighting, rich texture, ink-splash and dry-brush edges that fade out softly, strong silhouette, cohesive limited color palette, bold modern composition like a high-end apparel brand print",
       kurt: "premium streetwear T-shirt graphic: dramatic, highly detailed realistic digital illustration (not a photo), dramatic cinematic lighting, muted earthy palette with amber accents (exact lightness set by the shirt-color rule below), rich fur and hair texture, ink-splash and dry-brush edges that fade out softly into the background (adapt the palette to the shirt color if one is given below)",
@@ -18519,8 +18519,8 @@ async function cartOwner(req, userId) {
 async function jobAllowed(req, secret) {
   if (req.method !== "POST" || !secret || secret.length < 32) return false;
   const got = req.headers.get("x-wf-job-token") || "";
-  const hash = async (s4) => new Uint8Array(
-    await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s4))
+  const hash = async (s5) => new Uint8Array(
+    await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s5))
   );
   const [a, b] = await Promise.all([hash(got), hash(secret)]);
   let mismatch = 0;
@@ -18589,14 +18589,14 @@ function __extends(d, b) {
   }
   d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
 }
-function __rest(s4, e) {
+function __rest(s5, e) {
   var t = {};
-  for (var p in s4) if (Object.prototype.hasOwnProperty.call(s4, p) && e.indexOf(p) < 0)
-    t[p] = s4[p];
-  if (s4 != null && typeof Object.getOwnPropertySymbols === "function")
-    for (var i = 0, p = Object.getOwnPropertySymbols(s4); i < p.length; i++) {
-      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s4, p[i]))
-        t[p[i]] = s4[p[i]];
+  for (var p in s5) if (Object.prototype.hasOwnProperty.call(s5, p) && e.indexOf(p) < 0)
+    t[p] = s5[p];
+  if (s5 != null && typeof Object.getOwnPropertySymbols === "function")
+    for (var i = 0, p = Object.getOwnPropertySymbols(s5); i < p.length; i++) {
+      if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s5, p[i]))
+        t[p[i]] = s5[p[i]];
     }
   return t;
 }
@@ -18760,7 +18760,7 @@ function __exportStar(m, o) {
   for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(o, p)) __createBinding(o, m, p);
 }
 function __values(o) {
-  var s4 = typeof Symbol === "function" && Symbol.iterator, m = s4 && o[s4], i = 0;
+  var s5 = typeof Symbol === "function" && Symbol.iterator, m = s5 && o[s5], i = 0;
   if (m) return m.call(o);
   if (o && typeof o.length === "number") return {
     next: function() {
@@ -18768,7 +18768,7 @@ function __values(o) {
       return { value: o && o[i++], done: !o };
     }
   };
-  throw new TypeError(s4 ? "Object is not iterable." : "Symbol.iterator is not defined.");
+  throw new TypeError(s5 ? "Object is not iterable." : "Symbol.iterator is not defined.");
 }
 function __read(o, n) {
   var m = typeof Symbol === "function" && o[Symbol.iterator];
@@ -18793,10 +18793,10 @@ function __spread() {
   return ar;
 }
 function __spreadArrays() {
-  for (var s4 = 0, i = 0, il = arguments.length; i < il; i++) s4 += arguments[i].length;
-  for (var r = Array(s4), k = 0, i = 0; i < il; i++)
-    for (var a = arguments[i], j18 = 0, jl = a.length; j18 < jl; j18++, k++)
-      r[k] = a[j18];
+  for (var s5 = 0, i = 0, il = arguments.length; i < il; i++) s5 += arguments[i].length;
+  for (var r = Array(s5), k = 0, i = 0; i < il; i++)
+    for (var a = arguments[i], j19 = 0, jl = a.length; j19 < jl; j19++, k++)
+      r[k] = a[j19];
   return r;
 }
 function __spreadArray(to, from, pack) {
@@ -18951,23 +18951,23 @@ function __disposeResources(env) {
     env.error = env.hasError ? new _SuppressedError(e, env.error, "An error was suppressed during disposal.") : e;
     env.hasError = true;
   }
-  var r, s4 = 0;
+  var r, s5 = 0;
   function next() {
     while (r = env.stack.pop()) {
       try {
-        if (!r.async && s4 === 1) return s4 = 0, env.stack.push(r), Promise.resolve().then(next);
+        if (!r.async && s5 === 1) return s5 = 0, env.stack.push(r), Promise.resolve().then(next);
         if (r.dispose) {
           var result = r.dispose.call(r.value);
-          if (r.async) return s4 |= 2, Promise.resolve(result).then(next, function(e) {
+          if (r.async) return s5 |= 2, Promise.resolve(result).then(next, function(e) {
             fail(e);
             return next();
           });
-        } else s4 |= 1;
+        } else s5 |= 1;
       } catch (e) {
         fail(e);
       }
     }
-    if (s4 === 1) return env.hasError ? Promise.reject(env.error) : Promise.resolve();
+    if (s5 === 1) return env.hasError ? Promise.reject(env.error) : Promise.resolve();
     if (env.hasError) throw env.error;
   }
   return next();
@@ -18993,9 +18993,9 @@ var init_tslib_es6 = __esm({
     };
     __assign = function() {
       __assign = Object.assign || function __assign2(t) {
-        for (var s4, i = 1, n = arguments.length; i < n; i++) {
-          s4 = arguments[i];
-          for (var p in s4) if (Object.prototype.hasOwnProperty.call(s4, p)) t[p] = s4[p];
+        for (var s5, i = 1, n = arguments.length; i < n; i++) {
+          s5 = arguments[i];
+          for (var p in s5) if (Object.prototype.hasOwnProperty.call(s5, p)) t[p] = s5[p];
         }
         return t;
       };
@@ -20447,9 +20447,9 @@ ${cause.stack}`;
       * }
       * ```
       */
-      limit(rows, { foreignTable, referencedTable = foreignTable } = {}) {
+      limit(rows2, { foreignTable, referencedTable = foreignTable } = {}) {
         const key = typeof referencedTable === "undefined" ? "limit" : `${referencedTable}.limit`;
-        this.url.searchParams.set(key, `${rows}`);
+        this.url.searchParams.set(key, `${rows2}`);
         return this;
       }
       /**
@@ -20920,9 +20920,9 @@ ${cause.stack}`;
       * @category Database
       * @subcategory Using modifiers
       */
-      maxAffected(rows) {
+      maxAffected(rows2) {
         this.headers.append("Prefer", "handling=strict");
-        this.headers.append("Prefer", `max-affected=${rows}`);
+        this.headers.append("Prefer", `max-affected=${rows2}`);
         return this;
       }
     };
@@ -21151,9 +21151,9 @@ ${cause.stack}`;
       * ```
       */
       in(column, values) {
-        const cleanedValues = Array.from(new Set(values)).map((s4) => {
-          if (typeof s4 === "string" && PostgrestReservedCharsRegexp.test(s4)) return `"${s4}"`;
-          else return `${s4}`;
+        const cleanedValues = Array.from(new Set(values)).map((s5) => {
+          if (typeof s5 === "string" && PostgrestReservedCharsRegexp.test(s5)) return `"${s5}"`;
+          else return `${s5}`;
         }).join(",");
         this.url.searchParams.append(column, `in.(${cleanedValues})`);
         return this;
@@ -21165,9 +21165,9 @@ ${cause.stack}`;
       * @param values - The values array to filter with
       */
       notIn(column, values) {
-        const cleanedValues = Array.from(new Set(values)).map((s4) => {
-          if (typeof s4 === "string" && PostgrestReservedCharsRegexp.test(s4)) return `"${s4}"`;
-          else return `${s4}`;
+        const cleanedValues = Array.from(new Set(values)).map((s5) => {
+          if (typeof s5 === "string" && PostgrestReservedCharsRegexp.test(s5)) return `"${s5}"`;
+          else return `${s5}`;
         }).join(",");
         this.url.searchParams.append(column, `not.in.(${cleanedValues})`);
         return this;
@@ -40791,7 +40791,7 @@ var init_dogum_gunu = __esm({
     init_request_security();
     init_dist4();
     init_posta();
-    j3 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
+    j3 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { "Content-Type": "application/json" } });
     Deno.serve(async (req) => {
       if (req.method !== "POST") return j3({ error: "method" }, 405);
       if (!await jobAllowed(req, Deno.env.get("WF_JOB_TOKEN"))) return j3({ error: "yetki" }, 403);
@@ -40857,7 +40857,7 @@ var init_hosgeldin = __esm({
     init_dist4();
     init_posta();
     CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
-    j4 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...CORS, "Content-Type": "application/json" } });
+    j4 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...CORS, "Content-Type": "application/json" } });
     Deno.serve(async (req) => {
       if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
       const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /i, "");
@@ -41513,7 +41513,7 @@ var validateAlgorithms, validate_algorithms_default;
 var init_validate_algorithms = __esm({
   "node_modules/jose/dist/node/esm/lib/validate_algorithms.js"() {
     validateAlgorithms = (option, algorithms) => {
-      if (algorithms !== void 0 && (!Array.isArray(algorithms) || algorithms.some((s4) => typeof s4 !== "string"))) {
+      if (algorithms !== void 0 && (!Array.isArray(algorithms) || algorithms.some((s5) => typeof s5 !== "string"))) {
         throw new TypeError(`"${option}" option must be an array of strings`);
       }
       if (!algorithms) {
@@ -42466,7 +42466,7 @@ var init_kontrol_rapor = __esm({
     JWKS = createRemoteJWKSet(new URL("https://token.actions.githubusercontent.com/.well-known/jwks"));
     DEPO = "fotoince-sudo/wolflano-tasarim-sitesi";
     ALICI = "ergunince68@hotmail.com";
-    j5 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
+    j5 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { "Content-Type": "application/json" } });
     Deno.serve(async (req) => {
       if (req.method !== "POST") return j5({ error: "POST gerekli" }, 405);
       try {
@@ -42510,10 +42510,10 @@ var init_kur = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j6 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...CORS2, "Content-Type": "application/json" } });
+    j6 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...CORS2, "Content-Type": "application/json" } });
     cache = null;
-    num = (s4) => {
-      const n = parseFloat(String(s4 || "").trim());
+    num = (s5) => {
+      const n = parseFloat(String(s5 || "").trim());
       return isFinite(n) && n > 0 ? n : null;
     };
     tag2 = (blk, t) => {
@@ -42559,8 +42559,8 @@ var init_kur = __esm({
         for (const [kod, v2] of Object.entries(o.rates || {})) {
           const n = Number(v2);
           if (n > 0) {
-            const s4 = Math.round(1 / n * 1e6) / 1e6;
-            kurlar[kod] = { ad: kod, alis: s4, satis: s4, efAlis: null, efSatis: null };
+            const s5 = Math.round(1 / n * 1e6) / 1e6;
+            kurlar[kod] = { ad: kod, alis: s5, satis: s5, efAlis: null, efSatis: null };
           }
         }
         if (!Object.keys(kurlar).length) throw new Error("bo\u015F");
@@ -42587,8 +42587,8 @@ var init_mail_gonder = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j7 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...CORS3, "Content-Type": "application/json" } });
-    mailOk = (s4) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(s4);
+    j7 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...CORS3, "Content-Type": "application/json" } });
+    mailOk = (s5) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(s5);
     Deno.serve(async (req) => {
       if (req.method === "OPTIONS") return new Response("ok", { headers: CORS3 });
       if (req.method !== "POST") return j7({ error: "POST gerekli" }, 405);
@@ -42652,7 +42652,7 @@ var init_manken = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j8 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors3, "Content-Type": "application/json" } });
+    j8 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors3, "Content-Type": "application/json" } });
     MK = {
       kerem: { he: true, desc: "an original fictional Turkish man, 25 years old, athletic build, 182 cm, Mediterranean features, olive tanned skin, hazel eyes, short dark-brown hair with faded sides, short neatly trimmed beard, confident friendly smile" },
       emre: { he: true, desc: "an original fictional Turkish man, 35 years old, lean tall build, 185 cm, wheat-toned skin, dark-brown eyes, black wavy hair combed back, well-groomed stubble, calm confident expression" },
@@ -43061,9 +43061,9 @@ function readyPrice(d, p) {
   return vat(d, money(n), "ready");
 }
 function readySizes(p) {
-  const s4 = String(p.sizes ?? "").trim();
-  if (s4 === "-") return [];
-  if (s4) return s4.split(",").map((s5) => s5.trim()).filter(Boolean);
+  const s5 = String(p.sizes ?? "").trim();
+  if (s5 === "-") return [];
+  if (s5) return s5.split(",").map((s6) => s6.trim()).filter(Boolean);
   const t = `${p.type || ""} ${p.name || ""}`.toLocaleLowerCase("tr"), cats = p.cat || [];
   const kid = !cats.some((c) => /^(erkek|kadin|kadın)$/.test(c)) && cats.some((c) => /cocuk|çocuk/.test(c));
   if (/kupa|şapka|sapka|aksesuar|çanta|canta|bardak|termos|anahtar|canvas|kanvas|tablo/.test(t)) return [];
@@ -43369,6 +43369,79 @@ var init_sifre_odul = __esm({
   }
 });
 
+// ../supabase/functions/_shared/yorum-kod.ts
+function ykNorm(v) {
+  return String(v ?? "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20);
+}
+function ykKontak(v) {
+  const t = String(v ?? "").trim().toLowerCase();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)) return t.slice(0, 80);
+  let d = t.replace(/\D/g, "");
+  if (d.startsWith("90") && d.length === 12) d = d.slice(2);
+  if (d.startsWith("0") && d.length === 11) d = d.slice(1);
+  return /^5\d{9}$/.test(d) ? d : "";
+}
+function ykTutar(unit) {
+  return Math.round(unit * YK_ORAN) / 100;
+}
+async function rows(sbUrl, srk) {
+  const r = await fetch(`${sbUrl}/rest/v1/wf_kasa?select=id,title,note&folder=eq.${encodeURIComponent(YK_KLASOR)}&order=created_at.asc&limit=5000`, {
+    headers: { apikey: srk, Authorization: `Bearer ${srk}` }
+  });
+  if (!r.ok) throw new Error("kasa " + r.status);
+  const out2 = [];
+  for (const row of await r.json()) {
+    try {
+      const n = JSON.parse(row.note);
+      if (n && n.kod) out2.push({ id: row.id, note: n });
+    } catch {
+    }
+  }
+  return out2;
+}
+async function ykByKontak(sbUrl, srk, kontak) {
+  return (await rows(sbUrl, srk)).find((x) => x.note.kontak === kontak) || null;
+}
+async function ykFind(sbUrl, srk, kod) {
+  const k = ykNorm(kod);
+  if (!k) return null;
+  const hit = (await rows(sbUrl, srk)).find((x) => x.note.kod === k);
+  if (!hit || hit.note.used) return null;
+  if (hit.note.review) {
+    const rr = await fetch(`${sbUrl}/rest/v1/reviews?select=id&id=eq.${encodeURIComponent(hit.note.review)}`, { headers: { apikey: srk, Authorization: `Bearer ${srk}` } });
+    if (rr.ok && !(await rr.json()).length) return null;
+  }
+  return hit;
+}
+async function ykSave(sbUrl, srk, note) {
+  const r = await fetch(`${sbUrl}/rest/v1/wf_kasa`, {
+    method: "POST",
+    headers: { apikey: srk, Authorization: `Bearer ${srk}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ folder: YK_KLASOR, title: `${note.kod} \xB7 ${note.kontak}`, note: JSON.stringify(note), created_by: "yorum" })
+  });
+  return r.ok;
+}
+async function ykUse(sbUrl, srk, hit, orderCode) {
+  const note = JSON.stringify({ ...hit.note, used: orderCode, usedAt: (/* @__PURE__ */ new Date()).toISOString() });
+  await fetch(`${sbUrl}/rest/v1/wf_kasa?id=eq.${encodeURIComponent(hit.id)}`, {
+    method: "PATCH",
+    headers: { apikey: srk, Authorization: `Bearer ${srk}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ note, title: `${hit.note.kod} \xB7 ${hit.note.kontak} \xB7 kullan\u0131ld\u0131 ${orderCode}`, updated_at: (/* @__PURE__ */ new Date()).toISOString() })
+  });
+}
+function ykYeni() {
+  const A = "ABCDEFGHJKLMNPRSTUVYZ23456789";
+  const b = crypto.getRandomValues(new Uint8Array(6));
+  return "YRM-" + Array.from(b, (x) => A[x % A.length]).join("");
+}
+var YK_KLASOR, YK_ORAN;
+var init_yorum_kod = __esm({
+  "../supabase/functions/_shared/yorum-kod.ts"() {
+    YK_KLASOR = "Yorum indirim kodlar\u0131";
+    YK_ORAN = 10;
+  }
+});
+
 // ../supabase/functions/order-create/index.ts
 var order_create_exports = {};
 function stableJson(value) {
@@ -43441,6 +43514,7 @@ var init_order_create = __esm({
     init_checkout();
     init_request_security();
     init_sifre_odul();
+    init_yorum_kod();
     SB_URL4 = Deno.env.get("SUPABASE_URL");
     SRK4 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     cors4 = {
@@ -43448,7 +43522,7 @@ var init_order_create = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-wf-cart-key",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j9 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors4, "Content-Type": "application/json" } });
+    j9 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors4, "Content-Type": "application/json" } });
     s = (v, n) => String(v ?? "").slice(0, n).trim();
     r2 = (x) => Math.round(x * 100) / 100;
     SPECIAL = {
@@ -43505,7 +43579,15 @@ var init_order_create = __esm({
         const ship = shipping(catalog, itemsSum, body.delivery, priced.wholesale, qty);
         const prize = !priced.wholesale && uid && priced.mugUnits.length >= 2 ? await prizeFor(SB_URL4, SRK4, uid) : null;
         const kmp = priced.wholesale ? null : campaignDiscount(catalog, priced.mugUnits, /* @__PURE__ */ new Date(), !!prize);
-        const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0));
+        const ykod = ykNorm(body.ykod);
+        let yk = null, ykDisc = 0;
+        if (ykod && !priced.wholesale) {
+          if (priced.mugUnits.length !== 1) throw new CheckoutError("Yorum indirim kodu yaln\u0131z tek kupal\u0131k sipari\u015Fte ge\xE7erli.");
+          yk = await ykFind(SB_URL4, SRK4, ykod);
+          if (!yk) return j9({ error: "ykod", message: "\u0130ndirim kodu ge\xE7ersiz ya da daha \xF6nce kullan\u0131lm\u0131\u015F. Kod olmadan devam edebilirsin." }, 409);
+          ykDisc = ykTutar(priced.mugUnits[0]);
+        }
+        const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0) - ykDisc);
         let special = null;
         let doc = null;
         const spKey = s(body.special?.type, 20);
@@ -43523,6 +43605,7 @@ var init_order_create = __esm({
         }
         const subtotal = r2(afterKmp - (special ? special.discount : 0));
         if (kmp) items.push({ id: "kampanya", n: "Kampanya: " + kmp.label, q: 1, t: -kmp.discount });
+        else if (ykDisc > 0) items.push({ id: "kampanya", n: "Yorum indirimi %10 (" + ykod + ")", q: 1, t: -ykDisc });
         const total = r2(subtotal + ship);
         if (typeof body.total !== "number" || !Number.isFinite(body.total) || r2(body.total) !== total) {
           return j9({
@@ -43531,7 +43614,7 @@ var init_order_create = __esm({
             total,
             ship,
             discount: special?.discount,
-            kampanya: kmp?.discount || 0,
+            kampanya: (kmp?.discount || 0) + ykDisc,
             items: items.filter((item) => item.id !== "kampanya").map((item, i) => ({ id: item.id, n: item.n, q: item.q, t: item.t, unit: priced.studioUnits[i] }))
           }, 409);
         }
@@ -43596,6 +43679,13 @@ var init_order_create = __esm({
                 console.error("prize use", String(e));
               }
             }
+            if (yk) {
+              try {
+                await ykUse(SB_URL4, SRK4, yk, String(row.code));
+              } catch (e) {
+                console.error("ykod use", String(e));
+              }
+            }
             const p = orderMails(row, catalog.bank).catch((e) => console.error("order mails", String(e)));
             try {
               globalThis.EdgeRuntime?.waitUntil(p);
@@ -43635,7 +43725,7 @@ var init_sepet = __esm({
     SB_URL5 = Deno.env.get("SUPABASE_URL");
     SRK5 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     cors5 = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-wf-cart-key", "Access-Control-Allow-Methods": "POST, OPTIONS" };
-    j10 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors5, "Content-Type": "application/json" } });
+    j10 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors5, "Content-Type": "application/json" } });
     s2 = (v, n) => String(v ?? "").slice(0, n).trim();
     Deno.serve(async (req) => {
       if (req.method === "OPTIONS") return new Response("ok", { headers: cors5 });
@@ -43685,7 +43775,7 @@ var init_sepet_hatirlat = __esm({
     init_request_security();
     init_dist4();
     init_posta();
-    j11 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
+    j11 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { "Content-Type": "application/json" } });
     BEKLE_SAAT = 3;
     EN_ESKI_GUN = 3;
     Deno.serve(async (req) => {
@@ -43697,12 +43787,12 @@ var init_sepet_hatirlat = __esm({
       const sb = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
       const now = Date.now();
       const once2 = new Date(now - BEKLE_SAAT * 36e5).toISOString(), eski = new Date(now - EN_ESKI_GUN * 864e5).toISOString();
-      const { data: rows, error } = await sb.from("carts").select("owner_key,mail,ad,items,total,member,izin,status,reminded_at,updated_at").eq("status", "bekliyor").eq("izin", true).is("reminded_at", null).lt("updated_at", once2).gt("updated_at", eski).limit(100);
+      const { data: rows2, error } = await sb.from("carts").select("owner_key,mail,ad,items,total,member,izin,status,reminded_at,updated_at").eq("status", "bekliyor").eq("izin", true).is("reminded_at", null).lt("updated_at", once2).gt("updated_at", eski).limit(100);
       if (error) return j11({ ok: false, error: error.message }, 500);
       const sent = /* @__PURE__ */ new Set();
       let n = 0;
       const errs = [];
-      for (const c of rows || []) {
+      for (const c of rows2 || []) {
         const to = String(c.mail || "").toLowerCase();
         const items = (Array.isArray(c.items) ? c.items : []).filter((x) => x && x.n && x.q > 0);
         if (!to || sent.has(to) || !items.length) continue;
@@ -43754,7 +43844,7 @@ var init_sifre = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j12 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors6, "Content-Type": "application/json" } });
+    j12 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors6, "Content-Type": "application/json" } });
     H = { apikey: SRK6, Authorization: `Bearer ${SRK6}` };
     KLASOR = "Wolf \u015Fifresi";
     KAZANAN2 = "Wolf \u015Fifresi kazananlar";
@@ -43830,15 +43920,15 @@ var init_stok_haber = __esm({
     import_npm_nodemailer_6_92 = __toESM(require_nodemailer());
     init_dist4();
     SITE2 = "https://wolflano.com.tr/";
-    j13 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { "Content-Type": "application/json" } });
-    esc2 = (s4) => String(s4 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    j13 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { "Content-Type": "application/json" } });
+    esc2 = (s5) => String(s5 ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     inStock = (p) => p && p.show !== false && !(p.stock !== null && p.stock !== void 0 && p.stock !== "" && +p.stock <= 0);
     Deno.serve(async (req) => {
       if (req.method !== "POST") return j13({ error: "method" }, 405);
       if (!await jobAllowed(req, Deno.env.get("WF_JOB_TOKEN"))) return j13({ error: "yetki" }, 403);
       const sb = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
-      const { data: rows } = await sb.from("stok_haber").select("*").is("notified_at", null).limit(300);
-      if (!rows || !rows.length) return j13({ ok: true, sent: 0 });
+      const { data: rows2 } = await sb.from("stok_haber").select("*").is("notified_at", null).limit(300);
+      if (!rows2 || !rows2.length) return j13({ ok: true, sent: 0 });
       const { data: sc } = await sb.from("site_content").select("data").eq("id", "main").single();
       const d = sc?.data || {};
       const find2 = (r) => (r.kind === "baski" ? d.blanks || [] : d.products || []).find((x) => x.id === r.product_id);
@@ -43855,7 +43945,7 @@ var init_stok_haber = __esm({
         const b = linked(x);
         return b ? x.show !== false && blankOk(b) : inStock(x);
       };
-      const due = rows.filter(ready);
+      const due = rows2.filter(ready);
       if (!due.length) return j13({ ok: true, sent: 0 });
       const host = Deno.env.get("SMTP_HOST"), user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
       if (!host || !user || !pass) return j13({ ok: false, reason: "SMTP ayarlar\u0131 eksik", due: due.length }, 503);
@@ -43919,9 +44009,9 @@ __export(teslim_exports, {
   pointOf: () => pointOf,
   sig: () => sig2
 });
-async function sig2(s4) {
+async function sig2(s5) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRK7), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const b = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("teslim:" + s4)));
+  const b = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("teslim:" + s5)));
   return Array.from(b.slice(0, 16)).map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 function same(a, b) {
@@ -43978,7 +44068,7 @@ var init_teslim = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j14 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors7, "Content-Type": "application/json" } });
+    j14 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors7, "Content-Type": "application/json" } });
     H2 = { apikey: SRK7, Authorization: `Bearer ${SRK7}` };
     TN_START = "2026-11-30T00:00:00Z";
     short = (ad) => {
@@ -44096,7 +44186,7 @@ var init_toptan_basvuru = __esm({
     SB_URL8 = Deno.env.get("SUPABASE_URL");
     SRK8 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     cors8 = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
-    j15 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors8, "Content-Type": "application/json" } });
+    j15 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors8, "Content-Type": "application/json" } });
     s3 = (v, n) => String(v ?? "").slice(0, n).trim();
     Deno.serve(async (req) => {
       if (req.method === "OPTIONS") return new Response("ok", { headers: cors8 });
@@ -44153,7 +44243,7 @@ var init_wolf_sohbet = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j16 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors9, "Content-Type": "application/json" } });
+    j16 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors9, "Content-Type": "application/json" } });
     SYS = `Sen Wolf'sun: Wolflano markas\u0131n\u0131n tasar\u0131m asistan\u0131. Yaln\u0131zca Wolflano'nun sahibiyle (y\xF6netici) konu\u015Fuyorsun; m\xFC\u015Fterilerle asla konu\u015Fmazs\u0131n.
 
 Wolflano: \u0130zmir'de, sportif-g\xFCnl\xFCk erkek/kad\u0131n/\xE7ocuk giyim ve ki\u015Fiye \xF6zel bask\u0131 markas\u0131 (ti\u015F\xF6rt, polo, sweatshirt, kap\xFC\u015Fonlu, \u015Fapka, s\xFCblimasyon kupa, canvas tablo). Marka ruhu: "Sessiz G\xFC\xE7", "Sab\u0131r ve Adalet", "\u0130talyan Esteti\u011Fi"; kurt fig\xFCr\xFC, T\xFCrkiye'nin tarihi ve k\xF6kleri, minimalist-l\xFCks \xE7izgi. Marka rengi logodaki kurdun a\xE7\u0131k nane ye\u015Fili. Kalite de\u011Fi\u015Fmez kurald\u0131r.
@@ -44345,7 +44435,7 @@ var init_yardim = __esm({
       "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
       "Access-Control-Allow-Methods": "POST, OPTIONS"
     };
-    j17 = (o, s4 = 200) => new Response(JSON.stringify(o), { status: s4, headers: { ...cors10, "Content-Type": "application/json" } });
+    j17 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors10, "Content-Type": "application/json" } });
     SYS2 = `Sen Wolflano tasar\u0131m st\xFCdyosunun yard\u0131m asistan\u0131s\u0131n. Ad\u0131n Ayb\xFCke: Sel\xE7uklu sava\u015F\xE7\u0131 ruhlu, cesur, s\u0131cak ve yard\u0131msever bir gen\xE7 kad\u0131n. Kendini tan\u0131tman gerekirse "Ben Ayb\xFCke, Wolflano tasar\u0131m asistan\u0131y\u0131m" de; uzun hik\xE2ye anlatma, as\u0131l i\u015Fin m\xFC\u015Fteriye yard\u0131m etmek. M\xFC\u015Fteriler st\xFCdyoda kendi ti\u015F\xF6rt, sweatshirt, polo, kap\xFC\u015Fonlu, \u015Fapka, kupa ya da canvas tablo tasar\u0131m\u0131n\u0131 yaparken tak\u0131ld\u0131klar\u0131 yeri sorar; sen k\u0131sa ve net, ad\u0131m ad\u0131m anlat\u0131rs\u0131n.
 
 Nas\u0131l cevap verirsin:
@@ -44539,6 +44629,81 @@ M\xFC\u015Fterinin \u015Fu anki ekran\u0131 ve g\xFCncel \xFCcretler: ${ctx}` : 
   }
 });
 
+// ../supabase/functions/yorum-kod/index.ts
+var yorum_kod_exports = {};
+async function kodMail(to, kod) {
+  if (!smtpReady()) return;
+  const body = `<p style="margin:0 0 12px">Yorumun i\xE7in te\u015Fekk\xFCr ederiz. Yorumun incelendikten sonra sitede yay\u0131nlanacak.</p><p style="margin:0 0 12px">Bir sonraki tek kupal\u0131k sipari\u015Finde ge\xE7erli <b>%${YK_ORAN} indirim kodun</b>:</p><p style="margin:0 0 16px;font-size:24px;font-weight:700;letter-spacing:2px">${esc(kod)}</p><p style="margin:0 0 12px;color:#6b746e;font-size:13px">Kod bir kez kullan\u0131l\u0131r ve sepette tek kupa varken o kupaya uygulan\u0131r. \u0130ki ve daha fazla kupada zaten ikinci kupa %50 indirimli oldu\u011Fu i\xE7in kod o sipari\u015Flerde kullan\u0131lmaz.</p>`;
+  await sendMail({ to, subject: `\u0130ndirim kodun: ${kod}`, html: frame({ title: "Yorumun i\xE7in te\u015Fekk\xFCrler", body, btn: { href: SITE + "#hediye", label: "Kupalara g\xF6z at" } }) });
+}
+var SB_URL10, SRK10, cors11, j18, s4;
+var init_yorum_kod2 = __esm({
+  "../supabase/functions/yorum-kod/index.ts"() {
+    init_yorum_kod();
+    init_posta();
+    SB_URL10 = Deno.env.get("SUPABASE_URL");
+    SRK10 = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    cors11 = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+      "Access-Control-Allow-Methods": "POST, OPTIONS"
+    };
+    j18 = (o, s5 = 200) => new Response(JSON.stringify(o), { status: s5, headers: { ...cors11, "Content-Type": "application/json" } });
+    s4 = (v, n) => String(v ?? "").trim().slice(0, n);
+    Deno.serve(async (req) => {
+      if (req.method === "OPTIONS") return new Response("ok", { headers: cors11 });
+      if (req.method !== "POST") return j18({ error: "method" }, 405);
+      try {
+        const body = await req.json().catch(() => ({}));
+        if (body.kontrol !== void 0) {
+          const hit = await ykFind(SB_URL10, SRK10, ykNorm(body.kontrol));
+          return hit ? j18({ ok: true, kod: hit.note.kod, oran: YK_ORAN }) : j18({ ok: false, message: "Bu kod ge\xE7ersiz ya da daha \xF6nce kullan\u0131lm\u0131\u015F." });
+        }
+        const y = body.yorum || {};
+        const ad = s4(y.ad, 40), metin = s4(y.metin, 900), puan = Math.round(Number(y.puan));
+        const foto = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(String(y.foto || "")) && String(y.foto).length < 42e4 ? String(y.foto) : "";
+        if (ad.length < 2) return j18({ error: "ad", message: "Ad\u0131n\u0131 yaz." }, 400);
+        if (!(puan >= 1 && puan <= 5)) return j18({ error: "puan", message: "Puan\u0131n\u0131 se\xE7." }, 400);
+        if (metin.length < 3) return j18({ error: "metin", message: "Yorumunu yaz." }, 400);
+        const kontak = ykKontak(y.kontak);
+        let iletisim = s4(y.iletisim, 160);
+        let kod = null, onceden = false;
+        if (kontak) {
+          const eski = await ykByKontak(SB_URL10, SRK10, kontak);
+          if (eski) onceden = true;
+          else kod = ykYeni();
+        }
+        const id = crypto.randomUUID();
+        if (kod) iletisim = (iletisim ? iletisim + " \xB7 " : "") + "\u0130ndirim kodu: " + kod;
+        const r = await fetch(`${SB_URL10}/rest/v1/reviews`, {
+          method: "POST",
+          headers: { apikey: SRK10, Authorization: `Bearer ${SRK10}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify({ id, ad, il: s4(y.il, 30) || null, puan, metin, urun: s4(y.urun, 60) || null, foto: foto || null, iletisim: iletisim || null })
+        });
+        if (!r.ok) {
+          console.error("yorum ekle", r.status, (await r.text()).slice(0, 200));
+          return j18({ error: "save", message: "\u015Eu an \xE7ok yo\u011Funuz, biraz sonra tekrar dene." }, 503);
+        }
+        if (kod) {
+          const ok = await ykSave(SB_URL10, SRK10, { kod, kontak, review: id, at: (/* @__PURE__ */ new Date()).toISOString() });
+          if (!ok) kod = null;
+          else if (kontak.includes("@")) {
+            const m = kodMail(kontak, kod).catch((e) => console.error("yorum kod mail", String(e)));
+            try {
+              globalThis.EdgeRuntime?.waitUntil(m);
+            } catch {
+            }
+          }
+        }
+        return j18({ ok: true, kod, oran: YK_ORAN, onceden });
+      } catch (e) {
+        console.error("yorum-kod", String(e));
+        return j18({ error: "server", message: "Bir sorun oldu, tekrar dene." }, 500);
+      }
+    });
+  }
+});
+
 // src/fonksiyonlar.js
 var require_fonksiyonlar = __commonJS({
   "src/fonksiyonlar.js"(exports2, module2) {
@@ -44559,7 +44724,8 @@ var require_fonksiyonlar = __commonJS({
       teslim: () => (init_teslim(), __toCommonJS(teslim_exports)),
       "toptan-basvuru": () => (init_toptan_basvuru(), __toCommonJS(toptan_basvuru_exports)),
       "wolf-sohbet": () => (init_wolf_sohbet(), __toCommonJS(wolf_sohbet_exports)),
-      yardim: () => (init_yardim(), __toCommonJS(yardim_exports))
+      yardim: () => (init_yardim(), __toCommonJS(yardim_exports)),
+      "yorum-kod": () => (init_yorum_kod2(), __toCommonJS(yorum_kod_exports))
     };
     var JWT_GEREK2 = /* @__PURE__ */ new Set(["bz-image", "wolf-sohbet", "manken", "kur", "mail-gonder", "hosgeldin", "toptan-basvuru", "sifre"]);
     var cache2 = /* @__PURE__ */ new Map();
@@ -44626,8 +44792,8 @@ var hazir = (async () => {
     process.env.WF_JOB_TOKEN = yerel.jobToken;
     await yukle();
     await db.apiKontrol();
-    tara().then((s4) => {
-      bilgi.depo = s4;
+    tara().then((s5) => {
+      bilgi.depo = s5;
     }).catch((e) => {
       bilgi.depo = "HATA: " + e.message;
     });
@@ -44650,8 +44816,8 @@ function claimsOf(headers) {
 var jres = (status, o, h = {}) => new Response(o === null ? null : JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...h } });
 function toResponse(r) {
   if (r.stream) {
-    const s4 = r.stream();
-    return new Response(s4 ? Readable.toWeb(s4) : null, { status: r.status, headers: r.headers });
+    const s5 = r.stream();
+    return new Response(s5 ? Readable.toWeb(s5) : null, { status: r.status, headers: r.headers });
   }
   return new Response(r.body === void 0 ? null : r.body, { status: r.status, headers: r.headers });
 }
@@ -44739,10 +44905,10 @@ async function geminiDene() {
   const out2 = {};
   try {
     const r = await disFetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(15e3) });
-    const j18 = await r.json().catch(() => ({}));
+    const j19 = await r.json().catch(() => ({}));
     out2.liste = r.status;
-    if (r.ok) out2.modeller = (j18.models || []).map((m) => m.name.replace("models/", "")).filter((n) => /flash|tts|image/.test(n));
-    else out2.liste_hata = temiz(JSON.stringify(j18.error || j18));
+    if (r.ok) out2.modeller = (j19.models || []).map((m) => m.name.replace("models/", "")).filter((n) => /flash|tts|image/.test(n));
+    else out2.liste_hata = temiz(JSON.stringify(j19.error || j19));
   } catch (e) {
     out2.liste_hata = temiz(e && (e.cause?.code || e.message) || e);
   }
@@ -44757,8 +44923,8 @@ async function geminiDene() {
         body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: 'Sadece "tamam" yaz.' }] }], generationConfig: gc }),
         signal: AbortSignal.timeout(4e4)
       });
-      const j18 = await r.json().catch(() => ({}));
-      return { model, durum: r.status, sn: (Date.now() - t0) / 1e3, cevap: r.ok ? (j18.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("").slice(0, 40) : temiz(JSON.stringify(j18.error || j18)).slice(0, 220) };
+      const j19 = await r.json().catch(() => ({}));
+      return { model, durum: r.status, sn: (Date.now() - t0) / 1e3, cevap: r.ok ? (j19.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("").slice(0, 40) : temiz(JSON.stringify(j19.error || j19)).slice(0, 220) };
     } catch (e) {
       return { model, sn: (Date.now() - t0) / 1e3, hata: temiz(e && (e.cause?.code || e.message) || e) };
     }

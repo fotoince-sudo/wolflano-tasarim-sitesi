@@ -3,6 +3,7 @@ import { sendMail, frame, esc, tl, SITE, smtpReady } from "../_shared/posta.ts";
 import { CheckoutError, quoteItems, shipping, requireConsent, campaignDiscount } from "../_shared/checkout.ts";
 import { cartOwner } from "../_shared/request-security.ts";
 import { prizeFor, usePrize } from "../_shared/sifre-odul.ts";
+import { ykFind, ykNorm, ykTutar, ykUse } from "../_shared/yorum-kod.ts";
 
 const SB_URL = Deno.env.get('SUPABASE_URL')!;
 const SRK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -167,7 +168,16 @@ Deno.serve(async (req) => {
     // 2026-12-07: "her 2 kupadan 1'i %50" herkese (üyelik gerekmez); şifre ödülü yalnız üyede (o hafta sonuna kadar sürüyor)
     const prize = !priced.wholesale && uid && priced.mugUnits.length >= 2 ? await prizeFor(SB_URL, SRK, uid) : null;
     const kmp = priced.wholesale ? null : campaignDiscount(catalog, priced.mugUnits, new Date(), !!prize);
-    const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0));
+    // Yorum indirimi (2026-12-08): tek kullanımlık kod, yalnız sepette TEK kupa varken o kupaya %10 (kampanya ile birleşmez)
+    const ykod = ykNorm(body.ykod);
+    let yk: Record<string, any> | null = null, ykDisc = 0;
+    if (ykod && !priced.wholesale) {
+      if (priced.mugUnits.length !== 1) throw new CheckoutError('Yorum indirim kodu yalnız tek kupalık siparişte geçerli.');
+      yk = await ykFind(SB_URL, SRK, ykod);
+      if (!yk) return j({ error: 'ykod', message: 'İndirim kodu geçersiz ya da daha önce kullanılmış. Kod olmadan devam edebilirsin.' }, 409);
+      ykDisc = ykTutar(priced.mugUnits[0]);
+    }
+    const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0) - ykDisc);
 
     // Özel indirim (belge zorunlu)
     let special: Record<string, unknown> | null = null;
@@ -188,6 +198,7 @@ Deno.serve(async (req) => {
     }
     const subtotal = r2(afterKmp - (special ? (special.discount as number) : 0));
     if (kmp) items.push({ id: 'kampanya', n: 'Kampanya: ' + kmp.label, q: 1, t: -kmp.discount });
+    else if (ykDisc > 0) items.push({ id: 'kampanya', n: 'Yorum indirimi %10 (' + ykod + ')', q: 1, t: -ykDisc });
     const total = r2(subtotal + ship);
     // Reject a stale quote before any write; don't silently charge a different amount.
     if (typeof body.total !== 'number' || !Number.isFinite(body.total) || r2(body.total) !== total) {
@@ -197,7 +208,7 @@ Deno.serve(async (req) => {
         total,
         ship,
         discount: special?.discount,
-        kampanya: kmp?.discount || 0,
+        kampanya: (kmp?.discount || 0) + ykDisc,
         items: items.filter((item) => item.id !== 'kampanya').map((item, i) => ({ id: item.id, n: item.n, q: item.q, t: item.t, unit: priced.studioUnits[i] })),
       }, 409);
     }
@@ -241,6 +252,7 @@ Deno.serve(async (req) => {
       });
       if (r.ok) {
         if (prize && kmp?.prize) { try { await usePrize(SB_URL, SRK, prize, String(row.code)); } catch (e) { console.error('prize use', String(e)); } }
+        if (yk) { try { await ykUse(SB_URL, SRK, yk, String(row.code)); } catch (e) { console.error('ykod use', String(e)); } }
         // E-postalar arka planda gider; müşteri sipariş onayını beklemez
         const p = orderMails(row, catalog.bank).catch((e) => console.error('order mails', String(e)));
         try { (globalThis as any).EdgeRuntime?.waitUntil(p); } catch { /* yoksa sorun değil */ }
