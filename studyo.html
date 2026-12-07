@@ -2256,6 +2256,16 @@ var MESLEKLER=[
   {id:'doktor',   ad:'Doktor',    bas:'DOKTORUM',    soz:'Şifa ellerinde,|cesaret yüreğinde', hazir:1},
   {id:'hemsire',  ad:'Hemşire',   bas:'HEMŞİREM',    soz:'Gece demeden,|yorgun demeden', hazir:1},
   {id:'mehmetcik',ad:'Mehmetçik', bas:'ASKERİM',     soz:'Biz uyurken|o nöbette', hazir:1},
+  /* 2026-12-07: asker kurtlar (Bordo Bereli = Özel Kuvvetler, Havacı = Pilot tek satır). hazir:1 görsel yüklenince açılır. */
+  {id:'komando',  ad:'Komando',      bas:'KOMANDOM',      soz:'Dağlar ona|yol verir', hazir:1},
+  {id:'bordo-bereli',ad:'Bordo Bereli',bas:'BORDO BERELİM',soz:'Görünmez,|yenilmez', hazir:1},
+  {id:'sat',      ad:'SAT Komandosu',bas:'SAT KOMANDOM',  soz:'Denizin derininde|vatan nöbeti', hazir:1},
+  {id:'sas',      ad:'SAS Komandosu',bas:'SAS KOMANDOM',  soz:'Derinlerin|sessiz kahramanı', hazir:1},
+  {id:'denizci',  ad:'Denizci',      bas:'DENİZCİM',      soz:'Mavi Vatan\'ın|bekçisi', hazir:1},
+  {id:'pilot',    ad:'Pilot',        bas:'PİLOTUM',       soz:'Gökler|onun yurdu', hazir:1},
+  {id:'tankci',   ad:'Tankçı',       bas:'TANKÇIM',       soz:'Çelik yürekli|kahraman', hazir:1},
+  {id:'parasutcu',ad:'Paraşütçü',    bas:'PARAŞÜTÇÜM',    soz:'Gökten iner,|sağlam basar', hazir:1},
+  {id:'jandarma', ad:'Jandarma',     bas:'JANDARMAM',     soz:'Dağda, köyde,|her yerde', hazir:1},
   {id:'polis',    ad:'Polis',     bas:'POLİSİM',     soz:'Huzurumuzun|bekçisi'},
   {id:'itfaiyeci',ad:'İtfaiyeci', bas:'İTFAİYECİM',  soz:'Herkes kaçarken|o koşar'},
   {id:'avukat',   ad:'Avukat',    bas:'AVUKATIM',    soz:'Hakkın yanında|dimdik'},
@@ -2266,21 +2276,23 @@ var MESLEKLER=[
 function meslekTpls(m){
   var art='sablon/web/meslek-'+m.id+'.webp',L=m.soz.split('|'),T=function(v,f,c,z,dx,dy){return {t:'text',v:v,f:f,c:c,z:z,dx:dx,dy:dy,r:0,fx:null};};
   var nm='Wolf '+m.ad+(m.v?' · '+m.v:'');
+  /* uzun başlık (BORDO BERELİM, SAS KOMANDOM) kenara taşmasın: 10 harften uzunsa orantılı küçülür */
+  var tk=Math.min(1,10.5/Math.max(1,String(m.bas).length)),Z=function(z){return Math.round(z*tk);};
   var tee={c:TPL_CAT_KAHRAMAN,n:nm,p:'giyim',product:'tee',area:'a4',yon:'dikey',box:[2100,2970],meslek:m.id,items:[
     {t:'img',u:art,aw:1600,ah:1600,w:1980,h:1980,dx:0,dy:-470},
-    T(m.bas,'Cinzel','ink',250,0,690),
+    T(m.bas,'Cinzel','ink',Z(250),0,690),
     T(L[0],'Cormorant Garamond','ink',150,0,(L[1]?915:960))].concat(L[1]?[T(L[1],'Cormorant Garamond','ink',150,0,1085)]:[]).concat([
     T('WOLFLANO','Manrope','ink',72,0,1290)])};
   var mug={c:TPL_CAT_KAHRAMAN,n:nm+' · kupa',p:'kupa',product:'mug',cut:'sub',area:'mugw',cm:[20,9],yon:'yatay',box:[2362,1063],meslek:m.id,items:[
     {t:'img',u:art,aw:1600,ah:1600,w:1063,h:1063,dx:-610,dy:0},
-    T(m.bas,'Cinzel','ink',150,470,-300),
+    T(m.bas,'Cinzel','ink',Z(150),470,-300),
     T(L[0],'Cormorant Garamond','ink',118,470,(L[1]?-80:-20))].concat(L[1]?[T(L[1],'Cormorant Garamond','ink',118,470,60)]:[]).concat([
     T('WOLFLANO','Manrope','ink',52,470,300)])};
   /* Fotoğraflı kupa (her meslekte kendiliğinden; foto yeri kareye yakın, hafif dikey 690 × 790 — yerleştirmesi rahat; beyaz kontur, hafif yuvarlak köşe): solda kurt, ortada başlık ve söz, sağda müşterinin fotoğrafı (öğretmeninin, doktorunun…) */
   var ph={c:TPL_CAT_KAHRAMAN,n:nm+' · fotoğraflı kupa',p:'kupa',product:'mug',cut:'sub',area:'mugw',cm:[20,9],yon:'yatay',box:[2362,1063],meslek:m.id,items:[
     {t:'ph',e:'none',w:690,h:790,dx:800,dy:0,r:0,bw:22,bc:'#ffffff',br:16},
     {t:'img',u:art,aw:1600,ah:1600,w:900,h:900,dx:-730,dy:30},
-    T(m.bas,'Cinzel','ink',92,60,-270),
+    T(m.bas,'Cinzel','ink',Z(92),60,-270),
     T(L[0],'Cormorant Garamond','ink',84,60,(L[1]?-90:-40))].concat(L[1]?[T(L[1],'Cormorant Garamond','ink',84,60,15)]:[]).concat([
     T('WOLFLANO','Manrope','ink',42,60,290)])};
   var zu=m.zem?'sablon/web/meslek-zemin-'+m.id+'.webp':(MESLEK_ZEMIN?'sablon/web/meslek-zemin.webp':'');
