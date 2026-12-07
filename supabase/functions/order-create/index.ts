@@ -164,9 +164,9 @@ Deno.serve(async (req) => {
     const itemsSum = priced.sum, qty = priced.qty;
     const ship = shipping(catalog, itemsSum, body.delivery, priced.wholesale, qty);
     // Kupa kampanyası: özel indirimden önce düşülür (özel indirim kampanyalı tutara ayrıca uygulanır)
-    // 2026-12-05: kampanya yalnız üye girişiyle verilen siparişlerde
+    // 2026-12-07: "her 2 kupadan 1'i %50" herkese (üyelik gerekmez); şifre ödülü yalnız üyede (o hafta sonuna kadar sürüyor)
     const prize = !priced.wholesale && uid && priced.mugUnits.length >= 2 ? await prizeFor(SB_URL, SRK, uid) : null;
-    const kmp = priced.wholesale || !uid ? null : campaignDiscount(catalog, priced.mugUnits, new Date(), !!prize);
+    const kmp = priced.wholesale ? null : campaignDiscount(catalog, priced.mugUnits, new Date(), !!prize);
     const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0));
 
     // Özel indirim (belge zorunlu)
