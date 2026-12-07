@@ -7744,9 +7744,15 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   /* Toplu (tüm renkler) kayıtta hepsine ortak grup kimliği: renklere göre logo boyu/yeri farklı olsa da sitede tek kart */
   async function doProdAll(title,cat,pr,info,btn){var cols=allCols(),t0=state.tee,musicColors=saveMusicColors(),ok=[],bad=[],grp='t'+rnd();
     var cur=cols.filter(function(h){return String(h).toLowerCase()===String(t0).toLowerCase();});cols=cur.concat(cols.filter(function(h){return cur.indexOf(h)<0;}));
-    try{for(var i=0;i<cols.length;i++){teeSwap(cols[i],true);renderShirt();renderObjects();await phWait(cols[i]);renderShirt();renderObjects();await new Promise(function(r){setTimeout(r,120);});
-        var cn=colorName()||cols[i];if(btn)btn.textContent='Yayınlanıyor: '+cn+' ('+(i+1)+'/'+cols.length+')…';
-        try{await doProd(title,cat,pr,false,Object.assign({},info,{color:null,grp:grp}));ok.push(cn);}catch(e){if(e&&e.code==='auth')throw e;bad.push(cn);try{console.error('Renk',cn,e);}catch(_){}}}}
+    /* 2026-12-07: telefonda (iPhone) birkaç renkten sonra görsel hafızası dolup kalan renkler sessizce düşüyordu (Wolf Paraşütçü yalnız siyah, Tanrı Haldi 2 renk kaldı).
+       Düşen renkler hafıza boşaltılıp bir kez daha denenir; yine olmazsa mesajda adıyla söylenir. */
+    var one=async function(hex,i,n,tag){teeSwap(hex,true);renderShirt();renderObjects();await phWait(hex);renderShirt();renderObjects();await new Promise(function(r){setTimeout(r,120);});
+        var cn=colorName()||hex;if(btn)btn.textContent=(tag||'Yayınlanıyor')+': '+cn+' ('+(i+1)+'/'+n+')…';
+        await doProd(title,cat,pr,false,Object.assign({},info,{color:null,grp:grp}));return cn;};
+    try{var badHex=[];for(var i=0;i<cols.length;i++){
+        try{ok.push(await one(cols[i],i,cols.length));}catch(e){if(e&&e.code==='auth')throw e;var cn0=(TEES.filter(function(t){return t[1]===cols[i];})[0]||[cols[i]])[0];bad.push(cn0);badHex.push(cols[i]);try{console.error('Renk',cn0,e);}catch(_){}}}
+      if(badHex.length){try{MSCV.urls=[];MSCV.key='';}catch(_){}await new Promise(function(r){setTimeout(r,1500);});
+        for(var j=0;j<badHex.length;j++){try{var cn1=await one(badHex[j],j,badHex.length,'Tekrar deneniyor');ok.push(cn1);bad=bad.filter(function(b){return b!==cn1;});}catch(e2){if(e2&&e2.code==='auth')throw e2;try{console.error('Renk (2. deneme)',badHex[j],e2);}catch(_){}}}}}
     finally{teeSwap(t0);restoreMusicColors(musicColors);renderShirt();renderObjects();syncMusicInk();try{renderOpt();}catch(_){}}
     if(!ok.length)throw {msg:'Hiçbir renk yayınlanamadı. Tekrar dene.'};
     /* Kayıt kontrolü: sitede bu tasarımın kaç rengi gerçekten duruyor (biri diğerinin üzerine yazdıysa burada görünür) */
