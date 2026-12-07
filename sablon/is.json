@@ -854,5 +854,95 @@
    3000
   ],
   "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-komando",
+  "baslik": "Wolf Komando",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-bordo-bereli",
+  "baslik": "Wolf Bordo Bereli",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-sat",
+  "baslik": "Wolf SAT Komandosu",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-sas",
+  "baslik": "Wolf SAS Komandosu",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-denizci",
+  "baslik": "Wolf Denizci",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-pilot",
+  "baslik": "Wolf Pilot",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-tankci",
+  "baslik": "Wolf Tankçı",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-parasutcu",
+  "baslik": "Wolf Paraşütçü",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
+ },
+ {
+  "ad": "meslek-jandarma",
+  "baslik": "Wolf Jandarma",
+  "kat": "Kahraman Wolf'lar",
+  "sigdir": [
+   3000,
+   3000
+  ],
+  "url": "(kaynak)"
  }
 ]
