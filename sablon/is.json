@@ -863,7 +863,8 @@
    3000,
    3000
   ],
-  "url": "(kaynak)"
+  "url": "(kaynak)",
+  "kare": true
  },
  {
   "ad": "meslek-bordo-bereli",
@@ -873,7 +874,8 @@
    3000,
    3000
   ],
-  "url": "(kaynak)"
+  "url": "(kaynak)",
+  "kare": true
  },
  {
   "ad": "meslek-sat",
@@ -883,7 +885,8 @@
    3000,
    3000
   ],
-  "url": "(kaynak)"
+  "url": "(kaynak)",
+  "kare": true
  },
  {
   "ad": "meslek-sas",
@@ -893,7 +896,8 @@
    3000,
    3000
   ],
-  "url": "(kaynak)"
+  "url": "(kaynak)",
+  "kare": true
  },
  {
   "ad": "meslek-denizci",
@@ -933,7 +937,8 @@
    3000,
    3000
   ],
-  "url": "(kaynak)"
+  "url": "(kaynak)",
+  "kare": true
  },
  {
   "ad": "meslek-jandarma",
