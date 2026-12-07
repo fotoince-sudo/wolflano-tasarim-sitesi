@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 jobs:
   getir:
     runs-on: ubuntu-latest
@@ -18,3 +19,9 @@ jobs:
           git config user.name "fotoince-sudo"; git config user.email "fotoince@gmail.com"
           git add getir; git commit -q -m "Görsel getirildi" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Siteyi yayınla
+        # Bu işin kendi kaydı (GITHUB_TOKEN ile) "Yayın paketi"ni kendiliğinden başlatmaz; yeni dosyalar sitede eski kalmasın diye elle başlat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run derle.yml --ref main || true

@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: sablon
@@ -64,3 +65,9 @@ jobs:
             mkdir -p baski && cp /tmp/baski/*.png baski/
             git add baski/*.png && git commit -q -m "Baskı dosyaları (A3 300 dpi)" && git push -q origin baski
           fi
+      - name: Siteyi yayınla
+        # Bu işin kendi kaydı (GITHUB_TOKEN ile) "Yayın paketi"ni kendiliğinden başlatmaz; yeni dosyalar sitede eski kalmasın diye elle başlat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run derle.yml --ref main || true

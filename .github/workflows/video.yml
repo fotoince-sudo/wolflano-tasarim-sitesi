@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: video
 jobs:
@@ -46,3 +47,9 @@ jobs:
             git add assets/video && (git commit -q -m "Tanıtım videosu: Baskı Atölyesi" || break)
             git push -q origin HEAD:main && break; sleep 5
           done
+      - name: Siteyi yayınla
+        # Bu işin kendi kaydı (GITHUB_TOKEN ile) "Yayın paketi"ni kendiliğinden başlatmaz; yeni dosyalar sitede eski kalmasın diye elle başlat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run derle.yml --ref main || true

@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 jobs:
   doku:
     runs-on: ubuntu-latest
@@ -17,3 +18,9 @@ jobs:
           git add dokular/kanvas
           git commit -m "50 tonlu kanvas dokusu (ambientCG CC0)"
           git push
+      - name: Siteyi yayınla
+        # Bu işin kendi kaydı (GITHUB_TOKEN ile) "Yayın paketi"ni kendiliğinden başlatmaz; yeni dosyalar sitede eski kalmasın diye elle başlat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run derle.yml --ref main || true
