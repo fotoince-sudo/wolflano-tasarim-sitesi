@@ -7624,8 +7624,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var all=$('#amUAll'),sibs=[p];
     if(all&&all.checked){var ck=function(x){return [x.type||'',(x.cat||[]).join(','),(x.sub||[]).join(','),x.dsg&&x.dsg.product||'',x.dsg&&x.dsg.cut||''].join('|');},k=ck(p),dk=dKey(p);
       /* Tasarım kodu (W…) varsa onunla; eski ürünlerde kod yok: sitedeki Koleksiyon'un renkleri gruplarken kullandığı tasarım imzasıyla (dKey) */
-      sibs=sibs.concat((d.products||[]).filter(function(x){return x!==p&&x.dsg&&x.dsg.tee&&ck(x)===k&&String(x.dsg.tee).toLowerCase()!==String(p.dsg&&p.dsg.tee).toLowerCase()&&(+p.wc?+x.wc===+p.wc:dKey(x)===dk);}));
+      /* Görsel adresi değişse de aynı yazı ve yerleşimdeki ürünler aynı tasarımdır (eskiden eksik renkler ayrı adla, ayrı kart olarak ekleniyordu; bir sonraki güncellemede bunlar da gruba katılır) */
+      var lk=looseKey(p);
+      sibs=sibs.concat((d.products||[]).filter(function(x){return x!==p&&x.dsg&&x.dsg.tee&&ck(x)===k&&String(x.dsg.tee).toLowerCase()!==String(p.dsg&&p.dsg.tee).toLowerCase()&&((+p.wc?+x.wc===+p.wc:dKey(x)===dk)||looseKey(x)===lk);}));
       var seenT={};sibs=sibs.filter(function(x){var t=String(x.dsg&&x.dsg.tee||'').toLowerCase()||x.id;if(seenT[t])return false;seenT[t]=1;return true;});}
+    if(all&&all.checked&&!p.grp)p.grp='t'+rnd();
     var t0=state.tee,musicColors=saveMusicColors(),btn=$('#amGo'),bad=[];
     try{for(var si=0;si<sibs.length;si++){var q=sibs[si],qt=si?q.dsg.tee:t0;
       /* Eski üründe kayıtlı ton bugünkü renk listesinde birebir yoksa aynı adlı / en yakın renge oturur */
@@ -7635,6 +7638,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
           // Gaziantep kupasının geçici galeri kareleri de stüdyo yeniden kaydında yenilenir.
           return q.id!=='nmw94omgrs682p'||!/^https:\/\/raw\.githubusercontent\.com\/fotoince-sudo\/wolflano-tasarim-sitesi\/[a-f0-9]+\/assets\/galeri\/gaziantep-kupa-(?:on-masa|arka-masa|elde)\.jpg$/.test(String(k));});
         q.imgs=imgs.concat(rest);
+        if(si){q.name=p.name;if(+p.wc)q.wc=p.wc;else delete q.wc;if(p.grp)q.grp=p.grp;}
         var data=await collect();if(q.dsg&&q.dsg.code)data.code=q.dsg.code;
         q.dsg=data;
         if(q.adesign)await rq('/rest/v1/admin_designs?id=eq.'+q.adesign,{method:'PATCH',body:{data:data,thumb:pubUrl(imgs.filter(function(k){return !/tas-giy-/.test(k);})[0]||imgs[0]),product:state.product,cut:state.cut,color:state.tee}});
@@ -7647,11 +7651,12 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       have.push(String(t0).toLowerCase());
       var miss=allCols().filter(function(h){return have.indexOf(String(h).toLowerCase())<0;});
       if(miss.length){var catId=((p.cat||[])[0]||'')+((p.sub||[]).length?'|'+p.sub.join('|'):''),price=p.pc?defPrice():Math.round((+p.price||0)*vatK('ready')),mc=saveMusicColors();
-        ADM.tTyped=null;
+        /* Eksik renkler ürünün kendi adıyla ve aynı grupta eklenir (sitede tek kart) */
+        var tt0=ADM.tTyped;try{ADM.tTyped=amKey();}catch(_){ADM.tTyped=null;}
         try{for(var mi=0;mi<miss.length;mi++){teeSwap(miss[mi],true);renderShirt();renderObjects();await phWait(miss[mi]);renderShirt();renderObjects();await new Promise(function(r){setTimeout(r,120);});
             var mn=colorName()||miss[mi];if(btn)btn.textContent='Yeni renk ekleniyor: '+mn+' ('+(mi+1)+'/'+miss.length+')…';
-            try{await doProd(p.name,catId,price,false,{type:p.type,color:null,desc:p.desc,tag:p.tag,old:p.old});added.push(mn);}catch(e){if(e&&e.code==='auth')throw e;bad.push(mn);}}}
-        finally{teeSwap(t0);restoreMusicColors(mc);renderShirt();renderObjects();syncMusicInk();try{renderOpt();}catch(_){}}}}
+            try{await doProd(p.name,catId,price,false,{type:p.type,color:null,desc:p.desc,tag:p.tag,old:p.old,grp:p.grp});added.push(mn);}catch(e){if(e&&e.code==='auth')throw e;bad.push(mn);}}}
+        finally{ADM.tTyped=tt0;teeSwap(t0);restoreMusicColors(mc);renderShirt();renderObjects();syncMusicInk();try{renderOpt();}catch(_){}}}}
     var nm=p.name||E.title;ADM.edit=null;mode='urun';
     setTimeout(function(){location.href='index.html#urun-'+encodeURIComponent(p.id);},1800);
     return '"'+nm+'" güncellendi'+(sibs.length>1?' ('+sibs.length+' renk)':'')+(added.length?'. Yeni eklenen renkler: '+added.join(', '):'')+(bad.length?'. Yapılamayan: '+bad.join(', '):'')+'. Ürün sayfasına dönülüyor…';
@@ -7688,6 +7693,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     ['front','back','logo','logo2'].forEach(function(k){var x=d[k];if(!x||!(x.objs||[]).length)return;s.push(k+':'+(x.area||''));
       (x.objs||[]).forEach(function(o){var A=o.assetId&&d.assets&&d.assets[o.assetId];s.push([o.type||'',(A&&(A.url||A.src))||o.src||o.clip||o.shape||o.k||o.value||o.v||o.text||o.assetId||'',Math.round((+o.w||0)/10)].join('|'));});});
     return s.join('#');}
+  /* Görsel adreslerinden bağımsız tasarım imzası: yazılar, yerleşim ve görsel sayısı */
+  function looseKey(p){var d=p&&p.dsg;if(!d||typeof d!=='object')return 'p:'+(p&&p.id);var s=[p.type||'',(p.cat||[]).join(','),(p.sub||[]).join(','),d.product||'',d.cut||''],n=0;
+    ['front','back','logo','logo2'].forEach(function(k){var x=d[k];if(!x||!(x.objs||[]).length)return;s.push(k+':'+(x.area||''));
+      (x.objs||[]).forEach(function(o){if(o.type==='text'){s.push('t|'+(o.value||'')+'|'+Math.round(+o.x||0)+'|'+Math.round(+o.y||0));n++;}else s.push((o.type||'')+'|'+Math.round(+o.x||0)+'|'+Math.round(+o.y||0)+'|'+Math.round(+o.w||0));});});
+    return n?s.join('#'):'p:'+p.id;}
   var WTYPE={tee:'Tişört',sweat:'Sweatshirt',hood:'Kapüşonlu Sweatshirt',zip:'Fermuarlı Kapüşonlu',polo:'Polo',hat:'Şapka',mug:'Kupa',canvas:'Canvas Tablo'};
   var WTYPE2={'TİŞÖRT':'Tişört','POLO':'Polo','SWEATSHIRT':'Sweatshirt','KAPÜŞONLU':'Kapüşonlu Sweatshirt','FERMUARLI KAPÜŞONLU':'Fermuarlı Kapüşonlu','EŞOFMAN':'Eşofman','JEANS':'Jeans','AKSESUAR':'Aksesuar','AYAKKABI':'Ayakkabı','ŞAPKA':'Şapka','KUPA':'Kupa','CANVAS':'Canvas Tablo','CANVAS TABLO':'Canvas Tablo'};
   /* Ürün adı tasarımdaki yazılardan: "Gaziantep Fıstıklı Baklava Kupa", "Ağzında Gül Olan Kurt Kadın Sweatshirt – Beyaz" (arama motorunda bulunur) */
