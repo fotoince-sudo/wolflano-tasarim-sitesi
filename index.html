@@ -372,6 +372,18 @@ th{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute
 .pl{font-size:14px;color:var(--muted)}
 .old{color:var(--muted);font-size:.68em;font-weight:400;margin-right:6px;text-decoration:line-through}
 /* Wolf'un Şifresi kampanyası (2026-12) */
+.khs{position:relative}
+.khc{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;transition:height .25s ease;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.khc::-webkit-scrollbar{display:none}
+.khi{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.khd{display:flex;justify-content:center;align-items:center;gap:6px;padding:7px 10px;background:#00242a;cursor:pointer}
+.khd i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}.khd i.on{background:#ffd36b;width:20px;border-radius:5px}
+.khd span{font:700 12px var(--ui);color:#cfe9e2;margin-left:6px}
+.ikh{background:linear-gradient(180deg,#5a080a 0%,#3a0607 100%);color:#fff;overflow:hidden}
+.ikh-top{display:block;line-height:0}.ikh-top img{width:100%;max-width:1600px;margin:0 auto;height:auto;display:block}
+.ikh-in{max-width:760px;margin:0 auto;padding:12px 14px 18px;display:grid;gap:12px}
+.ikh-t{margin:0;text-align:center;font:600 14px/1.35 var(--ui);color:#fdefd8}.ikh-t b{color:#ffd36b}
+.ikh-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.ikh-l li{font:700 12.5px var(--ui);color:#fdefd8;border:1px solid rgba(253,239,216,.45);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.06)}
 .kh{background:linear-gradient(180deg,#00363f 0%,#00242a 100%);color:#fff;overflow:hidden}
 .kh-top{display:block;line-height:0}.kh-top img{width:100%;height:auto;display:block;max-height:420px;object-fit:cover;object-position:center top}
 .kh-in{max-width:760px;margin:0 auto;padding:12px 14px 18px;display:grid;gap:12px}
@@ -4068,7 +4080,7 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
     '<li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Havale / EFT</b>ile güvenli ödeme</span></li>'+
     '<li><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span><b>Kişiye özel</b>siparişe özel üretim</span></li>'+
     '</ul></div></section>';
-  return '<div class="an">'+kmpHero()+top+
+  return '<div class="an">'+kmpSlider()+top+
   /* Görselli kampanya alanları (Çiçeksepeti gibi): büyük fotoğraf, kısa ve kalın başlık, tek dokunuş */
   '<section class="an-bn"><div class="an-w">'+
     [['#tasarla','img/ana-kart-tisort.jpg?v=2','Kendi tişörtünü','tasarla','Fotoğraf, yazı ya da şablon · 2 dakikada','#eef1ef'],
@@ -4687,11 +4699,29 @@ function kmpPazar(){var t=new Date(Date.now()+3*3600e3);return t.getUTCDay()===0
 function kmpBoxes(){return '<div class="kh-hf" aria-label="Şifrenin harfleri">'+kmpHarf().map(function(c){return '<i'+(c==='?'?'':' class="on"')+'>'+esc(c)+'</i>';}).join('')+'</div>';}
 function kmpTT(){var u='';try{u=socURL(CONTACT.tiktok,'https://www.tiktok.com/@');}catch(_){}return u||'https://www.tiktok.com/@wolflano.tr';}
 function kmpHero(){if(!kmpHeroOn())return '';kmpTick();var r=kmpAct()?kmpAct().rate:(+kmpCfg().oran||50);
-  return '<section class="kh" aria-label="Wolf\'un Şifresi kampanyası"><a class="kh-top" href="#sifre"><img src="img/kmp-sifre-ust.webp" width="1199" height="468" alt="Wolflano · Wolf\'un Şifresi · Wolflano büyüdükçe ödüller büyür" fetchpriority="high"></a>'+
+  return '<section class="kh" aria-label="Wolf\'un Şifresi kampanyası"><a class="kh-top" href="#sifre"><img src="img/kmp-sifre-ust.webp" width="1199" height="468" alt="Wolflano · Wolf\'un Şifresi · Wolflano büyüdükçe ödüller büyür"></a>'+
    '<div class="kh-in"><p class="kh-cd" data-kcd>'+kmpCdTxt()+'</p>'+
    '<div class="kh-of"><a class="kh-o" href="#hediye"><small>İkinci kupan</small><b>%'+r+'</b><small>indirimli</small></a><i class="kh-v">VEYA</i><a class="kh-o" href="#sifre"><small>Şifreyi çöz</small><b class="r">ÜCRETSİZ</b><small>kazan</small></a></div>'+
    '<div class="kh-row"><div>'+kmpBoxes()+'<p class="kh-n">6 gizli harf · 1 şifre · her hafta <b>50 kazanan</b></p></div><img class="kh-mug" src="img/kmp-sifre-kupa.webp" width="361" height="385" alt="Yılbaşı temalı fotoğraflı kupa" loading="lazy"></div>'+
    '<div class="kh-bt"><a class="kh-b1" href="#hediye">Kupanı seç</a><a class="kh-b2" href="#sifre">Nasıl katılırım?</a></div></div></section>';}
+/* 2026-12-07: Ana sayfa kampanya kaydırıcısı. 1. sıra: ikinci kupa yarı fiyatına (Aybüke ve Wolf görseli, tek resim, video yok);
+   yana kaydırınca Wolf'un Şifresi (şifre açıksa). Şifre bitince yalnız ilk kart kalır. */
+function ikHero(){var r=kmpAct()?kmpAct().rate:(+kmpCfg().oran||50);
+  return '<section class="ikh" aria-label="İkinci kupa yarı fiyatına"><a class="ikh-top" href="#hediye"><img src="img/kmp-ikinci-kupa.webp" width="1600" height="625" alt="Aybüke ve Wolf · 2. kupa yarı fiyatına · beyaz kupada ilk kupa 200₺, ikincisi 100₺" fetchpriority="high" onload="khFit(this.closest(\'.khc\'))"></a>'+
+   '<div class="ikh-in"><p class="ikh-t">Her 2 kupadan biri <b>%'+r+' indirimli</b> · 4 kupada 2\'si, 6 kupada 3\'ü</p>'+
+   '<ul class="ikh-l"><li>Kendi fotoğrafınla</li><li>Özel Wolflano kutusunda</li><li>Üyelik, kod yok · herkese</li></ul>'+
+   '<div class="kh-bt"><a class="kh-b1" href="#hediye">Kupanı seç</a><a class="kh-b2" href="#tasarla">Kendin tasarla</a></div></div></section>';}
+function kmpSlider(){var a=ikHero(),b=kmpHero();if(!b)return a;
+  return '<div class="khs"><div class="khc" data-khc>'+'<div class="khi">'+a+'</div><div class="khi">'+b+'</div></div>'+
+   '<div class="khd" aria-hidden="true"><i class="on"></i><i></i><span>Kaydır → Wolf\'un Şifresi</span></div></div>';}
+function khFit(c){if(!c)return;var n=Math.round(c.scrollLeft/Math.max(1,c.clientWidth)),k=c.children[n];if(k)c.style.height=k.offsetHeight+'px';}
+window.khFit=khFit;
+window.addEventListener('resize',function(){var L=document.querySelectorAll('.khc');for(var i=0;i<L.length;i++)khFit(L[i]);});
+document.addEventListener('scroll',function(e){var c=e.target;if(!c||!c.classList||!c.classList.contains('khc'))return;khFit(c);
+  var n=Math.round(c.scrollLeft/Math.max(1,c.clientWidth)),d=c.parentNode.querySelectorAll('.khd i');for(var i=0;i<d.length;i++)d[i].classList.toggle('on',i===n);
+  var sp=c.parentNode.querySelector('.khd span');if(sp)sp.textContent=n?'← İkinci kupa yarı fiyatına':'Kaydır → Wolf\'un Şifresi';},true);
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('.khd');if(!t)return;var c=t.parentNode.querySelector('.khc');if(!c)return;
+  c.scrollTo({left:c.scrollLeft>10?0:c.clientWidth,behavior:'smooth'});});
 function kmpTes(){var pf=0;try{pf=pickFee();}catch(_){}return '<li>Teslimat ücreti kampanyaya dahil değildir: kargo ücreti alıcıya aittir'+(pf>0?'; İzmir teslim noktasından alırsan kupa başına '+tl(pf)+' noktaya ödenir':'')+'.</li>';}
 function kmpPage(){kmpTick();var k=kmpCfg(),r=(k.oran===''||k.oran==null)?50:+k.oran,act=!!kmpAct(),end=kmpEnd(),tar=k.bit?esc(kmpTrDate(k.bas)||'')+' – '+esc(kmpTrDate(k.bit)):'';
   var st=[['Kupanı satın al','Herhangi bir kupamızı sipariş et.','#hediye','Kupalara bak'],['Siteye üye ol','Siparişte yazdığın e-posta adresiyle üye ol; şifreyi gönderirken bu üyelikle giriş yapacaksın.','#hesabim','Üye ol'],['Wolflano\'yu TikTok\'ta takip et','Harfler her gece TikTok videolarımızda gizli.',kmpTT(),'TikTok\'u aç'],['Her gece 00.00\'da yeni harfi bul','Yeni videodaki tasarımda bir harf saklı. Videoyu dikkatle izle.','',''],['6 harfi tamamla, şifreyi gönder','Şifreyi aşağıya yaz. Her hafta ilk 50 doğru cevap ikinci kupasını ücretsiz kazanır.','','']];
