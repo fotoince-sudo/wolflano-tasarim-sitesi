@@ -6306,7 +6306,13 @@ if(document.fonts){
 /* ---------- Dışa aktarma (tuval) ---------- */
 /* Uzak (https) görseller CORS ile yüklenir; yoksa tuval "kirlenir" ve ürün/şablon kaydı sessizce başarısız olur */
 /* iPhone'da hafıza sıkışınca görsel ne yüklenir ne hata verir; kayıt sonsuza dek "İşleniyor"da kalmasın diye 45 sn sınır */
-function loadImg(src){return new Promise(function(res,rej){var im=new Image(),dn=false,tm=setTimeout(function(){if(!dn){dn=true;rej(new Error('img'));}},45000);if(/^https?:/i.test(String(src)))im.crossOrigin='anonymous';im.onload=function(){if(dn)return;dn=true;clearTimeout(tm);res(im);};im.onerror=function(){if(dn)return;dn=true;clearTimeout(tm);rej(new Error('img'));};im.src=src;});}
+function loadImg0(src){return new Promise(function(res,rej){var im=new Image(),dn=false,tm=setTimeout(function(){if(!dn){dn=true;rej(new Error('img'));}},45000);if(/^https?:/i.test(String(src)))im.crossOrigin='anonymous';im.onload=function(){if(dn)return;dn=true;clearTimeout(tm);res(im);};im.onerror=function(){if(dn)return;dn=true;clearTimeout(tm);rej(new Error('img'));};im.src=src;});}
+/* Şablonlardaki çizgi süsü gibi SVG görseller eskiden .jpg uzantısıyla (image/jpeg) kaydediliyordu; tarayıcı açamayınca önizleme boş kalıyor,
+   Güncelle/Ürün yap hiç çalışmıyordu. Açılamayan görselin içi SVG ise SVG olarak yeniden açılır (kayıtlı eski ürünler de düzelir). */
+var SVG_FIX={};
+function loadImg(src){return loadImg0(src).catch(function(e){var u=String(src);if(!/^https?:/i.test(u))throw e;
+  if(!SVG_FIX[u])SVG_FIX[u]=fetch(u).then(function(r){return r.ok?r.text():'';}).then(function(t){t=String(t||'').replace(/^\uFEFF/,'').trim();if(!/^(<\?xml[^>]*>\s*)?<svg[\s>]/i.test(t))throw e;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t);});
+  return SVG_FIX[u].then(loadImg0,function(){delete SVG_FIX[u];throw e;});});}
 function svgUrl(s){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);}
 async function drawObj(c,o,S,ox,oy,hi,imageCache){
   if(o&&o.__pop){c.save();c.beginPath();c.rect(-1e6,-1e6,2e6,(o.cut-oy)*S+1e6);c.clip();try{await drawObj(c,Object.assign({},o.__pop,{__noHole:1}),S,ox,oy,hi,imageCache);}finally{c.restore();}return;}
@@ -7453,7 +7459,10 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     ['front','logo','logo2','back'].forEach(function(s){SS(s).objs.forEach(function(o){if(o.type!=='image')return;if(o.assetId)used[o.assetId]=1;if(o.base&&o.base!==o.assetId&&assets[o.base])used[o.base]=1;var ti=o.tsrc&&o.tsrc.img;if(ti){if(ti.assetId&&assets[ti.assetId])used[ti.assetId]=1;if(ti.base&&assets[ti.base])used[ti.base]=1;}});});
     for(var id in used){
       var a=assets[id];if(!a)continue;var u=a.url;
-      if(!/^https?:/.test(u)){var b=await (await fetch(u)).blob();var ext=/png/.test(b.type)?'png':(/webp/.test(b.type)?'webp':'jpg');var p='tas/g-'+rnd()+'.'+ext;await upload('site',p,b);u=pubUrl(p);a.url=u;}
+      if(!/^https?:/.test(u)){var b=await (await fetch(u)).blob();
+        /* SVG süsler PNG'ye çevrilip kaydedilir (eskiden .jpg adıyla SVG kaydediliyor, sonra açılamıyordu) */
+        if(/svg/.test(b.type)){var si=await loadImg0(u),sk=Math.max(1,Math.min(8,2000/Math.max(1,+a.w||si.naturalWidth||300))),sc=document.createElement('canvas');sc.width=Math.round((+a.w||si.naturalWidth||300)*sk);sc.height=Math.round((+a.h||si.naturalHeight||120)*sk);sc.getContext('2d').drawImage(si,0,0,sc.width,sc.height);b=await canvasBlob(sc,'image/png');}
+        var ext=/png/.test(b.type)?'png':(/webp/.test(b.type)?'webp':'jpg');var p='tas/g-'+rnd()+'.'+ext;await upload('site',p,b);u=pubUrl(p);a.url=u;}
       out[id]={url:u,w:a.w,h:a.h};if(a.hi)out[id].hi=a.hi;if(a.holes){out[id].holes=a.holes;if(a.part)out[id].part=1;}
     }
     return {v:1,product:state.product,cut:state.cut,cins:(/^sub-/.test(String(state.bid||''))&&state.cins)||undefined,bid:state.bid||undefined,tee:state.tee,kulp:kulpHex()||undefined,brand:state.brand!==false,front:JSON.parse(JSON.stringify(state.front)),logo:JSON.parse(JSON.stringify(SS('logo'))),logo2:JSON.parse(JSON.stringify(SS('logo2'))),back:JSON.parse(JSON.stringify(state.back)),assets:out};
@@ -7485,7 +7494,10 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   function applyDesign(d,full){
     if(!d||!d.front)return;
     var map={};
-    Object.keys(d.assets||{}).forEach(function(k){var a=d.assets[k],nid='a'+(++assetN);assets[nid]={url:a.url,w:a.w||1,h:a.h||1};if(a.holes){assets[nid].holes=a.holes;assets[nid].nobg=true;if(a.part)assets[nid].part=1;}if(a.hi)assets[nid].hi=a.hi;map[k]=nid;});
+    Object.keys(d.assets||{}).forEach(function(k){var a=d.assets[k],nid='a'+(++assetN);
+      /* Şablon süsünün aslı kendi adında saklı (tpl-data:image/svg…): bozuk kaydedilmiş .jpg yerine o kullanılır */
+      var au=/^tpl-data:image\/svg\+xml[,;]/.test(k)&&!/\.(png|webp)(\?|$)/i.test(String(a.url||''))?k.slice(4):a.url;
+      assets[nid]={url:au,w:a.w||1,h:a.h||1};if(a.holes){assets[nid].holes=a.holes;assets[nid].nobg=true;if(a.part)assets[nid].part=1;}if(a.hi)assets[nid].hi=a.hi;map[k]=nid;});
     /* Şablon: yalnız şu an açık yüze (Ön, Logo ya da Arka) yerleşir; diğer yüzlerdeki tasarımlar olduğu gibi kalır.
        Kaynak alan yeni alandan büyükse (ör. A4 şablon logoya) tasarım alana sığacak kadar küçültülür. */
     if(!full){
