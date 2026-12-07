@@ -5305,7 +5305,7 @@ async function stSend(keys){
 /* 2026-12-06: her sayfa kendi adıyla sayılır ("Diğer" yığını yok); özel sayfalar s-<kimlik> */
 function stSlug(x){return String(x||'').toLocaleLowerCase('tr').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'');}
 function stPage(h,pid){if(h==='yonetim'||h==='crm')return;var hs=location.hash||'#ana';if(hs===ST.last)return;ST.last=hs;
-  var pg={hazir:'koleksiyon',tasarla:'atolye',atolye:'teknoloji',bu:'atolye-urun'}[h]||(h==='cp'?('s-'+stSlug(pid)).slice(0,20):stSlug(h).slice(0,20))||'ana';
+  var pg={hazir:'koleksiyon',tasarla:'atolye',atolye:'teknoloji',bu:'atolye-urun'}[h]||(h==='cp'?('s-'+stSlug(String(pid||'').split(/[?&]/)[0])).slice(0,20):stSlug(h).slice(0,20))||'ana';
   var k=['pv','p:'+pg];
   if(stOff())return;
   if(ST.pending||ST.day===stDay()){stSend(k);return;}
