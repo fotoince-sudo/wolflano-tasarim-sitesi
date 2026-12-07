@@ -2013,6 +2013,54 @@
   "tamam": true,
   "yon": "dikey"
  },
+ "meslek-bordo-bereli": {
+  "ad": "Wolf Bordo Bereli",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5056,
+   5056
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1264,
+   1264
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "meslek-denizci": {
+  "ad": "Wolf Denizci",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5056,
+   4836
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1264,
+   1209
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
  "meslek-doktor": {
   "ad": "Wolf Doktor",
   "baski": [
@@ -2057,6 +2105,54 @@
   "kirpilmis": [
    1223,
    1229
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "meslek-jandarma": {
+  "ad": "Wolf Jandarma",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5056,
+   4800
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1264,
+   1200
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
+ "meslek-komando": {
+  "ad": "Wolf Komando",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5056,
+   5056
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1264,
+   1264
   ],
   "tamam": true,
   "yon": "dikey"
@@ -2156,6 +2252,126 @@
   ],
   "tamam": true,
   "yon": "dikey"
+ },
+ "meslek-parasutcu": {
+  "ad": "Wolf Paraşütçü",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5056,
+   5056
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1264,
+   1264
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "meslek-pilot": {
+  "ad": "Wolf Pilot",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5028,
+   4796
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1257,
+   1199
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
+ "meslek-sas": {
+  "ad": "Wolf SAS Komandosu",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5056,
+   5056
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1264,
+   1264
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "meslek-sat": {
+  "ad": "Wolf SAT Komandosu",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5056,
+   5044
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1264,
+   1261
+  ],
+  "tamam": true,
+  "yon": "yatay"
+ },
+ "meslek-tankci": {
+  "ad": "Wolf Tankçı",
+  "baski": [
+   3000,
+   3000
+  ],
+  "buyutulmus": [
+   5056,
+   5008
+  ],
+  "dolgu": false,
+  "dpi": 300,
+  "kat": "Kahraman Wolf'lar",
+  "kaynak": [
+   1264,
+   1264
+  ],
+  "kirpilmis": [
+   1264,
+   1252
+  ],
+  "tamam": true,
+  "yon": "yatay"
  },
  "meslek-zemin": {
   "ad": "Kahraman Wolf'lar · ortak kupa zemini",
