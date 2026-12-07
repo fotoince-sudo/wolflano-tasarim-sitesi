@@ -43504,7 +43504,7 @@ var init_order_create = __esm({
         const itemsSum = priced.sum, qty = priced.qty;
         const ship = shipping(catalog, itemsSum, body.delivery, priced.wholesale, qty);
         const prize = !priced.wholesale && uid && priced.mugUnits.length >= 2 ? await prizeFor(SB_URL4, SRK4, uid) : null;
-        const kmp = priced.wholesale || !uid ? null : campaignDiscount(catalog, priced.mugUnits, /* @__PURE__ */ new Date(), !!prize);
+        const kmp = priced.wholesale ? null : campaignDiscount(catalog, priced.mugUnits, /* @__PURE__ */ new Date(), !!prize);
         const afterKmp = r2(itemsSum - (kmp ? kmp.discount : 0));
         let special = null;
         let doc = null;
