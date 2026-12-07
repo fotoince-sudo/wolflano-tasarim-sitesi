@@ -3,9 +3,6 @@
 <head>
 <link rel="preconnect" href="https://api.wolflano.com.tr" crossorigin>
 <script>
-/* TikTok reklamından gelen (bağlantıda ttclid olan) ziyaretçi, reklamın linki hangi sayfayı gösterirse göstersin ana sayfadan başlar.
-   Reklamda hedef link değiştirilemediği için sitede çözüldü (2026-12-06). Oturumda bir kez; sonraki gezinmeye karışmaz. */
-try{if(/[?&]ttclid=/.test(location.search)&&!sessionStorage.getItem('wf_tt')){sessionStorage.setItem('wf_tt','1');var tp=location.pathname;if(!/^\/(index\.html)?$/.test(tp)||(location.hash&&location.hash!=='#ana')){var sq=location.search.indexOf('utm_source=')<0?location.search+'&utm_source=tiktok&utm_medium=reklam':location.search;location.replace('/'+sq);}}}catch(_){}
 /* Mağaza verisi (2026-12-01): sitenin büyük kodu inerken ürün verisi de aynı anda istenir (yavaş bağlantıda açılış kısalır).
    Yalnız sunucu 25 sn içinde hiç cevap vermezse istek kesilir. Cevap gelmeye başladıysa yavaş da olsa sonuna kadar beklenir
    (önceki sürüm 30 sn'de kesiyordu; yavaş telefon bağlantısında veri hiç gelmiyor, sayfalar boş kalıyordu). */
@@ -5290,7 +5287,7 @@ function stOff(){if(window.WF_STAT_TEST)return false;try{if(localStorage.getItem
   return !!navigator.webdriver||/bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit|whatsapp\/|telegram/i.test(u)||!/wolflano/i.test(location.hostname);}
 function stSrc(){var q=location.search||'',r='',u=navigator.userAgent||'';try{r=document.referrer?(new URL(document.referrer)).hostname:'';}catch(_){}
   var s='';try{s=decodeURIComponent((q.match(/utm_source=([^&]+)/i)||[])[1]||'');}catch(_){}
-  var t=(s+' '+r+' '+(/Instagram/.test(u)?'instagram ':'')+(/FBAN|FBAV|fbclid/.test(u+q)?'facebook ':'')).toLowerCase();
+  var t=(s+' '+r+' '+(/Instagram/.test(u)?'instagram ':'')+(/FBAN|FBAV|fbclid/.test(u+q)?'facebook ':'')+(/ttclid=|musical_ly|BytedanceWebview|TikTok/i.test(u+q)?'tiktok ':'')).toLowerCase();
   if(/instagram/.test(t))return 'instagram';if(/facebook|(^|\s|\.)fb\./.test(t))return 'facebook';if(/google/.test(t))return 'google';if(/whatsapp|wa\.me/.test(t))return 'whatsapp';
   if(/tiktok/.test(t))return 'tiktok';if(/youtube|youtu\.be/.test(t))return 'youtube';if(/(^|\s|\.)x\.com|t\.co|twitter/.test(t))return 'x';
   if(r&&!/wolflano/i.test(r))return 'diger';return 'direkt';}
@@ -5324,6 +5321,8 @@ function stPage(h,pid){if(h==='yonetim'||h==='crm')return;var hs=location.hash||
   request.catch(function(){}).finally(function(){ST.pending=false;});
 }
 function stEvent(e){stSend(['e:'+e]);}
+/* 10 saniyeden fazla kalan ziyaretçi (sayfa açık ve görünürken), oturumda bir kez (2026-12-07): reklamdan gelenler hemen mi çıkıyor, bakıp mı çıkıyor */
+(function(){try{if(sessionStorage.getItem('wf_k10'))return;var t=0,iv=setInterval(function(){if(document.visibilityState!=='visible')return;t++;if(t>=10){clearInterval(iv);try{sessionStorage.setItem('wf_k10','1');}catch(_){}try{if(!/#(yonetim|crm)/.test(location.hash))stEvent('kaldi10');}catch(_){}}},1000);}catch(_){}})();
 
 /* ---------- Yönetim: Ziyaretçiler ---------- */
 var VS={rows:null,busy:false,err:'',n:7,off:0};
@@ -5369,9 +5368,9 @@ function vsView(){
     var L=Object.keys(o).map(function(k){return [k,o[k]];}).sort(function(a,b){return b[1]-a[1];});var m=L.length?L[0][1]:1,tt=L.reduce(function(s,x){return s+x[1];},0)||1;
     if(!L.length)return '<p class="note" style="margin:0">Henüz veri yok.</p>';
     return L.map(function(x){return '<div class="vs-r"><span>'+esc(names[x[0]]||x[0])+'</span><b>'+x[1].toLocaleString('tr-TR')+' <small>%'+Math.round(x[1]/tt*100)+'</small></b><i style="width:'+Math.round(x[1]/m*100)+'%"></i></div>';}).join('');}
-  var vN=sum('v',N,OF),st=sum('p:studyo',N,OF),sp=sum('e:sepet',N,OF)+sum('e:stud-sepet',N,OF),sg=sum('e:siparis',N,OF),wa=sum('e:whatsapp',N,OF);
+  var k10=sum('e:kaldi10',N,OF),vN=sum('v',N,OF),st=sum('p:studyo',N,OF),sp=sum('e:sepet',N,OF)+sum('e:stud-sepet',N,OF),sg=sum('e:siparis',N,OF),wa=sum('e:whatsapp',N,OF);
   h+='<div class="vs-g"><section><h3>Satışa giden yol</h3><p class="note" style="margin:0 0 8px">'+(N===1?(OF?'Dün':'Bugün'):'Seçili dönemde')+'</p>'+
-    [['Ziyaretçi',vN],['Tasarım stüdyosunu açma',st],['Sepete ekleme',sp],['WhatsApp\'tan sipariş yazma',wa],['Sipariş',sg]].map(function(x,j){return '<div class="vs-f"><span>'+x[0]+'</span><b>'+x[1].toLocaleString('tr-TR')+(j&&vN?' <small>%'+(Math.round(x[1]/vN*1000)/10)+'</small>':'')+'</b></div>';}).join('')+'</section>'+
+    [['Ziyaretçi',vN],['10 saniyeden fazla kalan',k10],['Tasarım stüdyosunu açma',st],['Sepete ekleme',sp],['WhatsApp\'tan sipariş yazma',wa],['Sipariş',sg]].map(function(x,j){return '<div class="vs-f"><span>'+x[0]+'</span><b>'+x[1].toLocaleString('tr-TR')+(j&&vN?' <small>%'+(Math.round(x[1]/vN*1000)/10)+'</small>':'')+'</b></div>';}).join('')+'</section>'+
     '<section><h3>WhatsApp kataloğu</h3><div class="vs-f"><span>Katalog linkine tıklama</span><b>'+sum('e:katalog',N,OF).toLocaleString('tr-TR')+'</b></div><p class="note" style="margin:6px 0 0">wolflano.com.tr/katalog linkine tıklayıp WhatsApp kataloğunu açanlar. Kim olduğu değil, kaç kez açıldığı sayılır.</p></section>'+
     '<section><h3>Nereden geldiler</h3>'+top('r:',VS_SRC)+'</section>'+
     '<section><h3>Siteye ilk girdikleri sayfa</h3><p class="note" style="margin:0 0 8px">Reklam ya da linkten gelen ziyaretçinin açtığı ilk sayfa (6 Aralık\'tan itibaren).</p>'+top('e:g-',vsNames())+'</section>'+
