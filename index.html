@@ -5397,8 +5397,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 
 /* ===== MÜŞTERİ YORUMLARI: yönetici onaylamadan yayınlanmaz ===== */
 var RV={list:null,busy:false,puan:0,foto:'',sent:false};
-/* ===== Ziyaretçi anketi: sitede 60 sn kalan ya da 3 sayfa gezen ziyaretçiye bir kez sorulur.
-   Cevaplar Yönetim > Yorumlar'a "Site anketi" olarak düşer (yayınlanmaz, yalnız sen görürsün). Kapatılırsa 14 gün sorulmaz. */
+/* ===== Ziyaretçi anketi: 2026-12-08'den beri gezinen ziyaretçinin önüne hiç çıkmaz; yalnız sipariş verildikten sonra
+   "Siparişin alındı" sayfasında (3 sn sonra) bir kez sorulur. Cevaplar Yönetim > Yorumlar'a "Site anketi" olarak düşer (yayınlanmaz, yalnız sen görürsün). Kapatılırsa 14 gün sorulmaz. */
 var ANK={s:0,t:0,v:'',pg:0,shown:false};
 function ankOk(){try{var v=localStorage.getItem('wf_anket');if(v==='bitti')return false;if(v&&Date.now()-(+v)<14*864e5)return false;}catch(_){return false;}
   var h=(location.hash||'').slice(1);if(/^(yonetim|crm|odeme|sepet|hesabim|yorumlar)/.test(h))return false;if(document.getElementById('wfCerez'))return false;
@@ -5424,8 +5424,9 @@ document.addEventListener('click',async function(e){var t=e.target;if(!t.closest
       if(ok){try{localStorage.setItem('wf_anket','bitti');}catch(_){}try{stEvent('anket-gonderildi');}catch(_){}
         document.querySelector('.ank .ank-c').innerHTML='<b class="ank-h">Teşekkür ederiz!</b><p class="ank-p">Görüşünüz bize ulaştı.'+(ANK.s>=4?' Memnun kaldıysanız <a href="#yorumlar" data-ankx>buradan yorum da yazabilirsiniz</a>.':'')+'</p><button type="button" class="ank-go" data-ankx>Kapat</button>';return;}}catch(_){}
     b.disabled=false;b.textContent='Gönder';msg.hidden=false;msg.textContent='Şu an gönderilemedi, biraz sonra tekrar deneyin.';}});
-(function(){var t0=Date.now();window.addEventListener('hashchange',function(){ANK.pg++;if(ANK.pg>=3)setTimeout(ankShow,1500);});
-  var iv=setInterval(function(){if(ANK.shown){clearInterval(iv);return;}if(Date.now()-t0>60000&&!document.hidden)ankShow();},5000);})();
+(function(){function onS(){return (location.hash||'').slice(1)==='siparis';}
+  function chk(){if(!onS()||ANK.shown)return;setTimeout(function(){if(onS())ankShow();},3000);}
+  window.addEventListener('hashchange',chk);chk();})();
 
 var RV_MIN=3;
 async function rvLoad(){if(RV.busy)return;RV.busy=true;RV.err=false;
@@ -7301,7 +7302,9 @@ function ayHazir(IMG,FB){
   try{var mn=document.getElementById('main');if(mn&&window.MutationObserver)new MutationObserver(function(){sync();}).observe(mn,{childList:true});}catch(_){}
   sync();setTimeout(sync,600);
   var seen=false;try{seen=sessionStorage.getItem('wf_ayb_hi')==='1';}catch(_){}
-  if(!seen)setTimeout(function hi(){if(document.getElementById('wfCerez')){setTimeout(hi,1500);return;}var h=(location.hash||'').slice(1);if(fab.hidden||!kt.hidden||/^(odeme|sepet|yonetim|crm)/.test(h))return;bal.hidden=false;try{sessionStorage.setItem('wf_ayb_hi','1');}catch(_){}
+  /* 2026-12-08: Aybüke siteye girene kendiliğinden selam balonu açmaz; müşteri resmine dokununca konuşur */
+  var AY_SELAM=false;
+  if(AY_SELAM&&!seen)setTimeout(function hi(){if(document.getElementById('wfCerez')){setTimeout(hi,1500);return;}var h=(location.hash||'').slice(1);if(fab.hidden||!kt.hidden||/^(odeme|sepet|yonetim|crm)/.test(h))return;bal.hidden=false;try{sessionStorage.setItem('wf_ayb_hi','1');}catch(_){}
     /* Selam balonu ürün adını ve fiyatı kapatmasın: müşteri sayfayı kaydırınca ya da başka sayfaya geçince kendiliğinden kapanır (Aybüke düğmesi yerinde kalır) */
     var y0=window.scrollY||0;function balGit(){window.removeEventListener('scroll',balKay);window.removeEventListener('hashchange',balGit);if(!bal.hidden)hideBal();}
     function balKay(){if(Math.abs((window.scrollY||0)-y0)>220)balGit();}
@@ -7493,7 +7496,8 @@ function ayHazir(IMG,FB){
   document.addEventListener('click',function(ev){if(!ev.isTrusted||bal.contains(ev.target)||fab.contains(ev.target)||ev.target.closest('[data-aysor]'))return;greet();});
   var seen=false;try{seen=sessionStorage.getItem('wf_ayb_hi')==='1';}catch(_){}
   if(live){if(!SR)live=false;else{seen=true;sync();barSt();}}
-  if(!seen)setTimeout(function(){var h=(location.hash||'').slice(1);if(fab.hidden||!pn.hidden||/^(odeme|sepet|yonetim|crm)/.test(h))return;bal.hidden=false;greetingPending=true;seen=true;try{sessionStorage.setItem('wf_ayb_hi','1');}catch(_){}if(navigator.userActivation&&navigator.userActivation.hasBeenActive)greet();
+  var AY_SELAM=false; /* 2026-12-08: kendiliğinden selam balonu yok */
+  if(AY_SELAM&&!seen)setTimeout(function(){var h=(location.hash||'').slice(1);if(fab.hidden||!pn.hidden||/^(odeme|sepet|yonetim|crm)/.test(h))return;bal.hidden=false;greetingPending=true;seen=true;try{sessionStorage.setItem('wf_ayb_hi','1');}catch(_){}if(navigator.userActivation&&navigator.userActivation.hasBeenActive)greet();
     /* Selam balonu düğmeleri ve ürün adını/fiyatı kapatmasın: müşteri sayfayı kaydırınca ya da başka sayfaya geçince kendiliğinden kapanır (Aybüke düğmesi yerinde kalır) */
     var y0=window.scrollY||0;function balGit(){window.removeEventListener('scroll',balKay);window.removeEventListener('hashchange',balGit);if(!bal.hidden){greetingPending=false;hideBal();}}
     function balKay(){if(Math.abs((window.scrollY||0)-y0)>220)balGit();}
