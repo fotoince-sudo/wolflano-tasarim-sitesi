@@ -1,5 +1,0 @@
-meslek-komando kaynak (1264, 1264) -> 3000 x 3000
-meslek-bordo-bereli kaynak (1264, 1264) -> 3000 x 3000
-meslek-sat kaynak (1264, 1264) -> 3000 x 3000
-meslek-sas kaynak (1264, 1264) -> 3000 x 3000
-meslek-parasutcu kaynak (1264, 1264) -> 3000 x 3000
