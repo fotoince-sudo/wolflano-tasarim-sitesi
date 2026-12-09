@@ -692,6 +692,8 @@ body.odak .odakx{display:inline-flex}.odakx svg{width:16px;height:16px}
 .v3-load{position:absolute;inset:0;display:grid;place-items:center;color:#555;font:600 15px var(--ui);pointer-events:none}
 .v3-load[hidden]{display:none}
 .v3o{width:100%;margin-top:10px;height:42px}
+/* 2026-12-09: Bitti'den sonra "3D döndür" göze çarpsın */
+#v3dOrder{height:48px!important;border:0!important;background:linear-gradient(135deg,#ffb703,#ff6b00)!important;color:#fff!important;font-weight:800!important;font-size:15px!important;border-radius:12px;box-shadow:0 0 12px 2px rgba(255,140,0,.45);margin:0 0 12px!important}
 
 /* Fotoğraf tarzı ve kenar */
 .fxp{display:grid;gap:6px;width:100%}
@@ -7416,9 +7418,9 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   var b=document.createElement('button');b.id='v3dBtn';b.type='button';b.className='v3db';b.setAttribute('aria-label','3D görünüm');
   b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D';
   document.body.appendChild(b);b.addEventListener('click',open3d);
-  var bp=$('#thumbs');if(bp)bp.insertAdjacentHTML('afterend','<button type="button" class="ghost v3o" id="v3dOrder">Kupayı 3D döndür, video al</button>');
+  var bp=$('#thumbs');if(bp)bp.insertAdjacentHTML('beforebegin','<button type="button" class="ghost v3o" id="v3dOrder">✦ Kupanı 3D döndür, video al</button>');
   var vo=$('#v3dOrder');if(vo)vo.addEventListener('click',function(){$('#order').hidden=true;open3d().then(function(){});});
-  var syncBtn=function(){var sh=$('#sheet'),cx=$('#ctx'),busy=(sh&&!sh.hidden)||(cx&&!cx.hidden)||!$('#order').hidden||!$('#prodPage').hidden;b.hidden=state.product!=='mug'||busy;if(vo)vo.hidden=state.product!=='mug';};
+  var syncBtn=function(){var sh=$('#sheet'),cx=$('#ctx'),busy=(sh&&!sh.hidden)||(cx&&!cx.hidden)||!$('#order').hidden||!$('#prodPage').hidden;b.hidden=true;/* 2026-12-09: boş kupayı döndürmenin faydası yok; 3D yalnız tasarım bitince (Bitti → önizleme) gösterilir */if(vo)vo.hidden=state.product!=='mug';};
   try{var mo=new MutationObserver(function(){try{syncBtn();}catch(_){}});['#sheet','#ctx','#order','#prodPage'].forEach(function(q){var el=$(q);if(el)mo.observe(el,{attributes:true,attributeFilter:['hidden']});});}catch(_){}
   var _ra=renderAll;renderAll=function(){var r=_ra.apply(this,arguments);try{syncBtn();}catch(_){}return r;};syncBtn();
 })();
