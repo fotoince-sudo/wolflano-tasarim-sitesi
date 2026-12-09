@@ -22,7 +22,14 @@ try{if(window.top!==window.self){window.top.location.replace(location.href);}}ca
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(bant,1200);});else setTimeout(bant,1200);
 })();
 </script>
-<meta charset=utf8><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wolflano"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});</script><script>/* Ürünle açılışta site verisi gelene kadar varsayılan (yanlış) tişört ve fiyat gösterilmez */(function(){try{if(/[?&](urun|hazir|fav|depo)=/.test(location.search)){var h=document.documentElement;h.classList.add("wfBoot");setTimeout(function(){h.classList.remove("wfBoot");},6000);}}catch(_){}})();</script><style>html.wfBoot #shirtHost,html.wfBoot #shadeHost,html.wfBoot #sheetBg,html.wfBoot #brandMark,html.wfBoot #passClip,html.wfBoot #areaBox,html.wfBoot #livePrice,html.wfBoot #objLayer,html.wfBoot #rulerHost{visibility:hidden}html.wfBoot #wrap::after{content:"";position:absolute;left:50%;top:42%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(0,0,0,.12);border-top-color:#3f8f55;border-radius:50%;animation:wfspin .8s linear infinite;z-index:3}@keyframes wfspin{to{transform:rotate(360deg)}}</style><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>html,body{touch-action:manipulation}:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<meta charset=utf8><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wolflano"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});</script><script>/* Ürünle açılışta site verisi gelene kadar varsayılan (yanlış) tişört ve fiyat gösterilmez */(function(){try{if(/[?&](urun|hazir|fav|depo)=/.test(location.search)){var h=document.documentElement;h.classList.add("wfBoot");setTimeout(function(){h.classList.remove("wfBoot");},6000);}}catch(_){}})();</script><style>html.wfBoot #shirtHost,html.wfBoot #shadeHost,html.wfBoot #sheetBg,html.wfBoot #brandMark,html.wfBoot #passClip,html.wfBoot #areaBox,html.wfBoot #livePrice,html.wfBoot #objLayer,html.wfBoot #rulerHost{visibility:hidden}html.wfBoot #wrap::after{content:"";position:absolute;left:50%;top:42%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(0,0,0,.12);border-top-color:#3f8f55;border-radius:50%;animation:wfspin .8s linear infinite;z-index:3}@keyframes wfspin{to{transform:rotate(360deg)}}
+/* 2026-12-09: "Ürün" düğmesi göze çarpsın: turuncu-altın parlayan simge; ilk dokunuşa kadar nabız gibi atar */
+.tabs button[data-tab="tee"]{color:#e8590c!important;font-weight:800!important}
+.tabs button[data-tab="tee"] svg.i{box-sizing:border-box;width:26px!important;height:26px!important;margin:-4px 0 -2px;padding:4px;border-radius:50%;background:linear-gradient(135deg,#ffd43b,#ff6b00);stroke:#fff!important;box-shadow:0 0 10px 2px rgba(255,140,0,.55)}
+.tabs button[data-tab="tee"].nabiz svg.i{animation:urunNabiz 1.4s ease-in-out infinite}
+@keyframes urunNabiz{0%{box-shadow:0 0 0 0 rgba(255,120,0,.85),0 0 10px 2px rgba(255,170,0,.6);transform:scale(1)}50%{transform:scale(1.12)}70%{box-shadow:0 0 0 10px rgba(255,120,0,0),0 0 16px 5px rgba(255,170,0,.8)}100%{box-shadow:0 0 0 0 rgba(255,120,0,0),0 0 10px 2px rgba(255,170,0,.6);transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.tabs button[data-tab="tee"].nabiz svg.i{animation:none}}
+</style><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>html,body{touch-action:manipulation}:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Wolf paneli: 3 adım ve Tasarla düğmesi kaydırmadan görünsün */
 #sheet.tall{height:clamp(330px,62%,500px)}
 /* Yardım düğmesi: "?" yerine Aybüke'nin profil resmi (dikkat çeker, ne olduğu anlaşılır) */
@@ -803,8 +810,8 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
 
 <div id="app">
   <header class="top">
-    <a class="backb" id="backBtn" href="index.html#tasarla" aria-label="Ürünlere geri dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <a class="brand" href="index.html#tasarla" style="color:inherit;text-decoration:none" aria-label="Ürünlere dön"><b>WOLFLANO</b><span class="stp2">2. Adım · Tasarla</span></a>
+    <a class="backb" id="backBtn" href="index.html" aria-label="Ürünlere geri dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a class="brand" href="index.html" style="color:inherit;text-decoration:none" aria-label="Ürünlere dön"><b>WOLFLANO</b><span class="stp2">2. Adım · Tasarla</span></a>
     <div class="top-actions">
       <button class="ib ayb-btn" id="helpBtn" aria-label="Aybüke'ye sor"><img src="assets/aybuke/aybuke.webp" alt="" width="34" height="34" onerror="this.onerror=null;this.src='assets/aybuke/aybuke.svg'"></button>
       <button class="ib" id="undoBtn" aria-label="Geri al" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
@@ -7092,8 +7099,8 @@ syncUndo();
 (function(){var p0=null,from='';try{from=sessionStorage.getItem('wf_from')||'';}catch(_){}
   setTimeout(function(){p0=state.product;},2500);
   function sec(p){return 'tasarla';}
-  function href(){if(from&&p0&&sec(p0)===sec(state.product))return 'index.html'+from;return 'index.html#'+sec(state.product);}
-  var L=[document.getElementById('backBtn'),document.querySelector('a.brand[href^="index.html#"]')].filter(Boolean);
+  function href(){if(from&&p0&&sec(p0)===sec(state.product))return 'index.html'+from;return 'index.html';}/* 2026-12-09: doğrudan gelen (menü, Instagram, reklam) ana sayfaya döner; ürün seç stüdyodaki Ürün düğmesinde */
+  var L=[document.getElementById('backBtn'),document.querySelector('a.brand[href^="index.html"]')].filter(Boolean);
   function upd(){L.forEach(function(a){a.href=href();});}upd();setInterval(upd,1000);
   L.forEach(function(b){b.addEventListener('click',function(e){
     var st=history.state||{};if(b.id==='backBtn'&&(st.wfOrder||st.wf3d))return;
@@ -8810,5 +8817,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
 <script>
 /* Üst sol geri tuşu: siteden gelindiyse aynı yere (ürün listesine) döner, yoksa Baskı Atölyesi ürünlerine gider */
 
+</script>
+<script>
+/* 2026-12-09: Ürün düğmesi, müşteri ona bir kez dokunana kadar nabız gibi atar (bu oturumda); hazır tasarım bağlantısıyla gelende atmaz, rengi yine parlak kalır */
+(function(){var b=document.querySelector('#tabs [data-tab="tee"]');if(!b)return;var q=location.search;var gor=false;try{gor=sessionStorage.getItem('wf_urunGor')==='1';}catch(_){}
+  if(!gor&&!/[?&](hazir|duzenle|fav|sablon|wolf)=/.test(q))b.classList.add('nabiz');
+  b.addEventListener('click',function(){b.classList.remove('nabiz');try{sessionStorage.setItem('wf_urunGor','1');}catch(_){}});})();
 </script>
 </body></html>
