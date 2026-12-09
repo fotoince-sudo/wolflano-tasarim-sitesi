@@ -58,7 +58,7 @@ body.tabon #hint{display:none!important}
 .wst2{min-width:0}.wst2 .wstl{flex:none}.wst2 #wolfSt{flex:1;min-width:0}
 </style>
 </head><body>
-<title>Online Tişört Tasarım Stüdyosu · Kendin Tasarla | Wolflano</title>
+<title>Online Tasarım Stüdyosu · Tişört, Kupa, Canvas · Kendin Tasarla | Wolflano</title>
 <meta name="description" content="Ücretsiz online tasarım stüdyosu: tişört, sweatshirt, kapüşonlu, polo, şapka, kupa ve kanvas tabloyu kendin tasarla. Yazı, fotoğraf ve hazır tasarımlar ekle; gördüğün gibi basıp Türkiye'nin her yerine gönderelim.">
 <link rel="canonical" href="https://wolflano.com.tr/studyo.html">
 <meta property="og:title" content="Online Tişört Tasarım Stüdyosu | Wolflano"><meta property="og:description" content="Ücretsiz online tasarım stüdyosu: tişört, sweatshirt, kapüşonlu, polo, şapka, kupa ve kanvas tabloyu kendin tasarla. Yazı, fotoğraf ve hazır tasarımlar ekle; gördüğün gibi basıp Türkiye'nin her yerine gönderelim."><meta property="og:image" content="https://wolflano.com.tr/assets/wolflano-paylasim.jpg"><meta property="og:url" content="https://wolflano.com.tr/studyo.html"><meta name="twitter:card" content="summary_large_image">
@@ -8798,7 +8798,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   var hb=document.getElementById('helpBtn');if(hb)hb.addEventListener('click',help);
   var done=false;try{done=localStorage.getItem('wf_studio_guide')==='1';}catch(_){done=true;}
   var q='';try{q=location.search;}catch(_){}
-  if(!done&&!/[?&](vitrin|admin)=/.test(q))setTimeout(function(){if(el.hidden)tour(0);},1200);
+  /* Hazır bir kupa/ürünü düzenlemeye gelen müşteriye genel tişört rehberi gösterilmez; yalnız "N fotoğraf yükle" penceresi çıkar (2026-12-09) */
+  if(!done&&!/[?&](vitrin|admin|hazir)=/.test(q))setTimeout(function(){if(el.hidden)tour(0);},1200);
 })();
 })();
 </script>
