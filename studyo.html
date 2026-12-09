@@ -6885,7 +6885,11 @@ function itText(it){
   var q=itQty(it),d=itDisc(q),sz=SIZE_SETS[it.cut].filter(function(k){return it.sizes[k]>0;}).map(function(k){return k+' × '+it.sizes[k];}).join(', ');
   var L=['WOLFLANO tasarım siparişi'].concat(it.lines);L.push('Bedenler: '+(sz||'—'),'Adet: '+q,'Birim fiyat: '+fmt(it.unit));if(d)L.push('Adet indirimi: %'+Math.round(d*100));L.push('Toplam: '+fmt(q*it.unit*(1-d)));return L.join('\n');
 }
-function cartSub(){var s=0;cartItems.forEach(function(it){s+=itTotal(it);});return s;}
+/* 2026-12-09: ikinci kupa %50 stüdyo sepetinde de görünsün: her 2 kupadan 1'i (en ucuzları) indirimli, tek sayıda artan kupa tam fiyat (sitedeki ödeme hesabıyla aynı) */
+function kmpStRate(){try{var k=kmpCfgS();if(k.on!==true)return 0;var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());if(k.bit&&d>String(k.bit))return 0;return kmpRate()/100;}catch(_){return 0;}}
+function kmpStDisc(){var r=kmpStRate();if(!r)return {n:0,amt:0};var u=[];cartItems.forEach(function(it){var a;try{a=JSON.parse(it.sig);}catch(_){return;}if(!a||a[0]!=='mug')return;var q=itQty(it);if(!q)return;var t=itTotal(it);for(var i=0;i<q;i++)u.push(Math.round(t/q*100)/100);});
+  if(u.length<2)return {n:0,amt:0};u.sort(function(a,b){return a-b;});var n=Math.floor(u.length/2),m=0;for(var i=0;i<n;i++)m+=Math.round(u[i]*r*100)/100;return {n:n,amt:Math.round(m*100)/100};}
+function cartSub(){var s=0;cartItems.forEach(function(it){s+=itTotal(it);});return s-kmpStDisc().amt;}
 function renderCart(){
   var h='';
   cartItems.forEach(function(it,i){
@@ -6893,6 +6897,7 @@ function renderCart(){
     SIZE_SETS[it.cut].forEach(function(s){g+='<div class="step"><b>'+s+'</b><button data-cs="'+i+'" data-s="'+s+'" data-d="-1" aria-label="'+s+' azalt">−</button><output>'+(it.sizes[s]||0)+'</output><button data-cs="'+i+'" data-s="'+s+'" data-d="1" aria-label="'+s+' artır">+</button></div>';});
     h+='<div class="cl2"><div class="cl2h"><img alt="" src="'+it.thumb+'"><div><b>'+it.label+'</b><small>'+q+' adet'+(q?' · '+fmt(it.unit)+' / adet':' · adet seç')+'</small></div><div style="text-align:right"><b>'+fmt(itTotal(it))+'</b><button data-rm="'+i+'">Kaldır</button></div></div><div class="size-grid">'+g+'</div></div>';
   });
+  var kd=kmpStDisc();if(kd.amt>0)h+='<div class="kmpln" style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border-radius:12px;background:#fff4e6;color:#b54708;font-weight:700"><span>İkinci kupa %'+Math.round(kmpStRate()*100)+' indirimli'+(kd.n>1?' · '+kd.n+' kupada':'')+'</span><span>−'+fmt(kd.amt)+'</span></div>';
   $('#cartList').innerHTML=h;$('#cartTot').textContent=fmt(cartSub());$('#cartSec').hidden=!cartItems.length;
   var cpt=$('#cpTot');if(cpt){cpt.textContent=fmt(cartSub());$('#cpEmpty').hidden=!!cartItems.length;$('#cpPay').disabled=!cartItems.length;}
   var b=$('#addCart');if(b)b.textContent=cartItems.some(function(x){return x.sig===designSig();})?'Sepette ✓':'Sepete ekle';
@@ -7013,7 +7018,7 @@ async function saveSoldDesign(pb){
 }
 function freshDesign(){['front','logo','logo2','back'].forEach(function(s){SS(s).objs=[];});view.sel=null;view.grp=false;view.side='front';}
 $('#addCart').addEventListener('click',function(){addToCart();});
-$('#added').addEventListener('click',function(e){if(e.target.closest('[data-adx]')){EDIT=LASTADD;hideAdded();}});
+$('#added').addEventListener('click',function(e){if(e.target.closest('[data-adx]')){EDIT=LASTADD;hideAdded();/* 2026-12-09: "Bu tasarıma geri dön" önizlemede değil doğrudan stüdyoda açılır */if(e.target.closest('.ad-link')){try{leaveOrder();closeOrder();renderAll();}catch(_){}}}});
 $('#adKy').addEventListener('click',function(){$('#adK1').hidden=true;$('#adK2').hidden=false;$('#adKq').textContent='İkinci kupanı nasıl seçmek istersin?';});
 $('#adKn').addEventListener('click',kmpAskDone);
 $('#adKh').addEventListener('click',function(){saveCart();location.href='index.html#hediye';});
