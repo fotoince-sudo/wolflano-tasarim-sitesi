@@ -3990,7 +3990,7 @@ function cpBody(t){var h='',ul=false,para=[];function flush(){if(para.length){h+
   flush();if(ul)h+='</ul>';return h;}
 /* Hediye & Dekor sayfası: kupa ve canvas, Baskı Atölyesi'ndeki gibi kart olarak (fotoğraf, isim, fiyat, renk, "Tasarla"); varsa hazır baskılı ürünler de yanında */
 function hdGrid(){/* Baskısız kupa/canvas burada gösterilmez; onların yeri Baskı Atölyesi → Ürün seç */var bl=[];
-  var hc=(D.cats||[]).filter(function(c){return /hediye|dekor/i.test(c.name||'');})[0],rd=hc?PRODUCTS.filter(function(p){return (p.cat||[]).indexOf(hc.id)>=0;}):[];
+  var hc=(D.cats||[]).filter(function(c){return /hediye|dekor/i.test(c.name||'');})[0],rd=hc?PRODUCTS.filter(function(p){return (p.cat||[]).indexOf(hc.id)>=0&&!isWk(p);}):[];/* Mağaza ürünü kupa/canvas burada değil, Wolflano Mağaza'da */
   if(!bl.length&&!rd.length)return '';
   /* İki ayrı kategori: Kupa ve Canvas Tablo; her kart kendi türüyle işaretlenir, sekme yalnız o türü gösterir */
   /* Kupa iki kategori: Süblimasyon kupa (çevresini saran baskı) ve Logo baskılı kupa (kulpun iki yanına 8 × 8 cm) */
@@ -4944,16 +4944,18 @@ var VIEWS={
  wolflano:function(){
   if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
   var lg=src(D.logo||'builtin:logo'),wa='https://wa.me/905307641717?text='+encodeURIComponent('Merhaba, Wolflano Koleksiyon çıkınca haber almak istiyorum.');
+  /* 2026-12-10: Mağaza'da başlıklar: Giyim, Kupa, Canvas (yalnız ürünü olanlar) */
   var all=PRODUCTS.filter(function(p){return isWk(p);});
-  var G=[['','Tümü']].concat(CATS.filter(function(c){return /^(erkek|kad|çocuk|cocuk)/i.test(String(c[1]).toLocaleLowerCase('tr'));}));
-  G=G.filter(function(g){return !g[0]||all.some(function(p){return (p.cat||[]).indexOf(g[0])>=0;});});
+  var wkK=function(p){var t=ptOf(p);return t==='kupa'?'kupa':t==='canvas'?'canvas':'giyim';};
+  var G=[['','Tümü'],['giyim','Giyim'],['kupa','Kupa'],['canvas','Canvas']].filter(function(g){return !g[0]||all.some(function(p){return wkK(p)===g[0];});});
   if(WK_SEL&&!G.some(function(g){return g[0]===WK_SEL;}))WK_SEL='';
-  var list=WK_SEL?all.filter(function(p){return (p.cat||[]).indexOf(WK_SEL)>=0;}):all;
+  var list=WK_SEL?all.filter(function(p){return wkK(p)===WK_SEL;}):all;
+  var grid=WK_SEL||G.length<=2?'<div class="grid wk-grid">'+grpP(list).map(card).join('')+'</div>':G.slice(1).map(function(g){var l=all.filter(function(p){return wkK(p)===g[0];});return '<h2 class="wk-sh">'+g[1]+'</h2><div class="grid wk-grid">'+grpP(l).map(card).join('')+'</div>';}).join('')+'<style>.wk-sh{font:700 20px var(--ui);margin:22px 16px 10px;letter-spacing:.02em}</style>';
   var P=[['Sessiz Güç','Bağırmayan, kendinden emin bir duruş. Logo küçük kalır; kumaş ve kesim konuşur.'],['Sabır ve Adalet','Acele etmeden, doğru üretilir. Fiyat logonun değil, kumaşın ve emeğin karşılığıdır.'],['İtalyan Estetiği','Temiz çizgiler, ölçülü renkler, yıllarca giyilecek zamansız kesimler.']];
   var K=[['240','gr','Tişört'],['280','gr','Polo'],['380','gr','Sweatshirt']];
   var shop=all.length?
     '<div class="wk-fl">'+(G.length>2?G.map(function(g){return '<button type="button" data-wk="'+g[0]+'" class="'+(WK_SEL===g[0]?'on':'')+'">'+esc(g[1])+'</button>';}).join(''):'')+'</div>'+
-    '<div class="grid wk-grid">'+grpP(list).map(card).join('')+'</div>'
+    grid
    :'<section class="wk-yak"><h2>İlk koleksiyon hazırlanıyor</h2><p>İlk parçalar çıktığında haber almak için bize yaz.</p><div class="wk-act"><a class="wk-b" href="'+wa+'" target="_blank" rel="noopener">WhatsApp ile haber al</a><a class="wk-b o" href="https://www.instagram.com/wolflano.tr" target="_blank" rel="noopener">Instagram · @wolflano.tr</a></div></section>';
   return '<div class="wkp">'+
    '<section class="wk-hero wk-hero2"><div class="wk-word">WOLFLANO</div><p class="wk-ey" style="margin:6px 0 0">Koleksiyon</p><p class="wk-tag">Sessiz güç. İtalyan estetiği, Türk ruhu.</p></section>'+
