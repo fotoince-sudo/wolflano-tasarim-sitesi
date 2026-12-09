@@ -102,6 +102,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .drawer .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .drawer a{padding:14px 12px;border-radius:12px;text-decoration:none;font:600 16px var(--ui)}
 .drawer a.on{background:var(--btn2);color:var(--green)}
+.drawer a.mn-tas,.nav a.mn-tas{background:linear-gradient(135deg,#ffb703,#ff6b00)!important;color:#fff!important;font-weight:800;box-shadow:0 0 12px 2px rgba(255,140,0,.5);animation:mnParla 1.8s ease-in-out infinite}
+.drawer a.mn-tas{margin:4px 0}
+.drawer a.mn-tas::after{content:' ✦'}
+.drawer a.mn-tes,.nav a.mn-tes{background:#e3f6ec!important;color:#137a43!important;font-weight:800;border:1.5px solid #3fb57a}
+.drawer a.mn-tes::before{content:'📍 '}
+@keyframes mnParla{0%,100%{box-shadow:0 0 8px 1px rgba(255,140,0,.45)}50%{box-shadow:0 0 18px 5px rgba(255,150,0,.8)}}
+@media (prefers-reduced-motion:reduce){.drawer a.mn-tas,.nav a.mn-tas{animation:none}}
 
 /* ortak */
 main{min-height:60vh}
@@ -3635,6 +3642,8 @@ applyData();
 var PAGES=[['ana','Ana Sayfa'],['wolflano','Wolflano Koleksiyon'],['hazir','Baskı Tasarımları'],['tasarla','Kendin Tasarla'],['atolye','Baskı Teknolojimiz'],['kurumsal','Kurumsal'],['hakkimizda','Hakkımızda'],['kurdun','Kurdun İzinde']];
 /* 2026-12-09: menüdeki "Kendin Tasarla" baskıya uygun ürünler sayfasına (#tasarla) değil doğrudan stüdyoya gider; ürün stüdyodaki parlayan "Ürün" düğmesinden seçilir. #tasarla sayfası silinmedi (Google ve ürün sayfaları için açık) */
 function menuHref(id){return id==='tasarla'?'studyo.html':'#'+id;}
+/* 2026-12-09: menüde "Kendin Tasarla" turuncu parlayan buton, "Teslimat noktaları" yeşil, göze çarpsın */
+function menuCls(p){return p[0]==='tasarla'?'mn-tas':(/teslim/i.test(p[1]||'')?'mn-tes':'');}
 function pagesNow(){var l=PAGES.map(function(p){var m={hazir:'menuHazir',tasarla:'menuTasarla',hakkimizda:'menuAbout'}[p[0]],v=m&&TX(m);if(p[0]==='hazir'&&/koleksiyon/i.test(v||''))v='';return [p[0],v?v:p[1]];});
   var cp=(D.cpages||[]).filter(function(x){return x&&x.show!==false&&x.menu!==false&&x.title;}).map(function(x){return ['p-'+x.id,x.title];});
   if(cp.length){var tp=cp.filter(function(x){return /toptan/i.test(x[1]);}),ot=cp.filter(function(x){return !/toptan/i.test(x[1]);});var i=l.map(function(x){return x[0];}).indexOf('hakkimizda');if(i<0)i=l.length;l=l.slice(0,i).concat(ot,l.slice(i)).concat(tp);}
@@ -5696,7 +5705,7 @@ function route(){try{document.documentElement.classList.remove('wfpg');}catch(_)
   try{var oh=main.querySelector(':scope>.hml');if(oh)oh.remove();if(h!=='ana'&&h!=='yonetim'&&h!=='crm')main.insertAdjacentHTML('afterbegin','<div class="wrap hml"><a href="#ana"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Ana sayfa</a></div>');}catch(_){}
   try{stPage(h,pid);}catch(_){}
   if(h==='tasarla')calc('p');if(h!=='hesabim')accMode='login';if(h==='yonetim'){if(!A||!A.dirty)A=newA();}
-  var links=pagesNow().map(function(p){return '<a href="'+menuHref(p[0])+'"'+(p[0]===act?' class="on" aria-current="page"':'')+'>'+p[1]+'</a>';}).join('');
+  var links=pagesNow().map(function(p){var mc=menuCls(p);return '<a href="'+menuHref(p[0])+'"'+(p[0]===act?' class="on'+(mc?' '+mc:'')+'" aria-current="page"':(mc?' class="'+mc+'"':''))+'>'+p[1]+'</a>';}).join('');
   document.body.classList.toggle('cko',/^(sepet|odeme)$/.test(h));if(h==='odeme')setTimeout(function(){try{coInit();}catch(_){}},60);
   $('#nav').innerHTML=links;try{footRender();}catch(_){}try{kbStart();}catch(_){}try{shipRender();}catch(_){}var backY=(h==='hazir'&&fromUrun)?hzY:(h==='tasarla'&&fromBu)?tsY:0;rPrev=h;window.scrollTo(0,backY);if(backY)setTimeout(function(){window.scrollTo(0,backY);},120);closeLayer();
   if(h==='fiyatlar')setTimeout(function(){var e=$('#bfiyat');if(e)e.scrollIntoView({block:'start'});},80);
@@ -5750,7 +5759,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function addedSheet(p,k){$('#layer').innerHTML='<div class="scrim" data-close></div><div class="ats" role="dialog" aria-label="Ürün sepetine eklendi"><div class="hd"><b><i>✓</i>Ürün sepetine eklendi</b><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div><div class="it"><img src="'+IMG(p)+'" alt=""><div><small class="ty">'+pTypeColor(p)+'</small><b>'+esc(p.name)+'</b>'+(k&&ckSz(k)?'<span class="asz">Beden: '+esc(ckSz(k))+'</span>':'')+'<span class="pz">'+tl(p.price)+'</span></div></div><div class="acts"><a class="btn" href="#sepet" data-close>Sepeti gör ('+cartCount()+')</a><button class="btn soft" type="button" data-close>Alışverişe devam et</button></div></div>';}
 function openMenu(){
   $('#layer').innerHTML='<div class="scrim" data-close></div><nav class="drawer" aria-label="Menü"><div class="hd"><span class="word">WOLF<b>LANO</b></span><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div>'+
-  (pagesNow().some(function(p){return p[0]==='ana';})?'':'<a href="#ana"'+(cur==='ana'?' class="on"':'')+'>Ana sayfa</a>')+pagesNow().map(function(p){return '<a href="'+menuHref(p[0])+'"'+(p[0]===cur?' class="on"':'')+'>'+esc(p[1])+'</a>';}).join('')+'</nav>';
+  (pagesNow().some(function(p){return p[0]==='ana';})?'':'<a href="#ana"'+(cur==='ana'?' class="on"':'')+'>Ana sayfa</a>')+pagesNow().map(function(p){var mc=menuCls(p);return '<a href="'+menuHref(p[0])+'"'+(p[0]===cur?' class="on'+(mc?' '+mc:'')+'"':(mc?' class="'+mc+'"':''))+'>'+esc(p[1])+'</a>';}).join('')+'</nav>';
 }
 /* Sözleşmeler (KVKK, mesafeli satış, iade, şartlar) ödeme/onay ekranından açılınca sayfadan çıkmadan üstte açılır (2026-12-06) */
 var LG_P={kvkk:1,mesafeli:1,iade:1,sartlar:1};
