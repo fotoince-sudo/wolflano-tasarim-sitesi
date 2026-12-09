@@ -4794,7 +4794,7 @@ document.addEventListener('click',async function(e){var b=e.target.closest&&e.ta
   else r=await sbReq('/rest/v1/wf_kasa',{method:'POST',token:tk,body:{folder:'Wolf şifresi',title:'Cevap',note:v},prefer:'return=minimal'});
   b.disabled=false;toast(r&&r.ok?'Şifre kaydedildi':'Kaydedilemedi');kmpAdmLoad();});
 function kmpHint(){var c=kmpAct();if(!c)return '';var n=kmpUnits().length;if(ACCOUNT.user)kmpOdulCheck();if(n===0||(n>=2&&n%2===0))return '';
-  var t=KMP_ODUL?'şifre ödülün var! Bir kupa daha ekle, ucuz olanı ücretsiz.':'bir kupa daha ekle, o da %'+c.rate+' indirimli.';return '<p class="kmh"><b>Her 2 kupadan 1\'i %'+c.rate+' indirimli:</b> '+t+' <a class="lk" href="#hediye">Kupalara bak</a></p>';}
+  var t=KMP_ODUL?'şifre ödülün var! Bir kupa daha ekle, ucuz olanı ücretsiz.':'bir kupa daha ekle, o da %'+c.rate+' indirimli.';return '<div class="kmh"><b>Her 2 kupadan 1\'i %'+c.rate+' indirimli:</b> '+t+'<div style="display:flex;gap:8px;margin-top:8px"><a class="btn" style="flex:1;justify-content:center;padding:10px 6px;font-size:13px;background:#fff;color:var(--green);border:1.5px solid var(--green)" href="'+hdHref()+'">Baskılı kupalardan seç</a><a class="btn" style="flex:1;justify-content:center;padding:10px 6px;font-size:13px;border:1.5px solid #000" href="'+studioURL('mug','sub','bmv9ciz0gc9h')+'">Yeni kupa tasarla</a></div></div>';}/* 2026-12-10: tek "Kupalara bak" yerine iki seçenek */
 function kmpRow(k){return k?'<div class="sumr kmr"><span>'+esc(k.label)+'</span><span>−'+tl(k.discount)+'</span></div>':'';}
 function coTotals(){var sub=cartSubtotal(),k=kmpCalc(),base=sub-(k?k.discount:0),sp=spCur(),dsc=sp?Math.round(base*sp[2]*100)/100:0;return {sub:sub,kmp:k,dsc:dsc,sp:sp,net:base-dsc,sh:shipFee(sub)};}
 function syncSpecial(){

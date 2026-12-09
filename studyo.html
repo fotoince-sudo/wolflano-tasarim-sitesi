@@ -2645,7 +2645,38 @@ window.phSite=function(d){wfEk(d);PH.site=d;PH.media=d.media||'';try{if(d.ship&&
         else{var nb=hzBlankPhotos();if(nb)hzPhotoAsk(nb);else toast('"'+(hp.name||'Tasarım')+'" açıldı. İsmini ekleyebilir, istediğini değiştirebilirsin.');}}catch(_){toast('Tasarım açılamadı');}}else if(n<20)setTimeout(function(){go(n+1);},150);};go(0);}}}catch(_){}
 };
 /* Hazır üründen açılan tasarım: içindeki örnek (vitrin) fotoğraflar çıkarılır, fotoğraf yerleri boş kalır. Kaç yer boşaldıysa onu döndürür. */
+/* 2026-12-10: eski kayıtta fotoğraf yeri deliğinden büyük ve kaymış olabilir (seçim kutusu deliğin dışına taşıyordu):
+   üstteki çerçevelerin saydam deliği bulunur, fotoğraf yeri o deliğe oturtulur (kutu ve fotoğraf deliğin üstünde durur) */
+async function slotToHole(o,frames){var box=null;
+  for(var i=0;i<frames.length;i++){var f=frames[i],a=assets[f.assetId];if(!a||f.rot)continue;
+    var im=await loadImg(a.url),k=Math.min(1,500/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.max(1,Math.round(im.naturalWidth*k)),H=Math.max(1,Math.round(im.naturalHeight*k));
+    var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(im,0,0,W,H);var d=x.getImageData(0,0,W,H).data;
+    /* fotoğrafın ortasından başlayıp yakın noktalara bakılır: ilk kapalı saydam alan deliktir */
+    var cand=[],gx,gy;for(gy=-4;gy<=4;gy++)for(gx=-4;gx<=4;gx++)cand.push([gx,gy]);cand.sort(function(p,q){return p[0]*p[0]+p[1]*p[1]-q[0]*q[0]-q[1]*q[1];});
+    var found=null;
+    for(var ci=0;ci<cand.length&&!found;ci++){var px=o.x+cand[ci][0]*o.w/10,py=o.y+cand[ci][1]*o.h/10;
+      var u=(px-f.x)/f.w+0.5;if(f.fh)u=1-u;var v=(py-f.y)/f.h+0.5,sx=Math.round(u*W),sy=Math.round(v*H);
+      if(sx<0||sy<0||sx>=W||sy>=H||d[(sy*W+sx)*4+3]>=40)continue;
+      var seen=new Uint8Array(W*H),st=[sy*W+sx],x0=sx,x1=sx,y0=sy,y1=sy,edge=false;seen[sy*W+sx]=1;
+      while(st.length){var q=st.pop(),qx=q%W,qy=(q-qx)/W;if(qx<x0)x0=qx;if(qx>x1)x1=qx;if(qy<y0)y0=qy;if(qy>y1)y1=qy;if(qx===0||qy===0||qx===W-1||qy===H-1){edge=true;break;}
+        [q-1,q+1,q-W,q+W].forEach(function(n){if(!seen[n]&&d[n*4+3]<40){seen[n]=1;st.push(n);}});}
+      if(!edge&&(x1-x0)>W*0.04&&(y1-y0)>H*0.04)found=[x0,x1,y0,y1];}
+    if(!found)continue;var x0=found[0],x1=found[1],y0=found[2],y1=found[3];
+    var l=(x0/W-0.5),r=((x1+1)/W-0.5);if(f.fh){var t0=-r;r=-l;l=t0;}
+    var bx={l:f.x+l*f.w,r:f.x+r*f.w,t:f.y+(y0/H-0.5)*f.h,b:f.y+((y1+1)/H-0.5)*f.h};
+    box=box?{l:Math.max(box.l,bx.l),r:Math.min(box.r,bx.r),t:Math.max(box.t,bx.t),b:Math.min(box.b,bx.b)}:bx;}
+  if(!box||box.r-box.l<3||box.b-box.t<3)return;
+  var w=(box.r-box.l)*1.04,h=(box.b-box.t)*1.04;o.x=(box.l+box.r)/2;o.y=(box.t+box.b)/2;o.w=w;o.h=h;o.rot=0;
+  if(o.phEmpty)o.assetId=phAsset(o.edge||'none',Math.max(1,o.w)/Math.max(1,o.h));
+  else if(o.base&&assets[o.base]){var ba=assets[o.base],pa=ba.w/ba.h,rr=w/h,cw=pa>rr?rr/pa:1,ch=pa>rr?1:pa/rr;o.crop={x:(1-cw)/2,y:(1-ch)/2,w:cw,h:ch};}
+  renderAll();}
 function hzBlankPhotos(){var n=0;['front','logo','logo2','back'].forEach(function(sd){var S=state[sd];if(!S||!S.objs)return;
+  /* 2026-12-10: eski kayıtlarda fotoğraf yeri işareti (slot) düşmüş olabilir: çerçevenin altında duran, fotoğraf yeri izi taşıyan (base + phs) görsel fotoğraf yeri sayılır.
+     Böylece örnek fotoğraf çıkar, "N fotoğraf yükle" sorulur ve fotoğraf çerçevenin deliğinde kaydırılıp büyütülür (2027 kupa gibi) */
+  S.objs.forEach(function(o,i){if(o.type!=='image'||o.slot||o.zem||o.lock||o.fitPrintArea||!o.base||!('phs' in o))return;
+    var ust=S.objs.slice(i+1).filter(function(f){return f.type==='image'&&!f.slot&&(f.zem||f.fitPrintArea||Math.abs(f.x-o.x)<f.w/2&&Math.abs(f.y-o.y)<f.h/2);});
+    /* çerçeve sabitlenir ve dokunuşu alttaki fotoğrafa geçirir (müşteri fotoğrafı kaydırıp büyütür, çerçeveyi yanlışlıkla seçmez) */
+    if(ust.length){o.slot=1;if(!o.phe)o.phe='none';ust.forEach(function(f){f.lock=true;f.thru=1;f.tfix=1;});setTimeout(function(){slotToHole(o,ust).catch(function(){});},0);}});
   S.objs.forEach(function(o){if(!(o.slot||o.oilSlot||o.teePhoto||o.mugVehicleFace))return;if(o.phEmpty){n++;return;}
     if(o.mugVehicleFace){try{mugVehicleUploads.delete(S);}catch(_){}}
     delete o.base;delete o.crop;delete o.phs;delete o.aiOk;o.phEmpty=1;o.assetId=phAsset(o.edge||'none',Math.max(1,o.w)/Math.max(1,o.h));n++;});});
@@ -3214,6 +3245,7 @@ function updateSel(){
 /* ---------- Baskı uyarıları: düşük çözünürlük ve alandan taşma ----------
    Hiçbir şeyi engellemez, yalnız haber verir. Taşma serbest (taşan kısım gizli kalır, baskıda kırpılır). */
 function overflowOf(o,A){
+  if(o.slot||o.phEmpty)return false;/* 2026-12-10: fotoğraf yeri yalnız deliğinden görünür; çerçevenin altında kalan kısmı taşma sayılmaz */
   var w=o.w,h=o.h,ox=o.x,oy=o.y;
   /* 2026-12-09: kenarı bulut gibi silikleşen görsellerde şeffaf boşluk taşma sayılmasın: yalnız görünen kısım (ink) ölçülür */
   if(o.type!=='text'){var ik=inkOf(o);if(ik){w=ik.w;h=ik.h;var cc=inkCenter(o);ox=cc.x;oy=cc.y;}}
