@@ -3205,11 +3205,14 @@ function updateSel(){
 /* ---------- Baskı uyarıları: düşük çözünürlük ve alandan taşma ----------
    Hiçbir şeyi engellemez, yalnız haber verir. Taşma serbest (taşan kısım gizli kalır, baskıda kırpılır). */
 function overflowOf(o,A){
-  var w=o.w,h=o.h;
+  var w=o.w,h=o.h,ox=o.x,oy=o.y;
+  /* 2026-12-09: kenarı bulut gibi silikleşen görsellerde şeffaf boşluk taşma sayılmasın: yalnız görünen kısım (ink) ölçülür */
+  if(o.type!=='text'){var ik=inkOf(o);if(ik){w=ik.w;h=ik.h;var cc=inkCenter(o);ox=cc.x;oy=cc.y;}}
   if(o.type==='text'&&o.size&&!isWarped(o)){w=Math.max(1,w-o.size*0.32);h=Math.max(1,h-o.size*0.16);}  /* yazı kutusunun boş kenar payı sayılmaz */
   var c=Math.cos(o.rot*PI/180),sn=Math.sin(o.rot*PI/180);
   var hw=(Math.abs(w*c)+Math.abs(h*sn))/2,hh=(Math.abs(w*sn)+Math.abs(h*c))/2;
-  return o.x-hw<A.l-1||o.x+hw>A.r+1||o.y-hh<A.t-1||o.y+hh>A.b+1;
+  var tl=Math.max(1,(A.r-A.l)*0.01);
+  return ox-hw<A.l-tl||ox+hw>A.r+tl||oy-hh<A.t-tl||oy+hh>A.b+tl;
 }
 var OVW={};
 function liveWarn(o){
@@ -3224,7 +3227,7 @@ function liveWarn(o){
 function printIssues(){
   var low=[],over=0;
   sidesOf().forEach(function(sd){
-    var A=areaBox(sd,state[sd].area);
+    var A=areaBox(sd,state[sd].area),E=null;try{E=extBox(sd);}catch(_){}if(E)A={l:Math.min(A.l,E.l),t:Math.min(A.t,E.t),r:Math.max(A.r,E.r),b:Math.max(A.b,E.b)};
     state[sd].objs.forEach(function(o){
       if(o.type==='image'&&assets[o.assetId]&&assets[o.assetId].up){var r=qualityOf(o);if(r&&r.cls==='low')low.push(r.ppi);}
       if(overflowOf(o,A))over++;
@@ -6907,6 +6910,8 @@ async function addToCart(silent){
   if(slotEmpty()){if(silent!==true)longToast('Şablonda boş fotoğraf yeri var. Fotoğraf yerine dokunup fotoğrafını ekle ya da yeri sil.');return false;}
   var p=priceInfo(),need=needSizesHere();if(need&&!p.qty){toast('Önce adet seç');return false;}
   var b=$('#addCart');b.disabled=true;var ok=false;
+  try{try{for(var ii=0,sdi=sidesOf();ii<sdi.length;ii++){var ol=state[sdi[ii]].objs;for(var oj=0;oj<ol.length;oj++)if(ol[oj].type!=='text'&&!inkOf(ol[oj]))await inkCompute(ol[oj]);}}catch(_){}
+  }catch(_){}
   try{
     var c=await renderPreview(sidesOf()[0],0.35);
     var bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var bx=bg.getContext('2d');bx.fillStyle='#eef1ef';bx.fillRect(0,0,bg.width,bg.height);bx.drawImage(c,0,0);
@@ -6926,7 +6931,7 @@ async function addToCart(silent){
       finally{ros.forEach(function(z){z[0].value=z[1];z[0].size=z[2];});}}
     var szs=need?JSON.parse(JSON.stringify(state.sizes)):{};if(!need){var sl0=sizeList()||[];if(sl0.length===1)szs[sl0[0]]=1;else{var cz0=curSize();if(cz0)szs[cz0]=1;}}
     var pk=[];try{for(var pq=0;pq<prints.length;pq++){await bkPut(sig+'|'+prints[pq].side,prints[pq].blob);pk.push({side:prints[pq].side,meta:prints[pq].meta});}}catch(_){throw new Error('print');}
-    cartItems.push({sig:sig,pk:pk,tee:state.tee,thumb:bg.toDataURL('image/jpeg',0.8),views:views,label:productLabel(),cut:state.cut,unit:p.unit,szList:sizeList(),sizes:szs,lines:designLines(),roster:rosterRows()});wfStat(['e:stud-sepet']);
+    var nIt={sig:sig,pk:pk,tee:state.tee,thumb:bg.toDataURL('image/jpeg',0.8),views:views,label:productLabel(),cut:state.cut,unit:p.unit,szList:sizeList(),sizes:szs,lines:designLines(),roster:rosterRows()};var ri=-1;if(EDIT&&EDIT.prod===state.product+'|'+state.cut){cartItems.forEach(function(x,k){if(x.sig===EDIT.sig)ri=k;});}if(ri>=0){nIt.sizes=cartItems[ri].sizes&&!need?cartItems[ri].sizes:nIt.sizes;cartItems.splice(ri,1,nIt);REPL=true;}else{cartItems.push(nIt);REPL=false;}EDIT=null;wfStat(['e:stud-sepet']);
     ok=true;
   }catch(e){toast(e&&e.message==='print'?'300 DPI baskı dosyası hazırlanamadı. Tekrar dene.':'Sepete eklenemedi');}
   b.disabled=false;renderCart();
@@ -6934,9 +6939,11 @@ async function addToCart(silent){
   return ok;
 }
 /* Sepete eklenince: yeni tasarım, aynı tasarımı başka ürüne ekleme ya da ödeme */
+/* 2026-12-09: sepete eklenen tasarıma "Bu tasarıma geri dön" ile dönülüp düzeltilince yeniden "Sepete ekle" yeni ürün eklemez, sepetteki eskisini günceller */
+var EDIT=null,LASTADD=null,REPL=false;
 function showAdded(already){
-  var n=cartItems.length,t=cartSub();
-  $('#adT').textContent=already?'Bu tasarım zaten sepette':'Sepete eklendi';
+  var n=cartItems.length,t=cartSub();LASTADD={sig:designSig(),prod:state.product+'|'+state.cut};
+  $('#adT').textContent=already?'Bu tasarım zaten sepette':(REPL?'Sepetteki tasarımın güncellendi':'Sepete eklendi');REPL=false;
   $('#adS').textContent='Sepette '+n+' tasarım · '+fmt(t);
   var w=issueText(),aw=$('#adW');aw.hidden=!w;aw.textContent=w?w+' Düzeltmek istersen "Bu tasarıma geri dön".':'';
   /* İlk kupa sepete eklenince: ikinci kupa %50 sorusu (2026-12-06) */
@@ -7006,17 +7013,17 @@ async function saveSoldDesign(pb){
 }
 function freshDesign(){['front','logo','logo2','back'].forEach(function(s){SS(s).objs=[];});view.sel=null;view.grp=false;view.side='front';}
 $('#addCart').addEventListener('click',function(){addToCart();});
-$('#added').addEventListener('click',function(e){if(e.target.closest('[data-adx]'))hideAdded();});
+$('#added').addEventListener('click',function(e){if(e.target.closest('[data-adx]')){EDIT=LASTADD;hideAdded();}});
 $('#adKy').addEventListener('click',function(){$('#adK1').hidden=true;$('#adK2').hidden=false;$('#adKq').textContent='İkinci kupanı nasıl seçmek istersin?';});
 $('#adKn').addEventListener('click',kmpAskDone);
 $('#adKh').addEventListener('click',function(){saveCart();location.href='index.html#hediye';});
 $('#adKd').addEventListener('click',function(){kmpAskDone();$('#adNew').click();});
 $('#adNew').addEventListener('click',function(){
-  hideAdded();leaveOrder();closeOrder();freshDesign();renderAll();pushHist();
+  EDIT=null;hideAdded();leaveOrder();closeOrder();freshDesign();renderAll();pushHist();
   openProdPage();toast('Yeni tasarım için ürününü seç. Sepetin duruyor.');
 });
 $('#adSame').addEventListener('click',function(){
-  hideAdded();leaveOrder();closeOrder();renderAll();
+  EDIT=null;hideAdded();leaveOrder();closeOrder();renderAll();
   openProdPage();toast('Tasarımın duruyor. Ekleyeceğin ürünü seç.');
 });
 var cpFrom='studio';
