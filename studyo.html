@@ -4152,7 +4152,7 @@ async function mugScene(side,hs,S,bx){S=S||1000;
    Müşterinin fotoğrafı karikatür / illüstrasyon gibi bir tarza çevrilir, beyaz kontürlü küçük bir çıkartma gibi
    kupayı kulpundan tutunca görünen köşeye (baskı alanının sağ üstü) eklenir. Mevcut tasarım (şehir vb.) silinmez. */
 var KOS_ST='cartoon',KOS_ORD=['cartoon','illus','pencil','canvas'];
-function kosSync(){var b=$('#kosBox');if(!b)return;b.hidden=state.product!=='mug';
+function kosSync(){var b=$('#kosBox');if(!b)return;b.hidden=true;/* 2026-12-10: Köşeye çizim kaldırıldı (kullanıcı isteği) */
   $('#kosSt').innerHTML=KOS_ORD.map(function(k){var s=AI_ST.filter(function(x){return x[0]===k;})[0];return s?'<button type="button" data-kos="'+k+'"'+(KOS_ST===k?' class="on"':'')+'>'+s[1]+'</button>':'';}).join('');}
 /* Beyaz kontür: çizimin çevresinde köşeleri çok hafif yuvarlak beyaz çerçeve; altında çok hafif gölge (beyaz kupada da seçilsin) */
 function kosOutline(url){return new Promise(function(res){var im=new Image();im.onload=function(){try{
@@ -6038,7 +6038,7 @@ $('#sheetX').addEventListener('click',closeTab);
 $('#undoBtn').addEventListener('click',undo);
 $('#redoBtn').addEventListener('click',redo);
 $('#wolfIn').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#wolfGo').click();}});
-var WOLF_ST=[['tisort','Tişört grafiği'],['real','Gerçekçi'],['illus','İllüstrasyon'],['cartoon','Karikatür'],['pencil','Kalem'],['canvas','Yağlı boya']],wolfSt='tisort';
+/* 2026-12-10: "Tişört grafiği" ve "Gerçekçi" tarzları kaldırıldı (kullanıcı isteği) */var WOLF_ST=[['illus','İllüstrasyon'],['cartoon','Karikatür'],['pencil','Kalem'],['canvas','Yağlı boya']],wolfSt='illus';
 /* Wolf, tasarımı seçili tişört rengine uyumlu üretsin */
 function shirtName(){var h=String(state.tee||'').toLowerCase(),n='';TEES.forEach(function(t){if(t[1].toLowerCase()===h)n=t[0];});if(!n){try{phColors(phBlank(state.product,state.cut)).forEach(function(c){if(String(c.hex).toLowerCase()===h)n=c.name;});}catch(_){}}return n;}
 /* "Kurtla portre" yalnız giyim baskısında (kupa ve canvas'ta gösterilmez) */
@@ -6058,7 +6058,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wcity]');if(!b)return;var i=$('#wolfIn');if(i)i.value=b.dataset.wcity;var g=$('#wolfGo');if(g){g.classList.remove('pulse');void g.offsetWidth;g.classList.add('pulse');}});
 var wolfStPicked=false;
 /* Canvas tabloda varsayılan tarz Yağlı boya; tişörte dönünce Tişört grafiği (müşteri kendisi seçmediyse) */
-function wolfStDefault(){if(wolfStPicked)return;wolfSt=state.product==='canvas'?'canvas':state.product==='mug'?'illus':'tisort';wolfStRender();}
+function wolfStDefault(){if(wolfStPicked)return;wolfSt=state.product==='canvas'?'canvas':'illus';wolfStRender();}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wst]');if(!b)return;wolfSt=b.dataset.wst;wolfStPicked=true;wolfStRender();});
 $('#wolfGo').addEventListener('click',async function(){var t=($('#wolfIn').value||'').trim(),sp=selObj();if(t.length<2&&!(sp&&sp.type==='image')&&wolfSt!=='tarih'){toast(wolfSt==='kurt'?'Önce fotoğrafını ekle':'Fotoğraf ekle ya da fikrini yaz');$('#wolfIn').focus();return;}
   if(AI_BUSY)return;
