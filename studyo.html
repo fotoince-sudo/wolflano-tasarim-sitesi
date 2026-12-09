@@ -8308,7 +8308,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       else if(mode==='taslak')run(function(){return doDraft(title);},g);
       else if(mode==='urun'||mode==='sablon'){var cat=$('#amCat').value,pr=+$('#amPrice').value;if(!cat){toast('Kategori seç');return;}if(!(pr>0)){toast('Fiyat yaz');return;}
         ADM.where=mode==='sablon'?'baski':'wk';
-        var info={type:$('#amType').value,color:($('#amColor').value||'').trim(),old:+$('#amOld').value||0,tag:($('#amTag').value||'').trim(),desc:($('#amDesc').value||'').trim(),wk:ADM.where==='wk'&&!/^(mug|canvas)$/.test(state.product)};
+        var info={type:$('#amType').value,color:($('#amColor').value||'').trim(),old:+$('#amOld').value||0,tag:($('#amTag').value||'').trim(),desc:($('#amDesc').value||'').trim(),wk:ADM.where==='wk'};/* 2026-12-10: kupa ve canvas da Mağaza'ya kaydedilebilir */
         if(info.old&&info.old<=pr){toast('Eski fiyat satış fiyatından büyük olmalı');return;}
         var all=$('#amAll');if(all&&all.checked){info.color=null;run(function(){return doProdAll(title,cat,pr,info,g);},g);}
         else run(function(){return doProd(title,cat,pr,false,info);},g);}
