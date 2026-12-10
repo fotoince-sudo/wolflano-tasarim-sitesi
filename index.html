@@ -586,7 +586,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none}
 .mk-act a{grid-column:1/-1;border-color:var(--green);color:var(--green)}
 .tsl .tslc{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:0 0 10px;padding:14px}.tsl .tslc small{display:block;color:var(--muted,#6b746e);font-size:13px;margin-top:2px}.tslk{font-size:18px;letter-spacing:.04em;white-space:nowrap}.tslr{text-align:right;max-width:48%}.tslt{font-size:16px;margin:18px 0 8px}.tsls{font-weight:700;font-size:14px}.tsls.g{color:var(--green)}.tsls.y{color:#b7791f}
 .tnlz{width:fit-content;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:4px 0 6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 13px var(--ui);color:var(--ink)}.tnlz i{width:12px;height:12px;border-radius:50%;display:inline-block;margin-left:4px}.tnlz i.r{background:#e03131;box-shadow:0 0 0 3px #e0313122}.tnlz i.g{background:#2f9e44;box-shadow:0 0 0 3px #2f9e4422}
-.tnh{font-size:1.15rem;margin:26px 0 10px}.tnsteps{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:10px}.tnsteps li{counter-increment:t;position:relative;padding:12px 14px 12px 50px;background:#fff;border:1px solid #e2e8e4;border-radius:14px}.tnsteps li:before{content:counter(t);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#1e4d3b;color:#fff;font:700 14px/26px inherit;text-align:center}.tnsteps b{display:block;font-size:15px}.tnsteps span{display:block;color:#555;font-size:14px;line-height:1.45;margin-top:2px}
+.tnh{font-size:1.15rem;margin:26px 0 10px}.tns{display:flex;flex-wrap:wrap;gap:8px}.tns span{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1.5px dashed #c9d6cf;border-radius:999px;background:#fff;font-weight:600;font-size:14px;color:#3a4a42}.tns em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;color:#1e4d3b;background:#e6f4ec;border-radius:999px;padding:2px 8px}.tnsteps{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:10px}.tnsteps li{counter-increment:t;position:relative;padding:12px 14px 12px 50px;background:#fff;border:1px solid #e2e8e4;border-radius:14px}.tnsteps li:before{content:counter(t);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#1e4d3b;color:#fff;font:700 14px/26px inherit;text-align:center}.tnsteps b{display:block;font-size:15px}.tnsteps span{display:block;color:#555;font-size:14px;line-height:1.45;margin-top:2px}
 .tbcard{max-width:520px;margin:8px auto 32px;padding:24px;background:#fff;border:1px solid #e2e8e4;border-radius:16px;color:#1a1a1a}.tbcard h2{margin:0 0 8px;font-size:1.35rem;color:#163a2c}.tbd{font-size:.92rem;color:#555;margin:0 0 20px;line-height:1.45}.tbg{margin-bottom:14px}.tbg label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px;color:#222}.tbg input,.tbg select,.tbg textarea{width:100%;padding:10px 12px;border:1px solid #cfd8d3;border-radius:10px;font-size:16px;box-sizing:border-box;outline:none;background:#fff;font-family:inherit}.tbg input:focus,.tbg select:focus,.tbg textarea:focus{border-color:#1e4d3b}.tbbtn{width:100%;padding:12px;background:#1e4d3b;color:#fff;font-size:1rem;font-weight:600;border:0;border-radius:999px;cursor:pointer;margin-top:8px}.tbfb{margin:12px 0 0;font-size:.9rem;text-align:center}
 .mna{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 .mna-c{width:100%;max-width:560px;max-height:96vh;max-height:92dvh;overflow-y:auto;background:var(--card,#fff);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
@@ -4552,12 +4552,20 @@ function tnCards(){var ps=tnPts(),sel='';try{sel=localStorage.getItem('wf_tn')||
 document.addEventListener('click',function(e){if(!kargoOn()&&e.target.closest&&e.target.closest('#ann')){location.hash=tnHref();}});
 function tnCp(){return (D.cpages||[]).filter(function(x){return x&&x.show!==false&&/teslim/i.test(x.title||'');})[0]||null;}
 function tnHref(){var c=tnCp();return c?'#p-'+c.id:'#teslim';}
+/* 2026-12-10: henüz anlaşma yapılmamış ilçe/semtler "Yakında" olarak gösterilir. Liste yönetimde (Teslim noktaları) düzenlenir;
+   o ilçede müşteriye açık bir nokta varsa o ilçe listeden kendiliğinden düşer. */
+var TN_SOON_DEF=['Bornova','Karşıyaka','Konak','Buca','Çiğli','Karabağlar','Gaziemir','Balçova','Narlıdere'];
+function tnSoonL(d){d=d||D;var L=Array.isArray(d.tnSoon)?d.tnSoon:TN_SOON_DEF;return L;}
+function tnSoon(){var has={};tnPts().forEach(function(p){if(p.ilce)has[String(p.ilce).toLocaleLowerCase('tr').trim()]=1;});
+  var L=tnSoonL().filter(function(x){x=String(x||'').trim();return x&&!has[x.toLocaleLowerCase('tr')];});if(!L.length)return '';
+  return '<h2 class="tnh">Yakında açılacak teslim noktaları</h2><div class="tns">'+L.map(function(x){return '<span>'+esc(x)+'<em>Yakında</em></span>';}).join('')+'</div>'+
+    '<p class="note" style="margin:8px 0 0">Bu ilçelerde anlaşmalarımız sürüyor. O zamana kadar en yakın açık noktadan teslim alabilirsin.</p>';}
 function tnList(){var ps=tnPts();return ps.length?'<div class="tnl">'+ps.map(function(p,i){return tnCard(p,i,'',false);}).join('')+'</div>':'';}
 /* Herkese açık "Teslim noktaları" sayfası (#teslim): üstteki duyuru şeridi ve alt bilgiden açılır */
 function tnPage(){var ps=tnPts();
   return '<div class="wrap page tnp"><p class="eyebrow">Wolflano</p><h1 class="h2">Teslim noktaları</h1>'+
     '<p class="lead">Siparişini İzmir\'de sana en yakın teslim noktasından alabilirsin. Siparişin hazır olunca seni arayıp haber veririz; noktayı ödeme sırasında seçersin. Pazar günleri teslimat yapılmaz. '+pickTxt()+'.</p>'+
-    (ps.length?'<div class="tnl">'+ps.map(function(p,i){return tnCard(p,i,'',false);}).join('')+'</div>':'<div class="empty">Teslim noktalarımız çok yakında burada. Siparişin hazır olunca seni arayıp yeri ve saati bildiririz.</div>')+
+    (ps.length?'<div class="tnl">'+ps.map(function(p,i){return tnCard(p,i,'',false);}).join('')+'</div>':'<div class="empty">Teslim noktalarımız çok yakında burada. Siparişin hazır olunca seni arayıp yeri ve saati bildiririz.</div>')+tnSoon()+
     '<p style="margin-top:18px"><a class="btn" href="#wolflano">Alışverişe başla</a></p></div>';}
 function openTnLB(id){var p=tnPts().filter(function(x){return x.id===id;})[0];if(!p||!p.foto)return;zl=0;
   $('#layer').innerHTML='<div class="lb" role="dialog" aria-modal="true" aria-label="Teslim noktasının fotoğrafı"><button class="ib lbx" data-close aria-label="Kapat">'+IC.x+'</button><div class="lbs" id="lbs"><img id="lbi" src="'+esc(p.foto)+'" alt="'+esc(p.ad)+'" style="width:100%;max-width:min(100%,720px)"></div><div class="lbc"><span style="padding:0 8px;font-weight:700">'+esc(p.ad)+'</span><button data-lz="-1" aria-label="Uzaklaştır">−</button><span id="lbz">100%</span><button data-lz="1" aria-label="Yakınlaştır">+</button></div></div>';}
@@ -4595,6 +4603,8 @@ function tnView(){if(TN.priv===null&&!TN.busy)tnLoad();var pts=A.draft.points||[
     if(op)h+=tnForm(false);});
   if(TN.f&&!pts.some(function(p){return p.id===TN.f.id;}))h+=tnForm(true);
   if(!TN.f)h+='<p><button class="btn" data-tn="new">+ Yeni teslim noktası</button></p>';
+  h+='<div class="aed"><b>Yakında gösterilecek ilçe / semtler</b><p class="note" style="margin:0">Henüz anlaşma yapmadığın yerler. Teslim noktaları sayfasında "Yakında" diye görünür. Virgülle ayır. O ilçede müşteriye açık bir nokta eklediğinde o ilçe kendiliğinden listeden kalkar.</p>'+
+    '<textarea data-tnsoon="1" rows="3">'+esc(tnSoonL(A.draft).join(', '))+'</textarea><div class="tnact"><button class="btn sm" data-tn="soon">Kaydet</button></div></div>';
   return h+'</div>';}
 function tnForm(isNew){var f=TN.f;
   var i=function(k,l,ph,t){return '<label>'+l+'<input data-tnf="'+k+'" value="'+esc(f[k]==null?'':f[k])+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+(t?' type="'+t+'"':'')+'></label>';};
@@ -4618,6 +4628,7 @@ document.addEventListener('change',async function(e){var t=e.target;if(!t||!t.da
 function tnRead(){var f=Object.assign({},TN.f);document.querySelectorAll('[data-tnf]').forEach(function(n){var k=n.dataset.tnf;f[k]=n.type==='checkbox'?n.checked:String(n.value||'').trim();});return f;}
 document.addEventListener('click',async function(e){var b=e.target.closest&&e.target.closest('[data-tn]');if(!b)return;e.preventDefault();var a=b.dataset.tn;
   if(a==='new'){TN.f={id:'tn'+Date.now().toString(36),aktif:true};TN.del=null;tnRefresh();return;}
+  if(a==='soon'){var ta=document.querySelector('[data-tnsoon]');A.draft.tnSoon=String(ta&&ta.value||'').split(/[,\n]/).map(function(x){return x.trim();}).filter(Boolean);A.dirty=true;await adSave();if(!A.dirty)toast('Yakında listesi kaydedildi');tnRefresh();return;}
   if(a==='fdel'){TN.f=tnRead();delete TN.f.foto;tnRefresh();return;}
   if(a==='cancel'){TN.f=null;TN.del=null;tnRefresh();return;}
   if(a==='open'){var id=b.dataset.id;if(TN.f&&TN.f.id===id){TN.f=null;tnRefresh();return;}var p=(A.draft.points||[]).filter(function(x){return x.id===id;})[0]||{};TN.f=Object.assign({},p,(TN.priv||{})[id]||{});TN.del=null;tnRefresh();return;}
@@ -5186,7 +5197,7 @@ function tnSteps(){var p=pickFee();return '<ol class="tnsteps">'+
 function tnInfoPage(x){var ps=tnPts();
   return '<div class="wrap page tnp"><p class="eyebrow">Wolflano teslimat</p><h1 class="h2">Teslim noktaları</h1><p class="lead">'+esc(tnIntro())+'</p>'+
     '<h2 class="tnh">Nasıl çalışır?</h2>'+tnSteps()+
-    '<h2 class="tnh">Anlaşmalı teslim noktalarımız</h2>'+(ps.length?'<div class="tnl">'+ps.map(function(q,i){return tnCard(q,i,'',false);}).join('')+'</div>':'<p class="note">Teslim noktalarımız çok yakında burada.</p>')+
+    '<h2 class="tnh">Anlaşmalı teslim noktalarımız</h2>'+(ps.length?'<div class="tnl">'+ps.map(function(q,i){return tnCard(q,i,'',false);}).join('')+'</div>':'<p class="note">Teslim noktalarımız çok yakında burada.</p>')+tnSoon()+
     '<h2 class="tnh">Teslim noktamız olmak ister misin?</h2><p class="note" style="margin:0 0 4px">Telefoncu, fotoğrafçı ya da benzeri bir dükkânın varsa Wolflano teslim noktası olabilirsin: paketleri saklar, müşteriye verirsin; nokta ücreti ve kurye ücreti senindir.</p></div>'+tbFormHTML();}
 function tbFormHTML(){var f=function(id,l,t,ph,req){return '<div class="tbg"><label for="'+id+'">'+l+(req?' *':'')+'</label>'+(t==='ta'?'<textarea id="'+id+'" rows="2"'+(ph?' placeholder="'+ph+'"':'')+(req?' required':'')+'></textarea>':'<input id="'+id+'" type="'+(t||'text')+'"'+(ph?' placeholder="'+ph+'"':'')+(req?' required':'')+'>')+'</div>';};
   return '<section class="wrap"><div class="tbcard"><h2>Teslimat Noktası Başvuru Formu</h2><p class="tbd">Siparişlerimizin müşterilerimize güvenle ulaşması için iş ortağımız olmak ister misiniz? Formu doldurun, ekibimiz WhatsApp üzerinden sizinle iletişime geçsin.</p><form id="tbForm" novalidate>'+
