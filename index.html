@@ -1350,7 +1350,7 @@ body:has(.ttlanding) #ann{display:none!important}
 .pd2 .pds .pnote b{font:600 13px var(--ui)}.pd2 .pds .pnote p{font-size:13px}
 .pd2 .pdadm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px dashed var(--line);font:500 12px var(--ui)}
 .pd2 .pdadm a,.pd2 .pdadm button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font:500 12px var(--ui);color:var(--ink);text-decoration:none;cursor:pointer}
-.pd2 .pdadm button{color:#b3261e}.pd2 .pdadm small{color:var(--muted)}
+.pd2 .pdadm button{color:#b3261e}.pd2 .pdadm button[data-walink]{color:#1e4d3b;border-color:#1e4d3b;font-weight:700}.pd2 .pdadm small{color:var(--muted)}
 .pbar{background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.06);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
 .pbar .pbp{margin-right:auto;display:grid;line-height:1.15}.pbar .pbp s{font:400 12px var(--ui);color:var(--muted)}.pbar .pbp b{font:700 20px var(--ui);color:var(--ink)}
 .pbar .btn{height:48px;min-width:52%;justify-content:center;border-radius:10px;border:0;font:600 16px var(--ui)}
@@ -4064,7 +4064,7 @@ function pdView(p){try{if(RV.list===null&&!RV.busy)rvLoad();}catch(_){}
    '<div class="pda">'+add+'</div>'+'<div class="pdl">'+links.join('')+'</div>'+
    (isWk(p)?'':'<ul class="pdt"><li>'+PD_IC.trk+(kargoOn()?'<span><b>1–2 iş gününde kargoda</b>Özenle paketlenir, kargo takip bilgisi gönderilir</span>':'<span><b>İzmir içi teslim noktası</b>Siparişin hazır olunca haber veririz, teslim noktasından alırsın (pazar hariç)</span>')+'</li><li>'+PD_IC.pen+'<span><b>Kişiye özel üretim</b>Ekranda gördüğün tasarım basılır</span></li><li>'+PD_IC.shd+'<span><b>Havale / EFT ile ödeme</b>Banka bilgileri sipariş onayında gönderilir</span></li></ul>')+
    ((desc||bt||pn)?'<section class="pds"><h2>Ürün açıklaması</h2>'+(desc?'<p>'+esc(desc)+'</p>':'')+bt+(pn?'<div class="pnote"><b>'+esc(TX('pnoteTitle'))+'</b><p>'+esc(pn)+'</p></div>':'')+'</section>':'')+
-   (ad?'<div class="pdadm">'+((p.adesign||p.dsg)&&sbAdmin()?'<a href="studyo.html?duzenle='+encodeURIComponent(p.id)+'">✎ Stüdyoda düzenle</a>':'')+'<button type="button" class="pdel" data-pdel="'+esc(p.id)+'" data-pback="1">🗑 Bu ürünü sil</button><small>yalnız sen görürsün</small></div>':'')+
+   (ad?'<div class="pdadm">'+((p.adesign||p.dsg)&&sbAdmin()?'<a href="studyo.html?duzenle='+encodeURIComponent(p.id)+'">✎ Stüdyoda düzenle</a>':'')+'<button type="button" data-walink="'+esc(p.id)+'">🔗 WhatsApp linkini kopyala</button><button type="button" class="pdel" data-pdel="'+esc(p.id)+'" data-pback="1">🗑 Bu ürünü sil</button><small>yalnız sen görürsün</small></div>':'')+
    '</div>'+pdInfoHTML(p)+'</div></div>'+
    '<div class="sbar pbar"><div class="in"><div class="pbp">'+(p.old&&p.old>p.price?'<s>'+tl(p.old)+'</s>':'')+'<b>'+tl(p.price)+'</b></div>'+add+'</div></div>';}
 function pdBack(p){var hd=(p.cat||[]).some(isHdCat);if(!hd&&isWk(p))return backLink('#wolflano','← Wolflano Mağaza');return backLink(hd?hdHref():'#hazir',hd?'← Kupa ve Canvas':'← Baskı Tasarım Örnekleri');}
@@ -5424,6 +5424,10 @@ function stPage(h,pid){if(h==='yonetim'||h==='crm')return;var hs=location.hash||
   request.catch(function(){}).finally(function(){ST.pending=false;});
 }
 function stEvent(e){stSend(['e:'+e]);}
+/* 2026-12-10: WhatsApp kataloğu için ürün linki (yalnız yönetici görür). Ürünün kendi sayfasını açar; utm_source=whatsapp ile "Nereden geldiler"de WhatsApp sayılır. */
+document.addEventListener('click',async function(e){var b=e.target.closest&&e.target.closest('[data-walink]');if(!b)return;e.preventDefault();
+  var u='https://wolflano.com.tr/?utm_source=whatsapp#urun-'+encodeURIComponent(b.dataset.walink);
+  try{await navigator.clipboard.writeText(u);toast('Link kopyalandı. WhatsApp kataloğunda bu ürünün linkine yapıştır.');}catch(_){prompt('Linki kopyala:',u);}});
 /* 2026-12-10: QR kodlar. Teslim noktalarına / el ilanlarına verilen QR wolflano.com.tr/?qr=<anahtar> açar.
    Ziyaret e:qr-<anahtar> (oturumda bir kez), 30 gün içinde verilen sipariş e:qs-<anahtar> olarak sayılır. */
 function qrKey(x){return stSlug(x).slice(0,17).replace(/-+$/,'');}
