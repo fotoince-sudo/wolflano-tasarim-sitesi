@@ -4554,12 +4554,12 @@ function tnCp(){return (D.cpages||[]).filter(function(x){return x&&x.show!==fals
 function tnHref(){var c=tnCp();return c?'#p-'+c.id:'#teslim';}
 /* 2026-12-10: henüz anlaşma yapılmamış ilçe/semtler "Yakında" olarak gösterilir. Liste yönetimde (Teslim noktaları) düzenlenir;
    o ilçede müşteriye açık bir nokta varsa o ilçe listeden kendiliğinden düşer. */
-var TN_SOON_DEF=['Bornova','Karşıyaka','Konak','Buca','Çiğli','Karabağlar','Gaziemir','Balçova','Narlıdere'];
+var TN_SOON_DEF=['Bornova Merkez','Bornova Küçükpark','Bayraklı Adliye karşısı','Karşıyaka Alaybey','Karşıyaka Bostanlı','Karşıyaka Mavişehir','Alsancak Kordon','Konak Basmane','Gaziemir Merkez','Şirinyer Pazaryeri','Buca Üniversite karşısı'];
 function tnSoonL(d){d=d||D;var L=Array.isArray(d.tnSoon)?d.tnSoon:TN_SOON_DEF;return L;}
 function tnSoon(){var has={};tnPts().forEach(function(p){if(p.ilce)has[String(p.ilce).toLocaleLowerCase('tr').trim()]=1;});
   var L=tnSoonL().filter(function(x){x=String(x||'').trim();return x&&!has[x.toLocaleLowerCase('tr')];});if(!L.length)return '';
   return '<h2 class="tnh">Yakında açılacak teslim noktaları</h2><div class="tns">'+L.map(function(x){return '<span>'+esc(x)+'<em>Yakında</em></span>';}).join('')+'</div>'+
-    '<p class="note" style="margin:8px 0 0">Bu ilçelerde anlaşmalarımız sürüyor. O zamana kadar en yakın açık noktadan teslim alabilirsin.</p>';}
+    '<p class="note" style="margin:8px 0 0">Bu semtlerde anlaşmalarımız sürüyor. O zamana kadar en yakın açık noktadan teslim alabilirsin.</p>';}
 function tnList(){var ps=tnPts();return ps.length?'<div class="tnl">'+ps.map(function(p,i){return tnCard(p,i,'',false);}).join('')+'</div>':'';}
 /* Herkese açık "Teslim noktaları" sayfası (#teslim): üstteki duyuru şeridi ve alt bilgiden açılır */
 function tnPage(){var ps=tnPts();
