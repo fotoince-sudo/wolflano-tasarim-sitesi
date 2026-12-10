@@ -98,7 +98,17 @@ await adim('Sepete ekle (kupa)', async () => {
   const href = await page.evaluate(() => { const c = [...document.querySelectorAll('article.card')].find((a) => a.offsetParent !== null && /KUPA/i.test(a.innerText) && !a.querySelector('[data-soldout]')); const l = c && c.querySelector('a[href^="#urun-"]'); return l ? l.getAttribute('href') : ''; });
   if (!href) throw new Error('Sepete eklenecek kupa bulunamadı');
   await git(href); await page.waitForTimeout(1500);
-  const btn = page.locator('[data-add]:visible').first(); if (!(await btn.count())) throw new Error('Ürün sayfasında Sepete ekle düğmesi yok');
+  let btn = page.locator('[data-add]:visible').first(), ne = 'kupa';
+  // 09.12'den beri Kupa ve Canvas'taki kupalar Örnek: sepete eklenmez, Düzenle ile stüdyoya gider. O zaman Wolflano Mağaza ürünüyle dene.
+  if (!(await btn.count())) {
+    if (!(await page.locator('a[href*="studyo.html"]:visible, button:visible').filter({ hasText: /Düzenle/ }).count())) throw new Error('Kupa sayfasında ne Sepete ekle ne Düzenle var');
+    await git('#wolflano'); await page.waitForSelector('article.card', { timeout: 15000 });
+    const h2 = await page.evaluate(() => { const c = [...document.querySelectorAll('article.card')].find((a) => a.offsetParent !== null && !a.querySelector('[data-soldout]')); const l = c && c.querySelector('a[href^="#urun-"]'); return l ? l.getAttribute('href') : ''; });
+    if (!h2) throw new Error('Wolflano Mağaza\'da sepete eklenecek ürün yok');
+    await git(h2); await page.waitForTimeout(1500); ne = 'mağaza ürünü';
+    btn = page.locator('[data-add]:visible').first(); if (!(await btn.count())) throw new Error('Mağaza ürün sayfasında Sepete ekle düğmesi yok');
+  }
+  const sz = page.locator('.szs .sz:visible:not([disabled])'); if (await sz.count()) { await sz.nth(Math.min(1, (await sz.count()) - 1)).click(); await page.waitForTimeout(300); }
   await btn.click(); await page.waitForTimeout(1500);
   await git('#sepet'); const tx = await page.evaluate(() => document.body.innerText);
   if (/Sepetin boş/i.test(tx)) throw new Error('Ürün sepete eklenmedi');
@@ -106,7 +116,7 @@ await adim('Sepete ekle (kupa)', async () => {
   if (await page.locator('.ayb:visible').count()) throw new Error('Aybüke balonu sepette açık kalıyor (toplamı kapatıyor)');
   // Yuvarlak Aybüke resmi de sepette toplam fiyatın üstüne biniyordu (sepette sayfa içi "Aybüke'ye sor" satırı var)
   if (await page.locator('.ayf:visible').count()) throw new Error('Aybüke resmi sepette toplam fiyatın üstünde duruyor');
-  return 'kupa sepette'; });
+  return ne + ' sepette'; });
 await adim('Ödeme sayfası', async () => { await git('#odeme'); const tx = await page.evaluate(() => document.body.innerText); if (/Sepetin boş/i.test(tx)) throw new Error('Ödeme sayfası sepeti boş görüyor'); if (!/Ödeme/i.test(tx)) throw new Error('Ödeme sayfası açılmadı'); const n = await page.locator('input').count(); if (n < 3) throw new Error('Ödeme formu eksik (' + n + ' alan)'); });
 await adim('Baskı Atölyesi', async () => { await git('#tasarla'); await page.waitForTimeout(1500); const tx = await page.evaluate(() => document.body.innerText); if (!/Tasarla|Ürün seç/i.test(tx)) throw new Error('Atölye sayfası boş'); });
 await adim('Hediye & Dekor', async () => { await git('#ana'); const h = await sayfaLink('hediye|kupa ve canvas'); if (!h) throw new Error('Hediye & Dekor bağlantısı bulunamadı'); await git(h); await page.waitForTimeout(1500); const n = await page.locator('article.card').count(); if (n < 3) throw new Error('Hediye & Dekor sayfasında az ürün: ' + n); return n + ' ürün'; });

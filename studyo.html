@@ -7205,7 +7205,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   function vis(l){return (l||[]).filter(function(x){return x&&x.show!==false;});}
   /* Şablon listelerinde küçük önizleme (kucuk/index.json); tuvale konan görsel her zaman aslıdır (baskı kalitesi) */
   var KTH=null;function thOf(t){var k=KTH&&KTH[t];return k?k:srcOf(t);}
-  fetch('kucuk/index.json?v='+Math.floor(Date.now()/600000)).then(function(r){return r.ok?r.json():{};}).then(function(j){KTH=j||{};try{renderWolf();renderTpl();renderClipGrid();}catch(_){}}).catch(function(){KTH={};});
+  fetch('kucuk/index.json?v='+Math.floor(Date.now()/600000)).then(function(r){return r.ok?r.json():{};}).then(function(j){KTH=j||{};window.WF_KTH=KTH;try{renderWolf();renderTpl();renderClipGrid();}catch(_){}}).catch(function(){KTH={};});
   function itemBtns(list){return (list||[]).map(function(it){var u=srcOf(it.img);return '<button class="clipb" data-sitem="'+esc(u)+'" aria-label="'+esc(it.name||'Görsel')+'"><img alt="" src="'+esc(thOf(it.img))+'" loading="lazy" style="width:100%;height:100%;object-fit:contain"></button>';}).join('');}
   var baseWolf=renderWolf;
   renderWolf=function(){baseWolf();var g=$('#wfGrid');if(!g)return;var l=(WOLF_CAT&&TPL_ITEMS[WOLF_CAT])||[];
@@ -8513,8 +8513,10 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   function syncOrnek(){var P=(window.__wfSite&&window.__wfSite.products)||[];
     var real=ADM.tpls.filter(function(t){return !t.ornek;}),seen={},o=[];
     P.forEach(function(p){if(!p||!p.dsg||p.wk||p.show===false)return;var g=p.grp||p.id;if(seen[g])return;seen[g]=1;
-      o.push({id:'ornek-'+p.id,ornek:p.id,title:String(p.name||'Tasarım').replace(/^Wolflano\s+W\d+\s*·\s*/,''),thumb:(p.imgs&&p.imgs[0])||'',data:p.dsg,product:p.dsg.product||'tee',published:true,note:TPL_ORNEK});});
+      o.push({id:'ornek-'+p.id,ornek:p.id,title:String(p.name||'Tasarım').replace(/^Wolflano\s+W\d+\s*·\s*/,''),thumb:ornekTh((p.imgs&&p.imgs[0])||''),data:p.dsg,product:p.dsg.product||'tee',published:true,note:TPL_ORNEK});});
     ADM.tpls=real.concat(o);}
+  /* Örnek kapakları site verisinde göreli (img/...): sitede yok, depodan (ya da kucuk/ küçük kopyasından) gelsin (10.12: Grafikler'de 404) */
+  function ornekTh(t){if(!t||/^(https?:|data:|blob:)/.test(t))return t;var k=window.WF_KTH&&window.WF_KTH[t];if(k)return k;if(/^(img|vid)\//.test(t))return 'https://api.wolflano.com.tr/storage/v1/object/public/site/'+t;return t;}
   var baseTplA=renderTpl;
   renderTpl=function(){
     try{syncOrnek();}catch(_){}
