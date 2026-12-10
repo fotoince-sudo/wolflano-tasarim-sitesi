@@ -7106,20 +7106,24 @@ var SB={url:'https://api.wolflano.com.tr',key:'sb_publishable_PP5xFd7ga61xaDOCHe
 /* Ziyaretçi sayacı (çerezsiz, kişisel veri yok) */
 async function wfStat(k){
   try{
-    if(localStorage.getItem('wf_nostat')||navigator.webdriver||!/wolflano/i.test(location.hostname)||/bot|crawl|spider|preview|headless|facebookexternalhit/i.test(navigator.userAgent||''))return false;
+    if(localStorage.getItem('wf_nostat')||navigator.webdriver||!/wolflano/i.test(location.hostname)||/bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit|whatsapp\/|telegram/i.test(navigator.userAgent||''))return false;
     var response=await fetch(SB.url+'/rest/v1/rpc/wf_hit',{method:'POST',keepalive:true,headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_keys:k})});
     return response.ok;
   }catch(_){return false;}
 }
 /* 2026-12-09: stüdyoda ne kadar kalındı, nereye kadar gelindi (oturumda bir kez sayılır; kim olduğu değil, kaç kişi olduğu) */
 function wfOnce(k){try{if(sessionStorage.getItem('wfo_'+k))return;sessionStorage.setItem('wfo_'+k,'1');}catch(_){}wfStat(['e:'+k]);}
-(function(){var t=0,iv=setInterval(function(){if(document.visibilityState!=='visible')return;t++;
-  if(t===10){try{if(!sessionStorage.getItem('wf_k10')){sessionStorage.setItem('wf_k10','1');wfStat(['e:kaldi10']);}}catch(_){}}
-  if(t===30)wfOnce('stud-30s');if(t===60)wfOnce('stud-60s');if(t===180){wfOnce('stud-180s');clearInterval(iv);}},1000);})();
+/* 2026-12-10: süreler sayfa yenilenince sıfırlanmaz. wf_t: sitede toplam süre (ana sayfayla ortak), wf_ts: stüdyoda toplam süre */
+(function(){function n(k){try{return +sessionStorage.getItem(k)||0;}catch(_){return 0;}}function w(k,v){try{sessionStorage.setItem(k,v);}catch(_){}}
+  var iv=setInterval(function(){if(document.visibilityState!=='visible')return;var t=n('wf_t')+1,ts=n('wf_ts')+1;w('wf_t',t);w('wf_ts',ts);
+  if(t>=10){try{if(!sessionStorage.getItem('wf_k10')){sessionStorage.setItem('wf_k10','1');wfStat(['e:kaldi10']);}}catch(_){}}
+  if(ts>=30)wfOnce('stud-30s');if(ts>=60)wfOnce('stud-60s');if(ts>=180){wfOnce('stud-180s');clearInterval(iv);}},1000);})();
 (async function(){
   async function sendVisit(){
     var k=['pv','p:studyo'];
     var day=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);
+    /* 2026-12-10: stüdyoyu açan KİŞİ günde bir kez sayılır (yenileme/tekrar giriş şişirmesin) */
+    var acKey=null;try{if(localStorage.getItem('wf_studac')!==day){k.push('e:stud-ac');acKey=day;}}catch(_){}
     var isNew=localStorage.getItem('wf_vday')!==day;
     if(isNew){
       var r='',u=navigator.userAgent||'',q=location.search||'';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(_){}
@@ -7128,7 +7132,7 @@ function wfOnce(k){try{if(sessionStorage.getItem('wfo_'+k))return;sessionStorage
       if(src==='direkt'&&r&&!/wolflano/i.test(r))src='diger';
       k.push('v','r:'+src,'d:'+(/Mobi|Android|iPhone|iPad/i.test(u)?'mobil':'masaustu'));
     }
-    if(await wfStat(k)&&isNew)localStorage.setItem('wf_vday',day);
+    var okS=await wfStat(k);if(okS&&isNew)localStorage.setItem('wf_vday',day);if(okS&&acKey)try{localStorage.setItem('wf_studac',acKey);}catch(_){}
   }
   try{
     if(navigator.locks)await navigator.locks.request('wf-visitor-day',sendVisit);
