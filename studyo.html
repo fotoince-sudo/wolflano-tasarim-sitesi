@@ -2673,7 +2673,10 @@ async function slotToHole(o,frames){var box=null;
 function hzBlankPhotos(){var n=0;['front','logo','logo2','back'].forEach(function(sd){var S=state[sd];if(!S||!S.objs)return;
   /* 2026-12-10: eski kayıtlarda fotoğraf yeri işareti (slot) düşmüş olabilir: çerçevenin altında duran, fotoğraf yeri izi taşıyan (base + phs) görsel fotoğraf yeri sayılır.
      Böylece örnek fotoğraf çıkar, "N fotoğraf yükle" sorulur ve fotoğraf çerçevenin deliğinde kaydırılıp büyütülür (2027 kupa gibi) */
-  S.objs.forEach(function(o,i){if(o.type!=='image'||o.slot||o.zem||o.lock||o.fitPrintArea||!o.base||!('phs' in o))return;
+  /* 2026-12-12: işaretsiz fotoğraf da yakalanır: delikli zeminin (zem / baskı alanını dolduran katman) ALTINDA duran görsel ancak delikten görünür, yani fotoğraf yeridir (2027 kupa: manken fotoğrafları işaretsiz kalmıştı, müşteri fotoğrafı ortaya düşüyordu) */
+  S.objs.forEach(function(o,i){if(o.type!=='image'||o.slot||o.zem||o.lock||o.fitPrintArea||o.thru)return;
+    var altZem=S.objs.slice(i+1).some(function(f){return f.type==='image'&&(f.zem||f.fitPrintArea)&&Math.abs(f.x-o.x)<(f.w+o.w)/2&&Math.abs(f.y-o.y)<(f.h+o.h)/2;});
+    if(!altZem&&(!o.base||!('phs' in o)))return;
     var ust=S.objs.slice(i+1).filter(function(f){return f.type==='image'&&!f.slot&&(f.zem||f.fitPrintArea||Math.abs(f.x-o.x)<f.w/2&&Math.abs(f.y-o.y)<f.h/2);});
     /* çerçeve sabitlenir ve dokunuşu alttaki fotoğrafa geçirir (müşteri fotoğrafı kaydırıp büyütür, çerçeveyi yanlışlıkla seçmez) */
     if(ust.length){o.slot=1;if(!o.phe)o.phe='none';ust.forEach(function(f){f.lock=true;f.thru=1;f.tfix=1;});setTimeout(function(){slotToHole(o,ust).catch(function(){});},0);}});
