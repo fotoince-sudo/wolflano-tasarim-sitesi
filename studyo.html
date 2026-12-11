@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>/* Microsoft Clarity: sitede çerez izni verilmiş ve yönetimde kimlik girilmişse stüdyoda da yüklenir (site sahibinin cihazında yüklenmez) */
+<!doctype html><html data-theme="light"><head><script>/* Microsoft Clarity: sitede çerez izni verilmiş ve yönetimde kimlik girilmişse stüdyoda da yüklenir (site sahibinin cihazında yüklenmez) */
 (function(){try{var id=localStorage.getItem('wf_clarity')||'zktekxvf2j';if(!id||localStorage.getItem('wf_cerez')!=='evet'||localStorage.getItem('wf_nostat')||/[?&]admin=/.test(location.search))return;
   (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);}catch(_){}})();
 /* Stüdyo hiçbir zaman başka bir sayfanın içinde (Ürün seç penceresi) açılmaz: iç içe 'Ürün seç' üst üste binmesin */
@@ -5871,7 +5871,8 @@ function fitText(o){var A=areaBox(view.side,cur().area),k=Math.min(A.w*0.96/o.w,
 /* Şekiller tek listede: yalnız bu dört konu, sırayla ve kategori düğmesi olmadan */
 var CLIP_KEEP=['Kurt silüetleri','Fotoğraf yeri','Kalpler','Özel günler','Süslemeler','Yıldız ve ışıltı','Türk bayrağı','Atatürk ve Cumhuriyet','Bayram ve kutlama','Yazı rozetleri','Spor','Meslekler','Okul ve mezuniyet','Şehir simgeleri','Hayvanlar','Müzik','Şehir yazıları','İl plakaları'];
 /* Yeni gelen bölümler başlıklı gösterilir (eski bölümler eskisi gibi başlıksız, en üstte) */
-var CLIP_HEAD={'Kurt silüetleri':1,'Atatürk ve Cumhuriyet':1,'Bayram ve kutlama':1,'Spor':1,'Meslekler':1,'Okul ve mezuniyet':1,'Yazı rozetleri':1,'Şehir simgeleri':1,'Hayvanlar':1,'Müzik':1,'İl plakaları':1};
+/* 2026-12-12: başlıksız eski bölümler (Fotoğraf yeri, Kalpler…) kurt silüetlerinin içindeymiş gibi görünüyordu; artık her bölümün başlığı var */
+var CLIP_HEAD={'Kurt silüetleri':1,'Fotoğraf yeri':1,'Kalpler':1,'Özel günler':1,'Süslemeler':1,'Yıldız ve ışıltı':1,'Türk bayrağı':1,'Atatürk ve Cumhuriyet':1,'Bayram ve kutlama':1,'Spor':1,'Meslekler':1,'Okul ve mezuniyet':1,'Yazı rozetleri':1,'Şehir simgeleri':1,'Hayvanlar':1,'Müzik':1,'İl plakaları':1};
 function renderClipGrid(){
   var h='';try{$('#clipCats').hidden=true;}catch(_){}
   CLIP_KEEP.forEach(function(k){if(k==='Şehir yazıları'){h+='<div class="clh">Şehir yazısı · 81 il</div><button class="clipb" data-clip="sh_35" aria-label="35 İzmir yazısı ekle"><img src="assets/sehir/35.svg" alt="" style="width:100%;height:100%;object-fit:contain"></button><label class="clipb ilb" aria-label="Şehir yazısı ekle: ilini seç"><img src="assets/sehir/35.svg" alt="" style="height:40px"><span>Başka il seç</span><select id="shSel"><option value="">İlini seç</option>'+ILLER.map(function(a,i){var n=('0'+(i+1)).slice(-2);return '<option value="'+n+'">'+n+' '+a+'</option>';}).join('')+'</select></label>';try{shLoad('sh_35');}catch(_){}return;}
@@ -5905,7 +5906,8 @@ var TPL_HIDE=[];
 function tplKey(t){return t.n+(t.g?'|'+t.g:'')+'|'+[].concat(t.p||'giyim').join(',');}
 function tplHid(t){return TPL_HIDE.indexOf(tplKey(t))>=0;}
 /* Erkek üründe "Kadın …" adlı, kadın üründe "Erkek …" adlı şablonlar çıkmaz */
-function tplSexOk(nm){nm=String(nm||'').trim();if(state.cut==='erkek'&&/^kad[ıi]n\b/i.test(nm))return false;if(state.cut==='kadin'&&/^erkek\b/i.test(nm))return false;return true;}
+/* 2026-12-12: ürün adları artık "Tasarım · Kadın Tişört" biçiminde; cinsiyet adın herhangi bir yerinde aranır (eskiden yalnız başta aranıyordu, erkek tişörtte kadın ürünleri çıkıyordu) */
+function tplSexOk(nm){nm=String(nm||'').trim();var w=function(r){return new RegExp('(^|[\\s·(])'+r+'(?=[\\s·)]|$)','i').test(nm);};if(state.cut==='erkek'&&w('kad[ıi]n'))return false;if(state.cut==='kadin'&&w('erkek'))return false;return true;}
 window.tplSexOk=tplSexOk;
 /* Kalıcı silinen şablonlar (2026-11-28, sahibinin isteğiyle): yönetimde de görünmez */
 var TPL_DEL={};["10 Kasım zeytin dalı|giyim", "30 Ağustos zirve|giyim", "70ler kemer|giyim", "81 il mühür|giyim", "Aile|giyim", "Alfa balon|giyim", "Anneler günü|giyim", "Anne|giyim", "Antrenman|giyim", "Ay yıldız|giyim", "Ay ışığında kurt|kupa", "Az konuş|giyim", "Aşk kurtları|kupa", "Baba|giyim", "Basket|giyim", "Bekarlığa veda|giyim", "Bir ekibiz|giyim", "Bisiklet molası|giyim", "Bodrum mavisi|kupa", "Bozkır kökleri|kupa", "Büyük hayal|giyim", "Cennet vatan|kupa", "Cumhuriyet 103|giyim", "Damat|giyim", "Dağ · 50 × 70|canvas", "Dağ · A4 dikey|giyim", "Dağ · Süblimasyon 20 × 9|kupa", "Dişli|giyim", "Dolunay|giyim", "Doğum günü|giyim", "Ekip|giyim", "Forma isim ve numara|giyim", "Forma numara|giyim", "Geometrik ruh|giyim", "Gol|giyim", "Gülümse|giyim", "Hayal et|giyim", "Hayat güzel|giyim", "Kahve|giyim", "Kapadokya balonları|kupa", "Kardeş|giyim", "Kemerli isim|giyim", "Konak Saat Kulesi · 50 × 70|canvas", "Konak Saat Kulesi · A4 dikey|giyim", "Konak Saat Kulesi · Süblimasyon 20 × 9|kupa", "Konyaaltı plajı|giyim", "Koşu|giyim", "Kulüp numarası|giyim", "Kupa|giyim", "Kurt bakışı|giyim", "Kurt sürüsü|giyim", "Kurt ve köprü|giyim", "Kurt yolu|giyim", "Lider bağımsız korkusuz|giyim", "Manavgat Şelalesi|giyim", "Mezun|giyim", "Mod|giyim", "Monogram|giyim", "Mühendis|giyim", "Okul takımı|giyim", "Okul ve isim|giyim", "Orman çemberi|giyim", "Parti|giyim", "Pati izi|giyim", "Pençe|giyim", "Piksel|giyim", "Pozitif|giyim", "Retro spor|giyim", "Sürücü|giyim", "Sürü|giyim", "Takım 24|giyim", "Tek çizgi kalpler|giyim", "Usta|giyim", "Van Gölü|kupa", "Varsity kalkan|giyim", "Wolf pack|giyim", "Wolf tekrar|giyim", "Yılbaşı kar küresi|giyim", "Zeytin Dalı · 50 × 70|canvas", "Zeytin Dalı · A4 dikey|giyim", "Zeytin Dalı · Süblimasyon 20 × 9|kupa", "Çift|giyim", "Çiftçi|giyim", "Öğretmenler günü elma|giyim", "Öğretmenler günü|giyim", "Öğretmen|giyim", "İstanbul gün batımı|kupa", "İzmir Kordon|kupa", "Şampiyon|giyim", "Şef|giyim", "Şimdi|giyim"].forEach(function(k){TPL_DEL[k]=1;});
@@ -5943,7 +5945,7 @@ var TPL_KAT=[['Kahraman','Kahraman Wolf\'lar'],['Fotoğraflı','Fotoğraf ekle']
 var TPL_KURT_C=['Kurt geziyor','Wolf tasarımları','İmza koleksiyonu','Baskı serisi'];
 function tplKat(t){if(!t||t.c==='Zemin')return '';if(t.c===TPL_CAT_KAHRAMAN)return 'Kahraman';if(tplPhoto(t))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(t.c)>=0||/kurt|wolf/i.test(String(t.n||'')))return 'Kurt';return 'Grafik';}
 function tplKatAny(c,t){if(t&&t.items)return tplKat(t);
-  if(t&&t.data){var j='';try{j=JSON.stringify(t.data);}catch(_){}if(/"slot":(1|true)|"phEmpty"|"teePhotoBg"|"oilBg"/.test(j)||/foto[gğ]raf/i.test(String(t.title||'')))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(c)>=0||/kurt|wolf/i.test(String(t.title||'')))return 'Kurt';return 'Grafik';}
+  if(t&&t.data){var j='';try{j=JSON.stringify(t.data);}catch(_){}if(/"slot":(1|true)|"phEmpty"|"teePhotoBg"|"oilBg"/.test(j)||/foto[gğ]raf/i.test(String(t.title||'')))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(c)>=0||/kurt|kurd|wolf/i.test(String(t.title||'')))return 'Kurt';return 'Grafik';}
   if(c==='Zemin')return '';return (TPL_KURT_C.indexOf(c)>=0||/kurt|wolf/i.test(String(c||'')))?'Kurt':'Grafik';}
 /* Ana başlık (Giyim/Kupa… şablonları) yalnız yöneticinin eklediği şablonları gösterir; hazır şablonlar kendi alt kategorilerinde */
 function tplInGrp(c,t){var g=view.tplGrp||'Tümü';if(g==='Tümü'){if(c==='Zemin')return false;if(t&&t.data&&!t.items)return true;if(window.__admOn&&window.__admOn())return false;var k=tplKatAny(c,t);return !!k&&k!=='Grafik';}return tplKatAny(c,t)===g;}
@@ -8516,11 +8518,37 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   /* 2026-12-10: Şablon paneli Baskı Tasarım Örnekleri sayfasındaki ürünleri de gösterir (sitenin ürün verisinden, stüdyo dosyasına gömülmez); her renk grubundan bir tane */
   function syncOrnek(){var P=(window.__wfSite&&window.__wfSite.products)||[];
     var real=ADM.tpls.filter(function(t){return !t.ornek;}),seen={},o=[];
-    P.forEach(function(p){if(!p||!p.dsg||p.wk||p.show===false)return;var g=p.grp||p.id;if(seen[g])return;seen[g]=1;
+    P.forEach(function(p){if(!p||!p.dsg||p.wk||p.show===false)return;var g=p.grp||p.id,nk='n:'+String(p.name||'').trim().toLocaleLowerCase('tr-TR');if(seen[g]||seen[nk])return;seen[g]=1;seen[nk]=1;/* aynı adlı renk kopyaları bir kez (2026-12-12) */
       o.push({id:'ornek-'+p.id,ornek:p.id,title:String(p.name||'Tasarım').replace(/^Wolflano\s+W\d+\s*·\s*/,''),thumb:ornekTh((p.imgs&&p.imgs[0])||''),data:p.dsg,product:p.dsg.product||'tee',published:true,note:TPL_ORNEK});});
     ADM.tpls=real.concat(o);}
   /* Örnek kapakları site verisinde göreli (img/...): sitede yok, depodan (ya da kucuk/ küçük kopyasından) gelsin (10.12: Grafikler'de 404) */
   function ornekTh(t){if(!t||/^(https?:|data:|blob:)/.test(t))return t;var k=window.WF_KTH&&window.WF_KTH[t];if(k)return k;if(/^(img|vid)\//.test(t))return 'https://api.wolflano.com.tr/storage/v1/object/public/site/'+t;return t;}
+  /* 2026-12-12: Baskı Tasarım Örnekleri kartları ürünün manken/ürün fotoğrafını gösteriyordu; artık tasarımın kendisi (yalnız baskı) küçük resim olarak çizilir.
+     Kart ekrana yaklaşınca, sırayla ve bir kez çizilir; sonuç bellekte tutulur. Tasarımın görselleri ayrı adlarla yüklenir, açık tasarıma karışmaz. */
+  var ORN_TH={},ORN_Q=[],ORN_RUN=false,ORN_IO=null;
+  async function ornDraw(t){var D=t.data||{},sides=['front','back'],objs=null;
+    for(var i=0;i<sides.length;i++){var sd=D[sides[i]];if(sd&&sd.objs&&sd.objs.length){objs=sd.objs;break;}}
+    if(!objs)return '';
+    var A=D.assets||{},pre='orn_'+String(t.id).replace(/[^\w-]/g,'')+'_';
+    var L=objs.filter(function(o){return o&&o.type!=='image'||(o&&A[o.assetId]);}).map(function(o){var c=Object.assign({},o);delete c.autoInv;delete c.invSrc;if(c.type==='image'){var a=A[o.assetId];c.assetId=pre+o.assetId;if(!assets[c.assetId])assets[c.assetId]={url:a.url,w:a.w,h:a.h};}return c;});
+    if(!L.length)return '';
+    var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(o){var r=(o.rot||0)*Math.PI/180,w=(o.w||0),h=(o.h||0)*(o.type==='text'&&o.sy?o.sy:1),cw=Math.abs(w*Math.cos(r))+Math.abs(h*Math.sin(r)),ch=Math.abs(w*Math.sin(r))+Math.abs(h*Math.cos(r));x0=Math.min(x0,o.x-cw/2);x1=Math.max(x1,o.x+cw/2);y0=Math.min(y0,o.y-ch/2);y1=Math.max(y1,o.y+ch/2);});
+    var bw=Math.max(1,x1-x0),bh=Math.max(1,y1-y0),OUT=320,pad=0.06,S=OUT*(1-2*pad)/Math.max(bw,bh);
+    var c=document.createElement('canvas');c.width=c.height=OUT;var x=c.getContext('2d');
+    var dark=/^#?(0|1|2|3)/.test(String(D.tee||''))&&D.product!=='mug';x.fillStyle=dark?String(D.tee):'#eef1ef';x.fillRect(0,0,OUT,OUT);
+    var ox=x0-(OUT/S-bw)/2,oy=y0-(OUT/S-bh)/2;
+    for(var k=0;k<L.length;k++){try{await drawObj(x,L[k],S,ox,oy,false,null);}catch(_){}}
+    return c.toDataURL('image/jpeg',0.82);}
+  async function ornPump(){if(ORN_RUN)return;ORN_RUN=true;
+    try{while(ORN_Q.length){var id=ORN_Q.shift();if(ORN_TH[id])continue;var t=ADM.tpls.filter(function(z){return z.id===id;})[0];if(!t)continue;
+      var u='';try{u=await ornDraw(t);}catch(_){u='';}
+      if(!u){var raw=t.thumb||'';u=raw;}
+      ORN_TH[id]=u;$$('img[data-orn="'+id+'"]').forEach(function(im){if(u)im.src=u;});}}
+    finally{ORN_RUN=false;}}
+  function ornWatch(){var ims=$$('#tplGrid img[data-orn]:not([src])');if(!ims.length)return;
+    if(!('IntersectionObserver' in window)){ims.forEach(function(im){ORN_Q.push(im.dataset.orn);});ornPump();return;}
+    if(!ORN_IO)ORN_IO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ORN_IO.unobserve(e.target);if(!e.target.getAttribute('src')){ORN_Q.push(e.target.dataset.orn);}}});ornPump();},{rootMargin:'0px 300px 300px 300px'});
+    ims.forEach(function(im){ORN_IO.observe(im);});}
   var baseTplA=renderTpl;
   renderTpl=function(){
     try{syncOrnek();}catch(_){}
@@ -8535,7 +8563,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       if(view.tplGrp==='Grafik'&&HISTORICAL_TEMPLATE_IDS.has(t.id))return false;
       return q?String(t.title||'').toLocaleLowerCase('tr-TR').indexOf(q)>=0:((view.tplCat==='Tümü'&&tplInGrp(tplCatOf(t),t))||view.tplCat===tplCatOf(t)||(view.tplCat===TPL_CAT_PRIV&&!t.published));
     });
-    if(l.length)g.insertAdjacentHTML('afterbegin',l.map(function(t){return '<button class="atpl" data-adtpl="'+ea(t.id)+'"><div class="prev" style="background:#eef1ef"><img alt="" src="'+ea(t.thumb||'')+'" crossorigin="anonymous" loading="lazy" onload="wfTrim(this)" style="width:100%;height:100%;object-fit:contain"></div><span>'+(t.published?'':'🔒 ')+ea(t.title)+'</span></button>';}).join(''));
+    if(l.length)g.insertAdjacentHTML('afterbegin',l.map(function(t){var oc=t.ornek&&t.data?ORN_TH[t.id]:'';return '<button class="atpl" data-adtpl="'+ea(t.id)+'"><div class="prev" style="background:#eef1ef">'+(t.ornek&&t.data?'<img alt="" data-orn="'+ea(t.id)+'"'+(oc?' src="'+ea(oc)+'"':'')+' style="width:100%;height:100%;object-fit:contain">':'<img alt="" src="'+ea(t.thumb||'')+'" crossorigin="anonymous" loading="lazy" onload="wfTrim(this)" style="width:100%;height:100%;object-fit:contain">')+'</div><span>'+(t.published?'':'🔒 ')+ea(t.title)+'</span></button>';}).join(''));
+    try{ornWatch();}catch(_){}
     tplAdmMarks();
     $('#tplEmpty').hidden=g.children.length>0;
   };
