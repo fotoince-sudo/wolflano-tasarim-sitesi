@@ -830,7 +830,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
     </div>
     <div class="sub-r">
       <button class="ib" id="linesBtn" hidden style="display:none" aria-label="Baskı çizgilerini gizle" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-      <button class="ib on" id="rulerBtn" aria-label="Cetveli gizle" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5"/></svg></button>
+      <button class="ib" id="rulerBtn" aria-label="Cetveli göster" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5"/></svg></button>
       <button class="ib" id="odakBtn" hidden style="display:none" aria-label="Tam ekran tasarla"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="ib" id="fitBtn" aria-label="Baskı alanına yakınlaş"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/><path class="pl" d="M11 8.5v5M8.5 11h5"/></svg></button>
     </div>
@@ -3058,7 +3058,8 @@ function renderObjects(){
 function remeasure(){cur().objs.forEach(function(o){if(o.type==='text'){if(isWarped(o)&&els[o.id])styleText(els[o.id],o);measureText(o);}});updateSel();if(view.tab==='text')renderFxRows();}
 
 /* ---------- Baskı alanı ve yerleşim ---------- */
-var RULER=true;try{RULER=localStorage.getItem('wf_ruler')!=='0';}catch(_){}
+/* 2026-12-12: stüdyo her açılışta cetvel kapalı açılır; isteyen cetvel düğmesine dokunup açar (o oturum boyunca açık kalır) */
+var RULER=false;
 /* Cetvel: sahne koordinatında (1 cm = PPC). Soldaki cetvel yakanın üstünden (0) aşağı, üstteki cetvel ürünün ortasından (0) sağa ve sola ölçer.
    Yeşil bant baskı alanının cetveldeki yeri; kırmızı çizgi seçilen bedenin boyu (ürünün etek ucu). */
 function renderRuler(){
@@ -6159,7 +6160,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.bo
 $('#linesBtn').addEventListener('click',function(){var on=document.body.classList.toggle('nolines'),b=$('#linesBtn');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Baskı çizgilerini göster':'Baskı çizgilerini gizle');
   b.innerHTML=on?'<svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>':'<svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   toast(on?'Baskı çizgileri gizlendi: tasarımı net gör':'Baskı çizgileri açık');});
-$('#rulerBtn').addEventListener('click',function(){RULER=!RULER;try{localStorage.setItem('wf_ruler',RULER?'1':'0');}catch(_){}renderRuler();toast(RULER?'Cetvel açık: yeşil bant baskı alanı, ölçüler cm':'Cetvel gizlendi');});
+$('#rulerBtn').addEventListener('click',function(){RULER=!RULER;renderRuler();toast(RULER?'Cetvel açık: yeşil bant baskı alanı, ölçüler cm':'Cetvel gizlendi');});
 $('#fitBtn').addEventListener('click',function(){var near=fitNear();view.fit=near?'shirt':'area';resetZoom();view.uz=!near;syncFitBtn();layout();});
 $('#sideF').addEventListener('click',function(){switchSide('front');});
 $('#sideL').addEventListener('click',function(){switchSide('logo');if(!SS('logo').objs.length)toast('Sol göğüs logo · 8 × 8 cm. Ön tasarımla çakışırsa logo önde kalır.');});
