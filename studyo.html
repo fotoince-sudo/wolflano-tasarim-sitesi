@@ -3532,6 +3532,22 @@ async function zemAssetFor(k){
   if(k.indexOf('kv:')===0){var kv=await knvAsset(k.slice(3),wd);return kv&&{url:kv.url,w:kv.w,h:kv.h};}
   var zd=zemDim(k,wd);return {url:zemUrl(k,0,wd),w:zd.w,h:zd.h};
 }
+/* 2026-12-12: zemin değişince yazılar zıt renge döner: koyu zeminde beyaz, açık zeminde siyah. Zeminin yazının altındaki kısmı ölçülür.
+   Siyah/beyaz/gri yazılar her zaman uyarlanır; renkli yazılar (ör. kırmızı 2027) yalnız zeminde okunmaz kalırsa döner. Müşteri sonra rengi istediği gibi değiştirebilir. */
+async function zemAutoInk(){try{
+  var L=cur().objs,Z=L.filter(function(o){return o.type==='image'&&((o.zem&&!o.slot&&fullCover(o))||o.teePhotoBg||o.oilBg);});if(!Z.length)return;
+  var T=L.filter(function(o){return o.type==='text'&&!o.lc&&!o.tfix;});if(!T.length)return;
+  var A=areaBox(view.side,cur().area),W=240,S=W/A.w,H=Math.max(1,Math.round(A.h*S)),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+  x.fillStyle=(state.product==='mug'||cur().area==='mugw')?'#ffffff':(state.tee||'#ffffff');x.fillRect(0,0,W,H);
+  var ox=A.cx-A.w/2,oy=A.cy-A.h/2;for(var i=0;i<Z.length;i++){try{await drawObj(x,Z[i],S,ox,oy,false,null);}catch(_){}}
+  var D=x.getImageData(0,0,W,H).data,ch=0;
+  T.forEach(function(o){var w=(o.w||10)*S,h=(o.h||10)*(o.sy||1)*S,x0=Math.max(0,Math.floor((o.x-ox)*S-w/2)),y0=Math.max(0,Math.floor((o.y-oy)*S-h/2)),x1=Math.min(W,Math.ceil(x0+w)),y1=Math.min(H,Math.ceil(y0+h)),n=0,sum=0;
+    for(var yy=y0;yy<y1;yy+=2)for(var xx=x0;xx<x1;xx+=2){var k=(yy*W+xx)*4;sum+=(0.299*D[k]+0.587*D[k+1]+0.114*D[k+2])/255;n++;}
+    if(!n)return;var bl=sum/n,col=String(o.color||'#111111');if(!/^#[0-9a-f]{6}$/i.test(col))return;
+    var r=parseInt(col.substr(1,2),16),g=parseInt(col.substr(3,2),16),b=parseInt(col.substr(5,2),16),neutral=Math.max(r,g,b)-Math.min(r,g,b)<40,tl=lum(col);
+    if(!neutral&&Math.abs(tl-bl)>=0.25)return;
+    var want=bl>0.55?'#111111':'#ffffff';if(col.toLowerCase()!==want){o.color=want;ch++;try{updateEl(els[o.id],o);}catch(_){}}});
+  if(ch){renderObjects();pushHist();}}catch(_){}}
 function replaceZemLayer(asset,frame,coveredFrame){
   if(GIYDIR){var gid='a'+(++assetN);assets[gid]=asset;addImageObj(gid);return;}
   var A=areaBox(view.side,cur().area),L=cur().objs,previous=frame||L.find(function(o){return o.zem&&!o.slot&&fullCover(o);});
@@ -3543,7 +3559,7 @@ function replaceZemLayer(asset,frame,coveredFrame){
   cur().objs=[o].concat(L.filter(function(item){return item!==previous&&item!==coveredFrame&&!(item.zem&&!item.slot&&fullCover(item));}));
   renderObjects();
   if(previous&&view.sel===o.id)select(o.id);
-  pushHist();if(innerWidth<700)closeTab();try{syncCtx();}catch(_){}toast(previous?'Zemin değişti. Tasarımın yerinde.':'Zemin eklendi; bütün baskı alanını kaplıyor.');
+  pushHist();if(innerWidth<700)closeTab();try{syncCtx();}catch(_){}zemAutoInk();toast(previous?'Zemin değişti. Tasarımın yerinde.':'Zemin eklendi; bütün baskı alanını kaplıyor.');
 }
 /* Zemini kaldır: tasarımın arkasındaki zemin katmanı silinir (fotoğraflar ve yazılar yerinde kalır) */
 function zemLayer(){var adm=document.body.classList.contains('wfadm');return cur().objs.find(function(o){return ((o.zem&&!o.slot&&fullCover(o))||o.teePhotoBg)&&(adm||!o.tfix);})||null;}
@@ -3683,7 +3699,7 @@ async function zemPick(k){
         x.globalCompositeOperation='destination-out';rr(-w/2,-h/2,w,h,R);x.fill();x.restore();});}
     if(!/^mug/.test(cur().area)){var B=40,Rr=110;x.save();x.globalCompositeOperation='destination-in';rr(0,0,W,H,Rr);x.fill();x.restore();
       x.save();x.beginPath();if(x.roundRect){x.roundRect(0,0,W,H,Rr);x.roundRect(B,B,W-2*B,H-2*B,Rr-B);}x.fillStyle='#fff';x.fill('evenodd');x.restore();}
-    var id='a'+(++assetN);assets[id]={url:c.toDataURL('image/png'),w:W,h:H,up:true};f.assetId=id;f.zo=id;f.zb=0;var zb=$('#zemBlur');if(zb)zb.value=0;renderObjects();pushHist();var t=$('#toast');if(t)t.hidden=true;toast('Zemin değişti. Fotoğrafların yerinde.');}
+    var id='a'+(++assetN);assets[id]={url:c.toDataURL('image/png'),w:W,h:H,up:true};f.assetId=id;f.zo=id;f.zb=0;var zb=$('#zemBlur');if(zb)zb.value=0;renderObjects();pushHist();zemAutoInk();var t=$('#toast');if(t)t.hidden=true;toast('Zemin değişti. Fotoğrafların yerinde.');}
   catch(_){toast('Zemin değiştirilemedi, yeniden dene.');}}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-zdel]'))return;var b=e.target.closest&&e.target.closest('[data-zem]');if(!b)return;zemPick(b.dataset.zem);});
 /* QR kod: müşterinin yazdığı adres/metin kare koda çevrilir (Kazuhiko Arase, MIT lisanslı kütüphane, ilk kullanımda yüklenir).
