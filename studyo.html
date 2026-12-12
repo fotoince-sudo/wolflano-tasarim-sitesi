@@ -5965,7 +5965,13 @@ function tplKatAny(c,t){if(t&&t.items)return tplKat(t);
   if(t&&t.data){var j='';try{j=JSON.stringify(t.data);}catch(_){}if(/"slot":(1|true)|"phEmpty"|"teePhotoBg"|"oilBg"/.test(j)||/foto[gğ]raf/i.test(String(t.title||'')))return 'Fotoğraflı';if(TPL_KURT_C.indexOf(c)>=0||/kurt|kurd|wolf/i.test(String(t.title||'')))return 'Kurt';return 'Grafik';}
   if(c==='Zemin')return '';return (TPL_KURT_C.indexOf(c)>=0||/kurt|wolf/i.test(String(c||'')))?'Kurt':'Grafik';}
 /* Ana başlık (Giyim/Kupa… şablonları) yalnız yöneticinin eklediği şablonları gösterir; hazır şablonlar kendi alt kategorilerinde */
-function tplInGrp(c,t){var g=view.tplGrp||'Tümü';if(g==='Tümü'){if(c==='Zemin')return false;if(t&&t.data&&!t.items)return true;if(window.__admOn&&window.__admOn())return false;var k=tplKatAny(c,t);return !!k&&k!=='Grafik';}return tplKatAny(c,t)===g;}
+/* 2026-12-12: Grafikler yalnız malzeme (hazır grafikler) gösterir; bizim tasarladıklarımız (yönetimden kaydedilen şablonlar ve Baskı Tasarım Örnekleri) yalnız Şablonlar'dadır.
+   Şablonlar'ın alt sekmeleri (Kahraman Wolf'lar, Fotoğraf ekle, Kurt teması) birbirini tekrarlamaz: her tasarım tek sekmede görünür; ana sekmede diğer sekmelere girmeyenler kalır. */
+function tplInGrp(c,t){var g=view.tplGrp||'Tümü',own=!!(t&&t.data&&!t.items);if(c==='Zemin')return false;var k=tplKatAny(c,t);
+  if(g==='Grafik')return !own&&k==='Grafik';
+  if(g==='Tümü'){if(window.__admOn&&window.__admOn()){if(!own)return false;var tabs=view.tplTabs||{};return !(k&&k!=='Grafik'&&tabs[k]);}
+    if(own)return true;return !!k&&k!=='Grafik';}
+  return k===g;}
 function renderTpl(){
   ['Zemin','Yağlı boya','Fotoğraflı tişört','Araba ve motosiklet'].forEach(function(c){if(TPL_CATS.indexOf(c)<0)TPL_CATS.push(c);});
   var h='',cc='',q=normTR(($('#tplQ')&&$('#tplQ').value||'').trim()),n=0,g=tplGroup(),has={},measures={};
@@ -5977,7 +5983,7 @@ function renderTpl(){
   if(view.tplArea!=='Tümü'&&!measures[view.tplArea])view.tplArea='Tümü';
   var amT=!!(window.__admOn&&window.__admOn());
   if(!amT&&view.tplGrp!=='Grafik')view.tplGrp='Tümü';
-  var gh={'Tümü':1};TPLS.forEach(function(t){if(tplFits(t,g)){var k=tplKat(t);if(k)gh[k]=1;}});
+  var gh={'Tümü':1};TPLS.forEach(function(t){if(tplFits(t,g)){var k=tplKat(t);if(k)gh[k]=1;}});try{(window.TPL_OWN_KATS?window.TPL_OWN_KATS():[]).forEach(function(k){if(k&&k!=='Grafik')gh[k]=1;});}catch(_){}view.tplTabs=gh;
   /* Zeminler sekmesi kaldırıldı: zeminler alttaki "Zemini değiştir" düğmesinden seçiliyor, burada boş sekme kafa karıştırıyordu */
   if(!gh[view.tplGrp||'Tümü']||view.tplGrp==='Zeminler'){view.tplGrp='Tümü';if(view.tplCat==='Zemin')view.tplCat='Tümü';}var G=view.tplGrp||'Tümü';
   if(G!=='Tümü'&&view.tplCat!=='Tümü'&&tplGrpOf(view.tplCat)!==G)view.tplCat='Tümü';
@@ -8537,7 +8543,20 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var real=ADM.tpls.filter(function(t){return !t.ornek;}),seen={},o=[];
     P.forEach(function(p){if(!p||!p.dsg||p.wk||p.show===false)return;var g=p.grp||p.id,nk='n:'+String(p.name||'').trim().toLocaleLowerCase('tr-TR');if(seen[g]||seen[nk])return;seen[g]=1;seen[nk]=1;/* aynı adlı renk kopyaları bir kez (2026-12-12) */
       o.push({id:'ornek-'+p.id,ornek:p.id,title:String(p.name||'Tasarım').replace(/^Wolflano\s+W\d+\s*·\s*/,''),thumb:ornekTh((p.imgs&&p.imgs[0])||''),data:p.dsg,product:p.dsg.product||'tee',published:true,note:TPL_ORNEK});});
+    /* 2026-12-12: görselleri ve yazıları birebir aynı olan çiftler bir kez gösterilir */
+    /* anahtar: süsler, yazılar ve şekiller (zemin ve fotoğraflar hariç; zemin yeniden yüklenince adı değişiyor, fotoğraflar örnek) */
+    var dk=function(D){D=D||{};var A=D.assets||{},u=[];['front','back','logo','logo2'].forEach(function(sd){((D[sd]&&D[sd].objs)||[]).forEach(function(q){
+      if(q.type==='image'){if(q.zem||q.fitPrintArea||q.base||q.slot||q.phEmpty)return;if(A[q.assetId])u.push(String(A[q.assetId].url).split('/').pop());}
+      else if(q.type==='text')u.push('T:'+q.value);else if(q.type==='clip')u.push('C:'+q.key);});});
+      return u.length<2?null:tplGroup(D.product||'tee')+'|'+u.sort().join('|');};
+    var nslot=function(D){var n=0;['front','back'].forEach(function(sd){((D&&D[sd]&&D[sd].objs)||[]).forEach(function(q){if(q.slot||q.phEmpty||q.inHole||q.base)n++;});});return n;};
+    var byK={},drop={};real.forEach(function(t){var k=t.data&&dk(t.data);if(k)byK[k]=t;});
+    /* önce örnekler kendi aralarında (aynı tasarımın fotoğraflı/fotoğrafsız iki ürünü), sonra eski stüdyo şablonlarıyla */
+    var oK={};o.forEach(function(t){var k=dk(t.data);if(!k)return;var e=oK[k];if(!e||nslot(t.data)>nslot(e.data))oK[k]=t;});
+    o=o.filter(function(t){var k=dk(t.data);if(!k)return true;if(oK[k]!==t)return false;var r=byK[k];if(!r)return true;if(nslot(r.data)>nslot(t.data))return false;drop[r.id]=1;return true;});
+    real=real.filter(function(t){return !drop[t.id];});
     ADM.tpls=real.concat(o);}
+  window.TPL_OWN_KATS=function(){var o={};(ADM.tpls||[]).forEach(function(t){try{if(admFit(t))o[tplKatAny(tplCatOf(t),t)]=1;}catch(_){}});return Object.keys(o);};
   /* Örnek kapakları site verisinde göreli (img/...): sitede yok, depodan (ya da kucuk/ küçük kopyasından) gelsin (10.12: Grafikler'de 404) */
   function ornekTh(t){if(!t||/^(https?:|data:|blob:)/.test(t))return t;var k=window.WF_KTH&&window.WF_KTH[t];if(k)return k;if(/^(img|vid)\//.test(t))return 'https://api.wolflano.com.tr/storage/v1/object/public/site/'+t;return t;}
   /* 2026-12-12: Baskı Tasarım Örnekleri kartları ürünün manken/ürün fotoğrafını gösteriyordu; artık tasarımın kendisi (yalnız baskı) küçük resim olarak çizilir.
