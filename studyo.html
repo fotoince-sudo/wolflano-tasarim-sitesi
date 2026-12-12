@@ -581,6 +581,8 @@ body.odak .odakx{display:inline-flex}.odakx svg{width:16px;height:16px}
 #tplGrid.tpl-grid{grid-auto-flow:row!important;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;grid-auto-columns:auto!important;overflow:visible!important;scroll-snap-type:none}
 .grfrow{flex-wrap:wrap;overflow:visible}
 .top{position:relative}#undoBtn,#redoBtn{position:absolute;top:50%;transform:translateY(-50%)}#undoBtn{left:calc(50% - 46px)}#redoBtn{left:calc(50% + 6px)}
+body.pcbar #livePrice.lprice{position:static!important;font:800 13px var(--ui)!important;padding:7px 12px!important;border-radius:999px!important;margin-right:4px}
+body.pcbar .stdel{position:static;height:40px;box-shadow:none;margin-left:4px}body.pcbar .stdel[hidden]{display:flex!important;visibility:hidden}/* seçim yokken yeri boş durur: satır kaymaz */
 }
 #grfSets .mini-title{margin:2px 0 6px}.grfrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}.grfrow button{flex:0 0 70px;height:70px;border:1px solid var(--line);border-radius:12px;padding:4px;background:repeating-conic-gradient(#eef1ef 0 25%,#fff 0 50%) 50%/14px 14px;cursor:pointer}.grfrow img{width:100%;height:100%;object-fit:contain;display:block}
 #areaHint{display:none!important} /* boş üründe yazı uyarısı gösterilmez */
@@ -3183,7 +3185,7 @@ function layout(){
   var wr=wrap.getBoundingClientRect(),W=wr.width,H=wr.height;
   if(!W||!H)return;
   /* Üstteki fiyat etiketi ve alttaki Ortala/Öne/Arkaya çubuğu tasarımın üstüne binmesin: o şeritler ayrılır, tasarım kalan alana ortalanır */
-  var lp=$('#livePrice'),sbar=$('#stageBar'),padT=lp&&!lp.hidden&&lp.offsetHeight?lp.offsetHeight+14:0,padB=sbar&&!sbar.hidden&&sbar.offsetHeight?sbar.offsetHeight+16:0;
+  var lp=$('#livePrice'),sbar=$('#stageBar'),padT=lp&&!lp.hidden&&lp.offsetHeight&&!document.body.classList.contains('pcbar')?lp.offsetHeight+14:0,padB=sbar&&!sbar.hidden&&sbar.offsetHeight?sbar.offsetHeight+16:0;
   if(H-padT-padB<H*0.45){var kk=H*0.55/Math.max(1,padT+padB);padT*=kk;padB*=kk;}
   var H0=H;H=H-padT-padB;var oy=padT+H/2-H0/2;
   var k=CUT_K[state.cut]||CUT_K.erkek,ay=NECK_Y[face(view.side)],vb=prodVB(),base,s,cx=STAGE_W/2,cy;
@@ -3498,6 +3500,14 @@ var GRF_SET=[['Sevimli hayvanlar','hayvan',[['kedi','Kedi'],['kopek','Köpek'],[
   ap.insertBefore(d,ap.firstChild);
   d.addEventListener('click',async function(e){var b=e.target.closest('[data-grf]');if(!b)return;var u='assets/grafik/'+b.dataset.grf+'.webp';
     try{var im=await loadImg(u),id='a'+(++assetN);assets[id]={url:u,w:im.naturalWidth,h:im.naturalHeight};addImageObj(id);if(innerWidth<700&&typeof closeTab==='function')closeTab();}catch(_){toast('Grafik açılamadı.');}});})();
+/* 2026-12-13: bilgisayar ekranında fiyat A4 düğmelerinin soluna, Sil düğmesi büyütecin sağına (üstteki ortalanmış araç satırına) taşınır; telefonda eski yerlerinde */
+(function(){var pr=$('#livePrice'),dl=$('#stDel');if(!pr||!dl||!window.matchMedia)return;var mq=matchMedia('(min-width:900px)');
+  var pA=document.createComment('fiyat'),dA=document.createComment('sil');pr.parentNode.insertBefore(pA,pr);dl.parentNode.insertBefore(dA,dl);
+  function go(){var sub=$('.sub'),ac=$('#areaChips'),sr=$('.sub-r');
+    if(mq.matches&&sub&&ac&&sr){if(pr.parentNode!==sub)sub.insertBefore(pr,ac);if(dl.parentNode!==sr)sr.appendChild(dl);document.body.classList.add('pcbar');}
+    else{if(pr.previousSibling!==pA)pA.parentNode.insertBefore(pr,pA.nextSibling);if(dl.previousSibling!==dA)dA.parentNode.insertBefore(dl,dA.nextSibling);document.body.classList.remove('pcbar');}
+    try{layout();}catch(_){}}
+  go();if(mq.addEventListener)mq.addEventListener('change',go);else if(mq.addListener)mq.addListener(go);})();
 /* Yöneticinin arşivden kaydettiği zeminler (ürün grubuna göre: tişört, kupa, kanvas) */
 var ZCUS=[],ZCUS_OK=false;
 function zCat(){var p=state.product;return p==='mug'?'mug':p==='canvas'?'canvas':'tee';}
