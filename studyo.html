@@ -270,6 +270,9 @@ body.nolines #areaBox::before,body.nolines #areaLabel,body.nolines #areaHint,bod
 .selbox.locked .h{display:none}
 #sheetBg{position:absolute;background:#fff;box-shadow:0 0 0 calc(.6px*var(--inv)) rgba(0,0,0,.12),0 calc(3px*var(--inv)) calc(10px*var(--inv)) rgba(16,26,20,.14);pointer-events:none}
 .mugw #shirtHost,.mugw #shadeHost,.mugw #brandMark{visibility:hidden}
+/* 2026-12-12: süblimasyon kupada açılmış baskının çevresine kupa çizilir (ağız = iç rengi, sağda kulp), müşteri seçtiği rengi görür */
+#mugFrame{position:absolute;inset:0;pointer-events:none}#mugFrame[hidden]{display:none}#mugFrame i{position:absolute;display:block}
+.mugw #areaLabel{bottom:auto;top:100%;margin:calc(var(--mfb,6px) + 5px*var(--inv)) 0 0}
 .mlive{position:absolute;right:10px;bottom:46px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 8px 6px;box-shadow:0 8px 22px rgba(16,26,20,.14);pointer-events:none}
 .mlive b{display:block;font:700 10.5px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 2px 4px}
 .mlive>div{display:flex;gap:6px}.mlive figure{margin:0;text-align:center}.mlive canvas{display:block;width:96px;height:96px;border-radius:10px;background:#f1f3f2}
@@ -840,7 +843,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
   <main class="stagewrap" id="wrap">
     <div id="stage">
       <div id="gridHost" aria-hidden="true"></div>
-      <div id="shirtHost"></div><div id="sheetBg" hidden aria-hidden="true"></div>
+      <div id="shirtHost"></div><div id="mugFrame" hidden aria-hidden="true"></div><div id="sheetBg" hidden aria-hidden="true"></div>
       <img id="brandMark" src="img/wolflano-logo.png" alt="" aria-hidden="true" hidden>
       <div class="dwrap"><div id="passClip" aria-hidden="true"><div id="passLayer"></div></div><div id="clipLayer"><div id="objLayer"></div></div></div>
       <div id="shadeHost" aria-hidden="true"></div>
@@ -3138,7 +3141,7 @@ function updateArea(){
   $('#areaLabel').textContent=areaTitle(view.side)+' · '+cmText(cur().area,isLand(view.side));
   /* Süblimasyon kupa: düz kupa fotoğrafı baskının arkasında kaybolmasın; baskı açılmış beyaz bir kâğıt gibi görünür, kupanın gerçek görünümü köşede canlı çizilir */
   var mw=mugWrap(),sb=$('#sheetBg');$('#wrap').classList.toggle('mugw',mw);if(sb){sb.hidden=!mw;if(mw){sb.style.left=A.l+'px';sb.style.top=A.t+'px';sb.style.width=A.w+'px';sb.style.height=A.h+'px';}}
-  if(mw)setTimeout(function(){var mc=mugwCm();$('#areaLabel').textContent=(mugVar()==='panel'?'Panel baskı':'Açılmış baskı · kupanın çevresi')+' · '+mc[0]+' × '+mc[1]+' cm';},0);mugLiveSoon();
+  mugFrameDraw(mw);if(mw)setTimeout(function(){mugFrameDraw(mugWrap());},0);mugLiveSoon();
   var fb=$('#faceBox'),cv=state.product==='canvas';b.classList.toggle('bleed',cv);fb.hidden=!cv;
   if(cv){var bp=4*PPC;fb.style.left=(A.l+bp)+'px';fb.style.top=(A.t+bp)+'px';fb.style.width=(A.w-2*bp)+'px';fb.style.height=(A.h-2*bp)+'px';
     var fd=dimsOf(cur().area,isLand(view.side));$('#areaLabel').textContent='Baskı sınırı · '+(fd[0]+'').replace('.',',')+' × '+(fd[1]+'').replace('.',',')+' cm (her yanda 3,75 cm kenar)';$('#faceLabel').textContent='Ön yüz · '+(fd[0]-2*CV_WRAP_CM)+' × '+(fd[1]-2*CV_WRAP_CM)+' cm';}
@@ -3172,7 +3175,7 @@ function layout(){
   if(H-padT-padB<H*0.45){var kk=H*0.55/Math.max(1,padT+padB);padT*=kk;padB*=kk;}
   var H0=H;H=H-padT-padB;var oy=padT+H/2-H0/2;
   var k=CUT_K[state.cut]||CUT_K.erkek,ay=NECK_Y[face(view.side)],vb=prodVB(),base,s,cx=STAGE_W/2,cy;
-  if(vb&&mugWrap())vb={cx:267,cy:305,w:178,h:118};
+  if(vb&&mugWrap()){var MG=mugFrameGeo();vb={cx:(MG.l+MG.r)/2,cy:(MG.t+MG.b)/2+1.2*MG.cm,w:(MG.r-MG.l)*1.1,h:(MG.b-MG.t)*1.6};}/* 2026-12-12: kupa çerçevesiyle birlikte ortalanır */
   if(vb){base=Math.min(W/vb.w,H/vb.h)*0.97;cx=vb.cx;cy=vb.cy;
     /* Canvas da giyimle aynı 120 cm baskı duvarında: gerçek boyutunda durur (35 × 50 küçük, 50 × 70 büyük), etrafında parmağa yer kalır */
     if(state.product==='canvas'){var mobc=W<700;base=Math.min((W-(mobc?20:64))/(WALL_CM*PPC),H*0.94/vb.h);}}
@@ -4086,6 +4089,29 @@ function mscBox(x){
    hazır maskeyle (img/kupa-*-kulp.png) bilinir; kulp, fotoğraftaki ışık ve parlaklığı korunarak seçilen renge boyanır. */
 var KULP=[['Beyaz','#f4f4f2'],['Kırmızı','#c8161d'],['Siyah','#1b1b1d']];
 /* Kupa çeşitleri (baskıya uygun üründe v): renkli (içi ve kulpu renkli), kalp (kalp kulplu), panel (siyah panelli), sihirli (ısıyla açılan siyah) */
+/* Açılmış kupa çerçevesi: ölçüler cm cinsinden; baskı alanının iki yanında kupa gövdesi, üstte ağız (iç rengi), altta taban, sağda kulp */
+function mugFrameGeo(){var A=areaBox('front',state.front.area),cm=A.w/(mugwCm()[0]||20),g=1.3*cm,rh=1.4*cm,bh=0.8*cm,hw=3.6*cm,ht=1.15*cm,hh=A.h*0.72;
+  return {A:A,cm:cm,g:g,rh:rh,bh:bh,hw:hw,ht:ht,hh:hh,l:A.l-g,r:A.r+g+hw-0.3*cm,t:A.t-rh,b:A.b+bh};}
+function mugCols(){var v=mugVar(),tee=String(state.tee||'#ffffff').toLowerCase(),dk='#1b1b1d',wh='#f7f7f5';
+  if(v==='renkli'||v==='kalp')return {out:wh,inn:tee,kulp:tee,nm:(colorNameOf(tee)||'Renkli')+' iç ve kulp'};
+  if(v==='sihirli')return {out:dk,inn:dk,kulp:dk,nm:'Siyah sihirli kupa'};
+  if(v==='panel')return {out:dk,inn:dk,kulp:dk,nm:'Siyah kupa · beyaz panele baskı'};
+  var k=kulpHex();return {out:wh,inn:k||wh,kulp:k||wh,nm:k?kulpName()+' iç ve kulp':'Beyaz kupa'};}
+function mugFrameDraw(on){var f=$('#mugFrame');if(!f)return;f.hidden=!on;if(!on){f.textContent='';return;}
+  var G=mugFrameGeo(),A=G.A,C=mugCols(),dark=function(h){return /^#?(1b1b1d|000|111)/.test(String(h).replace('#',''))||h==='#1b1b1d';},
+    sh=dark(C.out)?'linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,0) 22%,rgba(255,255,255,.10) 50%,rgba(255,255,255,0) 78%,rgba(0,0,0,.35))':'linear-gradient(90deg,rgba(0,0,0,.09),rgba(0,0,0,0) 20%,rgba(255,255,255,.5) 50%,rgba(0,0,0,0) 80%,rgba(0,0,0,.10))',
+    bw=A.w+2*G.g,px=function(n){return n.toFixed(1)+'px';};
+  f.innerHTML=
+   /* kulp (gövdenin arkasında) */
+   '<i style="left:'+px(A.r+G.g-G.ht*0.9)+';top:'+px(A.t+(A.h-G.hh)/2)+';width:'+px(G.hw)+';height:'+px(G.hh)+';border:'+px(G.ht)+' solid '+C.kulp+';border-left:0;border-radius:0 48% 48% 0/0 42% 42% 0;box-shadow:inset -1px 0 0 rgba(0,0,0,.12),1px 1px 2px rgba(0,0,0,.12)"></i>'+
+   /* gövde */
+   '<i style="left:'+px(G.l)+';top:'+px(A.t-1)+';width:'+px(bw)+';height:'+px(A.h+2)+';background:'+sh+','+C.out+';box-shadow:0 0 0 .6px rgba(0,0,0,.14)"></i>'+
+   /* ağız: iç rengi görünür, dış dudak ince açık çizgi */
+   '<i style="left:'+px(G.l)+';top:'+px(G.t)+';width:'+px(bw)+';height:'+px(G.rh+1)+';border-radius:50% 50% 0 0/80% 80% 0 0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.05) 70%),'+C.inn+';box-shadow:inset 0 0 0 .8px '+(dark(C.out)?'#2b2b2e':'#e4e4e0')+',0 0 0 .6px rgba(0,0,0,.14)"></i>'+
+   /* taban */
+   '<i style="left:'+px(G.l+0.25*G.cm)+';top:'+px(A.b)+';width:'+px(bw-0.5*G.cm)+';height:'+px(G.bh)+';border-radius:0 0 '+px(G.cm)+' '+px(G.cm)+';background:'+sh+','+C.out+';filter:brightness(.93);box-shadow:0 .6px 0 rgba(0,0,0,.14)"></i>';
+  var w=$('#wrap');if(w)w.style.setProperty('--mfb',G.bh.toFixed(1)+'px');
+  var lb=$('#areaLabel');if(lb){var mc=mugwCm();lb.textContent=(mugVar()==='panel'?'Panel baskı':'Açılmış baskı')+' · '+mc[0]+' × '+mc[1]+' cm · '+C.nm;}}
 function mugVar(){if(state.product!=='mug'||state.cut!=='sub')return '';var b=siteBlank('mug','sub');return (b&&b.v)||'';}
 /* Düz süblimasyon kupada kulp rengi seçimi kapalı (renkli kulp için Renkli kupa var) */
 function kulpOn(){return false;}
