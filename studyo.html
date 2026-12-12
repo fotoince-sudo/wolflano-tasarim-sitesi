@@ -583,6 +583,11 @@ body.odak .odakx{display:inline-flex}.odakx svg{width:16px;height:16px}
 .top{position:relative}#undoBtn,#redoBtn{position:absolute;top:50%;transform:translateY(-50%)}#undoBtn{left:calc(50% - 46px)}#redoBtn{left:calc(50% + 6px)}
 body.pcbar #livePrice.lprice{position:static!important;font:800 13px var(--ui)!important;padding:7px 12px!important;border-radius:999px!important;margin-right:4px}
 body.pcbar .stdel{position:static;height:40px;box-shadow:none;margin-left:4px}body.pcbar .stdel[hidden]{display:flex!important;visibility:hidden}/* seçim yokken yeri boş durur: satır kaymaz */
+/* yazı ve diğer panellerdeki yana kayan satırlar bilgisayarda alt alta sarılır (fare ile yana kaydırılamıyordu); renk/kontur kutusu da ortadaki sütunda açılır */
+#fontGrid,.opt-row,.szrow,.lc-ch,.fxrow,.wocs,.wcity,#wolfSt,.crp-sh{flex-wrap:wrap!important;overflow-x:visible!important}
+.tsty{grid-auto-flow:row!important;grid-template-columns:repeat(auto-fill,96px)!important;overflow-x:visible!important}
+#ctxBar{flex-wrap:wrap}
+.pop{left:max(8px,calc((100% - 980px)/2))!important;right:max(8px,calc((100% - 980px)/2))!important}
 }
 #grfSets .mini-title{margin:2px 0 6px}.grfrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}.grfrow button{flex:0 0 70px;height:70px;border:1px solid var(--line);border-radius:12px;padding:4px;background:repeating-conic-gradient(#eef1ef 0 25%,#fff 0 50%) 50%/14px 14px;cursor:pointer}.grfrow img{width:100%;height:100%;object-fit:contain;display:block}
 #areaHint{display:none!important} /* boş üründe yazı uyarısı gösterilmez */
