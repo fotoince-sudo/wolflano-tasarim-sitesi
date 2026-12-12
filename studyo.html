@@ -5803,15 +5803,20 @@ wrap.addEventListener('contextmenu',function(e){e.preventDefault();});
 
 /* ---------- Sekmeler ve paneller ---------- */
 /* Arka plan sekmesi: Zeminler · Grafikler · Şekiller. Grafikler, şablon ızgarasının (Grafik grubu) bu sekmeye taşınmış hâlidir; Şablon sekmesi açılınca ızgara geri döner. */
-var AP={on:'tpl'};
+var AP={on:'tpl',sc:{},tState:null,gCat:'Tümü'};
+/* 2026-12-12: Şablon paneli kaldığı yerden açılır: son bölüm (Şablonlar / Grafikler / Zeminler…), seçili alt başlık ve kaydırma yeri saklanır */
+function apSaveScroll(){try{var p=$('.panel[data-p="tpl"]');if(view.tab!=='tpl'||!p)return;var m={p:p.scrollTop,s:sheet.scrollTop,cat:view.tplCat,el:{}};
+  [].forEach.call(p.querySelectorAll('[id]'),function(e){if(e.id!=='apCats'&&(e.scrollLeft||e.scrollTop))m.el[e.id]=[e.scrollLeft,e.scrollTop];});AP.sc[AP.on]=m;}catch(_){}}
+function apRestoreScroll(k){var v=AP.sc[k];if(!v)return;var go=function(){try{var p=$('.panel[data-p="tpl"]');if(p)p.scrollTop=v.p;sheet.scrollTop=v.s;
+  Object.keys(v.el).forEach(function(id){var e=document.getElementById(id);if(!e)return;if(id==='tplGrid'&&v.cat!==view.tplCat)return;e.scrollLeft=v.el[id][0];e.scrollTop=v.el[id][1];});}catch(_){}};go();setTimeout(go,60);setTimeout(go,300);}
 (function(){var tp=$('.panel[data-p="tpl"]'),cats=$('#apCats');if(!tp||!cats)return;
   Array.prototype.forEach.call(tp.children,function(ch){ch.classList.add('tplOwn');});
   tp.insertBefore(cats,tp.firstChild);['apZem','apCiz','apGrf','apSek'].forEach(function(id){var d=document.getElementById(id);if(d)tp.appendChild(d);});
   tp.dataset.ap='tpl';})();
 function apMountGrid(toAp){var g=$('#tplGrid'),e=$('#tplEmpty'),tp=$('.panel[data-p="tpl"]'),ap=$('#apGrf');if(!g||!tp||!ap)return;
-  if(toAp){if(g.parentNode!==ap){ap.appendChild(e);ap.appendChild(g);}view.tplGrp='Grafik';view.tplCat='Tümü';}
-  else{if(g.parentNode!==tp){tp.appendChild(e);tp.appendChild(g);}if(view.tplGrp==='Grafik')view.tplGrp='Tümü';}}
-function apShow(k){AP.on=k;try{if(view.tab==='tpl')$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===(k==='sek'?'sek':'tpl'));});}catch(_){}var tpP=$('.panel[data-p="tpl"]');if(tpP){tpP.dataset.ap=k;tpP.scrollTop=0;}$$('#apCats [data-ap]').forEach(function(b){b.classList.toggle('on',b.dataset.ap===k);});try{var ac=$('#apCats [data-ap="'+k+'"]'),cw=$('#apCats');if(ac&&cw)cw.scrollLeft=Math.max(0,ac.offsetLeft-cw.clientWidth/2+ac.offsetWidth/2);}catch(_){}
+  if(toAp){if(g.parentNode!==ap){ap.appendChild(e);ap.appendChild(g);if(view.tplGrp!=='Grafik')AP.tState={grp:view.tplGrp,cat:view.tplCat};view.tplCat=AP.gCat||'Tümü';}view.tplGrp='Grafik';}
+  else{if(g.parentNode!==tp){tp.appendChild(e);tp.appendChild(g);}if(view.tplGrp==='Grafik'){AP.gCat=view.tplCat;var ts=AP.tState||{grp:'Tümü',cat:'Tümü'};view.tplGrp=ts.grp||'Tümü';view.tplCat=ts.cat||'Tümü';}}}
+function apShow(k,keep){if(AP.on!==k)apSaveScroll();AP.on=k;try{if(view.tab==='tpl')$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===(k==='sek'?'sek':'tpl'));});}catch(_){}var tpP=$('.panel[data-p="tpl"]');if(tpP){tpP.dataset.ap=k;tpP.scrollTop=0;}setTimeout(function(){apRestoreScroll(k);},0);$$('#apCats [data-ap]').forEach(function(b){b.classList.toggle('on',b.dataset.ap===k);});try{var ac=$('#apCats [data-ap="'+k+'"]'),cw=$('#apCats');if(ac&&cw)cw.scrollLeft=Math.max(0,ac.offsetLeft-cw.clientWidth/2+ac.offsetWidth/2);}catch(_){}
   if(k==='tpl'){$$('#apZem,#apCiz,#apGrf,#apSek').forEach(function(d){d.hidden=true;});apMountGrid(false);renderTpl();renderTplPreviews();return;}
   $('#apZem').hidden=k!=='zem';var ac=$('#apCiz');if(ac)ac.hidden=k!=='ciz';$('#apGrf').hidden=k!=='grf';$('#apSek').hidden=k!=='sek';
   if(k==='zem'){try{renderZem();}catch(_){}}
@@ -5821,7 +5826,7 @@ function openTab(name,focusInput){
   /* Şekil sekmesinin dört bölümü (Zeminler, Hazır çizimler, Grafikler, Şekiller) Şablon sekmesinin içinde */
   /* Alttaki "Şekiller": Şablon panelinin Şekiller bölümünü doğrudan açar; Şablon ile arasında geçiş paneli kapatmaz */
   if(name==='sek'||(name==='tpl'&&view.tab==='tpl')){var want=name==='sek'?'sek':'tpl';if(view.tab==='tpl'&&AP.on!==want&&!focusInput){apShow(want);return;}if(name==='sek'){AP.on='sek';name='tpl';}}
-  else if(name==='clip'){name='tpl';}else if(name==='tpl'&&view.tab!=='tpl'){AP.on='tpl';}
+  else if(name==='clip'){name='tpl';}else if(name==='tpl'&&view.tab!=='tpl'&&AP.on==='sek'){AP.on='tpl';}/* 2026-12-12: son açık bölüm (Grafikler, Zeminler…) hatırlanır */
   if(name==='tpl'&&AP.on==='tpl')apMountGrid(false);
   if(name==='image'){try{renderMk();renderZem();var kk=$('#kolajKisa');if(kk)kk.hidden=!kolajOn();}catch(_){}}
   if(document.body.classList.contains('odak'))odakSet(false);
@@ -5837,14 +5842,14 @@ function openTab(name,focusInput){
   sheet.classList.toggle('tall',name==='wolf');
   if(name==='wolf')try{wolfStDefault();wolfPhRender();kolajSync();kosSync();}catch(_){}
   /* Panel her açılışta baştan görünsün (Kolaj yap en üstte kalıyordu, önceki kaydırmada gözden kaçıyordu) */
-  try{sheet.scrollTop=0;$$('.panel').forEach(function(p){if(!p.hidden)p.scrollTop=0;});}catch(_){}
+  try{sheet.scrollTop=0;$$('.panel').forEach(function(p){if(!p.hidden)p.scrollTop=0;});}catch(_){}if(name==='tpl')apRestoreScroll(AP.on);
   syncOpt();
   if(name==='text')renderFxRows();
   if(name==='text'&&focusInput){setTimeout(function(){if(!textIn.disabled){textIn.focus();textIn.select();}},80);}
   layout();
 }
 function closeTab(){
-  view.tab=null;sheet.hidden=true;document.body.classList.remove('tabon');setTimeout(syncOpt,0);
+  apSaveScroll();view.tab=null;sheet.hidden=true;document.body.classList.remove('tabon');setTimeout(syncOpt,0);
   $$('#tabs button').forEach(function(b){b.classList.remove('on');});
   if(!view.uz){view.fit='shirt';resetZoom();}syncFitBtn();layout();
 }
