@@ -1362,6 +1362,13 @@ body:has(.ttlanding) #ann{display:none!important}
 
 /* 2026-12-12: dört yuvarlak ekrana sığıyor; ortalı dursun (taşarsa baştan başlar) */
 .an-rc{justify-content:safe center}
+
+.an .an-how2 h2{text-align:center;margin:0;color:#fff}
+.an .an-how2 ol.an-st{list-style:none;margin:16px 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:none;border:0;box-shadow:none}
+.an .an-how2 ol.an-st li{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font:600 13.5px/1.25 var(--ui);color:#eef5f1;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 4px;background:rgba(255,255,255,.06);margin:0}
+.an .an-how2 ol.an-st em{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#8fd4b4;color:#10231a;font:800 15px var(--ui)}
+.an .an-how2 .an-hb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;align-items:stretch}
+.an .an-how2 .an-hb a{margin:0;width:auto;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;white-space:nowrap;padding:0 10px;box-sizing:border-box}
 </style>
 
 <header class="top"><div class="wrap">
@@ -4135,13 +4142,11 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   '</div></div></section>'+
   /* 2026-12-07: atölye videosu ana sayfadan kaldırıldı (sayfayı yavaşlatıyordu) */
   /* Nasıl çalışır: stüdyonun gerçek ekranlarıyla adım adım (assets/ana) */
-  '<section class="an-sec an-dk an-how"><div class="an-w"><p class="an-ey">Nasıl çalışır?</p><h2 style="margin-top:6px">2 dakikada kendi tasarımın</h2>'+
-    '<p class="an-lead" style="margin-top:6px">Tasarımcı gerekmez. Ürünü seç, şablonu seç, fotoğrafını yükle; gerisini birlikte yapalım.</p><div class="an-hw">'+
-    [['adim-urun','Ürününü seç','Tişört, sweatshirt, kupa ya da canvas'],['adim-sablon','Şablonunu seç','Hazır şablon ya da boş sayfa'],['adim-cizgi','Fotoğrafını yükle','İstersen Wolf çizgi karaktere çevirsin'],
-     ['adim-yerlesir','Saniyeler içinde yerleşir','Parmağınla büyüt, döndür, yazını ekle'],['adim-onizle','Önizle, fiyatı gör','Ön, arka ve logo yerleri tek ekranda'],['adim-sepet','Sepete ekle',(kargoOn()?'Biz basalım, 1–2 iş gününde kargoda':'Biz basalım, hazır olunca haber verelim')]]
-    .map(function(a,i,L){return '<a class="an-hc" href="studyo.html" data-imgv="'+i+'" data-imgl="'+esc(JSON.stringify(L.map(function(x){return {u:'assets/ana/'+x[0]+'.webp?v=2',t:x[1],s:x[2]};})))+'"><i><img src="assets/ana/'+a[0]+'.webp?v=2" alt="'+esc(a[1])+'" loading="lazy" width="600" height="1200"></i><em>'+(i+1)+'</em><b>'+a[1]+'</b><small>'+a[2]+'</small></a>';}).join('')+
-    '</div><div class="an-hb"><a class="an-b1" href="studyo.html">Hemen tasarla '+ar+'</a><a class="an-b2" href="#hazir">Hazır tasarımlara bak</a></div></div></section>'+
-  '<section class="an-sec"><div class="an-w an-gc an-gc1">'+
+  /* 2026-12-12: "Nasıl çalışır" sadeleşti (kupa kampanya kartı gibi): 6 ekran görüntüsü yerine kısa başlık, 3 adım, 2 düğme */
+  '<section class="an-sec an-dk an-how2"><div class="an-w"><h2>2 dakikada kendi tasarımın</h2>'+
+    '<ol class="an-st"><li><em>1</em>Ürünü seç</li><li><em>2</em>Fotoğrafını ekle</li><li><em>3</em>Sepete ekle</li></ol>'+
+    '<div class="an-hb"><a class="an-b1" href="studyo.html">Hemen tasarla '+ar+'</a><a class="an-b2" href="#hazir">Hazır tasarımlar</a></div></div></section>'+
+'<section class="an-sec"><div class="an-w an-gc an-gc1">'+
     '<div class="an-gift"><img src="img/ana-hediye-trabzon.webp" alt="Elde tutulan Trabzon Hamsi baskılı kupa" loading="lazy"><div><p class="an-ey">Yılbaşı hediyesi</p><h2>Sevdiklerinin fotoğrafı, her sabah kahvesinde</h2>'+
       '<p class="an-lead">Aile, sevgili, anne, baba: fotoğrafını yükle, hazır yılbaşı tasarımına yerleşsin. Kupan özel Wolflano kutusunda gelir.</p><a class="an-b1" href="#hediye">Hediye seç</a></div></div>'+
   '</div></section>'+
