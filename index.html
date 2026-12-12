@@ -1357,6 +1357,8 @@ body:has(.ttlanding) #ann{display:none!important}
 /* Telefonda tek "Sepete ekle": alttaki sabit şerit (Çiçeksepeti gibi); geniş ekranda sayfadaki düğme */
 @media (max-width:859px){.pd2 .pda{display:none}}
 @media (min-width:860px){.pbar{display:none}.pd2{padding-bottom:24px}}
+
+.adv{margin-top:12px;text-align:center}.adv small{display:block;color:var(--muted,#5b6461);font-size:13px;margin-bottom:6px}.advb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.advb .btn{justify-content:center;padding-left:6px;padding-right:6px;min-width:0;width:100%}
 </style>
 
 <header class="top"><div class="wrap">
@@ -4094,7 +4096,7 @@ function whyWolf(){var I={k:'<path d="M12 3c-2 3-6 4-6 9a6 6 0 0 0 12 0c0-5-4-6-
 function anaRC(){var wa='#kurumsal';try{wa=kurWa('Merhaba, kurumumuz için toplu baskı teklifi almak istiyoruz.');}catch(_){}
   var tc=['img/ana-kart-tisort.webp?v=3','img/ana-kart-kupa.webp','img/ana-kart-canvas.webp?v=4','img/ana-kart-sweatshirt.webp?v=3'];try{tc=['tisort','kupa','canvas','sweat'].map(function(k,i){return anaKartPics(k,tc[i])[0];});}catch(_){}
   /* 2026-11-28: giyim yuvarlakları Wolflano Koleksiyon'a, kupa ve canvas Hediye & Dekor'un kendi sekmesine gider */
-  var hdH=hdHref(),rc=[['#wolflano',tc[0],'Tişört'],[hdH,tc[1],'Kupa','','sub'],['#wolflano',tc[3],'Sweatshirt'],[hdH,tc[2],'Canvas','','canvas']];
+  var hdH=hdHref(),rc=[['#wolflano',tc[0],'Tişört'],['#wolflano',tc[3],'Sweatshirt'],[hdH,tc[1],'Kupa','','sub'],[hdH,tc[2],'Canvas','','canvas']];
   /* 2026-12-12: Koleksiyon, Wolf çizsin, Hediye ve Toplu baskı yuvarlakları kaldırıldı (menüde yerleri var) */
   return '<nav class="an-rc" aria-label="Kategoriler">'+rc.map(function(c){var ext=/^https?:/.test(c[0]);return '<a href="'+esc(c[0])+'"'+(ext?' target="_blank" rel="noopener"':'')+(c[4]?' data-hdgo="'+c[4]+'"':'')+'><i>'+(c[1]?'<img src="'+esc(c[1])+'" alt="" loading="lazy">':c[3])+'</i><span>'+c[2]+'</span></a>';}).join('')+'</nav>';}
 function anaYeni(){akpStart();setTimeout(anVidWatch,300);
@@ -5107,7 +5109,8 @@ yorumlar:function(){return rvPage();},
      "Tümü"ne dokununca türler (Tişört, Polo…) tuşların altında ince, kaydırılabilir tek satır olarak açılır. */
   var ids=CATS.map(function(c){return c[0];});if(catSel&&ids.indexOf(catSel)<0)catSel='';
   var cs=(D.cats||[]).filter(function(c){return catSel?c.id===catSel:ids.indexOf(c.id)>=0;});
-  var tmap={},tl=[];cs.forEach(function(c){(c.subs||[]).forEach(function(x){var n=String(x.name||'').trim();if(!n)return;var k=n.toLocaleLowerCase('tr');if(!tmap[k]){tmap[k]={n:n,ids:{}};tl.push(k);}tmap[k].ids[x.id]=1;(x.subs||[]).forEach(function(y){tmap[k].ids[y.id]=1;});});});
+  /* 2026-12-12: Kız çocuk / Erkek çocuk ayrımı yok: alt grubu olan başlıklar (Kız çocuk, Erkek çocuk) tür olarak gösterilmez, içlerindeki türler (Tişört, Sweatshirt…) Çocuk altında birleşir */
+  var tmap={},tl=[],tadd=function(x){var n=String(x.name||'').trim();if(!n)return;var k=n.toLocaleLowerCase('tr');if(!tmap[k]){tmap[k]={n:n,ids:{}};tl.push(k);}tmap[k].ids[x.id]=1;};cs.forEach(function(c){(c.subs||[]).forEach(function(x){if((x.subs||[]).length){x.subs.forEach(tadd);return;}tadd(x);});});
   if(subSel){(cs.length?cs:D.cats||[]).forEach(function(c){(c.subs||[]).forEach(function(x){if(x.id===subSel)typSel=String(x.name||'').trim().toLocaleLowerCase('tr');});});subSel='';sub2Sel='';}
   var base=PRODUCTS.filter(function(p){if(isWk(p))return false;var pc=p.cat||[];return catSel?pc.indexOf(catSel)>=0:pc.some(function(c){return ids.indexOf(c)>=0;});});
   function inT(p,k){var t=tmap[k];return !!t&&(p.sub||[]).some(function(x){return t.ids[x];});}
@@ -5814,7 +5817,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(v==='evet'&&L){L.querySelector('.kq1').hidden=true;L.querySelector('.kq2').hidden=false;return;}
   if(v==='hayir'){var a=window.KMP_ASK_P;if(a)addedSheet(a[0],a[1]);else closeLayer();return;}
   if(v==='tasarla'){closeLayer();tsSel='kupa';tsType='';tsOpen=false;if(location.hash==='#tasarla')route();else location.hash='#tasarla';}});
-function addedSheet(p,k){$('#layer').innerHTML='<div class="scrim" data-close></div><div class="ats" role="dialog" aria-label="Ürün sepetine eklendi"><div class="hd"><b><i>✓</i>Ürün sepetine eklendi</b><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div><div class="it"><img src="'+IMG(p)+'" alt=""><div><small class="ty">'+pTypeColor(p)+'</small><b>'+esc(p.name)+'</b>'+(k&&ckSz(k)?'<span class="asz">Beden: '+esc(ckSz(k))+'</span>':'')+'<span class="pz">'+tl(p.price)+'</span></div></div><div class="acts"><a class="btn" href="#sepet" data-close>Sepeti gör ('+cartCount()+')</a><button class="btn soft" type="button" data-close>Alışverişe devam et</button></div></div>';}
+function addedSheet(p,k){$('#layer').innerHTML='<div class="scrim" data-close></div><div class="ats" role="dialog" aria-label="Ürün sepetine eklendi"><div class="hd"><b><i>✓</i>Ürün sepetine eklendi</b><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div><div class="it"><img src="'+IMG(p)+'" alt=""><div><small class="ty">'+pTypeColor(p)+'</small><b>'+esc(p.name)+'</b>'+(k&&ckSz(k)?'<span class="asz">Beden: '+esc(ckSz(k))+'</span>':'')+'<span class="pz">'+tl(p.price)+'</span></div></div><div class="acts"><a class="btn" href="#sepet" data-close>Sepeti gör ('+cartCount()+')</a></div>'+devamRow(' data-close')+'</div>';}
 function openMenu(){
   $('#layer').innerHTML='<div class="scrim" data-close></div><nav class="drawer" aria-label="Menü"><div class="hd"><span class="word">WOLF<b>LANO</b></span><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div>'+
   (pagesNow().some(function(p){return p[0]==='ana';})?'':'<a href="#ana"'+(cur==='ana'?' class="on"':'')+'>Ana sayfa</a>')+pagesNow().map(function(p){var mc=menuCls(p);return '<a href="'+menuHref(p[0])+'"'+(p[0]===cur?' class="on'+(mc?' '+mc:'')+'"':(mc?' class="'+mc+'"':''))+'>'+esc(p[1])+'</a>';}).join('')+'</nav>';
@@ -5898,7 +5901,9 @@ function sepetView(){var c=cartRows();
   (fr>0?'<div class="fsb"><p>'+(kal>0?'Ücretsiz kargoya <b>'+tl(kal)+'</b> kaldı':'Kargo <b>ücretsiz</b>')+'</p><i><em style="width:'+pc+'%"></em></i></div>':'')+
   '<div class="cil">'+c.h+'</div>'+
   '<div class="sums"><b class="tesh">Teslimat</b>'+tesSeg('cT')+'<div class="sumr"><span>Ara toplam</span><span>'+tl(c.tot)+'</span></div>'+kmpRow(KM)+kmpHint()+ykBox()+(sh>0?'<div class="sumr"><span>Kargo</span><span>'+tl(sh)+'</span></div>':'')+'<div class="sumr t"><span>Toplam <small>(KDV dahil)</small></span><span>'+tl(c.tot-kd+sh)+'</span></div>'+
-  '<a class="btn" href="#odeme">Ödemeye geç '+IC.arrow+'</a>'+'<a class="btn soft" href="#hazir">Alışverişe devam et</a></div></div>';}
+  '<a class="btn" href="#odeme">Ödemeye geç '+IC.arrow+'</a>'+devamRow('')+'</div></div>';}
+/* 2026-12-12: Alışverişe devam: müşteri nereye döneceğini seçer (giyim, kupa, canvas), kupa aramak zorunda kalmaz */
+function devamRow(cl){var hh='#hediye';try{hh=hdHref();}catch(_){}return '<div class="adv"><small>Alışverişe devam et</small><div class="advb"><a class="btn soft" href="#hazir"'+cl+'>Giyim</a><a class="btn soft" href="'+hh+'" data-hdgo="sub"'+cl+'>Kupa</a><a class="btn soft" href="'+hh+'" data-hdgo="canvas"'+cl+'>Canvas</a></div></div>';}
 
 function copyText(t){
   var done=function(){toast('Kopyalandı');};
@@ -6149,8 +6154,8 @@ function bAutoName(b){var t=bTypeOf(b),m=String(b.model||'').trim(),gar=GAR_T.te
 function bQuick(i,b){var t=bTypeOf(b),gar=GAR_T.test(t),chip=function(k,v,l,on){return '<button type="button" class="qchip'+(on?' on':'')+'" data-bq="'+k+'" data-i="'+i+'" data-v="'+v+'" aria-pressed="'+(on?'true':'false')+'">'+l+'</button>';};
   var h='<div class="bq"><span class="bql">1. Ürün türü</span><div class="qrow">'+BTYPES.map(function(x){return chip('ty',x[0],x[1],x[0]===t);}).join('')+'</div>';
   if(gar)h+='<span class="bql">2. Kimin için'+(GENS.indexOf(b.gen)<0?' <em>seç</em>':'')+'</span><div class="qrow">'+GENS.map(function(g){return chip('gn',g,GENL[g],b.gen===g);}).join('')+'</div>';
-  if(gar&&b.gen==='cocuk')h+='<span class="bql">Kız mı, erkek mi?</span><div class="qrow">'+chip('cg','kiz','Kız çocuk',b.cg==='kiz')+chip('cg','erkek','Erkek çocuk',b.cg==='erkek')+chip('cg','','İkisi de (unisex)',!b.cg)+'</div>';
-  else if(t==='canvas')h+='<span class="bql">2. Ebat</span><div class="qrow">'+chip('sz','c3550','35 × 50',b.cut!=='c5070')+chip('sz','c5070','50 × 70',b.cut==='c5070')+'</div>';
+  /* 2026-12-12: çocukta kız/erkek sorusu yok; çocuk ürünü tek (unisex), manken tasarıma göre seçilir */
+  if(t==='canvas')h+='<span class="bql">2. Ebat</span><div class="qrow">'+chip('sz','c3550','35 × 50',b.cut!=='c5070')+chip('sz','c5070','50 × 70',b.cut==='c5070')+'</div>';
   else if(t==='hat')h+='<span class="bql">2. Kimin için</span><div class="qrow">'+GENS.concat(['hepsi']).map(function(g){return chip('gn',g,g==='hepsi'?'Herkes':GENL[g],(b.gen||'hepsi')===g);}).join('')+'</div>';
   h+='<label for="bm-'+i+'">'+(gar||t==='canvas'||t==='hat'?'3':'2')+'. Model adı <small style="font-weight:500;opacity:.7">(isteğe bağlı, ör. Slim, Çizgili, Oversize)</small><input id="bm-'+i+'" data-bmodel="'+i+'" maxlength="40" value="'+esc(bModelOf(b))+'" placeholder="Boş bırakabilirsin"></label>'+
     '<p class="note" style="margin:2px 0 0">Sitede görünen ad: <b id="bnm-'+i+'">'+esc(b.name||bAutoName(b))+'</b></p>';
