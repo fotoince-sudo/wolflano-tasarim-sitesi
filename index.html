@@ -4469,12 +4469,14 @@ function pBack(p){var d=p&&p.dsg;if(!d||!/^(tee|sweat|hood|zip|polo)$/.test(d.pr
   var has=function(k){return !!(d[k]&&(d[k].objs||[]).length);};if(!has('back')||!(has('front')||has('logo'))||L.length<2)return '';return src(L[1]);}
 function pImgCls(p){return p.dsg&&!/kupa|canvas/i.test(p.type||'')&&/\/?img\/tas-(?!giy-|snd-)/.test(String(p.imgs&&p.imgs[0]||''))?' class="dimg"':'';}
 /* Koleksiyon sayfa sayfa: önce 12 ürün, "Daha fazla göster" ile 12'şer eklenir (472 ürün tek sayfada telefonu yoruyordu) */
-var KOL_ADIM=12,KOL={k:null,n:12,l:[]};
+/* 2026-12-12: bir seferde gösterilen ürün sayısı satırdaki kart sayısının katı olsun, son satırda yalnız kalan kart çıkmasın (telefon 2×6, tablet 3×4 / 4×4, bilgisayar 5×4) */
+function kolAdim(){var w=window.innerWidth||0;return w>=1200?20:w>=900?16:12;}
+var KOL={k:null,n:kolAdim(),l:[]};
 function mgCss(){return '<style>.mgt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}.mgt button{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;font:700 15px var(--ui);color:var(--ink);cursor:pointer}.mgt button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.mgt button.on{background:var(--green);border-color:#000;color:#fff}.pdkis{margin-top:8px;width:100%}</style>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mgtab]');if(!b)return;e.preventDefault();if(MG_TAB===b.dataset.mgtab)return;MG_TAB=b.dataset.mgtab;catSel='';typSel='';typOpen=false;try{history.replaceState(null,'','#hazir-'+MG_TAB);}catch(_){}var y=window.scrollY;$('#main').innerHTML=VIEWS.hazir();window.scrollTo(0,y);});
 function kolMore(){var r=KOL.l.length-KOL.n;return r>0?'<div class="kolm"><button type="button" class="btn soft" data-kolmore>Daha fazla göster <small>('+r+' ürün daha)</small></button></div>':'';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kolmore]');if(!b)return;e.preventDefault();var g=document.getElementById('kolGrid');if(!g)return;
-  var add=KOL.l.slice(KOL.n,KOL.n+KOL_ADIM);KOL.n+=add.length;g.insertAdjacentHTML('beforeend',add.map(card).join(''));var w=b.closest('.kolm');if(w)w.outerHTML=kolMore();});
+  var add=KOL.l.slice(KOL.n,KOL.n+kolAdim());KOL.n+=add.length;g.insertAdjacentHTML('beforeend',add.map(card).join(''));var w=b.closest('.kolm');if(w)w.outerHTML=kolMore();});
 /* Ürün sayfasında renk seçimi: Koleksiyon kartında birlikte görünen renkler (aynı tasarımın diğer renk ürünleri) burada da seçilebilir */
 function pSibs(p){try{var g=grpP(PRODUCTS.filter(function(x){return x.show!==false;})).filter(function(x){return x._vars&&x._vars.some(function(v){return v.id===p.id;});})[0];return g?g._vars:[p];}catch(_){return [p];}}
 function pColRow(p){var L=pSibs(p);if(L.length<2)return '';
@@ -5149,7 +5151,7 @@ yorumlar:function(){return rvPage();},
   if(MG_TAB!=='giyim'){
     var HDR=function(id){var i=HD_TOP.indexOf(id);if(i>=0)return i;i=HD_MID.indexOf(id);if(i>=0)return 2000+i;i=HD_END.indexOf(id);if(i>=0)return 3000+i;return 1000;};
     var gl0=pool.filter(function(p){return mgK(p)===MG_TAB;}).map(function(p,i){return [p,i];}).sort(function(x,y){return HDR(x[0].id)-HDR(y[0].id)||x[1]-y[1];}).map(function(x){return x[0];});
-    gl0=grpP(gl0);var kk0=MG_TAB;if(kk0!==KOL.k){KOL.k=kk0;KOL.n=KOL_ADIM;}KOL.l=gl0;
+    gl0=grpP(gl0);var kk0=MG_TAB;if(kk0!==KOL.k){KOL.k=kk0;KOL.n=kolAdim();}KOL.l=gl0;
     return head+(gl0.length?'<div class="grid" id="kolGrid">'+gl0.slice(0,KOL.n).map(card).join('')+'</div>'+kolMore():'<p class="empty">Bu bölümde henüz ürün yok.</p>')+mgCss()+'</div>';}
   var base=pool.filter(function(p){if(mgK(p)!=='giyim')return false;var pc=p.cat||[];return catSel?pc.indexOf(catSel)>=0:pc.some(function(c){return ids.indexOf(c)>=0;});});
   base=base.filter(isWk).concat(base.filter(function(p){return !isWk(p);}));
@@ -5161,7 +5163,7 @@ yorumlar:function(){return rvPage();},
   '<div class="catbar kcb"><div class="chips kc4" role="tablist"><button type="button" role="tab" data-kcat=""'+(!catSel?' class="on'+(row?' open':'')+'" aria-selected="true"':(row?' class="open"':''))+' aria-expanded="'+row+'"><span>'+(typSel&&!catSel?esc(tmap[typSel].n):'Tümü')+'</span>'+(tl.length?'<i class="cv">'+CV+'</i>':'')+'</button>'+
     CATS.map(function(c){return '<button type="button" role="tab" data-kcat="'+c[0]+'"'+(c[0]===catSel?' class="on" aria-selected="true"':'')+'>'+esc(c[1])+'</button>';}).join('')+'</div>'+
     (row&&tl.length?'<div class="ktr" role="tablist"><button type="button" data-ktyp=""'+(!typSel?' class="on"':'')+'>Hepsi</button>'+tl.map(function(k){return '<button type="button" data-ktyp="'+esc(k)+'"'+(typSel===k?' class="on"':'')+'>'+esc(tmap[k].n)+'</button>';}).join('')+'</div>':'')+'</div>';
-  var gl=grpP(list),kk='giyim|'+catSel+'|'+typSel;if(kk!==KOL.k){KOL.k=kk;KOL.n=KOL_ADIM;}KOL.l=gl;
+  var gl=grpP(list),kk='giyim|'+catSel+'|'+typSel;if(kk!==KOL.k){KOL.k=kk;KOL.n=kolAdim();}KOL.l=gl;
   return h0+(gl.length?'<div class="grid" id="kolGrid">'+gl.slice(0,KOL.n).map(card).join('')+'</div>'+kolMore():'<p class="empty">Bu kategoride henüz ürün yok.</p>')+mgCss()+'</div>';
  },
  urun:function(id){
