@@ -2355,7 +2355,7 @@ function dist(a,b,c,d){return Math.hypot(c-a,d-b);}
 function ang(a,b,c,d){return Math.atan2(d-b,c-a);}
 function deg(x){return x*180/PI;}
 function lum(hex){var h=hex.replace('#','');var r=parseInt(h.substr(0,2),16),gg=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return (0.299*r+0.587*gg+0.114*b)/255;}
-function autoInk(){return lum(state.tee)>0.55?'#111111':'#ffffff';}
+function autoInk(){/* 2026-12-12: süblimasyon kupada baskı beyaz yüzeye yapılır; kupanın rengi (iç ve kulp) yazı rengini belirlemez */if(mugWrap())return '#111111';return lum(state.tee)>0.55?'#111111':'#ffffff';}
 
 function pushHist(){try{mugLiveSoon();}catch(_){}var s=JSON.stringify(state);if(hist[hpos]===s)return;hist=hist.slice(0,hpos+1);hist.push(s);if(hist.length>60){hist.shift();}hpos=hist.length-1;syncUndo();try{draftSoon();}catch(_){}}
 function syncUndo(){$('#undoBtn').disabled=hpos<=0;$('#redoBtn').disabled=hpos>=hist.length-1;try{livePrice();}catch(_){}}
@@ -3538,7 +3538,7 @@ async function zemAssetFor(k){
 /* 2026-12-12: zemin değişince yazılar zıt renge döner: koyu zeminde beyaz, açık zeminde siyah. Zeminin yazının altındaki kısmı ölçülür.
    Siyah/beyaz/gri yazılar her zaman uyarlanır; renkli yazılar (ör. kırmızı 2027) yalnız zeminde okunmaz kalırsa döner. Müşteri sonra rengi istediği gibi değiştirebilir. */
 async function zemAutoInk(){try{
-  var L=cur().objs,Z=L.filter(function(o){return o.type==='image'&&((o.zem&&!o.slot&&fullCover(o))||o.teePhotoBg||o.oilBg);});if(!Z.length)return;
+  var L=cur().objs,Z=L.filter(function(o){return o.type==='image'&&((o.zem&&!o.slot&&fullCover(o))||o.teePhotoBg||o.oilBg||(o.tpl&&o.lock&&o.thru&&!o.slot&&fullCover(o)));});/* şablonun sabit zemini de zemin sayılır */if(!Z.length)return;
   var T=L.filter(function(o){return o.type==='text'&&!o.lc&&!o.tfix;});if(!T.length)return;
   var A=areaBox(view.side,cur().area),W=240,S=W/A.w,H=Math.max(1,Math.round(A.h*S)),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
   x.fillStyle=(state.product==='mug'||cur().area==='mugw')?'#ffffff':(state.tee||'#ffffff');x.fillRect(0,0,W,H);
@@ -5522,14 +5522,14 @@ function applyTemplate(t,silent){
   if(t.yon&&AREAS[cur().area]&&AREAS[cur().area].rot&&!forcedLand(cur().area)&&!!cur().land!==(t.yon==='yatay'))setLand(t.yon==='yatay');
   var A=areaBox(view.side,cur().area);
   /* Grafikler (fotoğraf yeri olmayan hazır tasarımlar) tasarımı silmez, üstüne eklenir; böylece birkaç grafik aynı üründe birlikte kullanılır */
-  var addOn=t.ek||(!t.items.some(function(it){return it.t==='ph';})&&!tplPhoto(t)&&tplKat(t)!=='Fotoğraflı'&&cur().objs.some(function(o){return !o.zem&&!o.oilBg;}));
+  /* 2026-12-12: yalnız Grafikler (ve süslemeler) üstüne eklenir; Şablonlar (Kahraman Wolf'lar, Kurt teması…) önceki şablonun yerine geçer */var addOn=t.ek||(tplKat(t)==='Grafik'&&!t.items.some(function(it){return it.t==='ph';})&&!tplPhoto(t)&&cur().objs.some(function(o){return !o.zem&&!o.oilBg;}));
   if(addOn){var kS=t.ek?1:0.6,nb=tplObjects(t,A,Math.min(A.w/tplBox(t)[0],A.h/tplBox(t)[1])*kS,autoInk());nb.forEach(function(o){delete o.tpl;if(!t.ek&&o.type==='image'){o.lock=false;delete o.thru;}});cur().objs=cur().objs.concat(nb);
     if(!silent&&view.tab==='tpl'&&innerWidth<700)closeTab();view.grp=false;renderAll();pushHist();if(nb.length===1)select(nb[0].id);
     if(!silent)toast(t.ek?'Süsleme eklendi. Taşıyıp büyütebilir, rengini değiştirebilirsin.':'Grafik eklendi, öncekiler duruyor. Taşıyıp büyütebilirsin.');return;}
   var oldPh=tplPhotos(cur().objs),kept=cur().objs.filter(function(o){return keepOnTpl(o);});
   var bx=tplBox(t);cur().objs=kept.concat(tplObjects(t,A,Math.min(A.w/bx[0],A.h/bx[1]),autoInk()));
   if(!silent&&view.tab==='tpl'&&innerWidth<700)closeTab();
-  view.sel=null;view.grp=false;renderAll();pushHist();
+  view.sel=null;view.grp=false;renderAll();pushHist();zemAutoInk();
   if(!silent&&grpObjs().length>1){view.grp=true;buildSel();syncCtx();}
   var hasPh=t.items.some(function(it){return it.t==='ph';});
   if(hasPh&&oldPh.length){var side=cur();tplRefill(oldPh).then(function(n){if(silent||cur()!==side)return;var ne=emptySlots().length;
