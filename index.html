@@ -5903,7 +5903,7 @@ function sepetView(){var c=cartRows();
   '<div class="sums"><b class="tesh">Teslimat</b>'+tesSeg('cT')+'<div class="sumr"><span>Ara toplam</span><span>'+tl(c.tot)+'</span></div>'+kmpRow(KM)+kmpHint()+ykBox()+(sh>0?'<div class="sumr"><span>Kargo</span><span>'+tl(sh)+'</span></div>':'')+'<div class="sumr t"><span>Toplam <small>(KDV dahil)</small></span><span>'+tl(c.tot-kd+sh)+'</span></div>'+
   '<a class="btn" href="#odeme">Ödemeye geç '+IC.arrow+'</a>'+devamRow('')+'</div></div>';}
 /* 2026-12-12: Alışverişe devam: müşteri nereye döneceğini seçer (giyim, kupa, canvas), kupa aramak zorunda kalmaz */
-function devamRow(cl){var hh='#hediye';try{hh=hdHref();}catch(_){}return '<div class="adv"><small>Alışverişe devam et</small><div class="advb"><a class="btn soft" href="#hazir"'+cl+'>Giyim</a><a class="btn soft" href="'+hh+'" data-hdgo="sub"'+cl+'>Kupa</a><a class="btn soft" href="'+hh+'" data-hdgo="canvas"'+cl+'>Canvas</a></div></div>';}
+function devamRow(cl){var hh='#hediye';try{hh=hdHref();}catch(_){}return '<div class="adv"><small>Alışverişe devam et</small><div class="advb">'+(cl?'<button type="button" class="btn soft" data-close>Giyim</button>':'<a class="btn soft" href="#hazir">Giyim</a>')+'<a class="btn soft" href="'+hh+'" data-hdgo="sub"'+cl+'>Kupa</a><a class="btn soft" href="'+hh+'" data-hdgo="canvas"'+cl+'>Canvas</a></div></div>';}
 
 function copyText(t){
   var done=function(){toast('Kopyalandı');};
