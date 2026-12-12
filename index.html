@@ -1359,6 +1359,9 @@ body:has(.ttlanding) #ann{display:none!important}
 @media (min-width:860px){.pbar{display:none}.pd2{padding-bottom:24px}}
 
 .adv{margin-top:12px;text-align:center}.adv small{display:block;color:var(--muted,#5b6461);font-size:13px;margin-bottom:6px}.advb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.advb .btn{justify-content:center;padding-left:6px;padding-right:6px;min-width:0;width:100%}
+
+/* 2026-12-12: dört yuvarlak ekrana sığıyor; ortalı dursun (taşarsa baştan başlar) */
+.an-rc{justify-content:safe center}
 </style>
 
 <header class="top"><div class="wrap">
@@ -4795,9 +4798,9 @@ function kmpHero(){if(!kmpHeroOn())return '';kmpTick();var r=kmpAct()?kmpAct().r
 /* 2026-12-07: Ana sayfa kampanya kaydırıcısı. 1. sıra: ikinci kupa yarı fiyatına (Aybüke ve Wolf görseli, tek resim, video yok);
    yana kaydırınca Wolf'un Şifresi (şifre açıksa). Şifre bitince yalnız ilk kart kalır. */
 function ikHero(){var r=kmpAct()?kmpAct().rate:(+kmpCfg().oran||50);
-  return '<section class="ikh" aria-label="İkinci kupa yarı fiyatına"><a class="ikh-top" href="#hediye"><img src="img/kmp-ikinci-kupa.webp" width="1600" height="625" alt="Aybüke ve Wolf · 2. kupa yarı fiyatına · beyaz kupada ilk kupa 200₺, ikincisi 100₺" fetchpriority="high" onload="khFit(this.closest(\'.khc\'))"></a>'+
-   '<div class="ikh-in"><p class="ikh-t">Her 2 kupadan biri <b>%'+r+' indirimli</b> · 4 kupada 2\'si, 6 kupada 3\'ü</p>'+
-   '<ul class="ikh-l"><li>Kendi fotoğrafınla</li><li>Özel Wolflano kutusunda</li><li>Üyelik, kod yok · herkese</li></ul>'+
+  return '<section class="ikh" aria-label="İkinci kupa yarı fiyatına"><a class="ikh-top" href="#hediye"><img src="img/kmp-ikinci-kupa-2.webp" width="1600" height="815" alt="Aybüke ve Wolf · 2. kupa yarı fiyatına · beyaz kupada ilk kupa 200₺, ikincisi 100₺" fetchpriority="high" onload="khFit(this.closest(\'.khc\'))"></a>'+
+   '<div class="ikh-in"><p class="ikh-t">Her 2 kupadan biri <b>%'+r+' indirimli</b><br>4 kupada 2\'si, 6 kupada 3\'ü</p>'+
+   '<ul class="ikh-l"><li>Kendi fotoğrafınla</li><li>Özel Wolflano kutusunda</li></ul>'+
    '<div class="kh-bt"><a class="kh-b1" href="#hediye">Kupanı seç</a><a class="kh-b2" href="studyo.html">Kendin tasarla</a></div></div></section>';}
 /* 2026-12-07: Wolf'un Şifresi ana sayfadan kaldırıldı (iptal); yalnız ikinci kupa yarı fiyatına kartı kalır */
 function kmpSlider(){var a=ikHero(),b='';if(!b)return a;
