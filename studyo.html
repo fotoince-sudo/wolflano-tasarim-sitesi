@@ -578,6 +578,9 @@ body.odak .odakx{display:inline-flex}.odakx svg{width:16px;height:16px}
 .tabs{grid-template-columns:repeat(6,minmax(0,120px));justify-content:center}
 .sheet>.panel{padding-left:max(16px,calc((100% - 980px)/2))!important;padding-right:max(16px,calc((100% - 980px)/2))!important}
 .sheet-x{right:max(12px,calc((100% - 980px)/2 - 44px))!important}
+#tplGrid.tpl-grid{grid-auto-flow:row!important;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;grid-auto-columns:auto!important;overflow:visible!important;scroll-snap-type:none}
+.grfrow{flex-wrap:wrap;overflow:visible}
+.top{position:relative}#undoBtn,#redoBtn{position:absolute;top:50%;transform:translateY(-50%)}#undoBtn{left:calc(50% - 46px)}#redoBtn{left:calc(50% + 6px)}
 }
 #grfSets .mini-title{margin:2px 0 6px}.grfrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}.grfrow button{flex:0 0 70px;height:70px;border:1px solid var(--line);border-radius:12px;padding:4px;background:repeating-conic-gradient(#eef1ef 0 25%,#fff 0 50%) 50%/14px 14px;cursor:pointer}.grfrow img{width:100%;height:100%;object-fit:contain;display:block}
 #areaHint{display:none!important} /* boş üründe yazı uyarısı gösterilmez */
@@ -7320,7 +7323,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   renderTpl=function(){
     baseTpl();var g=$('#tplGrid'),q=(($('#tplQ')&&$('#tplQ').value)||'').trim();if(!g)return;
     $$('#tplGrid .tpl').forEach(function(b){var t=TPLS[+b.dataset.tpl];if(t&&HIDE_TPL[t.c])b.remove();});
-    if(!q){var extra=[];if(view.tplCat==='Tümü'){Object.keys(TPL_ITEMS).forEach(function(k){if(tplInGrp(k))extra=extra.concat(TPL_ITEMS[k]);});}else extra=TPL_ITEMS[view.tplCat]||[];
+    /* 2026-12-13: tek başına duran kurt görselleri (tasarimlar/wolf) Şablonlar > Kurt teması yerine Grafikler'de gösterilir; Wolf sayfasındaki yerleri aynı */
+    var isW=function(it){return /tasarimlar\/wolf\//.test(String(it&&it.img||''));},noW=function(it){return !isW(it);};
+    if(!q){var extra=[];if(view.tplCat==='Tümü'){Object.keys(TPL_ITEMS).forEach(function(k){if(tplInGrp(k))extra=extra.concat(TPL_ITEMS[k].filter(noW));});
+        if(view.tplGrp==='Grafik')Object.keys(TPL_ITEMS).forEach(function(k){extra=extra.concat(TPL_ITEMS[k].filter(isW));});}
+      else extra=(TPL_ITEMS[view.tplCat]||[]).filter(noW);
       if(extra.length)g.insertAdjacentHTML('afterbegin',itemBtns(extra));}
     $('#tplEmpty').hidden=g.children.length>0;
   };
