@@ -6979,8 +6979,9 @@ function renderCart(){
 /* Baskı dosyaları tarayıcının kendi deposunda (IndexedDB) saklanır: sepet sitede (index.html) tamamlanınca oradan Wolflano'ya gönderilir.
    localStorage büyük PNG'leri taşıyamaz; IndexedDB aynı sitede her iki sayfadan okunur. Anahtar: tasarım imzası|yüz */
 function bkDb(){return new Promise(function(res,rej){var r=indexedDB.open('wf_baski',1);r.onupgradeneeded=function(){r.result.createObjectStore('f');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
-async function bkPut(k,b){var db=await bkDb();return new Promise(function(res,rej){var t=db.transaction('f','readwrite');t.objectStore('f').put(b,k);t.oncomplete=function(){res();};t.onerror=function(){rej(t.error);};});}
-async function bkGet(k){var db=await bkDb();return new Promise(function(res){var t=db.transaction('f','readonly'),q=t.objectStore('f').get(k);q.onsuccess=function(){res(q.result||null);};q.onerror=function(){res(null);};});}
+/* 2026-12-12: Safari gizli sekmede IndexedDB Blob saklayamıyor (DataCloneError); dosya ham veri (ArrayBuffer) olarak saklanır, okurken yeniden dosyaya çevrilir */
+async function bkPut(k,b){var v=b;try{if(b&&b.arrayBuffer)v={wfb:await b.arrayBuffer(),type:b.type||'image/png'};}catch(_){v=b;}var db=await bkDb();return new Promise(function(res,rej){var t=db.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=function(){res();};t.onerror=function(){rej(t.error);};});}
+async function bkGet(k){var db=await bkDb();return new Promise(function(res){var t=db.transaction('f','readonly'),q=t.objectStore('f').get(k);q.onsuccess=function(){var r=q.result||null;res(r&&r.wfb?new Blob([r.wfb],{type:r.type||'image/png'}):r);};q.onerror=function(){res(null);};});}
 async function addToCart(silent){
   var sig=designSig();
   if(cartItems.some(function(x){return x.sig===sig;})){if(silent!==true)showAdded(true);return true;}

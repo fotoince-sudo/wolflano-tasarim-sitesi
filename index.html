@@ -1991,7 +1991,7 @@ document.addEventListener('click',async function(e){
   else if(a==='done'){var tk2=await sbToken();if(!tk2)return;var r3=await sbReq('/rest/v1/crm_notes?id=eq.'+encodeURIComponent(b.dataset.id),{method:'PATCH',token:tk2,prefer:'return=minimal',body:{done:true}});if(r3.ok){C.notes.forEach(function(x){if(x.id===b.dataset.id)x.done=true;});crmRender();}else toast('Güncellenemedi');}
 });
 function bkDb(){return new Promise(function(res,rej){var r=indexedDB.open('wf_baski',1);r.onupgradeneeded=function(){r.result.createObjectStore('f');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
-async function bkGet(k){try{var db=await bkDb();return await new Promise(function(res){var t=db.transaction('f','readonly'),q=t.objectStore('f').get(k);q.onsuccess=function(){res(q.result||null);};q.onerror=function(){res(null);};});}catch(_){return null;}}
+async function bkGet(k){try{var db=await bkDb();return await new Promise(function(res){var t=db.transaction('f','readonly'),q=t.objectStore('f').get(k);q.onsuccess=function(){var r=q.result||null;res(r&&r.wfb?new Blob([r.wfb],{type:r.type||'image/png'}):r);};q.onerror=function(){res(null);};});}catch(_){return null;}}
 async function bkDel(k){try{var db=await bkDb();db.transaction('f','readwrite').objectStore('f').delete(k);}catch(_){}}
 function cartKey(){
   var k='';try{k=localStorage.getItem('wf_cart_key')||'';}catch(_){}
