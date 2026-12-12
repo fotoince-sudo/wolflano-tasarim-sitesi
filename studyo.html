@@ -3311,7 +3311,7 @@ function qualityOf(o){
   if(ppi>=75)return null;
   return {ppi:ppi,cls:'low',txt:'Fotoğraf küçük'};
 }
-function syncCtx(){syncCtx0();try{var pb=$('#popBtn'),po=selObj();if(pb){var okp=po&&po.type==='image'&&!po.lock&&!view.grp&&(po.pop||po.inHole||popFrameFor(po));pb.hidden=!okp;pb.classList.toggle('on',!!(po&&po.pop));}}catch(_){}try{var sd=$('#stDel'),so=selObj();if(sd){var del=$('#ctxBar [data-c="del"]:not([hidden])');if(view.grp){sd.hidden=false;sd.dataset.c='gdel';sd.lastChild.textContent=view.gdel?'Emin misin? Tekrar dokun':'Tümünü sil';}else{sd.dataset.c='del';sd.lastChild.textContent='Sil';sd.hidden=!(so&&!so.lock);}}}catch(_){}syncMusicInk();try{var zx=$('#zemxBtn');if(zx)zx.hidden=!zemLayer();var fb=$('#fyacBtn');if(fb){fb.hidden=!(fyShapes().length&&fyTarget());if(!fb.hidden)ctx.hidden=false;}var fp=$('#fyputBtn');if(fp){var s0=selObj();fp.hidden=!(fyFree()||fyFilled(s0).length||fyOwner(s0));var fpl=fp.querySelector('span');if(fpl)fpl.textContent=fyFree()?'Fotoğraf koy':'Fotoğrafı değiştir';if(!fp.hidden)ctx.hidden=false;}var fj=$('#fyadjBtn');if(fj){var so=selObj();fj.hidden=!!FYADJ||!(fyFilled(so).length||fyOwner(so));if(!fj.hidden)ctx.hidden=false;}}catch(_){}var teeText=state.product==='tee'&&cur().area==='a4'&&!isLand(view.side)&&cur().objs.some(function(o){return o.teePhoto;});$$('#ctxBar [data-c^="tee-text-"]').forEach(function(b){b.hidden=!teeText;});var mugText=mugWrap()&&cur().objs.some(function(o){return o.mugVehicleFace;});$$('#ctxBar [data-c^="mug-vehicle-"]').forEach(function(b){b.hidden=!mugText;});var zb=$('#zemBtn');if(zb){var layers=cur().objs,zso=selObj();zb.hidden=!layers.length||!!(zso&&!zso.zem&&!zso.teePhotoBg)||!!view.grp;if(!zb.hidden){ctx.hidden=false;zb.querySelector('span').textContent=tplFrame()||layers.some(function(o){return o.zem;})?'Zemini değiştir':'Zemin ekle';}}try{zemSync();}catch(_){}var sb=$('#stageBar');if(sb){var was=sb.hidden;sb.hidden=ctx.hidden||!$$('#stageBar button').some(function(b){return !b.hidden;});if(was!==sb.hidden&&!(view.g||view.drag))requestAnimationFrame(layout);}}
+function syncCtx(){syncCtx0();try{var pb=$('#popBtn'),po=selObj();if(pb){var okp=po&&po.type==='image'&&!po.lock&&!view.grp&&(po.pop||po.inHole||popFrameFor(po));pb.hidden=!okp;pb.classList.toggle('on',!!(po&&po.pop));}}catch(_){}try{var sd=$('#stDel'),so=selObj();if(sd){var del=$('#ctxBar [data-c="del"]:not([hidden])');if(view.grp){sd.hidden=false;sd.dataset.c='gdel';sd.lastChild.textContent=view.gdel?'Emin misin? Tekrar dokun':'Tümünü sil';}else{sd.dataset.c='del';sd.lastChild.textContent='Sil';sd.hidden=!(so&&!so.lock);}}}catch(_){}syncMusicInk();try{var zx=$('#zemxBtn');if(zx)zx.hidden=!zemLayer();var fb=$('#fyacBtn');if(fb){fb.hidden=!(fyShapes().length&&fyTarget());if(!fb.hidden)ctx.hidden=false;}var fp=$('#fyputBtn');if(fp){var s0=selObj();fp.hidden=!(fyFree()||fyFilled(s0).length||fyOwner(s0));var fpl=fp.querySelector('span');if(fpl)fpl.textContent=fyFree()?'Fotoğraf koy':'Fotoğrafı değiştir';if(!fp.hidden)ctx.hidden=false;}var fj=$('#fyadjBtn');if(fj){var so=selObj();fj.hidden=!!FYADJ||!(fyFilled(so).length||fyOwner(so));if(!fj.hidden)ctx.hidden=false;}}catch(_){}var teeText=state.product==='tee'&&cur().area==='a4'&&!isLand(view.side)&&cur().objs.some(function(o){return o.teePhoto;});$$('#ctxBar [data-c^="tee-text-"]').forEach(function(b){b.hidden=!teeText;});var mugText=mugWrap()&&cur().objs.some(function(o){return o.mugVehicleFace;});$$('#ctxBar [data-c^="mug-vehicle-"]').forEach(function(b){b.hidden=!mugText;});var zb=$('#zemBtn');if(zb){var layers=cur().objs,zso=selObj();zb.hidden=!layers.length||!!(zso&&!zso.zem&&!zso.teePhotoBg)||!!view.grp;if(!zb.hidden){ctx.hidden=false;zb.querySelector('span').textContent=tplFrame()||layers.some(function(o){return (o.zem&&!o.slot&&fullCover(o))||o.teePhotoBg||o.oilBg;})?'Zemini değiştir':'Zemin ekle';}}try{zemSync();}catch(_){}var sb=$('#stageBar');if(sb){var was=sb.hidden;sb.hidden=ctx.hidden||!$$('#stageBar button').some(function(b){return !b.hidden;});if(was!==sb.hidden&&!(view.g||view.drag))requestAnimationFrame(layout);}}
 /* Alt panel, seçim çubuğu ya da tarayıcı çubuğu açılıp kapanınca tasarım alanı yeniden sığdırılır (görsel kaybolmasın) */
 (function(){if(!window.ResizeObserver)return;var t=0,lw=0,lh=0;new ResizeObserver(function(en){var r=en[0].contentRect;if(Math.abs(r.width-lw)<1&&Math.abs(r.height-lh)<1)return;lw=r.width;lh=r.height;cancelAnimationFrame(t);t=requestAnimationFrame(function(){try{layout();}catch(_){}});}).observe(wrap);})();
 function syncCtx0(){
@@ -3450,8 +3450,11 @@ function zemDim(k,wd){if(wd)return {w:2362,h:1063};var z=ZEMS.find(function(q){r
 function zemUrl(k,th,wide){return 'assets/zemin/'+k+(wide?'-kupa':th?'-k':'')+'.jpg';}
 /* Geniş baskı alanı (kupa çevresi gibi) için zeminin geniş sürümü kullanılır; dikey zemin kırpılmaz */
 function zemWide(w,h){return w/h>1.5;}
+/* 2026-12-12: bir katman baskı alanının (neredeyse) tamamını kaplıyor mu: zemin değiştirme yalnız böyle katmanlara dokunur.
+   Yarım alanlık süs çerçeveleri (ör. iki yanda çobanpüskülü çerçeve) zemin sayılmaz; yeni zemin bütün alana, hepsinin arkasına konur. */
+function fullCover(o){if(!o)return false;if(o.fitPrintArea)return true;var A=areaBox(view.side,cur().area);return o.w>=A.w*0.9&&o.h>=A.h*0.9;}
 function legacyTplFrame(L){
-  return L.some(function(o){return o.slot;})?L.find(function(o){return o.type==='image'&&o.lock&&o.thru&&!o.oilBg&&!o.teePhotoBg;}):null;
+  return L.some(function(o){return o.slot;})?L.find(function(o){return o.type==='image'&&o.lock&&o.thru&&!o.oilBg&&!o.teePhotoBg&&fullCover(o);}):null;
 }
 /* Hazır PNG tasarımlarının çerçeveleri (sablon/web/…) boyanmaz: zemin bütün baskı alanına, tasarımın arkasına konur */
 function ownArt(o){var a=o&&assets[o.assetId];return !!(a&&/sablon\/web\//.test(String(a.url||'')));}
@@ -3531,19 +3534,19 @@ async function zemAssetFor(k){
 }
 function replaceZemLayer(asset,frame,coveredFrame){
   if(GIYDIR){var gid='a'+(++assetN);assets[gid]=asset;addImageObj(gid);return;}
-  var A=areaBox(view.side,cur().area),L=cur().objs,previous=frame||L.find(function(o){return o.zem;});
+  var A=areaBox(view.side,cur().area),L=cur().objs,previous=frame||L.find(function(o){return o.zem&&!o.slot&&fullCover(o);});
   var o=previous||newBase('image'),scale=Math.max(A.w/asset.w,A.h/asset.h),id='a'+(++assetN);
   assets[id]=asset;
   o.fitPrintArea=cur().area==='mugw'||!!(o.teePhotoBg||asset.teePhotoBg);if(asset.teePhotoBg){o.teePhotoBg=true;o.lock=true;o.thru=1;}
   o.assetId=id;o.zem=1;o.w=o.fitPrintArea?A.w:asset.w*scale;o.h=o.fitPrintArea?A.h:asset.h*scale;o.x=A.cx;o.y=A.cy;o.rot=0;
   delete o.zb;delete o.zorig;
-  cur().objs=[o].concat(L.filter(function(item){return item!==previous&&item!==coveredFrame&&(o.fitPrintArea||!item.zem);}));
+  cur().objs=[o].concat(L.filter(function(item){return item!==previous&&item!==coveredFrame&&!(item.zem&&!item.slot&&fullCover(item));}));
   renderObjects();
   if(previous&&view.sel===o.id)select(o.id);
-  pushHist();if(innerWidth<700)closeTab();toast('Zemin değişti. Tasarımın yerinde.');
+  pushHist();if(innerWidth<700)closeTab();try{syncCtx();}catch(_){}toast(previous?'Zemin değişti. Tasarımın yerinde.':'Zemin eklendi; bütün baskı alanını kaplıyor.');
 }
 /* Zemini kaldır: tasarımın arkasındaki zemin katmanı silinir (fotoğraflar ve yazılar yerinde kalır) */
-function zemLayer(){var adm=document.body.classList.contains('wfadm');return cur().objs.find(function(o){return ((o.zem&&!o.slot)||o.teePhotoBg)&&(adm||!o.tfix);})||null;}
+function zemLayer(){var adm=document.body.classList.contains('wfadm');return cur().objs.find(function(o){return ((o.zem&&!o.slot&&fullCover(o))||o.teePhotoBg)&&(adm||!o.tfix);})||null;}
 function zemRemove(){var z=zemLayer();if(!z){toast('Kaldırılacak zemin yok.');return;}cur().objs=cur().objs.filter(function(o){return o!==z;});view.sel=null;renderObjects();syncCtx();pushHist();toast('Zemin kaldırıldı.');try{renderZem&&renderZem(true);}catch(_){}}
 /* Fotoğraf yeri aç: Şekiller'deki "Foto yeri" şekilleri (kare, dikdörtgen, daire, elips) zeminin üzerine konur;
    "Fotoğraf yeri aç" zemini o şekillerin yerinden deler, şekiller kalkar. Sonra eklenen fotoğraflar sırayla deliklerin arkasına oturur. */
