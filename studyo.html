@@ -571,6 +571,7 @@ body.odak .odakx{display:inline-flex}.odakx svg{width:16px;height:16px}
 .panel[data-p="tpl"]{overflow-x:hidden!important}.panel[data-p="tpl"]>#apGrf,.panel[data-p="tpl"]>#apZem,.panel[data-p="tpl"]>#apCiz,.panel[data-p="tpl"]>#apSek{min-width:0;max-width:100%}#apGrf>.tpl-grid{max-width:100%;overflow-x:auto}
 .panel[data-p="tpl"]:not([data-ap="tpl"])>.tplOwn{display:none!important}
 #tabs [data-tab="clip"]{display:none!important}
+#grfSets .mini-title{margin:2px 0 6px}.grfrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}.grfrow button{flex:0 0 70px;height:70px;border:1px solid var(--line);border-radius:12px;padding:4px;background:repeating-conic-gradient(#eef1ef 0 25%,#fff 0 50%) 50%/14px 14px;cursor:pointer}.grfrow img{width:100%;height:100%;object-fit:contain;display:block}
 #areaHint{display:none!important} /* boş üründe yazı uyarısı gösterilmez */
 
 
@@ -3478,6 +3479,14 @@ var CIZ=[["ataturk-kalpakli-siluet", "Atatürk · kalpaklı siluet"],["ataturk-i
 (function(){var g=$('#cizGrid');if(!g)return;g.innerHTML=CIZ.map(function(c){return '<button type="button" data-ciz="'+c[0]+'" aria-label="'+c[1]+'" title="'+c[1]+'"><img alt="" loading="lazy" src="assets/cizim/'+c[0]+'.webp"></button>';}).join('');
   g.addEventListener('click',async function(e){var b=e.target.closest('[data-ciz]');if(!b)return;var u='assets/cizim/'+b.dataset.ciz+'.webp';
     try{var im=await loadImg(u),id='a'+(++assetN);assets[id]={url:u,w:im.naturalWidth,h:im.naturalHeight};addImageObj(id);if(innerWidth<700&&typeof closeTab==='function')closeTab();}catch(_){toast('Çizim açılamadı.');}});})();
+/* 2026-12-13: Grafikler'in başında Canva'dan hazırlanan çizgi karakterler (şeffaf PNG, assets/grafik): Sevimli hayvanlar ve Çizgi kurtlar. Her üründe çalışır; dokununca tasarıma eklenir, sonra taşı, büyüt, döndür. */
+var GRF_SET=[['Sevimli hayvanlar','hayvan',[['kedi','Kedi'],['kopek','Köpek'],['ayicik','Ayıcık'],['tavsan','Tavşan'],['tilki','Tilki'],['kurt-yavrusu','Kurt yavrusu'],['panda','Panda'],['kirmizi-panda','Kırmızı panda'],['penguen','Penguen'],['baykus','Baykuş'],['fil','Fil'],['zurafa','Zürafa'],['aslan-yavrusu','Aslan yavrusu']]],
+  ['Çizgi kurtlar','kurt',[['oturan','Oturan kurt'],['uluyan','Uluyan kurt'],['yuruyen','Yürüyen kurt'],['kosan','Koşan kurt'],['yatan','Yatan kurt'],['uyuyan','Uyuyan kurt'],['ziplayan','Zıplayan kurt'],['selam-veren','Selam veren kurt'],['dimdik','Dimdik kurt'],['geriye-bakan','Geriye bakan kurt']]]];
+(function(){var ap=$('#apGrf');if(!ap)return;var d=document.createElement('div');d.id='grfSets';
+  d.innerHTML=GRF_SET.map(function(st){return '<div class="mini-title">'+st[0]+'</div><div class="grfrow" id="grfRow-'+st[1]+'">'+st[2].map(function(c){return '<button type="button" data-grf="'+st[1]+'/'+c[0]+'" aria-label="'+c[1]+'" title="'+c[1]+'"><img alt="" loading="lazy" src="assets/grafik/'+st[1]+'/'+c[0]+'-k.webp"></button>';}).join('')+'</div>';}).join('');
+  ap.insertBefore(d,ap.firstChild);
+  d.addEventListener('click',async function(e){var b=e.target.closest('[data-grf]');if(!b)return;var u='assets/grafik/'+b.dataset.grf+'.webp';
+    try{var im=await loadImg(u),id='a'+(++assetN);assets[id]={url:u,w:im.naturalWidth,h:im.naturalHeight};addImageObj(id);if(innerWidth<700&&typeof closeTab==='function')closeTab();}catch(_){toast('Grafik açılamadı.');}});})();
 /* Yöneticinin arşivden kaydettiği zeminler (ürün grubuna göre: tişört, kupa, kanvas) */
 var ZCUS=[],ZCUS_OK=false;
 function zCat(){var p=state.product;return p==='mug'?'mug':p==='canvas'?'canvas':'tee';}
