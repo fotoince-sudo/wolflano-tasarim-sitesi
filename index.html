@@ -95,6 +95,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .badge{position:absolute;top:2px;right:0;min-width:20px;height:20px;border-radius:10px;background:var(--green);color:#fff;font:700 12px/20px var(--ui);text-align:center;padding:0 5px}
 .menu-btn{display:grid}
 @media (min-width:900px){.nav{display:flex}.menu-btn{display:none}}
+/* 2026-12-14: bilgisayarda üst menü tek satır, simgeler taşmasın; dar ekranda menü düğmesi */
+@media (min-width:900px) and (max-width:1279px){.nav{display:none!important}}
+@media (min-width:1280px){header.top .ib.menu-btn{display:none!important}.top .wrap{max-width:1400px}.nav{gap:2px;flex:1;justify-content:center}.nav a{white-space:nowrap;padding:8px 8px}}
+@media (min-width:1280px) and (max-width:1439px){.nav a{font-size:13px;padding:7px 6px}}
 
 /* çekmece menü */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
