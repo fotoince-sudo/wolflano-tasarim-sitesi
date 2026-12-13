@@ -640,6 +640,8 @@ body.pcbar .stdel{position:static;height:40px;box-shadow:none;margin-left:4px}bo
 .atpl{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:6px 6px 8px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .atpl .prev{height:150px;border-radius:10px;overflow:hidden;position:relative}
 .atpl span{font:600 13px var(--ui);text-align:center}
+/* 2026-12-14: Grafikler düğmesindeki kalp kırmızı, dikkat çeksin */
+.grfKalp{fill:#e5393a;stroke:#e5393a}
 #admSheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 #admSheet[hidden]{display:none}
 .am-card>*,.am-dp>*,.am-dp details{min-width:0;max-width:100%}
@@ -1046,7 +1048,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
     <button data-tab="image"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>Görsel</button>
     <button data-tab="wolf" class="wolfai"><svg class="i" viewBox="0 0 24 24"><path d="M10 4l1.8 4.7L16.5 10.5l-4.7 1.8L10 17l-1.8-4.7L3.5 10.5l4.7-1.8z"/><path d="M18 3v4M16 5h4M19 15v3M17.5 16.5h3"/></svg>Wolf</button>
     <button data-tab="tpl"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Şablon</button>
-    <button data-tab="grf"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6.5 5 5 0 0 1 21.3 12C19 16.6 12 21 12 21z"/><path d="M19 2.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg>Grafikler</button>
+    <button data-tab="grf"><svg class="i" viewBox="0 0 24 24"><path class="grfKalp" d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6.5 5 5 0 0 1 21.3 12C19 16.6 12 21 12 21z"/><path d="M19 2.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg>Grafikler</button>
   </nav>
 </div>
 
@@ -7969,7 +7971,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     if(dup){id=dup.id;no=+dup.no||no;code=prodCode(pcol,ptype,no);data.code=code;}
     var rec=await insertRow({title:title,kind:'urun',status:'yayında',product:state.product,cut:state.cut,color:state.tee,data:data,thumb:pubUrl(imgs.filter(function(k){return !/tas-giy-/.test(k);})[0]||imgs[0]),by_wolf:!!byWolf});
     d.products=d.products||[];
-    var np={id:id,no:no,wc:wc,grp:grp,name:title,type:ptype,color:pcol,price:Math.round((+price||0)/vatK('ready')*100)/100,pc:pc||undefined,old:(+o.old>0?+o.old:null),stock:null,tag:o.tag||'',cat:cp.cat,sub:cp.sub,imgs:imgs,desc:o.desc||'',show:true,wk:o.wk?true:undefined,adesign:rec&&rec.id,dsg:data,depo:(DEPO.cur&&depoBlank(state.product,state.cut))?DEPO.cur.id:undefined};
+    var np={id:id,no:no,wc:wc,grp:grp,name:title,type:ptype,color:pcol,price:Math.round((+price||0)/vatK('ready')*100)/100,pc:pc||undefined,old:(+o.old>0?+o.old:null),stock:null,tag:o.tag||'',cat:cp.cat,sub:cp.sub,imgs:imgs,desc:o.desc||'',show:true,wk:o.wk?true:undefined,nt:(!o.wk&&o.nt)?true:undefined,adesign:rec&&rec.id,dsg:data,depo:(DEPO.cur&&depoBlank(state.product,state.cut))?DEPO.cur.id:undefined};
     var di=dup?d.products.indexOf(dup):-1;if(di>=0)d.products[di]=Object.assign({},dup,np);else d.products.unshift(np);
     await rq('/rest/v1/site_content?on_conflict=id',{method:'POST',body:{id:'main',data:d,updated_at:new Date().toISOString()},prefer:'resolution=merge-duplicates,return=minimal'});
     if(rec)await rq('/rest/v1/admin_designs?id=eq.'+rec.id,{method:'PATCH',body:{note:'Ürün: '+id}});
@@ -8363,15 +8365,15 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   function renderAdm(){
     var w=$('#admSheet');
     /* 2026-12-10: Şablon → Baskı Tasarım Örnekleri sayfasına ürün olarak (müşteri düzenleyip alır); Ürün → Wolflano Mağaza (değiştirilemez, doğrudan satılır) */var tplM=mode==='sablon';ADM.where=tplM?'baski':'wk';
-    /* 2026-12-12: tek Mağaza: 'Mağaza' = herkesin alıp kişiselleştirebildiği tasarım; 'Wolflano marka' = değiştirilemeyen marka ürünü (Giyim'in başında) */var tabs=[['sablon','Mağaza'],['urun','Wolflano marka'],['baski','Baskıya gönder'],['taslak','Taslak']];if(!/^(mug|canvas)$/.test(state.product))tabs.push(['manken','Mankende gör']);else if(mode==='manken')mode='sablon';if(ADM.edit)tabs.unshift(['guncelle','Güncelle']);else if(mode==='guncelle')mode='sablon';
+    /* 2026-12-12: tek Mağaza: 'Mağaza' = herkesin alıp kişiselleştirebildiği tasarım; 'Wolflano marka' = değiştirilemeyen marka ürünü (Giyim'in başında) *//* 2026-12-14: Mağaza ile Şablon ayrı: Mağaza yalnız mağazaya ürün, Şablon yalnız stüdyonun Şablonlar paneline */var tabs=[['sablon','Mağaza'],['tpl','Şablon'],['urun','Wolflano marka'],['baski','Baskıya gönder'],['taslak','Taslak']];if(!/^(mug|canvas)$/.test(state.product))tabs.push(['manken','Mankende gör']);else if(mode==='manken')mode='sablon';if(ADM.edit)tabs.unshift(['guncelle','Güncelle']);else if(mode==='guncelle')mode='sablon';
     var body='';
     if(mode==='guncelle')body='<p class="note">Düzenlenen ürün: <b>'+ea(ADM.edit.title||'')+'</b>. "Ürünü güncelle" yalnız ön ve arka görsellerini yeniler; ürün kodu, fiyat, kategori, açıklama ve stok aynı kalır.</p>'+(allCols().length>1?'<label class="am-all"><input type="checkbox" id="amUAll" checked><span><b>Tüm renklerde güncelle</b><small>Bu tasarımın sitedeki bütün renkleri birlikte yenilenir, eksik renkler de eklenir. Yalnız bu renk için işareti kaldır.</small></span></label>':'')+ortBox()+mnkBox();
-    if(false)body='<div class="am-two"><label class="am-f">Kimler görsün<select id="amVis"><option value="herkes"'+(tplVis==='herkes'?' selected':'')+'>Herkes (müşteriler de)</option><option value="ozel"'+(tplVis==='ozel'?' selected':'')+'>Sadece Wolflano</option></select></label>'+
+    if(mode==='tpl')body='<p class="note" style="margin:0 0 8px"><b>Stüdyo → Şablonlar</b> paneline kaydedilir; mağazada ürün olarak çıkmaz. Müşteri seçince kendi ürününe uyarlar.</p><div class="am-two"><label class="am-f">Kimler görsün<select id="amVis"><option value="herkes"'+(tplVis==='herkes'?' selected':'')+'>Herkes (müşteriler de)</option><option value="ozel"'+(tplVis==='ozel'?' selected':'')+'>Sadece Wolflano</option></select></label>'+
       '<label class="am-f">Kategori<select id="amTCat"><option value="">'+ea(TPL_CAT_ADM)+'</option>'+TPL_CATS.filter(function(c){return c!=='Tümü'&&c!==TPL_CAT_ADM&&c!==TPL_CAT_PRIV&&(c!==TPL_CAT_MUSIC||state.product==='tee');}).map(function(c){return '<option'+(c===tplCat?' selected':'')+'>'+ea(c)+'</option>';}).join('')+'</select></label></div>'+
       '<label class="am-f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="amTLock"'+(ADM.tlock?' checked':'')+' style="width:auto"> Kilitli şablon: müşteri yalnız fotoğrafları değiştirsin</label>'+
       '<p class="note">'+(tplVis==='ozel'?'Yalnız sen ve yetkililer Şablon panelinde "'+TPL_CAT_PRIV+'" altında görürsünüz; müşterinin sayfasına hiç yüklenmez.':'Müşteriler Şablon panelinde seçtiğin kategoride görür; seçince kendi ürününe uyarlanır.')+'</p>';
     if(mode==='urun'||tplM)body=(function(){var sk=state.product==='mug'?'Kupa':state.product==='canvas'?'Kanvas':'Giyim',slot=['front','back','logo','logo2'].some(function(k){return ((state[k]&&state[k].objs)||[]).some(function(q){return q&&q.slot;});});
-      return '<p class="note" style="margin:0 0 8px"><b>Mağaza → '+sk+'</b> sekmesine kaydedilir. '+(tplM?(slot?'Fotoğraf yeri var: müşteri önce kendi fotoğrafını ekler, sonra sepete ekler.':'Müşteri olduğu gibi sepete ekler ya da "Düzenle, ismini ekle" ile kişiselleştirir.')+' Stüdyodaki Şablonlar\'da da çıkar.':'Wolflano markalı ürün olarak '+(sk==='Giyim'?'Giyim\'in başında':'listede')+' durur; müşteri değiştiremez, olduğu gibi alır.')+'</p>';})()+(true?'':'<div class="am-where"><b>Nereye kaydedilsin?</b><label><input type="radio" name="amWhere" value="baski"'+(ADM.where!=='wk'?' checked':'')+'><span>Baskı Tasarımları</span></label><label><input type="radio" name="amWhere" value="wk"'+(ADM.where==='wk'?' checked':'')+'><span>Wolflano Koleksiyon <small>(hazır giyim)</small></span></label></div>')+'<div class="am-sum" id="amSum"></div>'+allColBox()+mnkBox()+
+      return '<p class="note" style="margin:0 0 8px"><b>Mağaza → '+sk+'</b> sekmesine kaydedilir. '+(tplM?(slot?'Fotoğraf yeri var: müşteri önce kendi fotoğrafını ekler, sonra sepete ekler.':'Müşteri olduğu gibi sepete ekler ya da "Düzenle, ismini ekle" ile kişiselleştirir.')+' Stüdyodaki Şablonlar\'da çıkmaz (şablon için Şablon sekmesi).':'Wolflano markalı ürün olarak '+(sk==='Giyim'?'Giyim\'in başında':'listede')+' durur; müşteri değiştiremez, olduğu gibi alır.')+'</p>';})()+(true?'':'<div class="am-where"><b>Nereye kaydedilsin?</b><label><input type="radio" name="amWhere" value="baski"'+(ADM.where!=='wk'?' checked':'')+'><span>Baskı Tasarımları</span></label><label><input type="radio" name="amWhere" value="wk"'+(ADM.where==='wk'?' checked':'')+'><span>Wolflano Koleksiyon <small>(hazır giyim)</small></span></label></div>')+'<div class="am-sum" id="amSum"></div>'+allColBox()+mnkBox()+
       '<details class="am-more"><summary>Ayrıntıları değiştir (tür, renk, kategori, fiyat, etiket, açıklama)</summary>'+prodInfo()+
       '<div class="am-two"><label class="am-f">Ürün türü<select id="amType">'+typeOpts()+'</select></label><label class="am-f">Renk<input id="amColor" maxlength="30" value="'+ea(colorName())+'"></label></div>'+
       '<label class="am-f">Kategori<select id="amCat">'+catOpts()+'</select></label>'+
@@ -8387,7 +8389,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       '<small class="am-who">'+ea(ADM.email)+'</small>'+
       depoBox()+'<label class="am-f">Tasarım adı <small style="font-weight:500;opacity:.7">(otomatik, istersen değiştir)</small><input id="amTitle" maxlength="80" placeholder="Boş bırakırsan otomatik adlanır" value="'+ea(amTitleVal())+'"></label>'+
       '<div class="am-tabs">'+tabs.map(function(t){return '<button type="button" data-amm="'+t[0]+'"'+(t[0]===mode?' class="on"':'')+'>'+t[1]+'</button>';}).join('')+'</div>'+body+
-      '<button type="button" class="primary wide" id="amGo">'+{guncelle:'Ürünü güncelle',sablon:'Stüdyoda şablon olarak kaydet',urun:'Ürün olarak kaydet',baski:'Baskıya gönder',taslak:'Taslak kaydet',manken:'Mankene giydir'}[mode]+'</button></div>';
+      '<button type="button" class="primary wide" id="amGo">'+{guncelle:'Ürünü güncelle',sablon:'Mağazaya kaydet',tpl:'Stüdyoda şablon olarak kaydet',urun:'Ürün olarak kaydet',baski:'Baskıya gönder',taslak:'Taslak kaydet',manken:'Mankene giydir'}[mode]+'</button></div>';
     if(mode==='urun'||tplM){autoCat();amSumFill();var md=w.querySelector('.am-more');if(md)md.addEventListener('change',amSumFill);if(ADM.where==='wk'&&!/^(mug|canvas)$/.test(state.product)&&md){md.open=true;var pn=md.querySelector('#amPrice');if(pn){var nt=document.createElement('p');nt.className='note';nt.style.margin='-4px 0 8px';nt.innerHTML='<b>Wolflano marka:</b> fiyat otomatik hesaplanmaz, satış fiyatını kendin yaz. Baskı yeri serbest (üst çubukta <b>Serbest</b>).';pn.closest('.am-two').insertAdjacentElement('afterend',nt);}}}
     if(state.product==='mug')mscFill();
     dsvFill();
@@ -8452,11 +8454,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       if(mode==='manken'){mnGo(g);return;}
       var oe=$('#amOrt');ADM.ort=oe?oe.value:'';var me=$('#amMnk');ADM.mnk=me?me.value:(mnOkProduct()&&ADM.mnk?ADM.mnk:'');
       if(mode==='guncelle'){run(doUpdate,g);return;}
-      if(false)run(function(){return doTemplate(title,false,{vis:tplVis,cat:tplCat});},g);
+      if(mode==='tpl')run(function(){return doTemplate(title,false,{vis:tplVis,cat:tplCat});},g);
       else if(mode==='taslak')run(function(){return doDraft(title);},g);
       else if(mode==='urun'||mode==='sablon'){var cat=$('#amCat').value,pr=+$('#amPrice').value;if(!cat){toast('Kategori seç');return;}if(!(pr>0)){toast('Fiyat yaz');return;}
         ADM.where=mode==='sablon'?'baski':'wk';
-        var info={type:$('#amType').value,color:($('#amColor').value||'').trim(),old:+$('#amOld').value||0,tag:($('#amTag').value||'').trim(),desc:($('#amDesc').value||'').trim(),wk:ADM.where==='wk'};/* 2026-12-12: ikisi de tek Mağaza'ya; wk = Wolflano marka (değiştirilemez) */
+        var info={type:$('#amType').value,color:($('#amColor').value||'').trim(),old:+$('#amOld').value||0,tag:($('#amTag').value||'').trim(),desc:($('#amDesc').value||'').trim(),wk:ADM.where==='wk',nt:mode==='sablon'};/* 2026-12-12: ikisi de tek Mağaza'ya; wk = Wolflano marka (değiştirilemez) */
         if(info.old&&info.old<=pr){toast('Eski fiyat satış fiyatından büyük olmalı');return;}
         var all=$('#amAll');if(all&&all.checked){info.color=null;run(function(){return doProdAll(title,cat,pr,info,g);},g);}
         else run(function(){return doProd(title,cat,pr,false,info);},g);}
@@ -8660,7 +8662,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   /* 2026-12-10: Şablon paneli Baskı Tasarım Örnekleri sayfasındaki ürünleri de gösterir (sitenin ürün verisinden, stüdyo dosyasına gömülmez); her renk grubundan bir tane */
   function syncOrnek(){var P=(window.__wfSite&&window.__wfSite.products)||[];
     var real=ADM.tpls.filter(function(t){return !t.ornek;}),seen={},o=[];
-    P.forEach(function(p){if(!p||!p.dsg||p.wk||p.show===false)return;var g=p.grp||p.id,nk='n:'+String(p.name||'').trim().toLocaleLowerCase('tr-TR');if(seen[g]||seen[nk])return;seen[g]=1;seen[nk]=1;/* aynı adlı renk kopyaları bir kez (2026-12-12) */
+    P.forEach(function(p){if(!p||!p.dsg||p.wk||p.nt||p.show===false)return;/* nt: Mağaza sekmesinden kaydedildi, şablon değil (2026-12-14) */var g=p.grp||p.id,nk='n:'+String(p.name||'').trim().toLocaleLowerCase('tr-TR');if(seen[g]||seen[nk])return;seen[g]=1;seen[nk]=1;/* aynı adlı renk kopyaları bir kez (2026-12-12) */
       o.push({id:'ornek-'+p.id,ornek:p.id,title:String(p.name||'Tasarım').replace(/^Wolflano\s+W\d+\s*·\s*/,''),thumb:ornekTh((p.imgs&&p.imgs[0])||''),data:p.dsg,product:p.dsg.product||'tee',published:true,note:TPL_ORNEK});});
     /* 2026-12-12: görselleri ve yazıları birebir aynı olan çiftler bir kez gösterilir */
     /* anahtar: süsler, yazılar ve şekiller (zemin ve fotoğraflar hariç; zemin yeniden yüklenince adı değişiyor, fotoğraflar örnek) */
