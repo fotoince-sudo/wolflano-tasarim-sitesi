@@ -392,6 +392,12 @@ th{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute
 .ikh-t{margin:0;text-align:center;font:600 14px/1.35 var(--ui);color:#fdefd8}.ikh-t b{color:#ffd36b}
 .ikh-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .ikh-l li{font:700 12.5px var(--ui);color:#fdefd8;border:1px solid rgba(253,239,216,.45);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.06)}
+/* 2026-12-14: bilgisayarda reklam kartı sayfanın geri kalanıyla aynı genişlikte (1120 px), köşeleri yuvarlak; ekranı kaplamaz. Yazı ve düğmeler altta tek satırda */
+@media (min-width:900px){.ikh{max-width:1120px;margin:14px auto 0;border-radius:18px;box-shadow:0 10px 30px rgba(58,6,7,.18)}
+.ikh .ikh-in{max-width:none;grid-template-columns:auto auto 1fr;align-items:center;gap:18px;padding:14px 22px}
+.ikh .ikh-t{text-align:left}.ikh .ikh-l{justify-content:flex-start}
+.ikh .kh-bt{justify-self:end;width:auto;min-width:380px}}
+@media (min-width:900px) and (max-width:1160px){.ikh{margin:14px 16px 0}}
 .kh{background:linear-gradient(180deg,#00363f 0%,#00242a 100%);color:#fff;overflow:hidden}
 .kh-top{display:block;line-height:0}.kh-top img{width:100%;height:auto;display:block;max-height:420px;object-fit:cover;object-position:center top}
 .kh-in{max-width:760px;margin:0 auto;padding:12px 14px 18px;display:grid;gap:12px}
