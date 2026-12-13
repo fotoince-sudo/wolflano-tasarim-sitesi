@@ -3702,8 +3702,15 @@ function fyFrame(){var L=cur().objs;return L.find(function(o){return o.type==='i
 function fyTarget(){var z=zemLayer()||fyFrame();if(z)return z;var S=fyShapes();if(!S.length)return null;var s=S[0],sb=objBB(s),L=cur().objs,best=null,ba=0;
   L.forEach(function(o){if(o.type!=='image'||o.lock||o.rot||o.slot||o.inHole||!assets[o.assetId]||L.indexOf(o)>L.indexOf(s))return;var b=objBB(o),ov=Math.max(0,Math.min(b.r,sb.r)-Math.max(b.l,sb.l))*Math.max(0,Math.min(b.b,sb.b)-Math.max(b.t,sb.t));if(ov>ba){ba=ov;best=o;}});
   return best;}
+/* 2026-12-14: altında zemin yoksa (ör. düz beyaz kupa) delik açılamaz: her "Foto yeri" şekli aynı yerde ve biçimde kendi başına fotoğraf yeri olur */
+function fySolo(S){var L=cur().objs;
+  S.forEach(function(o){var g=FY_GEO[o.key],sw=g[3]/100*o.w,sh=g[4]/100*o.h,ox=(g[1]+g[3]/2-50)/100*o.w,oy=(g[2]+g[4]/2-50)/100*o.h,a0=(o.rot||0)*Math.PI/180;
+    var so={id:view.nextId++,type:'image',slot:1,phEmpty:1,edge:g[0]==='ell'?'fyoval':'none',phe:'none',x:o.x+ox*Math.cos(a0)-oy*Math.sin(a0),y:o.y+ox*Math.sin(a0)+oy*Math.cos(a0),w:sw,h:sh,rot:o.rot||0};
+    so.assetId=phAsset(so.edge,sw/sh);L.splice(L.indexOf(o),1,so);});
+  view.sel=null;renderObjects();syncCtx();pushHist();
+  longToast(S.length+' fotoğraf yeri hazır. Üstüne dokun, fotoğrafını seç; yüz ortalanarak yerine oturur.');}
 async function fyPunch(){var full=!!(zemLayer()||fyFrame()),z=fyTarget(),S=fyShapes();if(!S.length){toast('Önce Şekiller\'den bir "Foto yeri" şekli ekle.');return;}
-  if(!z){toast('Foto yeri şeklini bir zeminin ya da giydirilmiş bir şeklin üstüne koy.');return;}var a=assets[z.assetId];if(!a)return;
+  if(!z){fySolo(S);return;}var a=assets[z.assetId];if(!a)return;
   bgToast('Fotoğraf yerleri açılıyor…');
   try{var im=await loadImg(a.url),W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(im,0,0,W,H);
     var kx=W/z.w,ky=H/z.h,l0=z.x-z.w/2,t0=z.y-z.h/2,holes=(a.holes||[]).slice();x.globalCompositeOperation='destination-out';
@@ -4464,6 +4471,7 @@ function phAsset(edge,asp){var key=edge+'|'+asp.toFixed(3);if(PH_CACHE[key]&&ass
   x.fillStyle='#e9e3d9';x.beginPath();x.arc(cx,cy+s*0.07,s*0.44,0,Math.PI*2);x.fill();x.fillStyle='#a3978a';x.beginPath();x.arc(cx,cy+s*0.07,s*0.27,0,Math.PI*2);x.fill();
   x.fillStyle='#857a6d';x.textAlign='center';x.textBaseline='middle';x.font='700 '+Math.round(Math.min(W,H)*0.085)+'px Manrope, sans-serif';x.fillText('Fotoğrafını ekle',cx,cy+s*1.35);
   var mk=false;if(isBrush(edge)&&brushOk(edge)){c=brushApply(c,edge);mk=true;}
+  if(edge==='fyoval'){x.globalCompositeOperation='destination-in';x.beginPath();x.ellipse(W/2,H/2,W/2,H/2,0,0,Math.PI*2);x.fill();x.globalCompositeOperation='source-over';}
   var id=PH_CACHE[key]||('ph'+(++assetN));assets[id]={url:c.toDataURL('image/png'),w:W,h:H,bg:true,ph:true,mk:mk};PH_CACHE[key]=id;return id;}
 /* Şablonda boş fotoğraf yerleri: soldan sağa, yukarıdan aşağı sıralı */
 function slotMsg(ne){var cz=emptySlots().some(function(o){return o.ais;});return (ne>1?'Şablon uygulandı. '+ne+' fotoğraf seç; sırayla kendiliğinden yerleşir.':'Şablon uygulandı. Fotoğrafını seç, yerine kendiliğinden oturur.')+(cz?' Fotoğraflar karikatür görünümüne çevrilir.':'');}
@@ -4670,6 +4678,7 @@ function fxMask(W,H,edge,soft){
   if(edge==='soft'){x.fillRect(ins,ins,W-2*ins,H-2*ins);}
   else if(edge==='oval'){x.beginPath();x.ellipse(W/2,H/2,Math.max(2,W/2-ins),Math.max(2,H/2-ins),0,0,Math.PI*2);x.fill();}
   else if(edge==='circle'){x.beginPath();x.arc(W/2,H/2,Math.max(2,mn/2-ins),0,Math.PI*2);x.fill();}
+  else if(edge==='fyoval'){x.beginPath();x.ellipse(W/2,H/2,W/2-1,H/2-1,0,0,Math.PI*2);x.fill();var d0=x.getImageData(0,0,W,H),a0=new Float32Array(W*H);for(var i0=0;i0<W*H;i0++)a0[i0]=d0.data[i0*4+3];return a0;}/* 2026-12-14: kendi başına oval fotoğraf yeri: keskin kenar */
   else if(edge==='cloud'){
     var rx=W/2-ins*0.6,ry=H/2-ins*0.6,cx=W/2,cy=H/2,n=14,j,seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
     x.beginPath();x.ellipse(cx,cy,rx*0.78,ry*0.78,0,0,Math.PI*2);x.fill();
