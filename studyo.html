@@ -588,6 +588,10 @@ body.pcbar .stdel{position:static;height:40px;box-shadow:none;margin-left:4px}bo
 .tsty{grid-auto-flow:row!important;grid-template-columns:repeat(auto-fill,96px)!important;overflow-x:visible!important}
 #ctxBar{flex-wrap:wrap}
 .pop{left:max(8px,calc((100% - 980px)/2))!important;right:max(8px,calc((100% - 980px)/2))!important}
+/* Siparişini tamamla (önizleme): içerik ortadaki 980 px'lik sütunda; dört görünüm yan yana küçük kartlar (büyütülüp bulanıklaşmaz); alt satırdaki fiyat ve Sepete ekle de sütunun iki ucunda */
+#order .o-head,#order .o-foot{padding-left:max(16px,calc((100% - 980px)/2))!important;padding-right:max(16px,calc((100% - 980px)/2))!important}
+#order .o-body>section{width:min(980px,100%);margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+#order #thumbs.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 #grfSets .mini-title{margin:2px 0 6px}.grfrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}.grfrow button{flex:0 0 70px;height:70px;border:1px solid var(--line);border-radius:12px;padding:4px;background:repeating-conic-gradient(#eef1ef 0 25%,#fff 0 50%) 50%/14px 14px;cursor:pointer}.grfrow img{width:100%;height:100%;object-fit:contain;display:block}
 #areaHint{display:none!important} /* boş üründe yazı uyarısı gösterilmez */
