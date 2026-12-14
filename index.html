@@ -1472,7 +1472,7 @@ var DEF={v:1,
  seo:{domain:'https://wolflano.com.tr',gsc:'',ga:'',keywords:'tişört baskı, kişiye özel tişört, sweatshirt baskı, polo tişört, şapka baskı, erkek giyim, online tasarım',
   pages:{
    ana:{t:'Wolflano | Premium Erkek Giyim ve Kişiye Özel Tişört Baskı',d:'Premium kalite, İtalyan estetiği, Wolflano karakteri. Hazır tişört ve sweatshirt koleksiyonu, online tasarla kendin tasarla ile kişiye özel baskı. Yıllarca solmayan, sağlığa uygun baskı.'},
-   sifre:{t:'Wolf\'un Şifresi sona erdi · İkinci Kupa %50 Devam Ediyor | Wolflano',d:'Wolf\'un Şifresi kampanyası sona erdi. Wolflano\'da ikinci kupan %50 indirimli; sepette kendiliğinden düşer, üyelik ve kod gerekmez.'},
+   sifre:{t:'Wolf\'un Şifresi sona erdi · Tasarım Kupa 200₺ | Wolflano',d:'Wolf\'un Şifresi kampanyası sona erdi. Wolflano\'da tasarım kupa 320₺ değil, indirimli 200₺.'},
    atolye:{t:'Baskı Teknolojimiz | Japon Brother® DTG | Wolflano',d:'Japon Brother® GTX DTG makinesi, 1200 dpi çözünürlük ve OEKO-TEX® sertifikalı su bazlı boyalarla cilde dost, yıkamaya dayanıklı baskı.'},
    kurdun:{t:'Kurdun İzinde: Asena, Ergenekon, Göktürk Giyimi ve Orhun | Wolflano',d:'Wolflano\'nun ilham aldığı köklerden hikâyeler: Asena, Ergenekon, altın kurt başlı sancak, kaftan ve börk, Orhun Yazıtları ve Selçuklu yıldızı.'},
    wolflano:{t:'Wolflano Koleksiyon | Premium Hazır Giyim',d:'Wolflano Koleksiyon: sessiz güç, İtalyan estetiği ve premium kumaş. 240 gr tişört, 280 gr polo, 380 gr sweatshirt.'},
@@ -4336,7 +4336,7 @@ var KBA=null;function kbAnimStart(){if(KBA)return;var rm=false;try{rm=matchMedia
     [].forEach.call(im,function(e,i){var pos=(i+st)%n;e.className='kbp kbq'+kbSlot(pos,n);});});},3600);}
 var WBAN_DEF={
   hazir:{e:'Yeni sezon',t:'Paranı savurma, logo algısına değil kumaşa öde.',x:'240 gr tişört · 280 gr polo · 380 gr sweatshirt',l:'İtalyan estetiği · Wolflano karakteri'},
-  hediye:{e:'Wolflano',h1:'Kupa ve Canvas',t:'',x:'2. kupa yarı fiyatına',l:'Beyaz kupada ilk kupa 200₺, ikincisi 100₺'},
+  hediye:{e:'Wolflano',h1:'Kupa ve Canvas',t:'',x:'Tasarım kupa 320₺ değil, 200₺',l:'İndirimli tasarım kupa · kendi fotoğrafınla'},
   tasarla:{e:'Kendin tasarla',t:'Fikrin senin, kalitesi bizim.',x:'Tişört · Sweatshirt · Şapka · Kupa · Canvas',l:'Wolf seninle tasarlar',anim:true},
   ana:{e:'',t:'Fotoğrafın, tasarımın. 2 dakikada ürünün.',x:'Tişört · Sweatshirt · Kupa · Canvas tablo',l:'Ekranda ne görüyorsan onu basıyoruz',anim:true},
   sayfa:{e:'Wolflano',t:'',x:'',l:'İtalyan estetiği · Wolflano karakteri'}};
@@ -4843,9 +4843,10 @@ function kmpHero(){if(!kmpHeroOn())return '';kmpTick();var r=kmpAct()?kmpAct().r
    '<div class="kh-bt"><a class="kh-b1" href="#hediye">Kupanı seç</a><a class="kh-b2" href="#sifre">Nasıl katılırım?</a></div></div></section>';}
 /* 2026-12-07: Ana sayfa kampanya kaydırıcısı. 1. sıra: ikinci kupa yarı fiyatına (Aybüke ve Wolf görseli, tek resim, video yok);
    yana kaydırınca Wolf'un Şifresi (şifre açıksa). Şifre bitince yalnız ilk kart kalır. */
-function ikHero(){var r=kmpAct()?kmpAct().rate:(+kmpCfg().oran||50);
-  return '<section class="ikh" aria-label="İkinci kupa yarı fiyatına"><a class="ikh-top" href="#hediye"><img src="img/kmp-ikinci-kupa-2.webp" width="1600" height="815" alt="Aybüke ve Wolf · 2. kupa yarı fiyatına · beyaz kupada ilk kupa 200₺, ikincisi 100₺" fetchpriority="high" onload="khFit(this.closest(\'.khc\'))"></a>'+
-   '<div class="ikh-in"><p class="ikh-t">Her 2 kupadan biri <b>%'+r+' indirimli</b><br>4 kupada 2\'si, 6 kupada 3\'ü</p>'+
+/* 2026-12-14: sahibin isteğiyle "ikinci kupa yarı fiyatına" kaldırıldı; yeni kampanya: 320₺ değil, indirimli 200₺'ye tasarım kupa */
+function ikHero(){
+  return '<section class="ikh" aria-label="320 TL değil, indirimli 200 TL\'ye tasarım kupa"><a class="ikh-top" href="#hediye"><img src="img/kmp-kupa-200.webp" width="1600" height="815" alt="Aybüke ve Wolf · 320₺ değil, indirimli 200₺\'ye tasarım kupa" fetchpriority="high" onload="khFit(this.closest(\'.khc\'))"></a>'+
+   '<div class="ikh-in"><p class="ikh-t">Tasarım kupa <s>320₺</s> değil, <b>200₺</b></p>'+
    '<ul class="ikh-l"><li>Kendi fotoğrafınla</li><li>Özel Wolflano kutusunda</li></ul>'+
    '<div class="kh-bt"><a class="kh-b1" href="#hediye">Kupanı seç</a><a class="kh-b2" href="studyo.html">Kendin tasarla</a></div></div></section>';}
 /* 2026-12-07: Wolf'un Şifresi ana sayfadan kaldırıldı (iptal); yalnız ikinci kupa yarı fiyatına kartı kalır */
