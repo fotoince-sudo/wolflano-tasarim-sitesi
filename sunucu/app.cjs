@@ -43275,6 +43275,7 @@ function istanbulDay(now = /* @__PURE__ */ new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(now);
 }
 function campaignActive(d, now = /* @__PURE__ */ new Date()) {
+  if (d || now) return null;
   const k = d?.kmp && typeof d.kmp === "object" && Object.keys(d.kmp).length ? d.kmp : { on: true, oran: 50, bas: "2026-12-07", bit: "" };
   if (!k || k.on !== true) return null;
   const rate = k.oran === "" || k.oran == null ? 50 : Number(k.oran);
@@ -43808,7 +43809,7 @@ var init_sepet_hatirlat = __esm({
           const html = frame({
             title: "Sepetin seni bekliyor",
             pre: "Se\xE7ti\u011Fin \xFCr\xFCnler h\xE2l\xE2 sepetinde.",
-            body: `<p style="margin:0 0 12px">Merhaba${ad ? " " + esc(ad) : ""},</p><p style="margin:0 0 12px">Wolflano'da se\xE7ti\u011Fin \xFCr\xFCnler sepetinde duruyor. Sipari\u015Fini tamamlamak istersen bir dokunu\u015F yeter.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0;font-size:14px">${list}</table>` + (kupa ? `<p style="margin:12px 0;padding:12px 14px;border-radius:12px;background:#fff7df;border:1px solid #f0d98a"><b>Wolf'un \u015Eifresi:</b> bir kupa daha eklersen ikinci kupan %50 indirimli (\xFCye giri\u015Fiyle).</p>` : "") + `<p style="margin:12px 0 0;color:#6b746e;font-size:12px">Sepetin, al\u0131\u015Fveri\u015F yapt\u0131\u011F\u0131n cihazda kay\u0131tl\u0131. Bu hat\u0131rlatmay\u0131 kampanya e-postalar\u0131na izin verdi\u011Fin i\xE7in ald\u0131n; almak istemiyorsan bu e-postay\u0131 yan\u0131tlay\u0131p "istemiyorum" yazman yeterli.</p>`,
+            body: `<p style="margin:0 0 12px">Merhaba${ad ? " " + esc(ad) : ""},</p><p style="margin:0 0 12px">Wolflano'da se\xE7ti\u011Fin \xFCr\xFCnler sepetinde duruyor. Sipari\u015Fini tamamlamak istersen bir dokunu\u015F yeter.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0;font-size:14px">${list}</table>` + `<p style="margin:12px 0 0;color:#6b746e;font-size:12px">Sepetin, al\u0131\u015Fveri\u015F yapt\u0131\u011F\u0131n cihazda kay\u0131tl\u0131. Bu hat\u0131rlatmay\u0131 kampanya e-postalar\u0131na izin verdi\u011Fin i\xE7in ald\u0131n; almak istemiyorsan bu e-postay\u0131 yan\u0131tlay\u0131p "istemiyorum" yazman yeterli.</p>`,
             btn: { href: SITE + "#sepet", label: "Sepetime d\xF6n" }
           });
           await sendMail({ to, subject: kupa ? "Kupan sepette seni bekliyor \xB7 Wolflano" : "Sepetin seni bekliyor \xB7 Wolflano", html, text: `Merhaba${ad ? " " + ad : ""}, Wolflano'da se\xE7ti\u011Fin \xFCr\xFCnler sepetinde duruyor: ${SITE}#sepet` });

@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
         body: `<p style="margin:0 0 12px">Merhaba${ad ? " " + esc(ad) : ""},</p>` +
           `<p style="margin:0 0 12px">Wolflano'da seçtiğin ürünler sepetinde duruyor. Siparişini tamamlamak istersen bir dokunuş yeter.</p>` +
           `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:10px 0;font-size:14px">${list}</table>` +
-          (kupa ? `<p style="margin:12px 0;padding:12px 14px;border-radius:12px;background:#fff7df;border:1px solid #f0d98a"><b>Wolf'un Şifresi:</b> bir kupa daha eklersen ikinci kupan %50 indirimli (üye girişiyle).</p>` : "") +
+          /* 2026-12-14: ikinci kupa kampanyası kapatıldı; hatırlatma kaldırıldı */
           `<p style="margin:12px 0 0;color:#6b746e;font-size:12px">Sepetin, alışveriş yaptığın cihazda kayıtlı. Bu hatırlatmayı kampanya e-postalarına izin verdiğin için aldın; almak istemiyorsan bu e-postayı yanıtlayıp "istemiyorum" yazman yeterli.</p>`,
         btn: { href: SITE + "#sepet", label: "Sepetime dön" },
       });

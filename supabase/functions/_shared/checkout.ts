@@ -401,6 +401,8 @@ export function istanbulDay(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(now);
 }
 export function campaignActive(d: Row, now = new Date()) {
+  // 2026-12-14: sahibin isteğiyle ikinci kupa kampanyası her yerde kapatıldı (yönetimdeki ayardan bağımsız)
+  if (d || now) return null;
   // Yönetimde hiç kaydedilmediyse sitedeki KMP_DEF ile aynı varsayılan
   const k = d?.kmp && typeof d.kmp === "object" && Object.keys(d.kmp).length
     ? d.kmp
