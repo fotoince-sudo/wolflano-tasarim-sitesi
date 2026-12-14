@@ -7145,7 +7145,7 @@ function showAdded(already){
   if(ka){$('#adK1').hidden=false;$('#adK2').hidden=true;$('#adKq').innerHTML='İkinci kupa <b>%'+kmpRate()+' indirimli</b>. İster misin?';}
   $('#added').hidden=false;setTimeout(function(){(ka?$('#adKy'):$('#adNew')).focus();},60);
 }
-function kmpCfgS(){var k=PH.site&&PH.site.kmp;return k&&typeof k==='object'&&Object.keys(k).length?k:{on:true,oran:50,bit:''};}
+function kmpCfgS(){return {on:false};/* 2026-12-14: ikinci kupa kampanyası kapatıldı */var k=PH.site&&PH.site.kmp;return k&&typeof k==='object'&&Object.keys(k).length?k:{on:true,oran:50,bit:''};}
 function kmpRate(){var r=kmpCfgS().oran;r=(r===''||r==null)?50:+r;return r>0&&r<100?r:50;}
 function kmpAskOn(){try{var k=kmpCfgS();if(k.on!==true||state.product!=='mug')return false;var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());if(k.bit&&d>String(k.bit))return false;
   var n=0;cartItems.forEach(function(it){var a;try{a=JSON.parse(it.sig);}catch(_){return;}if(!a||a[0]!=='mug')return;var z=it.sizes||{};for(var q in z)n+=+z[q]||0;});return n===1;}catch(_){return false;}}

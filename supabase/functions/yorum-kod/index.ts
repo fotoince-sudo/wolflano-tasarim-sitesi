@@ -20,7 +20,7 @@ async function kodMail(to: string, kod: string) {
   const body = `<p style="margin:0 0 12px">Yorumun için teşekkür ederiz. Yorumun incelendikten sonra sitede yayınlanacak.</p>` +
     `<p style="margin:0 0 12px">Bir sonraki tek kupalık siparişinde geçerli <b>%${YK_ORAN} indirim kodun</b>:</p>` +
     `<p style="margin:0 0 16px;font-size:24px;font-weight:700;letter-spacing:2px">${esc(kod)}</p>` +
-    `<p style="margin:0 0 12px;color:#6b746e;font-size:13px">Kod bir kez kullanılır ve sepette tek kupa varken o kupaya uygulanır. İki ve daha fazla kupada zaten ikinci kupa %50 indirimli olduğu için kod o siparişlerde kullanılmaz.</p>`;
+    `<p style="margin:0 0 12px;color:#6b746e;font-size:13px">Kod bir kez kullanılır ve sepette tek kupa varken o kupaya uygulanır.</p>`;
   await sendMail({ to, subject: `İndirim kodun: ${kod}`, html: frame({ title: 'Yorumun için teşekkürler', body, btn: { href: SITE + '#hediye', label: 'Kupalara göz at' } }) });
 }
 

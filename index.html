@@ -4795,7 +4795,7 @@ function readDoc(file){return new Promise(function(res,rej){var u=URL.createObje
 function kmpDay(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());}catch(_){return new Date().toISOString().slice(0,10);}}
 var KMP_DEF={on:true,hero:true,oran:50,bas:'2026-12-07',bit:''};/* bitiş tarihi yok (2026-12-05); sitede süre yazılmaz *//* yönetimde hiç kaydedilmediyse (sunucuda da aynı) */
 function kmpCfg(){return D.kmp&&typeof D.kmp==='object'&&Object.keys(D.kmp).length?D.kmp:KMP_DEF;}
-function kmpAct(){var k=kmpCfg();if(!k||k.on!==true)return null;var r=(k.oran===''||k.oran==null)?50:+k.oran;if(!(r>0&&r<100))return null;var d=kmpDay();/* 2026-12-06: ikinci kupa %50 hemen geçerli; başlangıç tarihi yalnız şifre harfleri için */if(k.bit&&d>String(k.bit))return null;return {rate:r,label:String(k.ad||('İkinci kupa %'+r+' indirimli')).slice(0,80)};}
+function kmpAct(){return null;/* 2026-12-14: ikinci kupa kampanyası sahibin isteğiyle her yerde kapatıldı (sunucuda da) */var k=kmpCfg();if(!k||k.on!==true)return null;var r=(k.oran===''||k.oran==null)?50:+k.oran;if(!(r>0&&r<100))return null;var d=kmpDay();/* 2026-12-06: ikinci kupa %50 hemen geçerli; başlangıç tarihi yalnız şifre harfleri için */if(k.bit&&d>String(k.bit))return null;return {rate:r,label:String(k.ad||('İkinci kupa %'+r+' indirimli')).slice(0,80)};}
 function kmpUnits(){var u=[],r2=function(x){return Math.round(x*100)/100;};
   Object.keys(cart).forEach(function(id){var q=cart[id];if(!(q>0))return;var p=ALLP.filter(function(x){return x.id===ckId(id);})[0];if(!p)return;var bid=(p.pc&&p.pc.b)||(p.dsg&&p.dsg.bid),b=(D.blanks||[]).filter(function(x){return x.id===bid;})[0];if(b&&isMugB(b))for(var i=0;i<q;i++)u.push(r2(p.price));});
   scLive().forEach(function(it){var a;try{a=JSON.parse(it.sig);}catch(_){return;}if(!a||a[0]!=='mug')return;var q=scQty(it);if(!q)return;var t=scTot(it);for(var i=0;i<q;i++)u.push(r2(t/q));});return u;}
@@ -4810,7 +4810,7 @@ function ykClear(){try{localStorage.removeItem('wf_ykod');}catch(_){}}
 function ykCalc(){var k=ykGet();if(!k)return null;var u=kmpUnits();if(u.length!==1)return null;var d=Math.round(u[0]*10)/100;return d>0?{label:'Yorum indirimi %10 · tek kupa',rate:10,count:1,discount:d,yorum:true}:null;}
 function ykSend(){var k=kmpCalc();return k&&k.yorum?ykGet():'';}
 function ykBox(){var k=ykGet(),n=kmpUnits().length,on=!!ykCalc();
-  if(k)return '<div class="ykb"><small>'+(on?'İndirim kodun uygulandı: <b>'+esc(k)+'</b>':'İndirim kodun (<b>'+esc(k)+'</b>) yalnız sepette tek kupa varken geçerli'+(n>=2?'; şu an ikinci kupa %50 indirimi uygulanıyor.':'.'))+'</small> <button type="button" class="lk" data-ykx>Kaldır</button></div>';
+  if(k)return '<div class="ykb"><small>'+(on?'İndirim kodun uygulandı: <b>'+esc(k)+'</b>':'İndirim kodun (<b>'+esc(k)+'</b>) yalnız sepette tek kupa varken geçerli'+'.')+'</small> <button type="button" class="lk" data-ykx>Kaldır</button></div>';
   return '<details class="ykb"><summary>İndirim kodun var mı?</summary><div class="ykf"><input id="ykIn" maxlength="12" placeholder="YRM-XXXXXX" autocapitalize="characters" autocomplete="off"><button type="button" class="btn soft sm" data-ykgo>Uygula</button></div><small class="note" id="ykMsg" hidden></small></details>';}
 document.addEventListener('click',async function(e){var t=e.target;if(!t.closest)return;
   if(t.closest('[data-ykx]')){ykClear();route();return;}
