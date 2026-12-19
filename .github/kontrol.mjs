@@ -35,6 +35,7 @@ async function kirikGorsel() { return await page.evaluate(() => [...document.ima
 async function adim(ad, fn) {
   const once = hatalar.length;
   try { const not = await fn(); const yeni = hatalar.splice(once); const kg = await kirikGorsel().catch(() => []);
+    const en = await page.evaluate(() => document.documentElement.scrollWidth).catch(() => 0), vw = page.viewportSize().width; if (en > vw + 2) yeni.push(`Sayfa telefonda yana taşıyor (${en} > ${vw} px)`);
     if (kg.length) yeni.push('Açılmayan görsel: ' + kg.slice(0, 3).join(' , '));
     sonuc.push({ adim: ad, durum: yeni.length ? 'uyari' : 'tamam', not: [not, ...yeni].filter(Boolean).join(' | ') });
   } catch (e) { const yeni = hatalar.splice(once); sonuc.push({ adim: ad, durum: 'hata', not: [String(e.message || e).split('\n')[0].slice(0, 220), ...yeni].join(' | ') }); }
@@ -92,6 +93,7 @@ await ayniKart('#wolflano', 'Wolflano Koleksiyon · tekrar eden kart');
 await adim('Ürün sayfası', async () => { await page.locator('article.card a.ph').first().click(); await page.waitForTimeout(2500); urunHash = await page.evaluate(() => location.hash);
   if (!/^#urun-/.test(urunHash)) throw new Error('Ürün sayfası açılmadı');
   const ok = await page.evaluate(() => { const i = document.querySelector('#gal img'); return !!(i && i.complete && i.naturalWidth > 0); }); if (!ok) throw new Error('Ürün fotoğrafı görünmüyor'); return urunHash; });
+await adim('Boş sepet', async () => { await git('#sepet'); await page.waitForTimeout(1000); if (!(await page.locator('.emp:visible').count())) throw new Error('Boş sepet sayfası açılmadı'); });
 await adim('Sepete ekle (kupa)', async () => {
   await git('#ana'); const hd = (await sayfaLink('hediye|kupa ve canvas')) || '#hazir-kupa'; /* 2026-12-12: Kupa ve Canvas artık Mağaza'nın sekmesi */ await git(hd); await page.waitForSelector('article.card:visible', { timeout: 15000 }); // ilk kart sekmeye göre gizli olabilir (Kupa/Canvas)
   // Kartlarda Sepete ekle düğmesi yok (gizli); müşteri gibi ürün sayfasına girip oradan ekle
