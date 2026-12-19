@@ -2461,6 +2461,146 @@
   "tamam": true,
   "yon": "yatay"
  },
+ "sirt-biraz-uzaklastim": {
+  "ad": "Biraz Uzaklaştım",
+  "alfa": true,
+  "baski": [
+   3508,
+   4961
+  ],
+  "dpi": 300,
+  "kat": "Sırt baskısı",
+  "kaynak": [
+   1081,
+   1536
+  ],
+  "kirpilmis": [
+   1081,
+   1536
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "sirt-isigin-kendinde": {
+  "ad": "Işığın Kendinde",
+  "alfa": true,
+  "baski": [
+   3508,
+   4961
+  ],
+  "dpi": 300,
+  "kat": "Sırt baskısı",
+  "kaynak": [
+   996,
+   1536
+  ],
+  "kirpilmis": [
+   996,
+   1536
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "sirt-izmir": {
+  "ad": "İzmir · Ege'nin İncisi",
+  "alfa": true,
+  "baski": [
+   3508,
+   4961
+  ],
+  "dpi": 300,
+  "kat": "Sırt baskısı",
+  "kaynak": [
+   1031,
+   1536
+  ],
+  "kirpilmis": [
+   1031,
+   1536
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "sirt-kendin-ol": {
+  "ad": "Kendin Ol",
+  "alfa": true,
+  "baski": [
+   3508,
+   4961
+  ],
+  "dpi": 300,
+  "kat": "Sırt baskısı",
+  "kaynak": [
+   973,
+   1536
+  ],
+  "kirpilmis": [
+   973,
+   1536
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "sirt-uyan-cay-ic": {
+  "ad": "Uyan Çay İç Denize Gir",
+  "alfa": true,
+  "baski": [
+   3508,
+   4961
+  ],
+  "dpi": 300,
+  "kat": "Sırt baskısı",
+  "kaynak": [
+   881,
+   1536
+  ],
+  "kirpilmis": [
+   881,
+   1536
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "sirt-yol-benim": {
+  "ad": "Yol Benim",
+  "alfa": true,
+  "baski": [
+   3508,
+   4961
+  ],
+  "dpi": 300,
+  "kat": "Sırt baskısı",
+  "kaynak": [
+   1081,
+   1536
+  ],
+  "kirpilmis": [
+   1081,
+   1536
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
+ "sirt-yol-benim-koyu": {
+  "ad": "Yol Benim · koyu ürün",
+  "alfa": true,
+  "baski": [
+   3508,
+   4961
+  ],
+  "dpi": 300,
+  "kat": "Sırt baskısı",
+  "kaynak": [
+   1087,
+   1536
+  ],
+  "kirpilmis": [
+   1087,
+   1536
+  ],
+  "tamam": true,
+  "yon": "dikey"
+ },
  "van-dikey": {
   "ad": "Van",
   "baski": [
