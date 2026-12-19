@@ -2387,7 +2387,13 @@ function autoInk(){/* 2026-12-12: süblimasyon kupada baskı beyaz yüzeye yapı
 function pushHist(){try{mugLiveSoon();}catch(_){}var s=JSON.stringify(state);if(hist[hpos]===s)return;hist=hist.slice(0,hpos+1);hist.push(s);if(hist.length>60){hist.shift();}hpos=hist.length-1;syncUndo();try{draftSoon();}catch(_){}}
 function syncUndo(){$('#undoBtn').disabled=hpos<=0;$('#redoBtn').disabled=hpos>=hist.length-1;try{livePrice();}catch(_){}}
 /* Tasarım ekranında anlık birim fiyat: ürün + dolu baskı yerlerinin ücreti (A3'e geçince hemen artar) */
-function livePrice(){var el=$('#livePrice');if(!el)return;var p=priceInfo();if(!(p.unit>0)){el.hidden=true;return;}el.textContent=fmt(p.unit);el.hidden=false;}
+/* 2026-12-19: gerçek fiyatlar yönetim verisiyle gelir. Veri gelmeden koddaki örnek fiyat (ör. şapka 129 TL) gösterilmez, sepete de eklenmez. */
+var FIYAT_HATA=false;
+function fiyatHazir(){return !!(PH&&PH.site);}
+function fiyatYok(){return FIYAT_HATA?'Fiyat alınamadı':'Fiyat yükleniyor…';}
+function fiyatSync(){var b=$('#addCart'),h=fiyatHazir();if(!b)return;if(!h){b.disabled=!FIYAT_HATA;b.dataset.fy='1';b.textContent=FIYAT_HATA?'Tekrar dene':fiyatYok();}else if(b.dataset.fy){delete b.dataset.fy;b.disabled=false;b.textContent=cartItems.some(function(x){return x.sig===designSig();})?'Sepette ✓':'Sepete ekle';}
+  if(!h){var t=$('#totalOut'),l=$('#priceList');if(t)t.textContent=fiyatYok();if(l)l.innerHTML='<div><dt>'+productLabel()+'</dt><dd>'+fiyatYok()+'</dd></div>';}}
+function livePrice(){var el=$('#livePrice');if(!el)return;if(!fiyatHazir()){el.textContent=fiyatYok();el.hidden=false;fiyatSync();return;}fiyatSync();var p=priceInfo();if(!(p.unit>0)){el.hidden=true;return;}el.textContent=fmt(p.unit);el.hidden=false;}
 function undo(){if(hpos<=0)return;hpos--;state=JSON.parse(hist[hpos]);afterRestore();try{draftSoon();}catch(_){}}
 function redo(){if(hpos>=hist.length-1)return;hpos++;state=JSON.parse(hist[hpos]);afterRestore();try{draftSoon();}catch(_){}}
 function afterRestore(){if(view.sel&&!objById(view.sel))view.sel=null;renderAll();syncUndo();}
@@ -2667,7 +2673,7 @@ function wfEk(d){try{d.prSeed=d.prSeed||[];d.products=d.products||[];WF_EK.forEa
 window.phSite=function(d){wfEk(d);PH.site=d;window.__wfSite=d;PH.media=d.media||'';try{if(d.ship&&+d.ship.fee>=0)SHIP={fee:+d.ship.fee||0,free:+d.ship.free||0};}catch(_){}PH.teesBase=TEES.slice();try{siteTiers();}catch(_){}
   try{var q=new URLSearchParams(location.search),rn=q.get('renk'),bd=q.get('beden');if(bd)PH.want=bd;
     phApplyColors();if(rn!=null){var cs=phColors(phBlank(state.product,state.cut)),c=(/^\d+$/.test(rn)?cs[+rn]:null)||cs.filter(function(x){return x.name===rn||String(x.hex).toLowerCase()===String(rn).toLowerCase();})[0];if(c)state.tee=c.hex;}}catch(_){}
-  try{renderAll();}catch(_){}
+  FIYAT_HATA=false;try{renderAll();}catch(_){}try{livePrice();if($('#priceList').innerHTML)renderPrice();}catch(_){}try{if(!$('#prodPage').hidden)renderProdPage();}catch(_){}
   try{setTimeout(function(){document.documentElement.classList.remove('wfBoot');},120);}catch(_){}
   /* Hazır baskılı ürün: müşteri aynı tasarımı açıp ismini ekleyebilir, yazıyı ya da rengi değiştirebilir */
   try{var hz=new URLSearchParams(location.search).get('hazir');if(hz&&!PH.hzDone){var hp=(d.products||[]).filter(function(x){return x.id===hz;})[0];
@@ -5318,7 +5324,7 @@ function renderProdPage(){
     h+='<section><h3>'+q.name+'</h3><p class="note" style="margin:0 0 8px">'+q.rule+'</p><div class="pgrid">';
     q.cuts.forEach(function(c){
       var on=state.product===p&&state.cut===c;
-      h+='<button class="pcard'+(on?' on':'')+'" data-p="'+p+'" data-c="'+c+'" aria-label="'+(q.cuts.length>1?CUT_NAME[c]+' ':'')+q.name+'"><span class="pth">'+productSVG('front',state.tee,p,c,true)+'</span><b>'+(q.cuts.length>1?CUT_NAME[c]:q.name)+'</b><small>'+fmt(priceOf(p,c))+'</small></button>';
+      h+='<button class="pcard'+(on?' on':'')+'" data-p="'+p+'" data-c="'+c+'" aria-label="'+(q.cuts.length>1?CUT_NAME[c]+' ':'')+q.name+'"><span class="pth">'+productSVG('front',state.tee,p,c,true)+'</span><b>'+(q.cuts.length>1?CUT_NAME[c]:q.name)+'</b><small>'+(fiyatHazir()?fmt(priceOf(p,c)):fiyatYok())+'</small></button>';
     });
     h+='</div></section>';
   });
@@ -6920,11 +6926,11 @@ function renderPrice(){
     var sd=state[s];h+='<div><dt>'+SIDE_NAME[s]+' baskı'+(sd.objs.length?' ('+areaTitle(s)+')':'')+'</dt><dd>'+(sd.objs.length?(brandOnly(s)?'Wolflano kurdu · ücretsiz':areaFee(sd.area)?fmt(areaFee(sd.area)):'Fiyata dahil'):'Yok')+'</dd></div>';
   });
   h+='<div><dt>Birim fiyat</dt><dd>'+fmt(p.unit)+'</dd></div>';
-  if(!needSizesHere()){h+=isStd()?'<div><dt>Adet</dt><dd>1 · sepette değiştirilebilir</dd></div>':(function(){var k=Object.keys(state.sizes||{}).filter(function(z){return state.sizes[z]>0;});return k.length?'<div><dt>Beden</dt><dd>'+k.join(', ')+' · sepette değiştirilebilir</dd></div>':'<div><dt>Beden ve adet</dt><dd>Sepette seçilir</dd></div>';})();$('#priceList').innerHTML=h;$('#totalOut').textContent=fmt(p.unit)+' / adet';renderCart();$('#sum').value=summaryText();return;}
+  if(!needSizesHere()){h+=isStd()?'<div><dt>Adet</dt><dd>1 · sepette değiştirilebilir</dd></div>':(function(){var k=Object.keys(state.sizes||{}).filter(function(z){return state.sizes[z]>0;});return k.length?'<div><dt>Beden</dt><dd>'+k.join(', ')+' · sepette değiştirilebilir</dd></div>':'<div><dt>Beden ve adet</dt><dd>Sepette seçilir</dd></div>';})();$('#priceList').innerHTML=h;$('#totalOut').textContent=fmt(p.unit)+' / adet';fiyatSync();renderCart();$('#sum').value=summaryText();return;}
   h+='<div><dt>Adet</dt><dd>'+p.qty+'</dd></div>';
   if(p.disc)h+='<div><dt>Adet indirimi</dt><dd>%'+Math.round(p.disc*100)+'</dd></div>';
   $('#priceList').innerHTML=h;
-  $('#totalOut').textContent=fmt(p.total);renderCart();
+  $('#totalOut').textContent=fmt(p.total);fiyatSync();renderCart();
   $('#sum').value=summaryText();
 }
 function summaryText(){
@@ -7091,7 +7097,7 @@ function renderCart(){
   var kd=kmpStDisc();if(kd.amt>0)h+='<div class="kmpln" style="display:flex;justify-content:space-between;gap:8px;padding:10px 12px;margin:6px 0;border-radius:12px;background:#fff4e6;color:#b54708;font-weight:700"><span>İkinci kupa %'+Math.round(kmpStRate()*100)+' indirimli'+(kd.n>1?' · '+kd.n+' kupada':'')+'</span><span>−'+fmt(kd.amt)+'</span></div>';
   $('#cartList').innerHTML=h;$('#cartTot').textContent=fmt(cartSub());$('#cartSec').hidden=!cartItems.length;
   var cpt=$('#cpTot');if(cpt){cpt.textContent=fmt(cartSub());$('#cpEmpty').hidden=!!cartItems.length;$('#cpPay').disabled=!cartItems.length;}
-  var b=$('#addCart');if(b)b.textContent=cartItems.some(function(x){return x.sig===designSig();})?'Sepette ✓':'Sepete ekle';
+  var b=$('#addCart');if(b)b.textContent=cartItems.some(function(x){return x.sig===designSig();})?'Sepette ✓':'Sepete ekle';fiyatSync();
   saveCart();syncCartUI();
 }
 /* Baskı dosyaları tarayıcının kendi deposunda (IndexedDB) saklanır: sepet sitede (index.html) tamamlanınca oradan Wolflano'ya gönderilir.
@@ -7101,6 +7107,7 @@ function bkDb(){return new Promise(function(res,rej){var r=indexedDB.open('wf_ba
 async function bkPut(k,b){var v=b;try{if(b&&b.arrayBuffer)v={wfb:await b.arrayBuffer(),type:b.type||'image/png'};}catch(_){v=b;}var db=await bkDb();return new Promise(function(res,rej){var t=db.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=function(){res();};t.onerror=function(){rej(t.error);};});}
 async function bkGet(k){var db=await bkDb();return new Promise(function(res){var t=db.transaction('f','readonly'),q=t.objectStore('f').get(k);q.onsuccess=function(){var r=q.result||null;res(r&&r.wfb?new Blob([r.wfb],{type:r.type||'image/png'}):r);};q.onerror=function(){res(null);};});}
 async function addToCart(silent){
+  if(!fiyatHazir()){if(FIYAT_HATA&&window.wfFiyatYukle)window.wfFiyatYukle();if(silent!==true)toast('Güncel fiyat yükleniyor, birazdan tekrar dene. Tasarımın duruyor.');return false;}
   var sig=designSig();
   if(cartItems.some(function(x){return x.sig===sig;})){if(silent!==true)showAdded(true);return true;}
   var pb=phBlank(state.product,state.cut);if(pb&&pb.stock!==null&&pb.stock!==undefined&&pb.stock!==''&&+pb.stock<=0){if(silent===true)return false;toast('Bu ürün şu an stokta yok, sepete eklenemez.');await saveSoldDesign(pb);return false;}
@@ -7432,10 +7439,17 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     if(st.tabs){st.tabs.forEach(function(t){var b=$('#tabs [data-tab="'+t.id+'"]');if(!b)return;if(t.label){var n=b.lastChild;if(n&&n.nodeType===3)n.textContent=t.label;}b.hidden=t.id!=='tee'&&t.show===false;});}
     buildPanels();
   }
-  fetch(SBX.url+'/rest/v1/site_content?select=data&id=eq.main',{headers:{apikey:SBX.key},cache:'no-store'})
-    .then(function(r){return r.ok?r.json():null;})
-    .then(function(a){var d=a&&a[0]&&a[0].data;if(!d)return;MEDIA=d.media||'';if(d.studio){try{apply(d.studio);if(!$('#wolfPage').hidden)renderWolf();}catch(er){}}fetch('cut/index.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}).then(function(man){try{cutMerge(d,man||{});}catch(er){}try{if(window.phSite)window.phSite(d);}catch(er){}});})
-    .catch(function(){});
+  /* 2026-12-19: bağlantı koparsa ya da sunucu geç kalırsa kendiliğinden yeniden dener (3 kez); olmazsa "Tekrar dene" çıkar */
+  function sureli(u,ms,h){var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort();},ms);return fetch(u,{headers:h||{},cache:'no-store',signal:c?c.signal:undefined}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).finally(function(){clearTimeout(t);});}
+  var yukN=0,yukB=false;
+  function yukle(){if(yukB||PH.site)return;yukB=true;
+   sureli(SBX.url+'/rest/v1/site_content?select=data&id=eq.main',60000,{apikey:SBX.key})
+    .then(function(a){var d=a&&a[0]&&a[0].data;if(!d)throw new Error('veri');MEDIA=d.media||'';if(d.studio){try{apply(d.studio);if(!$('#wolfPage').hidden)renderWolf();}catch(er){}}return sureli('cut/index.json?v='+Math.floor(Date.now()/60000),12000).catch(function(){return {};}).then(function(man){try{cutMerge(d,man||{});}catch(er){}try{if(window.phSite)window.phSite(d);}catch(er){}});})
+    .then(function(){yukB=false;})
+    .catch(function(){yukB=false;if(PH.site)return;yukN++;if(yukN<4)setTimeout(yukle,1500*yukN);else{FIYAT_HATA=true;try{livePrice();}catch(_){}}});}
+  window.wfFiyatYukle=function(){if(PH.site||yukB)return;FIYAT_HATA=false;yukN=0;try{livePrice();}catch(_){}yukle();};
+  window.addEventListener('online',function(){window.wfFiyatYukle();});
+  yukle();
 })();
 
 /* ================= 3D GÖRÜNÜM VE DÖNEN VİDEO =================
@@ -8912,9 +8926,9 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   function askHtml(){return ASK.map(function(m){return m.role==='user'?'<p class="gd-m me">'+askEsc(m.text)+'</p>':'<div class="gd-row"><img src="'+AYB+'" alt="Aybüke" width="26" height="26"><p class="gd-m as">'+askEsc(m.text)+'</p></div>';}).join('')+(askBusy?'<p class="gd-m as wait">Aybüke yazıyor…</p>':'');}
   function askPaint(){var b=document.getElementById('gdMsgs');if(b){b.innerHTML=askHtml();b.scrollTop=b.scrollHeight;}}
   function askCtx(){var c=[];if(voiceSession)c.push('Sesli konuşma açık: cevabın en fazla 2 kısa, doğal cümle olsun; kendini tanıtma');try{c.push('Ürün: '+productLabel());c.push('Açık yüz: '+(SIDE_NAME[view.side]||view.side)+', alan: '+AREAS[cur().area].name);
-    var fe=function(k){try{return Math.round(areaFee(k));}catch(_){return null;}};c.push('Ürünün baskısız fiyatı: '+Math.round(basePrice())+' TL');
+    var fe=function(k){try{return Math.round(areaFee(k));}catch(_){return null;}};if(!fiyatHazir())c.push('Güncel fiyatlar henüz yüklenmedi; fiyat söyleme, birazdan ekranda görüneceğini söyle');else{c.push('Ürünün baskısız fiyatı: '+Math.round(basePrice())+' TL');
     c.push('Baskı ücretleri: logo '+fe('logo')+' TL (her logo), A4 '+fe('a4')+' TL, A3 '+fe('a3')+' TL'+(state.product==='hat'?', şapka '+fe('hat')+' TL':''));
-    c.push('Şu anki toplam: '+Math.round(priceInfo().unit)+' TL / adet');
+    c.push('Şu anki toplam: '+Math.round(priceInfo().unit)+' TL / adet');}
     c.push('Yalnız doğrulanmış ürün bilgilerini söyle. Kumaş gramajı, boya sertifikası ve sağlık iddiası için bu ürünün doğrulanmış verisi yoksa bunu açıkça belirt.');}catch(_){}return c.join('. ');}
   var ayVehicle='',ayApproval=null;
   function ayFaces(){return mugWrap()?cur().objs.filter(function(o){return o.mugVehicleFace;}):[];}
@@ -9023,7 +9037,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     o.bedenler=sizeList()||[];o.beden=curSize();o.yuz=SIDE_NAME[view.side]||view.side;o.yuzler=sidesOf().map(function(x){return SIDE_NAME[x]||x;});
     o.alan=AREAS[cur().area].name;o.alanlar=areasFor(view.side).map(function(k){return k+' ('+AREAS[k].name+')';});
     o.nesneler=cur().objs.filter(function(q){return !q.lock;}).slice(-12).map(function(q){return {id:q.id,tip:q.type==='text'?'yazi':q.slot?(q.phEmpty?'bos_foto_yeri':'foto'):q.type==='image'?'gorsel':'sekil',metin:q.type==='text'?String(q.value||'').slice(0,60):undefined,renk:q.color||undefined,font:q.font||undefined};});
-    o.secili=view.sel||null;o.fiyat=Math.round(priceInfo().unit)+' TL / adet (KDV hariç)';
+    o.secili=view.sel||null;o.fiyat=fiyatHazir()?Math.round(priceInfo().unit)+' TL / adet (KDV hariç)':'henüz yüklenmedi';
     o.yazi_tipleri=fontsShown().map(function(f){return f[0];});o.sablon_konulari=TPL_CATS.filter(function(c){return c!=='Tümü';});
     o.sepette=(cartItems||[]).length;if(voiceSession)o.not='Sesli konuşma: cevabın en fazla 2 kısa cümle.';}catch(_){}return JSON.stringify(o);}
   function agTarget(h){var a=cur().objs.filter(function(q){return !q.lock;});if(h==null||h===''||h==='secili')return selObj()||a[a.length-1]||null;if(h==='son')return a[a.length-1]||null;var n=+h;return a.filter(function(q){return q.id===n||String(q.id)===String(h);})[0]||null;}
