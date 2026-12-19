@@ -211,14 +211,14 @@ try {
   }
   if (sp) { // ayrılmış ana sayfayı dene; sorun varsa eski tek dosya hâline dön
     const errs = []; const t = await ctx.newPage(); t.on('pageerror', (e) => errs.push(e.message));
-    await t.goto('http://localhost:8898/index.html#hazir', { waitUntil: 'load' }); await t.waitForTimeout(3000);
+    await t.goto('http://localhost:8898/index.html#hazir', { waitUntil: 'load' }); await t.waitForFunction(() => { const m = document.querySelector('#main'); return m && m.innerText.length >= 50; }, null, { timeout: 60000 }).catch(() => {}); await t.waitForTimeout(3000); // sunucu yavaşken veri 3 saniyeden geç gelir (2026-12-19)
     const len = await t.$eval('#main', (e) => e.innerText.length).catch(() => 0);
     if (errs.length || len < 50) { console.log('Ortak dosya denemesi başarısız, tek dosyaya dönülüyor:', errs.join(' | ')); throw new Error('split'); }
   }
   if (homeHtml) {
     fs.writeFileSync(path.join(root, 'index.html'), homeHtml);
     const errs = []; const t = await ctx.newPage(); t.on('pageerror', (e) => errs.push(e.message));
-    await t.goto('http://localhost:8898/', { waitUntil: 'load' }); await t.waitForTimeout(3000);
+    await t.goto('http://localhost:8898/', { waitUntil: 'load' }); await t.waitForFunction(() => { const m = document.querySelector('#main'); return m && m.innerText.length >= 50; }, null, { timeout: 60000 }).catch(() => {}); await t.waitForTimeout(3000);
     const ok = await t.evaluate(() => !location.hash || location.hash === '#ana').catch(() => false);
     const len = await t.$eval('#main', (e) => e.innerText.length).catch(() => 0);
     if (errs.length || len < 50 || !ok) { console.log('Ana sayfa önceden yazılamadı, boş kabukla devam:', errs.join(' | ')); fs.writeFileSync(path.join(root, 'index.html'), tpl); }
@@ -227,7 +227,9 @@ try {
   await b.close();
   console.log('Arama motoru sayfaları: ' + n + ' sayfa üretildi.');
 } catch (e) {
-  console.log('Arama motoru sayfaları üretilemedi (yayın sürüyor):', e.message);
+  // 2026-12-19: açık kalan tarayıcı yüzünden iş saatlerce takılıyordu; ürün sayfaları silinmiş bir site de yayınlanmamalı
+  console.log('Arama motoru sayfaları üretilemedi, yayın durduruldu. Canlı site olduğu gibi kalır:', e.message);
+  process.exit(1);
   fs.writeFileSync(path.join(root, 'index.html'), tplOrig);
   for (const d of ['urun', 'kategori', 'sayfa']) fs.rmSync(path.join(root, d), { recursive: true, force: true });
   for (const f of ['hazir-urunler', 'baski-atolyesi', 'kendin-tasarla', 'hakkimizda', 'yorumlar', 'baski-fiyatlari', 'kurdun-izinde', 'iletisim']) fs.rmSync(path.join(root, f + '.html'), { force: true });

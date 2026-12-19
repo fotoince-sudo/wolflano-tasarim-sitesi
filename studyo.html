@@ -7721,7 +7721,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     return {v:1,product:state.product,cut:state.cut,cins:(/^sub-/.test(String(state.bid||''))&&state.cins)||undefined,bid:state.bid||undefined,tee:state.tee,kulp:kulpHex()||undefined,brand:state.brand!==false,front:JSON.parse(JSON.stringify(state.front)),logo:JSON.parse(JSON.stringify(SS('logo'))),logo2:JSON.parse(JSON.stringify(SS('logo2'))),back:JSON.parse(JSON.stringify(state.back)),assets:out};
   }
   async function thumb(){
-    var s=sidesWith()[0]||'front',c=await renderComposite(s,0.5),bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;
+    var s=sidesWith()[0]||'front',c=await (state.product==='hat'?renderPreview(s,0.5):renderComposite(s,0.5)),bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;
     return thumbCanvas(c,bg);
   }
   /* Şablon kapağı: yalnız tasarımın kendisi (ürün yok). Şablon hangi üründe yapılırsa yapılsın her ürüne uygulanır. */
@@ -7851,12 +7851,23 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
         /* iPhone Safari'de canvas filter (blur) yok: yumuşak gölge, yatayda ölçeklenmiş dairesel geçişle çizilir */
         x.save();x.translate(cx,ey);x.scale(rx/ry,1);var sg=x.createRadialGradient(0,0,0,0,0,ry);sg.addColorStop(0,'rgba(0,0,0,.26)');sg.addColorStop(.55,'rgba(0,0,0,.12)');sg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sg;x.beginPath();x.arc(0,0,ry,0,Math.PI*2);x.fill();x.restore();}}catch(_){}
     x.drawImage(c,0,0);}
+  /* Şapka ürün fotoğrafı (2026-12-19): şapka stüdyoda gerçek ölçüsünde (küçük) çizilir; fotoğrafta kareyi dolduracak kadar yakından çizilir. Baskı ve şapka birlikte büyür, oran bozulmaz */
+  async function hatShot(side){
+    var W=1600,H=Math.round(W*STAGE_H/STAGE_W),F=PH_FIT.hat,v=P().vb,k=W*.78/(F.r-F.l),cx=(F.l+F.r)/2,cy=v.cy;
+    var yeni=function(){var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.translate(W/2-cx*k,H/2-cy*k);return [c,x];},ciz=async function(x,svg){x.drawImage(await loadImg(svgUrl(svg)),0,0,STAGE_W*k,STAGE_H*k);};
+    var psv=productSVG(side,state.tee,state.product,state.cut),C=yeni(),B=yeni(),T=yeni(),c=C[0],x=C[1];
+    await ciz(x,psv);await drawFace(x,side,k);
+    var base=document.createElement('canvas');base.width=W;base.height=H;base.getContext('2d').drawImage(c,0,0);
+    try{var sl=shadeLayers(side,state.tee,state.product,state.cut);if(sl){x.save();x.globalCompositeOperation='multiply';await ciz(x,sl.shade);x.globalCompositeOperation='screen';await ciz(x,sl.light);x.restore();}}catch(_){}
+    x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.drawImage(base,0,0);x.restore();cvFree(base);
+    try{await ciz(B[1],psv);await drawFace(T[1],side,k);c=fabricApply(c,B[0],T[0]);}catch(e0){try{console.warn('gerçekçi baskı',e0);}catch(_){}}
+    return c;}
   async function prodImgs(ss){var imgs=[];
     if(state.product==='mug'){var vs=mugViews().filter(function(v){return ss.indexOf(v[0])>=0;});
       for(var m=0;m<vs.length;m++){var mc=await mugScene(vs[m][0],vs[m][1],1400,vs[m][3]),mt='img/tas-hq-'+rnd()+'.jpg';await upload('site',mt,await canvasBlob(mc,'image/jpeg',.9));imgs.push(mt);}
-      ADM.refTok=null;return imgs;}ss=ss.filter(function(q){return !isLogoSide(q)||(ss.indexOf('front')<0&&(q==='logo'||ss.indexOf('logo')<0));});for(var i=0;i<ss.length;i++){var c=/^(mug|canvas)$/.test(state.product)?await renderTight(ss[i]):await renderComposite(ss[i],3);
+      ADM.refTok=null;return imgs;}ss=ss.filter(function(q){return !isLogoSide(q)||(ss.indexOf('front')<0&&(q==='logo'||ss.indexOf('logo')<0));});for(var i=0;i<ss.length;i++){var c=state.product==='hat'?await hatShot(ss[i]):/^(mug|canvas)$/.test(state.product)?await renderTight(ss[i]):await renderComposite(ss[i],3);
       /* Gerçekçi baskı yalnız kaydedilen fotoğrafta; olmazsa düz görsel kalır */
-      if(!/^(mug|canvas)$/.test(state.product)){try{c=await fabricLook(ss[i],3,c);}catch(e0){try{console.warn('gerçekçi baskı',e0);}catch(_){}}}
+      if(!/^(mug|canvas|hat)$/.test(state.product)){try{c=await fabricLook(ss[i],3,c);}catch(e0){try{console.warn('gerçekçi baskı',e0);}catch(_){}}}
       var bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var x=bg.getContext('2d');if(/^(mug|canvas)$/.test(state.product)){x.fillStyle='#f1f3f2';x.fillRect(0,0,bg.width,bg.height);x.drawImage(c,0,0);}else stoneBg(x,c);
       var tk='img/tas-'+(/^(mug|canvas)$/.test(state.product)?'hq-':'')+rnd()+'.jpg';await upload('site',tk,await canvasBlob(bg,'image/jpeg',.88));imgs.push(tk);
       /* Ortam fotoğrafı için ayrı referans: beyaz kupa açık zeminde kaybolunca yapay zekâ kupanın boyunu tahmin edip baskıyı küçültüyordu; koyu zeminde kupanın silüeti ve baskının kupayı ne kadar kapladığı net görünür */
@@ -8075,7 +8086,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   var DSV_T=0;
   function dsvFill(){var my=++DSV_T;$$('#admSheet img[data-dsv]').forEach(function(im){var sd=im.dataset.dsv,ss=[];try{ss=sidesWith();}catch(_){}
     var has=sd==='front'?(ss.indexOf('front')>=0||ss.indexOf('logo')>=0||ss.indexOf('logo2')>=0):ss.indexOf('back')>=0;if(!has)return;
-    renderComposite(sd,0.6).then(function(c){if(my!==DSV_T||!im.isConnected)return;var bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var x=bg.getContext('2d');x.fillStyle='#eef0ee';x.fillRect(0,0,bg.width,bg.height);x.drawImage(c,0,0);im.src=bg.toDataURL('image/jpeg',.85);im.style.objectFit='contain';}).catch(function(){});});}
+    (state.product==='hat'?renderPreview(sd,0.6):renderComposite(sd,0.6)).then(function(c){if(my!==DSV_T||!im.isConnected)return;var bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var x=bg.getContext('2d');x.fillStyle='#eef0ee';x.fillRect(0,0,bg.width,bg.height);x.drawImage(c,0,0);im.src=bg.toDataURL('image/jpeg',.85);im.style.objectFit='contain';}).catch(function(){});});}
   function depoBox(){
     var sh=curShots(),parts=[typeName(curType())];var cc0=cinsCut();if(CUT_TR[cc0])parts.push(CUT_TR[cc0]);var cn=colorName();if(cn)parts.push(cn);
     var h='<div class="am-dp"><b>Seçili ürün · '+ea(parts.join(' · '))+'</b><div class="am-sel">';
