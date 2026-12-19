@@ -35,7 +35,7 @@ async function kirikGorsel() { return await page.evaluate(() => [...document.ima
 async function adim(ad, fn) {
   const once = hatalar.length;
   try { const not = await fn(); const yeni = hatalar.splice(once); const kg = await kirikGorsel().catch(() => []);
-    const en = await page.evaluate(() => document.documentElement.scrollWidth).catch(() => 0), vw = page.viewportSize().width; if (en > vw + 2) yeni.push(`Sayfa telefonda yana taşıyor (${en} > ${vw} px)`);
+    const en = await page.evaluate(() => document.documentElement.scrollWidth).catch(() => 0), vw = page.viewportSize().width; if (/^http/.test(page.url()) && en > vw + 2) yeni.push(`Sayfa telefonda yana taşıyor (${en} > ${vw} px)`);
     if (kg.length) yeni.push('Açılmayan görsel: ' + kg.slice(0, 3).join(' , '));
     sonuc.push({ adim: ad, durum: yeni.length ? 'uyari' : 'tamam', not: [not, ...yeni].filter(Boolean).join(' | ') });
   } catch (e) { const yeni = hatalar.splice(once); sonuc.push({ adim: ad, durum: 'hata', not: [String(e.message || e).split('\n')[0].slice(0, 220), ...yeni].join(' | ') }); }
