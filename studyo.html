@@ -1186,7 +1186,7 @@ var PRODUCTS={
          sides:{front:['logo'],logo2:['logo2'],back:['a4','a3']},land:{a4:true},
          rule:'Önde yalnız sol göğüs logo. Arkada A4 yatay veya A3 dikey.'},
   hat:  {name:'Şapka',      cuts:['std'],price:{std:129},
-         sides:{front:['hat']},vb:{cx:300,cy:290,w:440,h:420},
+         sides:{front:['hat']},vb:{cx:300,cy:308,w:196,h:190},
          rule:'Yalnız ön yüz, 20 × 10 cm sabit baskı alanı.',draw:function(side,tee,cut,thumb){return hatSVG(tee,thumb);}},
   mug:  {name:'Kupa',       cuts:['std','sub'],price:{std:149,sub:149},
          sides:{front:['mug','mugw'],back:['mug']},vb:{cx:306,cy:305,w:130,h:118},
@@ -2608,7 +2608,8 @@ function phCalib(u){
 }
 /* Şapka ve kupa: yönetimde fotoğraf yüklenmişse çizim yerine gerçek fotoğraf. Fotoğraftaki ürün, çizimin kapladığı kutuya
    oturtulur (genişlik ve üst kenar); böylece 20 × 10 cm şapka ve 8 × 8 cm kupa baskı alanının yeri ve oranı değişmez. */
-var PH_FIT={hat:{l:60,r:540,top:112},mug:{l:270,r:344,top:268.4}};
+/* 2026-12-19: şapka gerçek ölçüsünde (önden yaklaşık 25 cm geniş); eskiden 73 cm'lik şapka gibi çiziliyor, baskı küçücük duruyordu. Baskı alanı ve baskı dosyası (20 × 10 cm) değişmedi */
+var PH_FIT={hat:{l:217,r:383,top:225},mug:{l:270,r:344,top:268.4}};
 function phSVG(side,tee,product,cut){
   if(!PH.site)return null;
   if(PRODUCTS[product].draw){var F=PH_FIT[product];if(!F)return null;
@@ -2768,12 +2769,12 @@ function hatSVG(tee,thumb){
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="600" height="640">'+
   '<defs><linearGradient id="hs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>'+
   '<linearGradient id="hv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient></defs>'+
-  '<ellipse cx="300" cy="470" rx="210" ry="12" fill="#000" opacity=".13"/>'+
+  (thumb?'<g>':'<g transform="translate(300 225) scale(.3458) translate(-300 -112)">')+'<ellipse cx="300" cy="470" rx="210" ry="12" fill="#000" opacity=".13"/>'+
   '<path d="'+brim+'" fill="'+tee+'"/><path d="'+brim+'" fill="#000" fill-opacity=".16"/>'+
   '<path d="M104 380Q300 336 496 380" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="3"/>'+
   '<path d="'+crown+'" fill="'+tee+'"/><path d="'+crown+'" fill="url(#hs)"/><path d="'+crown+'" fill="url(#hv)"/>'+
   '<g fill="none" stroke="#000" stroke-opacity=".16" stroke-width="2" stroke-linecap="round"><path d="M300 114C228 150 206 260 214 380"/><path d="M300 114C372 150 394 260 386 380"/><path d="M150 360Q300 332 450 360"/></g>'+
-  '<circle cx="300" cy="116" r="9" fill="'+tee+'"/><circle cx="300" cy="116" r="9" fill="#000" fill-opacity=".18"/></svg>';
+  '<circle cx="300" cy="116" r="9" fill="'+tee+'"/><circle cx="300" cy="116" r="9" fill="#000" fill-opacity=".18"/></g></svg>';
 }
 function shirtBody(side,product,cut){
   var nc=side==='front'?(product==='polo'?112:140):90,sw=SWEATY[product],kd=cut==='kadin';
