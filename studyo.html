@@ -7319,6 +7319,16 @@ syncUndo();
   L.forEach(function(b){b.addEventListener('click',function(e){
     var st=history.state||{};if(b.id==='backBtn'&&(st.wfOrder||st.wf3d))return;
     e.preventDefault();location.href=href();});});})();
+/* ===== A3 sırt baskıları (2026-12-19): studyo.html?arka=<id> — tasarım sırtta, A3 dikey açılır. Panelde listelenmez (yeni şablonlar stüdyoda birikmesin);
+   yönetici bu bağlantıyla açıp Mağaza'ya kaydeder. Baskı dosyası "baski" dalındaki 300 dpi dosyadır. koyu:1 → siyah üründe açılır. */
+var SIRT={'yol-benim':{n:"Yol Benim"},'yol-benim-koyu':{n:"Yol Benim",koyu:1},'izmir':{n:"İzmir · Ege'nin İncisi"},'isigin-kendinde':{n:"Işığın Kendinde"},'uyan-cay-ic':{n:"Uyan Çay İç Denize Gir"},'kendin-ol':{n:"Kendin Ol"},'biraz-uzaklastim':{n:"Biraz Uzaklaştım"}};
+(function(){var id='',S=null;try{id=new URLSearchParams(location.search).get('arka')||'';S=SIRT.hasOwnProperty(id)?SIRT[id]:null;}catch(_){}if(!S)return;window.WF_TASARIM_AD=S.n;var n=0;
+  (function go(){if(!window.__wfSite&&++n<25)return setTimeout(go,200);try{
+    var k=new URLSearchParams(location.search).get('kesim'),cs=PRODUCTS.tee.cuts;chooseProduct('tee',cs.indexOf(k)>=0?k:cs[0]);
+    if(S.koyu){var d=teeOK().slice().sort(function(a,b){return lum(a[1])-lum(b[1]);})[0];if(d)state.tee=d[1];}
+    state.back.area='a3';state.back.land=false;
+    var A=areaBox('back','a3',false),sc=Math.min(A.w/3508,A.h/4961),t={c:'Sırt baskısı',n:S.n,box:[3508,4961],items:[{t:'img',u:'sablon/web/sirt-'+id+'.webp',hi:'https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/baski/baski/sirt-'+id+'.png',aw:1131,ah:1600,w:3508,h:4961,dx:0,dy:0}]};
+    state.back.objs=tplObjects(t,A,sc,autoInk());state.back.objs.forEach(function(o){if(o.invSrc)o.assetId=o.invSrc;delete o.invSrc;delete o.autoInv;});/* renk çevirme kapalı: çizimin koyu sürümü ayrı */view.side='back';view.sel=null;closeTab();renderAll();layout();pushHist();}catch(e){console.warn('arka',e);}})();})();
 /* ===== Taslak: sayfa yenilenince ekrandaki ürün, renk ve tasarım geri gelsin (yalnız bu cihazda, IndexedDB) =====
    Her değişiklikte (pushHist) kısa gecikmeyle kaydedilir; yüklenen fotoğraflar da saklanır. 7 günden eski taslak kullanılmaz.
    Bağlantı belirli bir şey açıyorsa (düzenle, şablon, favori, depo…) ya da başka bir ürün istiyorsa taslak açılmaz. */
@@ -7334,7 +7344,7 @@ async function draftSave(){if(!DRAFT.ready)return;try{
 function draftSoon(){if(!DRAFT||!DRAFT.ready)return;clearTimeout(DRAFT.t);DRAFT.t=setTimeout(draftSave,700);}
 document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(DRAFT.t);draftSave();}});
 (async function(){try{
-  var q=new URLSearchParams(location.search),block=['duzenle','ad','fav','depo','sablon','vitrin','wolf','tasarim','hazir'].some(function(k){return q.get(k);});
+  var q=new URLSearchParams(location.search),block=['duzenle','ad','fav','depo','sablon','vitrin','wolf','tasarim','hazir','arka'].some(function(k){return q.get(k);});
   /* Ürün seçip gelen (urun=) boş başlar; taslak yalnız sayfa yenilenince ya da ürünsüz açılışta geri gelir */
   var nav='';try{nav=(performance.getEntriesByType('navigation')[0]||{}).type||'';}catch(_){}
   if(q.get('urun')&&nav!=='reload'&&nav!=='back_forward'&&!q.get('devam'))block=true;
@@ -7770,7 +7780,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       if(o.type==='text'&&o.value){var v=String(o.value).replace(/\s+/g,' ').trim();if(/^(\S )+\S$/.test(v))v=v.replace(/ /g,'');if(v&&v!=='Yazını yaz')txt.push({v:v,s:+o.size||0});}
       else if(o.type==='clip'&&!clip){var r=clipRow(o.key);if(r)clip=String(r[1]||'').replace(/\s*sahnesi$/i,'');}});});
     txt.sort(function(a,b){return b.s-a.s;});
-    var base=txt.length?txt[0].v:(clip||'');if(base.length>34)base=base.slice(0,34).replace(/\s+\S*$/,'');
+    var base=txt.length?txt[0].v:(clip||window.WF_TASARIM_AD||'');if(base.length>34)base=base.slice(0,34).replace(/\s+\S*$/,'');
     base=trTitle(base);var w=PWORD[state.product]||'Tasarım';
     /* Ad önce kimin için ve ne olduğunu söyler (Koleksiyon'da "Tümü"nde karışmasın): "Kadın Tişört – Çeşme", "Kupa – Babacığım".
        Tasarımda yazı ya da sahne yoksa yalnız "Erkek Polo" (renk adda yok: aynı tasarımın renkleri tek kartta toplanır). */

@@ -949,5 +949,54 @@
    3000
   ],
   "url": "(kaynak)"
+ },
+ {
+  "ad": "sirt-yol-benim",
+  "baslik": "Yol Benim",
+  "kat": "Sırt baskısı",
+  "url": "(kaynak)",
+  "alfa": true
+ },
+ {
+  "ad": "sirt-yol-benim-koyu",
+  "baslik": "Yol Benim · koyu ürün",
+  "kat": "Sırt baskısı",
+  "url": "(kaynak)",
+  "alfa": true
+ },
+ {
+  "ad": "sirt-izmir",
+  "baslik": "İzmir · Ege'nin İncisi",
+  "kat": "Sırt baskısı",
+  "url": "(kaynak)",
+  "alfa": true
+ },
+ {
+  "ad": "sirt-isigin-kendinde",
+  "baslik": "Işığın Kendinde",
+  "kat": "Sırt baskısı",
+  "url": "(kaynak)",
+  "alfa": true
+ },
+ {
+  "ad": "sirt-uyan-cay-ic",
+  "baslik": "Uyan Çay İç Denize Gir",
+  "kat": "Sırt baskısı",
+  "url": "(kaynak)",
+  "alfa": true
+ },
+ {
+  "ad": "sirt-kendin-ol",
+  "baslik": "Kendin Ol",
+  "kat": "Sırt baskısı",
+  "url": "(kaynak)",
+  "alfa": true
+ },
+ {
+  "ad": "sirt-biraz-uzaklastim",
+  "baslik": "Biraz Uzaklaştım",
+  "kat": "Sırt baskısı",
+  "url": "(kaynak)",
+  "alfa": true
  }
 ]
