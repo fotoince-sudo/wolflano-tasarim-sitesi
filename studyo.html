@@ -236,9 +236,10 @@ body.nolines #areaBox::before,body.nolines #areaLabel,body.nolines #areaHint,bod
 #extLabel{position:absolute;left:0;top:100%;margin-top:calc(3px*var(--inv));pointer-events:auto;touch-action:none;cursor:ns-resize;white-space:nowrap;font:700 calc(11px*var(--inv))/1 var(--ui);color:#fff;background:#b8860b;border-radius:calc(8px*var(--inv));padding:calc(6px*var(--inv)) calc(9px*var(--inv))}
 .chips .extb{border-color:#b8860b!important;color:#8a6508}.chips .extb.on{background:#b8860b!important;color:#fff!important}
 #areaBox::before,#faceBox::before{content:"";position:absolute;inset:0;border:calc(1.5px*var(--inv)) dashed rgba(18,22,20,.8);box-shadow:0 0 0 calc(1px*var(--inv)) rgba(255,255,255,.55),inset 0 0 0 calc(1px*var(--inv)) rgba(255,255,255,.55);pointer-events:none}
+#areaBox.bleed #areaLabel{left:50%;transform:translateX(-50%)}
 #areaBox.bleed::before{border-style:solid;border-width:calc(1px*var(--inv))}
 #faceBox{position:absolute;pointer-events:none}
-#faceLabel{position:absolute;left:0;top:100%;margin-top:calc(4px*var(--inv));white-space:nowrap;font:600 calc(11px*var(--inv))/1 var(--ui);color:#1b221e;text-shadow:0 0 calc(3px*var(--inv)) #fff,0 0 calc(2px*var(--inv)) #fff}
+#faceLabel{position:absolute;left:50%;transform:translateX(-50%);top:100%;margin-top:calc(var(--cvk,0px) + 5px*var(--inv));background:rgba(255,255,255,.88);padding:calc(3px*var(--inv)) calc(7px*var(--inv));border-radius:calc(6px*var(--inv));white-space:nowrap;font:600 calc(11px*var(--inv))/1 var(--ui);color:#1b221e;text-shadow:0 0 calc(3px*var(--inv)) #fff,0 0 calc(2px*var(--inv)) #fff}
 .brandopt{display:flex;gap:10px;align-items:flex-start;font:600 14px var(--ui)}
 .brandopt input{width:20px;height:20px;accent-color:var(--accent);margin:1px 0 0;flex:none}
 .brandopt small{display:block;color:var(--muted);font:500 12px/1.35 var(--ui);margin-top:3px}
@@ -2673,6 +2674,8 @@ function wfEk(d){try{d.prSeed=d.prSeed||[];d.products=d.products||[];WF_EK.forEa
 window.phSite=function(d){wfEk(d);PH.site=d;window.__wfSite=d;PH.media=d.media||'';try{if(d.ship&&+d.ship.fee>=0)SHIP={fee:+d.ship.fee||0,free:+d.ship.free||0};}catch(_){}PH.teesBase=TEES.slice();try{siteTiers();}catch(_){}
   try{var q=new URLSearchParams(location.search),rn=q.get('renk'),bd=q.get('beden');if(bd)PH.want=bd;
     phApplyColors();if(rn!=null){var cs=phColors(phBlank(state.product,state.cut)),c=(/^\d+$/.test(rn)?cs[+rn]:null)||cs.filter(function(x){return x.name===rn||String(x.hex).toLowerCase()===String(rn).toLowerCase();})[0];if(c)state.tee=c.hex;}}catch(_){}
+  /* 2026-12-20: ürün bağlantısı modeli/kesimi yazmadan gelirse (ör. ?urun=mug) gizli kesim açılıp koddaki örnek fiyat (149 TL) görünüyordu; satıştaki ilk kesime geçilir */
+  try{var ku=new URLSearchParams(location.search).get('urun');if(ku&&PRODUCTS[ku]&&state.product===ku&&!siteBlank(ku,state.cut)){var kc=PRODUCTS[ku].cuts.filter(function(x){return siteBlank(ku,x);})[0];if(kc){chooseProduct(ku,kc);var t0=$('#toast');if(t0)t0.hidden=true;hist=[JSON.stringify(state)];hpos=0;syncUndo();}}}catch(_){}
   FIYAT_HATA=false;try{renderAll();}catch(_){}try{livePrice();if($('#priceList').innerHTML)renderPrice();}catch(_){}try{if(!$('#prodPage').hidden)renderProdPage();}catch(_){}
   try{setTimeout(function(){document.documentElement.classList.remove('wfBoot');},120);}catch(_){}
   /* Hazır baskılı ürün: müşteri aynı tasarımı açıp ismini ekleyebilir, yazıyı ya da rengi değiştirebilir */
@@ -3177,7 +3180,7 @@ function updateArea(){
   var mw=mugWrap(),sb=$('#sheetBg');$('#wrap').classList.toggle('mugw',mw);if(sb){sb.hidden=!mw;if(mw){sb.style.left=A.l+'px';sb.style.top=A.t+'px';sb.style.width=A.w+'px';sb.style.height=A.h+'px';}}
   mugFrameDraw(mw);if(mw)setTimeout(function(){mugFrameDraw(mugWrap());},0);mugLiveSoon();
   var fb=$('#faceBox'),cv=state.product==='canvas';b.classList.toggle('bleed',cv);fb.hidden=!cv;
-  if(cv){var bp=4*PPC;fb.style.left=(A.l+bp)+'px';fb.style.top=(A.t+bp)+'px';fb.style.width=(A.w-2*bp)+'px';fb.style.height=(A.h-2*bp)+'px';
+  if(cv){var bp=4*PPC;fb.style.setProperty('--cvk',bp+'px');fb.style.left=(A.l+bp)+'px';fb.style.top=(A.t+bp)+'px';fb.style.width=(A.w-2*bp)+'px';fb.style.height=(A.h-2*bp)+'px';
     var fd=dimsOf(cur().area,isLand(view.side));$('#areaLabel').textContent='Baskı sınırı · '+(fd[0]+'').replace('.',',')+' × '+(fd[1]+'').replace('.',',')+' cm (her yanda 3,75 cm kenar)';$('#faceLabel').textContent='Ön yüz · '+(fd[0]-2*CV_WRAP_CM)+' × '+(fd[1]-2*CV_WRAP_CM)+' cm';}
   setClip($('#clipLayer'),layerClip(view.side));
   renderPassive();
