@@ -100,7 +100,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .brand img{width:44px;height:36px;object-fit:cover;object-position:left center;border-radius:8px;mix-blend-mode:multiply}
 :root[data-theme="dark"] .brand img{mix-blend-mode:normal}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand img{mix-blend-mode:normal}}
-.word{font:700 20px/1 var(--ui);letter-spacing:.09em}.word b{color:var(--green)}
+.word{font:700 20px/1 var(--ui);letter-spacing:.09em}.word b{color:var(--green)}.word .reg{font-size:.42em;font-weight:600;letter-spacing:0;margin-left:2px;vertical-align:super;line-height:0}
 .nav{display:none;gap:4px}
 .nav a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;color:var(--muted)}
 .nav a:hover,.nav a.on{color:var(--green);background:var(--btn2)}
@@ -1408,7 +1408,7 @@ body:has(.ttlanding) #ann{display:none!important}
 </style>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#ana" aria-label="Wolflano ana sayfa"><img data-logo alt=""><span class="word">WOLF<b>LANO</b></span></a>
+  <a class="brand" href="#ana" aria-label="Wolflano ana sayfa"><img data-logo alt=""><span class="word">WOLF<b>LANO</b><sup class="reg">®</sup></span></a>
   <nav class="nav" id="nav" aria-label="Ana menü"></nav>
   <button class="ib" id="favBtn" aria-label="Favoriler"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-8.5-9A4.7 4.7 0 0 1 12 7.3 4.7 4.7 0 0 1 20.5 11C19 15.5 12 20 12 20z"/></svg><span class="badge" id="favN" hidden>0</span></button>
   <button class="ib" id="accBtn" aria-label="Hesabım"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
@@ -1421,7 +1421,7 @@ body:has(.ttlanding) #ann{display:none!important}
 <script>try{if(/[?&]cizgi/.test(location.search))document.body.classList.add('guide');}catch(_){}</script>
 
 <footer><div class="wrap">
-  <div class="fbrand"><a class="brand" href="#ana"><img data-logo alt=""><span class="word">WOLF<b>LANO</b></span></a></div>
+  <div class="fbrand"><a class="brand" href="#ana"><img data-logo alt=""><span class="word">WOLF<b>LANO</b><sup class="reg">®</sup></span></a></div>
   <div class="fmin" id="fdyn"></div>
   <div class="copy"><span>© 2026 WOLFLANO. Tüm hakları saklıdır.</span><a href="#iletisim">İletişim</a><a href="#teslim">Teslim noktaları</a><a href="#atolye">Baskı Teknolojimiz</a><a href="#yorumlar">Yorumlar</a><a href="#sartlar">Kullanım şartları</a><a href="#mesafeli">Mesafeli satış</a><a href="#iade">İade</a><a href="#kvkk">KVKK</a><a href="#yonetim">Yönetim</a></div>
 </div></footer>
@@ -5909,7 +5909,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(v==='tasarla'){closeLayer();tsSel='kupa';tsType='';tsOpen=false;if(location.hash==='#tasarla')route();else location.hash='#tasarla';}});
 function addedSheet(p,k){$('#layer').innerHTML='<div class="scrim" data-close></div><div class="ats" role="dialog" aria-label="Ürün sepetine eklendi"><div class="hd"><b><i>✓</i>Ürün sepetine eklendi</b><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div><div class="it"><img src="'+IMG(p)+'" alt=""><div><small class="ty">'+pTypeColor(p)+'</small><b>'+esc(p.name)+'</b>'+(k&&ckSz(k)?'<span class="asz">Beden: '+esc(ckSz(k))+'</span>':'')+'<span class="pz">'+tl(p.price)+'</span></div></div><div class="acts"><a class="btn" href="#sepet" data-close>Sepeti gör ('+cartCount()+')</a></div>'+devamRow(' data-close')+'</div>';}
 function openMenu(){
-  $('#layer').innerHTML='<div class="scrim" data-close></div><nav class="drawer" aria-label="Menü"><div class="hd"><span class="word">WOLF<b>LANO</b></span><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div>'+
+  $('#layer').innerHTML='<div class="scrim" data-close></div><nav class="drawer" aria-label="Menü"><div class="hd"><span class="word">WOLF<b>LANO</b><sup class="reg">®</sup></span><button class="ib" data-close aria-label="Kapat">'+IC.x+'</button></div>'+
   (pagesNow().some(function(p){return p[0]==='ana';})?'':'<a href="#ana"'+(cur==='ana'?' class="on"':'')+'>Ana sayfa</a>')+pagesNow().map(function(p){var mc=menuCls(p);return '<a href="'+menuHref(p[0])+'"'+(p[0]===cur?' class="on'+(mc?' '+mc:'')+'"':(mc?' class="'+mc+'"':''))+'>'+esc(p[1])+'</a>';}).join('')+'</nav>';
 }
 /* Sözleşmeler (KVKK, mesafeli satış, iade, şartlar) ödeme/onay ekranından açılınca sayfadan çıkmadan üstte açılır (2026-12-06) */
