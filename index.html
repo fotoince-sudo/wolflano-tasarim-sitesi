@@ -1353,6 +1353,15 @@ body:has(.ttlanding) #ann{display:none!important}
 .tsp .card .row .price{font:700 15px var(--ui)}
 .tsp .eyebrow{font-size:12px;letter-spacing:.12em}.tsp h1.kolh{font:700 22px var(--ui)!important;letter-spacing:-.01em!important}
 .tsp .tsatl{font:500 13.5px var(--ui)}
+.tsm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}
+.tsm button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;border:1.5px solid var(--line,#d9e0dc);border-radius:16px;background:#fff;color:var(--ink,#101a14);cursor:pointer;font-family:var(--ui)}
+.tsm button b{font:800 15px var(--ui);line-height:1.25}.tsm button span{font:500 13px var(--ui);color:var(--muted,#5b6b61)}
+.tsm button.on{background:#0f1a14;border-color:#0f1a14;color:#fff}.tsm button.on span{color:#b9e3c9}
+@media(min-width:700px){.tsm{max-width:640px}.tsm button{padding:16px 20px}.tsm button b{font-size:17px}}
+.tsm-not{margin:0 0 6px;max-width:720px;color:var(--muted,#5b6b61);font-size:14.5px;line-height:1.5}
+.tst .kyn.kat{background:transparent}.tst .kat .kt-lay{padding-top:14px}
+.tst .kat .kt-b .kt-tq{margin-top:auto;min-height:40px;padding:0 14px;font-size:14px;justify-content:center}
+.tst .kat .kt-dt{margin-bottom:10px}
 .tsdv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:14px 16px;border:1.5px solid var(--green,#30703f);border-radius:14px;background:#ebf6f0}.tsdv b{display:block;font-size:15px}.tsdv span{font-size:13.5px;color:#3d4a42}.tsdv .btn{white-space:nowrap}
 .blv{position:fixed;inset:0;z-index:200;background:rgba(10,16,12,.94);display:flex;flex-direction:column}
 .blv-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;color:#fff}
@@ -5279,7 +5288,7 @@ yorumlar:function(){return rvPage();},
  },
  baski:function(){return VIEWS.tasarla();},
  hediye:function(){if(!DLOADED&&!CATALOG_BACKUP)return ldWait();var hh=hdHref();if(hh!=='#hediye'){setTimeout(function(){location.replace(hh);},0);return '';}return '<div class="wrap page cpg">'+hdHead()+izPromo()+(hdGrid()||'<p class="empty">Bu bölümde henüz ürün yok.</p>')+'</div>';},
- tasarla:function(){tsDevamBak();if(!DLOADED&&!CATALOG_BACKUP)return ldWait();
+ tasarla:function(){tsDevamBak();if(tsMod==='toptan'&&!TS_PICK)return tsToptanH();if(!DLOADED&&!CATALOG_BACKUP)return ldWait();
   /* Sekmeler: Tümü · Kadın · Erkek · Çocuk · Kupa · Canvas; giyim sekmelerinde tür kutusu (Tişört, Sweatshirt, Polo, Şapka) */
   var all=BLANKS.filter(function(b){return bVisible(b);}),inTab=all.filter(function(b){return !tsSel||bGen(b).indexOf(tsSel)>=0;}),types=[];
   inTab.forEach(function(b){var t=bTypeOf(b)||'diger';if(types.indexOf(t)<0)types.push(t);});
@@ -5291,7 +5300,7 @@ yorumlar:function(){return rvPage();},
     it=function(v,name){var on=tsType===v;return '<button type="button" data-tst="'+v+'"'+(on?' class="on" aria-checked="true"':' aria-checked="false"')+' role="menuitemradio"><span>'+esc(name)+'</span>'+(on?OK:'')+'</button>';};
   var dd=types.length>1?'<div class="dd'+(tsOpen?' open':'')+'"><button type="button" class="ddb" data-tsdd aria-haspopup="true" aria-expanded="'+tsOpen+'"><span>'+esc(tsType?tsName(tsType):'Tümü')+'</span><i class="cv">'+CV+'</i></button>'+
     (tsOpen?'<div class="ddl" role="menu">'+it('','Tümü')+types.map(function(t){return it(t,tsName(t));}).join('')+'</div>':'')+'</div>':'';
-  return '<div class="wrap page kolp tsp"><p class="eyebrow">Kendin tasarla</p><h1 class="h2 kolh"><span class="adm1">1. Adım</span> Ürün seç</h1>'+tsDevamH()+pageBan('tasarla',(D.banners||{}).tasarla)+'<a class="tsatl" href="#atolye">Baskı teknolojimiz '+IC.arrow+'</a>'+izPromo()+'<div class="catbar">'+
+  return '<div class="wrap page kolp tsp"><p class="eyebrow">Kendin tasarla</p><h1 class="h2 kolh"><span class="adm1">1. Adım</span> Ürün seç</h1>'+tsModH()+tsDevamH()+pageBan('tasarla',(D.banners||{}).tasarla)+'<a class="tsatl" href="#atolye">Baskı teknolojimiz '+IC.arrow+'</a>'+izPromo()+'<div class="catbar">'+
   '<div class="chips tsc" role="tablist">'+TS_TABS.map(function(c){var on=tsSel===c[0];return '<button role="tab" data-ts="'+c[0]+'"'+(on?' class="on" aria-selected="true"':'')+'>'+c[1]+'</button>';}).join('')+'</div>'+dd+'</div>'+
   (list.length?'<div class="grid">'+tsExpand(list).map(function(E){return tsCard(E.b,E.kh,E.cj);}).join('')+'</div>':'<p class="empty">Bu grupta henüz baskıya uygun ürün yok.</p>')+
   '</div>';
@@ -5734,7 +5743,22 @@ function kulpImg(u,hex,cb){var k=u+'|'+hex;if(KULP_IC[k]){cb(KULP_IC[k]);return;
     for(y=0;y<H;y++)for(cx=0;cx<W;cx++){if(hs>0?cx<=br+pad:cx>=bl-pad)continue;i=(y*W+cx)*4;if(a[i+3]<8)continue;var M=Math.max(a[i],a[i+1],a[i+2]),m=Math.min(a[i],a[i+1],a[i+2]);if(M<60||(M-m)/Math.max(1,M)>0.35)continue;
     var L=(a[i]+a[i+1]+a[i+2])/3,f=Math.min(1.05,L/235),sp=Math.max(0,Math.min(1,(L-225)/30))*0.6;for(var q=0;q<3;q++){var v=cc[q]*f;a[i+q]=Math.round(v+(255-v)*sp);}}
   x.putImageData(D,0,0);KULP_IC[k]=c.toDataURL('image/png');cb(KULP_IC[k]);}catch(_){}};im.src=u;}
-var tsSel='',bcSel=0;
+var tsSel='',bcSel=0,tsMod='',TS_PICK=new URLSearchParams(location.search).get('studioPicker')==='1';
+/* 23.12.2026: Ürün seç iki kategori. Kişiye özel = stüdyo şablonları (tek adet, kendin tasarla). Toptan = yalnız toptan koleksiyon ürünleri; tasarım şablonları üreticiden gelene kadar tasarla yerine teklif iste. */
+function tsModH(){if(TS_PICK)return '';var b=function(v,t,s){var on=tsMod===v;return '<button type="button" role="tab" data-tsm="'+v+'"'+(on?' class="on" aria-selected="true"':' aria-selected="false"')+'><b>'+t+'</b><span>'+s+'</span></button>';};
+ return '<div class="tsm" role="tablist" aria-label="Ürün türü">'+b('','Kişiye özel ürün seç','Tek adet · kendin tasarla')+b('toptan','Toptan ürün seç','Firmalar için · 100 adetten')+'</div>';}
+function tsTopKart(p){var q=katAd(p)+' ('+p.k+')',dh='#ko-'+p.k;
+ var im=p.i?'<a href="'+dh+'"><img src="'+p.i+'" width="640" height="800" alt="'+esc(katAd(p))+'" loading="lazy"></a>':'<div class="kt-ph"><div><b>'+esc(p.n.replace(/^Kadın /,''))+'</b>Görsel hazırlanıyor</div></div>';
+ var sp=[p.g?p.g+' g/m²':'',p.f,'Beden '+p.s].filter(Boolean).join(' · ');
+ return '<div class="kt-c" data-c="'+p.c+'" data-x="'+p.x+'"><div class="kt-im">'+im+'<span class="kt-moq">100 adetten</span></div><div class="kt-b"><span class="kt-k">'+p.k+' · '+esc(KAT_X[p.x]||'')+(p.d?' · desen baskılı':'')+'</span><h3><a class="kt-a" href="'+dh+'">'+esc(katAd(p))+'</a></h3><p class="kt-sp">'+esc(sp)+'</p><a class="kt-dt" href="'+dh+'">Ürün ayrıntıları</a><button type="button" class="ky-b kt-tq" data-kyn="kat" data-v="'+esc(q)+'">Teklif iste</button></div></div>';}
+function tsToptanH(){if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}var cats=KAT_CAT.filter(function(c){return KAT.some(function(p){return p.c===c[0];});});
+ var nav='<button type="button" class="on" data-kat="hepsi">Tümü <small>'+KAT.length+'</small></button>'+cats.map(function(c){var n=KAT.filter(function(p){return p.c===c[0];}).length;return '<button type="button" data-kat="'+c[0]+'">'+esc(c[1])+' <small>'+n+'</small></button>';}).join('');
+ return kynCss()+katCss()+'<div class="wrap page kolp tsp tst"><p class="eyebrow">Toptan · firmalar için</p><h1 class="h2 kolh">Ürün seç</h1>'+tsModH()+
+ '<p class="tsm-not">Toptan ürünlerin tasarım şablonları üreticimizden geliyor. Şablonlar gelene kadar ürünü seçip teklif isteyin; logonuzu ve isteğinizi teklif formuna ekleyebilirsiniz. En az 100 adet, renk ve beden karışık olabilir.</p>'+
+ '<div class="kyn kat"><div class="kt-lay"><aside class="kt-side"><h2><span>Kategoriler</span><span>'+cats.length+'</span></h2><div class="kt-cats" role="tablist">'+nav+'</div>'+
+ '<div class="kt-cin" aria-label="Kimin için">'+[['','Hepsi'],['k','Kadın'],['e','Erkek'],['c','Çocuk']].map(function(x,i){return '<button type="button" data-katx="'+x[0]+'"'+(i?'':' class="on"')+'>'+x[1]+'</button>';}).join('')+'</div></aside>'+
+ '<div><div class="kt-head"><h2 id="katBaslik">Tüm ürünler</h2><span id="katSay">'+KAT.length+' ürün</span></div><div class="kt-gr" id="katGr">'+KAT.map(tsTopKart).join('')+'</div></div></div></div></div>';}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tsm]');if(!b)return;tsMod=b.dataset.tsm;tsSel='';tsType='';tsOpen=false;var y=Math.min(window.scrollY,(document.querySelector('.tsm')||{offsetTop:0}).offsetTop);$('#main').innerHTML=VIEWS.tasarla();window.scrollTo(0,y);});
 /* 2026-12-23: Ürün seç adımında yarım kalan stüdyo tasarımı: "Son tasarımına devam et" (stüdyo taslağı IndexedDB wf_studio/kv/draft, 7 gün) */
 var TS_DEV=null,TS_DEV_OK=false;
 function tsDevamH(){if(!TS_DEV)return '';var N={tee:'Tişört',sweat:'Sweatshirt',hood:'Kapüşonlu sweatshirt',zip:'Fermuarlı sweatshirt',polo:'Polo',hat:'Şapka',mug:'Kupa',canvas:'Canvas tablo'},n=N[TS_DEV]||'';
@@ -5743,7 +5767,7 @@ function tsDevamBak(){if(TS_DEV_OK)return;TS_DEV_OK=true;try{if(new URLSearchPar
  var r=indexedDB.open('wf_studio',1);r.onupgradeneeded=function(){try{r.result.createObjectStore('kv');}catch(_){}};
  r.onsuccess=function(){try{var db=r.result,q=db.transaction('kv','readonly').objectStore('kv').get('draft');q.onsuccess=function(){var d=q.result;try{if(d&&d.state&&Date.now()-(d.at||0)<7*864e5){var st=JSON.parse(d.state),n=0;['front','logo','logo2','back'].forEach(function(k){n+=((st[k]&&st[k].objs)||[]).length;});
    if(n&&st.product){TS_DEV=st.product;if(/^#tasarla/.test(location.hash)&&!document.querySelector('.tsdv'))tsRe();}}}catch(_){}db.close();};}catch(_){}};}catch(_){}}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#tasarla"]');if(!a)return;tsSel=a.dataset.tsgo||'';tsType='';tsOpen=false;if(location.hash==='#tasarla'){e.preventDefault();$('#main').innerHTML=VIEWS.tasarla();window.scrollTo(0,0);}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#tasarla"]');if(!a)return;tsMod=a.dataset.tsgo==='toptan'?'toptan':'';tsSel=tsMod?'':(a.dataset.tsgo||'');tsType='';tsOpen=false;if(location.hash==='#tasarla'){e.preventDefault();$('#main').innerHTML=VIEWS.tasarla();window.scrollTo(0,0);}});
 var tsType='',tsOpen=false,tcSel={};
 var TS_TABS=[['','Tümü'],['kadin','Kadın'],['erkek','Erkek'],['cocuk','Çocuk'],['kupa','Kupa'],['canvas','Canvas']],TS_ORD=['tee','sweat','hood','zip','polo','hat','mug','canvas','diger'];
 /* Sitede görünmez: stoğu girilmemiş ya da hiç fotoğrafı yüklenmemiş baskıya uygun ürün. Stoğu bitenler "Tükendi · yakında gelecek" etiketiyle görünür */
