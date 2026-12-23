@@ -22,7 +22,7 @@ const OK_T: Record<Dil, { t: string; b: (n: string, a: number) => string }> = {
   en: { t: "We've received your quote request", b: (n, a) => `<p>Hello ${n},</p><p>Your request for ${a} branded pieces has reached us. We'll price it for your product, print and packaging choices and get back to you within one business day. Then we'll send a digital proof of your logo on the product; nothing is printed until you approve it.</p><p>To add anything, simply reply to this email.</p>` },
   de: { t: "Ihre Angebotsanfrage ist bei uns eingegangen", b: (n, a) => `<p>Guten Tag ${n},</p><p>Ihre Anfrage über ${a} Stück mit Ihrem Logo ist bei uns eingegangen. Wir kalkulieren Ihr Angebot nach Produkt, Druck und Verpackung und melden uns innerhalb eines Werktags. Danach erhalten Sie einen digitalen Entwurf Ihres Logos auf dem Produkt; gedruckt wird erst nach Ihrer Freigabe.</p><p>Wenn Sie etwas ergänzen möchten, antworten Sie einfach auf diese E-Mail.</p>` },
 };
-const DONUS_HOSTS = ["wolflano.com.tr", "www.wolflano.com.tr", "wolflano.com", "www.wolflano.com", "imuqms-ja.myshopify.com"];
+const DONUS_HOSTS = ["wolflano.com.tr", "www.wolflano.com.tr", "wolflano.com", "www.wolflano.com", "imuqms-ja.myshopify.com", "wolflano.myshopify.com"];
 function donusUrl(v: unknown): string | null {
   try { const u = new URL(String(v ?? "")); if (u.protocol !== "https:" || !DONUS_HOSTS.includes(u.hostname)) return null; u.hash = ""; return u.toString(); } catch { return null; }
 }
