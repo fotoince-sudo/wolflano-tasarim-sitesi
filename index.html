@@ -1423,7 +1423,7 @@ body:has(.ttlanding) #ann{display:none!important}
 <footer><div class="wrap">
   <div class="fbrand"><a class="brand" href="#ana"><img data-logo alt=""><span class="word">WOLF<b>LANO</b><sup class="reg">®</sup></span></a></div>
   <div class="fmin" id="fdyn"></div>
-  <div class="copy"><span>© 2026 WOLFLANO. Tüm hakları saklıdır.</span><a href="#iletisim">İletişim</a><a href="#teslim">Teslim noktaları</a><a href="#atolye">Baskı Teknolojimiz</a><a href="#yorumlar">Yorumlar</a><a href="#sartlar">Kullanım şartları</a><a href="#mesafeli">Mesafeli satış</a><a href="#iade">İade</a><a href="#kvkk">KVKK</a><a href="#yonetim">Yönetim</a></div>
+  <div class="copy"><span>© 2026 WOLFLANO. Tüm hakları saklıdır.</span><a href="#iletisim">İletişim</a><a href="#teslim">Teslim noktaları</a><a href="#atolye">Baskı Teknolojimiz</a><a href="#" data-kyn="bayi">Bayi girişi</a><a href="#yorumlar">Yorumlar</a><a href="#sartlar">Kullanım şartları</a><a href="#mesafeli">Mesafeli satış</a><a href="#iade">İade</a><a href="#kvkk">KVKK</a><a href="#yonetim">Yönetim</a></div>
 </div></footer>
 
 <div id="layer"></div>
@@ -5269,8 +5269,10 @@ yorumlar:function(){return rvPage();},
   return '<div class="wrap page bup">'+backLink('#tasarla','← Ürün seç')+'<div class="pd"><div class="gal" id="gal">'+galHTML(buGal(b))+'</div><div class="info">'+(isMugB(b)&&!isSubMug(b)?'':'<small class="ptype">'+esc(String(b.name||'').toLocaleUpperCase('tr').replace(/SWEATSHİRT/g,'SWEATSHIRT'))+'</small>')+bcBlock(b)+(function(){var zs=bSizes(b);if(!zs.length||soldOut(b))return '';return szBlock(zs,szTable({tee:'tee',sweat:'sweat',hood:'sweat',zip:'sweat',polo:'polo'}[b.p||b.id]||szKind(b.name),bCut(b),zs));})()+'<div class="ptop pbl"><h1>'+esc(isMugB(b)&&!isSubMug(b)?mugNm(b).replace(/^./,function(c){return c.toLocaleUpperCase('tr');})+(bColors(b)[bcSel]?' · '+(bColors(b)[bcSel].name||''):''):productPageTitle(b.name,({mug:'Kupa',tee:'Tişört',canvas:'Kanvas Tablo'})[b.p||b.id]))+'</h1><div class="pbig">'+prBig(b)+(isMugB(b)?'<small class="kdvb"><i>KDV dahil</i></small>':'')+'</div><small class="pcode">'+((isMugB(b)?!+b.wrap:(b.hat===0||b.hat==='0'))?'Baskı dahil fiyat · ön yüz ve kenarlar':'Baskısız fiyat · baskı ücreti tasarımda eklenir · <a href="#fiyatlar">Baskı fiyatları</a>')+'</small></div>'+stk(b)+(soldOut(b)?'<p class="note" style="margin:0">Bu ürün şu an stokta yok. Tasarımını yine de yapabilirsin; kaydederiz, stoğa gelince e-postana haber veririz.</p>':'')+'<a class="btn" data-tasarla="'+b.id+'" href="'+studioURL(b.p||b.rid||b.id,b.cut,b.rid||b.id)+kulpQ(b)+(bColors(b)[bcSel]?'&renk='+encodeURIComponent(bColors(b)[bcSel].hex):'')+'">Tasarla</a>'+'<p style="margin:0 0 10px;color:var(--muted)"><strong>Fotoğraflarını yükle. Tasarımını gör. Beğenirsen sipariş ver.</strong></p>'+(bDesc(b)?'<p style="margin:0;color:var(--muted)">'+esc(bDesc(b))+'</p>':'')+izPromo()+btHTML(btNote(b,btKindB(b),bDesc(b)))+blankInfo(b)+'</div></div></div>';
  },
  biz:function(){return bizGate()?gateHTML():bzView();},
+ /* 23.12.2026: Kurumsal artık firmalara yönelik yeni sayfa (fiyatsız teklif formu). Eski sayfa (logolu kupa kampanyası) #logolu-kupa adresinde, öne çıkarılmadan durur. */
+ kurumsal:function(){return kynHTML();},
  'kurumsal-yeni':function(){return kynHTML();},
- kurumsal:function(){return '<div class="wrap page">'+kurKupaHTML()+kurHTML(true).replace('<section class="kur">','<section class="kur" style="margin-top:0">')+'</div>';},
+ 'logolu-kupa':function(){return '<div class="wrap page">'+kurKupaHTML()+kurHTML(true).replace('<section class="kur">','<section class="kur" style="margin-top:0">')+'</div>';},
  iletisim:function(){
   var rows=[[IC.phone,'Telefon',CONTACT.tel?'<a href="tel:'+telNo(CONTACT.tel,0)+'">'+esc(CONTACT.tel)+'</a>'+(CONTACT.whatsapp?' · <a href="https://wa.me/'+telNo(CONTACT.whatsapp,1)+'" target="_blank" rel="noopener">WhatsApp</a>':''):(CONTACT.whatsapp?'<a href="https://wa.me/'+telNo(CONTACT.whatsapp,1)+'" target="_blank" rel="noopener">'+esc(CONTACT.whatsapp)+' · WhatsApp</a>':'')],[IC.mail,'E-posta',CONTACT.mail?'<a href="mailto:'+esc(CONTACT.mail)+'">'+esc(CONTACT.mail)+'</a>':''],[IC.pin,'Adres',esc(CONTACT.adres)]].filter(function(r){return r[2];});
   var IGU=socURL(CONTACT.instagram,'https://www.instagram.com/');
@@ -5380,7 +5382,7 @@ function kurHTML(full){
   return h;
 }
 /* Kurumsal (yeni, 23.12.2026): markasını bastırmak isteyen firmalar. Sitede toptan fiyat yok; teklif formu her siparişe özel fiyat için bilgi toplar.
-   Şimdilik taslak: yalnız #kurumsal-yeni adresinden açılır, menüde ve ana sayfada yok. Onay gelince #kurumsal bu sayfaya bağlanır.
+   23.12.2026'dan beri #kurumsal bu sayfayı açar (#kurumsal-yeni de çalışır).
    Form "kurumsal-teklif" sunucu fonksiyonuna gider: kayıt Yönetim → Kurumsal sekmesine düşer, info@ adresine e-posta gelir. */
 var KYN_P=[
  {g:240,n:'Ağır tişört',cut:'Klasik kesim',s:'S–4XL',c:['#111','#fff','#1d2a4d','#24503a','#444','#f1dcb0','#6b4a33','#7a1f22']},
@@ -5485,7 +5487,7 @@ function kynHTML(){
  '<label class="ky-chk ky-full"><input type="checkbox" name="kvkk" value="1"><span><a href="#kvkk" target="_blank" class="lk">KVKK aydınlatma metnini</a> okudum, iletişim bilgilerimin bu teklif için kullanılmasını kabul ediyorum.</span></label>'+
  '<div class="ky-full"><button class="ky-b" type="submit" id="kynGo">Teklif iste</button><p id="kynMsg" aria-live="polite"></p></div>'+
  '</form>'+
- '<p class="ky-bayi">Bayiler için baskısız ürün ve süblimasyon kâğıdı: <a class="lk" href="#" data-kyn="bayi">Bayi girişi</a></p></div></section></div>';}
+ '<p class="ky-bayi">Bayiler için baskısız ürün ve süblimasyon kâğıdı: <a class="lk" href="#" data-kyn="bayi">Bayi girişi</a> · <a class="lk" href="#logolu-kupa">Logolu kupa kampanyası</a></p></div></section></div>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kyn]');if(!b)return;var a=b.dataset.kyn;
  if(a==='bayi'){e.preventDefault();var tp=(typeof ttPage==='function'&&ttPage())||'#iletisim';location.hash=tp;return;}
  if(a==='git'){var t=document.getElementById(b.dataset.v);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return;}
