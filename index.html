@@ -4191,6 +4191,33 @@ function anaRC(){var wa='#kurumsal';try{wa=kurWa('Merhaba, kurumumuz için toplu
   var hdH=hdHref(),rc=[['#hazir-giyim',tc[0],'Tişört'],['#hazir-giyim',tc[3],'Sweatshirt'],['#hazir-kupa',tc[1],'Kupa','','sub'],['#hazir-kanvas',tc[2],'Canvas','','canvas']];
   /* 2026-12-12: Koleksiyon, Wolf çizsin, Hediye ve Toplu baskı yuvarlakları kaldırıldı (menüde yerleri var) */
   return '<nav class="an-rc" aria-label="Kategoriler">'+rc.map(function(c){var ext=/^https?:/.test(c[0]);return '<a href="'+esc(c[0])+'"'+(ext?' target="_blank" rel="noopener"':'')+(c[4]?' data-hdgo="'+c[4]+'"':'')+'><i>'+(c[1]?'<img src="'+esc(c[1])+'" alt="" loading="lazy">':c[3])+'</i><span>'+c[2]+'</span></a>';}).join('')+'</nav>';}
+/* 2026-12-23: Ana sayfa en üst bölüm (PODpartner hakkımızda sayfasındaki yapı, içerik Wolflano'nun): yavaş geçişli model fotoğrafları, iki parçalı slogan, iki düğme, gerçek bilgilerden güven şeridi. Video gelince .ah-bg içine eklenir. */
+function anaHero(){
+ if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
+ var F=[['img/katalog/katalog-hero.webp','img/katalog/wl-t17.webp','Logolu ağır pamuk tişört giyen kadın ve erkek modeller'],['img/katalog/ana-hero-2.webp','img/katalog/wl-u01.webp','Polo ve uzun kollu tişört giyen modeller'],['img/katalog/ana-hero-3.webp','img/katalog/wl-k09.webp','Çocuk sweatshirt ve tişört giyen modeller']];
+ var bg=F.map(function(f,i){return '<picture class="ah-f ah-f'+i+'"><source media="(max-width:700px)" srcset="'+f[1]+'" width="640" height="800"><img src="'+f[0]+'" width="1920" height="800" alt="'+(i?'':f[2])+'"'+(i?' loading="lazy" aria-hidden="true"':' fetchpriority="high"')+'></picture>';}).join('');
+ return '<style>'+
+ '.ah{position:relative;overflow:hidden;background:#0f1a14;color:#fff;min-height:clamp(520px,78vh,760px);display:flex;align-items:flex-end}'+
+ '.ah-bg{position:absolute;inset:0}.ah-f{position:absolute;inset:0;opacity:0;animation:ahF 18s infinite}.ah-f img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;animation:ahZ 18s infinite}'+
+ '.ah-f0{opacity:1;animation-delay:0s}.ah-f1{animation-delay:6s}.ah-f2{animation-delay:12s}.ah-f1 img{animation-delay:6s}.ah-f2 img{animation-delay:12s}'+
+ '@keyframes ahF{0%{opacity:0}5%{opacity:1}33%{opacity:1}39%{opacity:0}100%{opacity:0}}@keyframes ahZ{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1.06)}}'+
+ '.ah-f0{animation-name:ahF0}@keyframes ahF0{0%{opacity:1}33%{opacity:1}39%{opacity:0}94%{opacity:0}100%{opacity:1}}'+
+ '@media(prefers-reduced-motion:reduce){.ah-f,.ah-f img{animation:none}.ah-f1,.ah-f2{display:none}}'+
+ '.ah:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,14,10,.15) 0%,rgba(8,14,10,.25) 40%,rgba(8,14,10,.86) 100%)}'+
+ '.ah-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 20px 34px}'+
+ '.ah-eb{font:700 12px var(--ui,system-ui);letter-spacing:.28em;text-transform:uppercase;color:#b9e3c9;margin:0 0 12px}'+
+ '.ah h1{font:600 clamp(40px,7vw,84px)/1.02 "Cormorant Garamond",Georgia,serif;margin:0;color:#fff;max-width:900px;letter-spacing:0}.ah h1 em{font-style:italic;color:#d9efe2}'+
+ '.ah-l{max-width:560px;margin:14px 0 22px;font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:#e3ece6}'+
+ '.ah-cta{display:flex;flex-wrap:wrap;gap:10px}.ah-cta a,.ah-cta button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:700 16px var(--ui,system-ui);text-decoration:none;cursor:pointer}'+
+ '.ah-cta .ah-p{background:#fff;color:#0f1a14;border:0}.ah-cta .ah-s{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}'+
+ '.ah-st{position:relative;z-index:2;background:#0f1a14;color:#fff}.ah-st ul{list-style:none;margin:0 auto;padding:16px 20px;max-width:1180px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}'+
+ '@media(min-width:900px){.ah-st ul{grid-template-columns:repeat(4,minmax(0,1fr));padding:22px 20px}.ah-in{padding-bottom:56px}}'+
+ '.ah-st li{border-left:2px solid #30703f;padding-left:12px}.ah-st b{display:block;font:600 clamp(20px,2.2vw,28px)/1.1 "Cormorant Garamond",Georgia,serif;color:#fff}.ah-st span{font-size:13px;color:#b8c7be}'+
+ '</style><section class="ah" aria-label="Wolflano"><div class="ah-bg">'+bg+'</div><div class="ah-in"><p class="ah-eb">Wolflano · kadın ve erkek giyim</p>'+
+ '<h1>Kumaşın ağırlığı, <em>markanın imzası.</em></h1>'+
+ '<p class="ah-l">Ağır pamuk tişörtten kapüşonluya premium koleksiyon. Firmanız için logonuz ve etiketinizle, en az 100 adetten üretiyoruz.</p>'+
+ '<div class="ah-cta"><a class="ah-p" href="#katalog">Kataloğu gör</a><button type="button" class="ah-s" data-kyn="kat" data-v="">Teklif iste</button></div></div></section>'+
+ '<section class="ah-st"><ul><li><b>100 adet</b><span>en az sipariş, renk ve beden karışık</span></li><li><b>Brother DTG</b><span>baskı teknolojisi</span></li><li><b>Türkiye ve Avrupa</b><span>teslimat</span></li><li><b>Kadın, erkek, çocuk</b><span>koleksiyon</span></li></ul></section>';}
 function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   var ok='<svg viewBox="0 0 24 24" fill="none" stroke="#1d7a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
   var ar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -4211,7 +4238,7 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
     '<li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Havale / EFT</b>ile güvenli ödeme</span></li>'+
     '<li><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span><b>Kişiye özel</b>siparişe özel üretim</span></li>'+
     '</ul></div></section>';
-  return '<div class="an">'+kmpSlider()+top+
+  return '<div class="an">'+anaHero()+kmpSlider()+top+
   /* Görselli kampanya alanları (Çiçeksepeti gibi): büyük fotoğraf, kısa ve kalın başlık, tek dokunuş */
   '<section class="an-bn"><div class="an-w">'+
     [['studyo.html','img/ana-kart-tisort.webp?v=3','Kendi tişörtünü','tasarla','Fotoğraf, yazı ya da şablon · 2 dakikada','#eef1ef'],
@@ -5525,6 +5552,7 @@ function katAd(p){return 'Wolflano '+(p.g?p.g+' g ':'')+p.n.split(' ').map(funct
 var KATD_L={'Length':'Boy','1/2Chest':'1/2 göğüs','Chest':'Göğüs','1/2Waist':'1/2 bel','1/2Bust':'1/2 göğüs','Shoulder':'Omuz','Sleeve':'Kol','1/2Hip':'1/2 kalça','Hem':'Paça','Height (cm)':'Kişi boyu (cm)','Weight (kg)':'Kilo (kg)'};
 function katdYukle(){if(window.KAT_D||window.__katdY)return;window.__katdY=1;var s=document.createElement('script');s.src='katalog/detay.js?v=1';s.onload=function(){if(/^#(tk|bk)-/.test(location.hash))route();};s.onerror=function(){window.__katdY=0;};document.head.appendChild(s);}
 function katDetay(code,pr){
+ if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
  var p=KAT.filter(function(x){return x.k===code;})[0];
  if(!p)return '<div class="wrap" style="padding:60px 0"><h1>Ürün bulunamadı</h1><p><a href="#'+(pr?'baskisiz':'katalog')+'">Kataloğa dön</a></p></div>';
  if(!window.KAT_D){katdYukle();return kynCss()+katCss()+katdCss()+'<div class="kyn kat ktd"><div class="ky-w"><p style="padding:80px 0;color:var(--km)">Ürün bilgileri yükleniyor…</p></div></div>';}
