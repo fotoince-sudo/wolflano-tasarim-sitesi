@@ -5657,6 +5657,10 @@ var require_kurulum = __commonJS({
           }
           await c.query("insert into public.wf_ayar(k, v) values ('seo-kadin-erkek', '2026-12-23') on conflict (k) do nothing");
         });
+        await adim("deneme teklifini sil", async () => {
+          const r = await c.query("delete from public.admin_kv where id like 'kurumsal:%' and data->>'firma' = 'DENEME KAYDI - silinecek' returning data->>'logo_path' as logo");
+          rapor.push(["  silinen deneme teklifi", String(r.rowCount)]);
+        });
         await adim("eski adresleri \xE7evir", async () => {
           const done = await c.query("select v from public.wf_ayar where k = 'url'");
           if (done.rows[0] && done.rows[0].v === ayar2.publicUrl) return;
