@@ -4206,7 +4206,7 @@ function anaRC(){var wa='#kurumsal';try{wa=kurWa('Merhaba, kurumumuz için toplu
   /* 2026-12-12: Koleksiyon, Wolf çizsin, Hediye ve Toplu baskı yuvarlakları kaldırıldı (menüde yerleri var) */
   return '<nav class="an-rc" aria-label="Kategoriler">'+rc.map(function(c){var ext=/^https?:/.test(c[0]);return '<a href="'+esc(c[0])+'"'+(ext?' target="_blank" rel="noopener"':'')+(c[4]?' data-hdgo="'+c[4]+'"':'')+'><i>'+(c[1]?'<img src="'+esc(c[1])+'" alt="" loading="lazy">':c[3])+'</i><span>'+c[2]+'</span></a>';}).join('')+'</nav>';}
 /* 2026-12-23: Ana sayfa en üst bölüm (PODpartner hakkımızda sayfasındaki yapı, içerik Wolflano'nun): yavaş geçişli model fotoğrafları, iki parçalı slogan, iki düğme, gerçek bilgilerden güven şeridi. Video gelince .ah-bg içine eklenir. */
-function anaHero(){
+function anaHero(kat){
  if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
  var F=[['img/katalog/katalog-hero.webp','img/katalog/wl-t17.webp','Logolu ağır pamuk tişört giyen kadın ve erkek modeller'],['img/katalog/ana-hero-2.webp','img/katalog/wl-u01.webp','Polo ve uzun kollu tişört giyen modeller'],['img/katalog/ana-hero-3.webp','img/katalog/wl-k09.webp','Çocuk sweatshirt ve tişört giyen modeller']];
  var bg=F.map(function(f,i){return '<picture class="ah-f ah-f'+i+'"><source media="(max-width:700px)" srcset="'+f[1]+'" width="640" height="800"><img src="'+f[0]+'" width="1920" height="800" alt="'+(i?'':f[2])+'"'+(i?' loading="lazy" aria-hidden="true"':' fetchpriority="high"')+'></picture>';}).join('');
@@ -4228,11 +4228,15 @@ function anaHero(){
  '.ah-st{position:relative;z-index:2;background:#0f1a14;color:#fff}.ah-st ul{list-style:none;margin:0 auto;padding:16px 20px;max-width:1180px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}'+
  '@media(min-width:900px){.ah-st ul{grid-template-columns:repeat(4,minmax(0,1fr));padding:22px 20px}.ah-in{padding-bottom:56px}}'+
  '.ah-st li{border-left:2px solid #30703f;padding-left:12px}.ah-st b{display:block;font:600 clamp(20px,2.2vw,28px)/1.1 "Cormorant Garamond",Georgia,serif;color:#fff}.ah-st span{font-size:13px;color:#b8c7be}'+
- '</style><section class="ah" aria-label="Wolflano"><div class="ah-bg">'+bg+'</div><div class="ah-in"><p class="ah-eb">Wolflano · kadın ve erkek giyim</p>'+
+ '</style><section class="ah" aria-label="Wolflano"><div class="ah-bg">'+bg+'</div><div class="ah-in"><p class="ah-eb">'+(kat?'Koleksiyon · kadın, erkek ve çocuk':'Wolflano · kadın ve erkek giyim')+'</p>'+
  '<h1>Kumaşın ağırlığı, <em>markanın imzası.</em></h1>'+
  '<p class="ah-l">Ağır pamuk tişörtten kapüşonluya premium koleksiyon. Firmanız için logonuz ve etiketinizle, en az 100 adetten üretiyoruz.</p>'+
- '<div class="ah-cta"><a class="ah-p" href="#koleksiyon">Koleksiyonu gör</a><button type="button" class="ah-s" data-kyn="kat" data-v="">Toptan teklif iste</button></div></div></section>'+
- '<section class="ah-st"><ul><li><b>100 adet</b><span>en az sipariş, renk ve beden karışık</span></li><li><b>Brother DTG</b><span>baskı teknolojisi</span></li><li><b>Türkiye ve Avrupa</b><span>teslimat</span></li><li><b>Kadın, erkek, çocuk</b><span>koleksiyon</span></li></ul></section>';}
+ '<div class="ah-cta">'+(kat?'<button type="button" class="ah-p" data-ahgo="katGr">Ürünlere bak</button>':'<a class="ah-p" href="#koleksiyon">Koleksiyonu gör</a>')+'<button type="button" class="ah-s" data-kyn="kat" data-v="">Toptan teklif iste</button></div></div></section>'+(kat?'':
+ '<section class="ah-st"><ul><li><b>100 adet</b><span>en az sipariş, renk ve beden karışık</span></li><li><b>Brother DTG</b><span>baskı teknolojisi</span></li><li><b>Türkiye ve Avrupa</b><span>teslimat</span></li><li><b>Kadın, erkek, çocuk</b><span>koleksiyon</span></li></ul></section>');}
+/* 2026-12-23 Ergün: ana sayfa ve Koleksiyon bannerları yer değiştirdi. Ana sayfada iki yollu banner (bnIki), Koleksiyon'da kumaş bannerı (anaHero(1)). */
+function ahStat(){var h=anaHero();var i=h.indexOf('<section class="ah-st">');return h.slice(0,h.indexOf('</style>')+8)+h.slice(i);}
+function bnIki(){return kynCss()+katCss()+'<div class="kyn kat"><section class="kt-hero"><img src="img/katalog/katalog-hero.webp" width="1920" height="800" alt="Ağır pamuk tişört giyen kadın ve erkek modeller" fetchpriority="high"><div class="kt-ov"><div class="ky-w"><p class="ky-eb">Koleksiyon · kadın, erkek ve çocuk</p><h1>Sade, ağır, iyi kesim.</h1><p>Ağır pamuk tişörtten kapüşonluya, pijamadan çocuk ürünlerine. Tek adet satış ve kişiselleştirme ürün ürün açılıyor. Firmanız için aynı ürünler logonuz ve etiketinizle 100 adetten üretilir; renk ve beden karışık olabilir.</p><div class="ky-cta"><button type="button" class="ky-b" data-kyn="kat" data-v="">Toptan teklif iste</button><a class="ky-b o" href="#tasarla">Kişiye özel ürün seç ve tasarla</a></div><p class="kt-not">Toptan teklif iste, kurumsal teklif formunu açar. Kişiye özel bölümünde şimdilik tasarıma hazır ürünlerimiz var; koleksiyondaki ürünler oraya tek tek ekleniyor.</p></div></div></section></div>';}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ahgo]');if(!b)return;var t=document.getElementById(b.dataset.ahgo);if(t){var y=t.getBoundingClientRect().top+window.scrollY-90;window.scrollTo({top:y,behavior:'smooth'});}});
 function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   var ok='<svg viewBox="0 0 24 24" fill="none" stroke="#1d7a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
   var ar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -4254,7 +4258,7 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
     '<li><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span><b>Kişiye özel</b>siparişe özel üretim</span></li>'+
     '</ul></div></section>';
   /* 2026-12-23: ana sayfadaki kupa kampanyası bannerı (ikHero, 320 TL değil 200 TL) Ergün'ün isteğiyle kaldırıldı; geri koymak için kmpSlider() buraya eklenir */
-  return '<div class="an">'+anaHero()+top+
+  return '<div class="an">'+bnIki()+ahStat()+top+
   /* Görselli kampanya alanları (Çiçeksepeti gibi): büyük fotoğraf, kısa ve kalın başlık, tek dokunuş */
   '<section class="an-bn"><div class="an-w">'+
     [['#tasarla','img/ana-kart-tisort.webp?v=3','Kendi tişörtünü','tasarla','Fotoğraf, yazı ya da şablon · 2 dakikada','#eef1ef'],
@@ -5546,8 +5550,7 @@ function katHTML(){
  if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
  var cats=KAT_CAT.filter(function(c){return KAT.some(function(p){return p.c===c[0];});});
  var nav='<button type="button" class="on" data-kat="hepsi">Tümü <small>'+KAT.length+'</small></button>'+cats.map(function(c,i){var n=KAT.filter(function(p){return p.c===c[0];}).length;return '<button type="button" data-kat="'+c[0]+'">'+(i+1)+'. '+esc(c[1])+' <small>'+n+'</small></button>';}).join('');
- return kynCss()+katCss()+'<div class="kyn kat">'+
- '<section class="kt-hero"><img src="img/katalog/katalog-hero.webp" width="1920" height="800" alt="Ağır pamuk tişört giyen kadın ve erkek modeller"><div class="kt-ov"><div class="ky-w"><p class="ky-eb">Koleksiyon · kadın, erkek ve çocuk</p><h1>Sade, ağır, iyi kesim.</h1><p>Ağır pamuk tişörtten kapüşonluya, pijamadan çocuk ürünlerine. Tek adet satış ve kişiselleştirme ürün ürün açılıyor. Firmanız için aynı ürünler logonuz ve etiketinizle 100 adetten üretilir; renk ve beden karışık olabilir.</p><div class="ky-cta"><button type="button" class="ky-b" data-kyn="kat" data-v="">Toptan teklif iste</button><a class="ky-b o" href="#tasarla">Stüdyoda ürün seç ve tasarla</a></div><p class="kt-not">Toptan teklif iste, kurumsal teklif formunu açar. Stüdyoda şimdilik stüdyo ürünlerimiz var; koleksiyondaki ürünler stüdyoya tek tek ekleniyor.</p></div></div></section>'+
+ return kynCss()+katCss()+anaHero(1)+'<div class="kyn kat">'+
  '<div class="ky-w kt-lay"><aside class="kt-side"><h2><span>Kategoriler</span><span>'+cats.length+'</span></h2><div class="kt-cats" role="tablist">'+nav+'</div>'+
  '<div class="kt-cin" aria-label="Kimin için">'+[['','Hepsi'],['k','Kadın'],['e','Erkek'],['c','Çocuk']].map(function(x,i){return '<button type="button" data-katx="'+x[0]+'"'+(i?'':' class="on"')+'>'+x[1]+'</button>';}).join('')+'</div>'+
  '<button type="button" class="ky-b kt-q" data-kyn="kat" data-v="">Toptan teklif iste</button></aside>'+
