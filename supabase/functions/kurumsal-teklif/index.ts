@@ -1,5 +1,5 @@
 // Kurumsal teklif talebi (23.12.2026). Üyelik gerekmez: firma formu doldurur, logo dosyasını ekler.
-// Kayıt "kurumsal_teklif" tablosuna, logo ve stüdyo tasarımı özel "belgeler" deposuna (kurumsal/<id>-logo.*) yazılır.
+// Kayıt mevcut "admin_kv" tablosuna (id "kurumsal:<uuid>", yalnız yönetici okur; yeni tablo gerekmez), logo ve stüdyo tasarımı özel "belgeler" deposuna (kurumsal/<id>-logo.*) yazılır.
 // info@ adresine bildirim, firmaya kısa bir "talebiniz bize ulaştı" e-postası gider. Sitede fiyat yok; teklif elle verilir.
 // Betiksiz form (Shopify sayfası): "donus" alanında izinli bir adres gelirse JSON yerine o adrese 303 ile döner (#teklif-ok ya da #teklif-hata).
 // Kötüye kullanıma karşı: gizli "web" alanı dolu gelirse sessizce kabul edilmiş gibi döner; aynı IP'den saatte en çok 5 talep.
@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
     const ih = await ipHash(req);
     if (ih) {
       const since = new Date(Date.now() - 3600_000).toISOString();
-      const c = await sb(`/rest/v1/kurumsal_teklif?select=id&ip_hash=eq.${ih}&created_at=gte.${encodeURIComponent(since)}`, { headers: { Prefer: "count=exact", Range: "0-0" } });
+      const c = await sb(`/rest/v1/admin_kv?select=id&id=like.kurumsal:*&data->>ip_hash=eq.${ih}&updated_at=gte.${encodeURIComponent(since)}`, { headers: { Prefer: "count=exact", Range: "0-0" } });
       const n = +(c.headers.get("content-range") || "").split("/")[1] || 0;
       if (n >= 5) return yanit({ error: "rate", message: T.rate }, 429);
     }
@@ -109,8 +109,9 @@ Deno.serve(async (req) => {
     if (lExt && logo instanceof File) { const p = `kurumsal/${id}-logo.${lExt}`; if (await put(p, logo, lExt)) row.logo_path = p; }
     if (tExt && tas instanceof File) { const p = `kurumsal/${id}-tasarim.${tExt}`; if (await put(p, tas, tExt)) row.tasarim_path = p; }
 
-    const r = await sb(`/rest/v1/kurumsal_teklif`, { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });
-    // Tabloya yazılamazsa (ör. tablo henüz yok) talep kaybolmasın: info@ e-postası tek kayıt olur; e-posta da gidemezse hata döner.
+    const kayit = { ...row, created_at: new Date().toISOString(), status: "yeni", admin_notu: "" };
+    const r = await sb(`/rest/v1/admin_kv`, { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ id: "kurumsal:" + id, data: kayit, updated_at: kayit.created_at }) });
+    // Kayıt yazılamazsa talep kaybolmasın: info@ e-postası tek kayıt olur; e-posta da gidemezse hata döner.
     const kayitli = r.ok;
     if (!kayitli) { console.error("kurumsal", r.status, (await r.text()).slice(0, 200)); if (!smtpReady()) return yanit({ error: "fail", message: T.fail }, 500); }
 
