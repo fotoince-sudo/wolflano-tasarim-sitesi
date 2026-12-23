@@ -1,5 +1,5 @@
 # Wholesale catalogue / Großhandelskatalog: Shopify sayfa gövdesi (betiksiz). Veri: index.html'deki KAT ile aynı kaynak (items.json, tedarikçi kodu olmadan).
-import json, html, re, sys
+import json, html, re, sys, urllib.parse
 e = html.escape
 items = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "katalog-veri.json"))
 IMG = 'https://wolflano.com.tr/'
@@ -150,13 +150,15 @@ def page(L):
         h.append(f'<h2 class="k-h" id="k-{c[0]}">{e(c[1])}</h2><div class="k-gr">')
         for it in [i for i in items if i['c'] == c[0]]:
             nm = wname(it, L)
-            im = f'<a href="#d-{it["k"]}"><img src="{IMG}{it["i"]}" width="640" height="800" alt="{e(nm)}" loading="lazy"></a>' if it['i'] else f'<div class="k-ph">{e(x["ph"])}</div>'
+            pu = (('/de-de' if L == 'de' else '') + '/products/wolflano-' + it['k'].lower() + '-' + re.sub('[^a-z0-9]+', '-', it['en'].lower()).strip('-')) if it['i'] else f'#d-{it["k"]}'
+            qu = x['path'].replace('#teklif', '?urun=' + urllib.parse.quote(nm + ' (' + it['k'] + ')') + '#teklif')
+            im = f'<a href="{pu}"><img src="{IMG}{it["i"]}" width="640" height="800" alt="{e(nm)}" loading="lazy"></a>' if it['i'] else f'<div class="k-ph">{e(x["ph"])}</div>'
             sp = ' · '.join(p for p in [f'{it["g"]} {x["gsm"]}' if it['g'] else '', fab(it['f'], L), f'{x["size"]} {it["s"]}'] if p)
             tag = it['k'] + ' · ' + x[it['x']] + (' · ' + x['pr'] if it.get('d') else '')
-            h.append(f'<div class="k-c"><div class="k-im">{im}<span class="k-moq">{x["moq"]}</span></div><div class="k-b"><small>{e(tag)}</small><b>{e(nm)}</b><span>{e(sp)}</span><a href="#d-{it["k"]}" style="padding-top:6px;color:var(--ink);text-decoration:underline;font-weight:700">{DX[L]["det"]}</a><a href="{x["path"]}">{e(x["q"])} →</a></div></div>')
+            h.append(f'<div class="k-c"><div class="k-im">{im}<span class="k-moq">{x["moq"]}</span></div><div class="k-b"><small>{e(tag)}</small><b><a href="{pu}" style="color:inherit;text-decoration:none">{e(nm)}</a></b><span>{e(sp)}</span><a href="{pu}" style="padding-top:6px;color:var(--ink);text-decoration:underline;font-weight:700">{DX[L]["det"]}</a><a href="{e(qu)}">{e(x["q"])} →</a></div></div>')
         h.append('</div>')
     h.append(f'<div class="k-end"><b style="font-size:20px">{e(x["endT"])}</b><p>{e(x["endL"])}</p><a class="k-a" href="{x["path"]}">{e(x["q"])}</a></div><p class="k-note">{e(x["note"])}</p></div>')
-    h.append(f'<style>{DCSS}</style><div class="wfkd">' + ''.join(detail(it, L, it['c']) for it in items) + '</div>')
+    h.append(f'<style>{DCSS}</style><div class="wfkd">' + ''.join(detail(it, L, it['c']) for it in items if not it['i']) + '</div>')
     return ''.join(h)
 for L in ('en', 'de'): open(f'body_{L}.html', 'w').write(page(L))
 print('ok')
