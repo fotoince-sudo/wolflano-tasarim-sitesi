@@ -110,7 +110,9 @@ Deno.serve(async (req) => {
     if (tExt && tas instanceof File) { const p = `kurumsal/${id}-tasarim.${tExt}`; if (await put(p, tas, tExt)) row.tasarim_path = p; }
 
     const r = await sb(`/rest/v1/kurumsal_teklif`, { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });
-    if (!r.ok) { console.error("kurumsal", r.status, (await r.text()).slice(0, 200)); return yanit({ error: "fail", message: T.fail }, 500); }
+    // Tabloya yazılamazsa (ör. tablo henüz yok) talep kaybolmasın: info@ e-postası tek kayıt olur; e-posta da gidemezse hata döner.
+    const kayitli = r.ok;
+    if (!kayitli) { console.error("kurumsal", r.status, (await r.text()).slice(0, 200)); if (!smtpReady()) return yanit({ error: "fail", message: T.fail }, 500); }
 
     if (smtpReady()) {
       const info = Deno.env.get("SMTP_USER")!;
@@ -118,14 +120,23 @@ Deno.serve(async (req) => {
       const html = frame({
         title: `Yeni kurumsal teklif talebi · ${firma}`,
         pre: `${adet} adet · ${urun}`,
-        body: `<table role="presentation" style="font-size:14px">${satir("Firma", firma)}${satir("Yetkili", yetkili)}${satir("E-posta", mail)}${satir("Telefon", row.tel)}${satir("Ürün", urun)}${satir("Adet", String(adet))}${satir("Renkler", row.renkler)}${satir("Bedenler", row.bedenler ? Object.entries(row.bedenler).map(([k, v]) => k + ": " + v).join(", ") : (row.beden_sonra ? "sonra iletilecek" : ""))}${satir("Baskı yerleri", yerler.join(", "))}${satir("Markalama", marka.join(", "))}${satir("Teslim tarihi", row.teslim_tarihi || "")}${satir("Teslim yeri", row.teslim_yeri)}${satir("Kaynak", kaynak + " · " + dil)}${satir("Logo", row.logo_path ? "eklendi" : "yok")}${satir("Stüdyo tasarımı", row.tasarim_path ? "eklendi" : "")}</table>${row.notu ? `<p style="margin:14px 0 0"><b>Not:</b> ${esc(row.notu)}</p>` : ""}<p style="margin:14px 0 0">Ayrıntılar ve logo: Yönetim → Kurumsal sekmesi.</p>`,
+        body: `<table role="presentation" style="font-size:14px">${satir("Firma", firma)}${satir("Yetkili", yetkili)}${satir("E-posta", mail)}${satir("Telefon", row.tel)}${satir("Ürün", urun)}${satir("Adet", String(adet))}${satir("Renkler", row.renkler)}${satir("Bedenler", row.bedenler ? Object.entries(row.bedenler).map(([k, v]) => k + ": " + v).join(", ") : (row.beden_sonra ? "sonra iletilecek" : ""))}${satir("Baskı yerleri", yerler.join(", "))}${satir("Markalama", marka.join(", "))}${satir("Teslim tarihi", row.teslim_tarihi || "")}${satir("Teslim yeri", row.teslim_yeri)}${satir("Kaynak", kaynak + " · " + dil)}${satir("Logo", row.logo_path ? "eklendi" : "yok")}${satir("Stüdyo tasarımı", row.tasarim_path ? "eklendi" : "")}</table>${row.notu ? `<p style="margin:14px 0 0"><b>Not:</b> ${esc(row.notu)}</p>` : ""}<p style="margin:14px 0 0">${kayitli ? "Ayrıntılar: Yönetim → Kurumsal sekmesi." : "<b>Bu talep yönetim paneline kaydedilemedi; bu e-posta tek kayıttır.</b>"} Logo ve stüdyo tasarımı ekte (varsa).</p>`,
       });
       const o = OK_T[dil];
-      const p = Promise.allSettled([
-        sendMail({ to: info, replyTo: mail, subject: `Kurumsal teklif · ${firma} · ${adet} adet`, html, text: `${firma} ${adet} adet ${urun} için teklif istedi. ${yetkili} · ${mail} · ${row.tel}` }),
-        sendMail({ to: mail, subject: `Wolflano · ${o.t}`, html: frame({ title: o.t, body: o.b(esc(yetkili), adet) }) }),
-      ]);
-      try { (globalThis as any).EdgeRuntime?.waitUntil(p); } catch { /* */ }
+      const ekler: { filename: string; content: Uint8Array; contentType?: string }[] = [];
+      try {
+        if (lExt && logo instanceof File && logo.size <= 10_000_000) ekler.push({ filename: `logo-${firma.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 40)}.${lExt}`, content: new Uint8Array(await logo.arrayBuffer()), contentType: CT[lExt] });
+        if (tExt && tas instanceof File) ekler.push({ filename: `studyo-tasarim.${tExt}`, content: new Uint8Array(await tas.arrayBuffer()), contentType: CT[tExt] });
+      } catch { /* ek olmadan da gider */ }
+      const bilgi = sendMail({ to: info, replyTo: mail, subject: `Kurumsal teklif · ${firma} · ${adet} adet`, html, text: `${firma} ${adet} adet ${urun} için teklif istedi. ${yetkili} · ${mail} · ${row.tel}`, attachments: ekler });
+      const onay = sendMail({ to: mail, subject: `Wolflano · ${o.t}`, html: frame({ title: o.t, body: o.b(esc(yetkili), adet) }) });
+      if (!kayitli) {
+        try { await bilgi; } catch (e) { console.error("kurumsal mail", String(e)); return yanit({ error: "fail", message: T.fail }, 500); }
+        const p = onay.catch(() => {}); try { (globalThis as any).EdgeRuntime?.waitUntil(p); } catch { /* */ }
+      } else {
+        const p = Promise.allSettled([bilgi, onay]);
+        try { (globalThis as any).EdgeRuntime?.waitUntil(p); } catch { /* */ }
+      }
     }
     return yanit({ ok: true });
   } catch (e) {
