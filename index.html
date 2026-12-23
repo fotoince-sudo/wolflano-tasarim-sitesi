@@ -5521,7 +5521,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  else{[].forEach.call(document.querySelectorAll('.kt-cin button'),function(x){x.classList.toggle('on',x===b);});}
  katFiltre();});
 /* Ürün detay sayfası (#tk-KOD toptan, #bk-KOD baskısız): üretici ürün sayfasıyla aynı alanlar, aynı sıra; ad Wolflano markasıyla, kod WL- */
-function katAd(p){return 'Wolflano '+(p.g?p.g+' g ':'')+p.n;}
+function katAd(p){return 'Wolflano '+(p.g?p.g+' g ':'')+p.n.split(' ').map(function(w){return /^(ve|ile)$/.test(w)?w:w.charAt(0).toLocaleUpperCase('tr')+w.slice(1);}).join(' ');}
 var KATD_L={'Length':'Boy','1/2Chest':'1/2 göğüs','Chest':'Göğüs','1/2Waist':'1/2 bel','1/2Bust':'1/2 göğüs','Shoulder':'Omuz','Sleeve':'Kol','1/2Hip':'1/2 kalça','Hem':'Paça','Height (cm)':'Kişi boyu (cm)','Weight (kg)':'Kilo (kg)'};
 function katdYukle(){if(window.KAT_D||window.__katdY)return;window.__katdY=1;var s=document.createElement('script');s.src='katalog/detay.js?v=1';s.onload=function(){if(/^#(tk|bk)-/.test(location.hash))route();};s.onerror=function(){window.__katdY=0;};document.head.appendChild(s);}
 function katDetay(code,pr){
@@ -5580,7 +5580,7 @@ function katdCss(){return '<style>'+
  '.ktd-qs{display:grid;gap:0;margin:0;border:1px solid var(--kl);border-radius:14px;background:#fff;overflow:hidden}.ktd-qs div{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:11px 14px;border-top:1px solid var(--kl)}.ktd-qs div:first-child{border-top:0}.ktd-qs dt{color:var(--km);font-size:14px}.ktd-qs dd{margin:0;font-weight:700;font-size:14px}'+
  '.ktd-tp{display:inline-block;margin-top:10px;border:1px solid var(--green,#30703f);color:var(--green,#30703f);font:800 12px var(--ui);padding:6px 12px;border-radius:999px}'+
  '.ktd-sec{display:grid;gap:18px;margin-top:30px}@media(min-width:900px){.ktd-sec{grid-template-columns:1fr 1fr;gap:28px}}.ktd-sec>section{min-width:0;background:#fff;border:1px solid var(--kl);border-radius:18px;padding:20px}'+
- '.ktd-sec h2{font:600 26px "Cormorant Garamond",Georgia,serif;margin:0 0 12px}.ktd-sec p{margin:0;line-height:1.6}.ktd-ts{width:100%;border-collapse:collapse;font-size:14px}.ktd-ts th{text-align:left;color:var(--km);font-weight:600;padding:9px 0;width:42%;border-top:1px solid var(--kl)}.ktd-ts td{padding:9px 0;font-weight:700;border-top:1px solid var(--kl)}.ktd-ts tr:first-child>*{border-top:0}'+
+ '.ktd-sec h2{font:600 26px "Cormorant Garamond",Georgia,serif;margin:0 0 12px}.ktd-sec p{margin:0;line-height:1.6}.ktd-ts{width:100%;border-collapse:collapse;font-size:14px}.ktd-ts th{text-align:left;color:var(--km);font-weight:600;padding:9px 0;width:42%;border-top:1px solid var(--kl)}.ktd-ts td{padding:9px 0;font-weight:700;border-top:1px solid var(--kl)}.ktd-ts tr:first-child>*{border-top:0}.ktd-ts th,.ktd-ts td{border-bottom:0!important;text-transform:none;letter-spacing:0;font-size:14px}'+
  '.ktd-ft{margin:0;padding-left:18px;line-height:1.7;font-size:15px}.ktd-n{color:var(--km);font-size:13px;margin-bottom:10px!important}'+
  '.ktd-tw{overflow-x:auto}.ktd-t{border-collapse:collapse;font-size:14px;min-width:100%}.ktd-t th,.ktd-t td{border:1px solid var(--kl);padding:8px 10px;text-align:center;white-space:nowrap}.ktd-t thead th{background:#0f1a14;color:#fff}.ktd-t tbody th{text-align:left;background:#f4f6f5}'+
  '.ktd-si{width:100%;height:auto;display:block;border:1px solid var(--kl);border-radius:10px;margin-top:10px}'+
