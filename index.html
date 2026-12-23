@@ -8191,6 +8191,11 @@ function ayHazir(IMG,FB){
 (function(){
   var SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+  /* 2026-12-23: açık kalan sekme ya da ana ekran uygulaması eski sürümde kalmasın. Ziyaretçi sayfaya geri döndüğünde yeni yayın varsa sayfa yenilenir (yazılmış form varsa beklenir). */
+  (function(){var cur=function(){var a=[].slice.call(document.scripts).map(function(x){return (x.src.match(/app-[a-f0-9]+\.js/)||[''])[0];}).filter(Boolean);return a[0]||'';},c=cur(),last=0;if(!c)return;
+   function dolu(){return [].some.call(document.querySelectorAll('input[type=text],input[type=email],input[type=tel],input:not([type]),textarea'),function(i){return i.value&&i.value!==i.defaultValue;});}
+   function chk(){if(Date.now()-last<30000)return;last=Date.now();fetch('/?surum='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=t.match(/app-[a-f0-9]+\.js/);if(m&&m[0]!==c&&!dolu())location.reload();}).catch(function(){});}
+   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});window.addEventListener('focus',chk);})();
   window.wfIsApp=SA;if(SA){document.documentElement.classList.add('wfapp');var st0=document.createElement('style');st0.textContent='.fapp{display:none!important}';document.head.appendChild(st0);return;}
   var dp=null,ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),inapp=/Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview|Line\//i.test(ua);
   function g(k){try{return localStorage.getItem(k);}catch(_){return null;}}function s(k,v){try{localStorage.setItem(k,v);}catch(_){}}
