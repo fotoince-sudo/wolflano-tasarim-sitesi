@@ -74,6 +74,21 @@ body.tabon #hint{display:none!important}
 .wphic{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid #30703f;background:var(--panel2);color:#30703f;display:grid;place-items:center;padding:0;cursor:pointer}.wphic[hidden]{display:none}.wphic .i{width:20px;height:20px}
 .wst2{min-width:0}.wst2 .wstl{flex:none}.wst2 #wolfSt{flex:1;min-width:0}
 </style>
+<style id="wfMasa">
+/* 2026-12-23 Masaüstü: araç paneli sağda sabit sütun, ürün solda bütün ekranı kullanır; panel kapanınca ürün tüm genişliğe yayılır */
+@media (min-width:1000px) and (orientation:landscape){
+#app{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto}
+#app>header.top{grid-column:1/-1;grid-row:1}
+#app>.sub{grid-column:1/-1;grid-row:2}
+#app>#sideBar{grid-column:1;grid-row:3}
+#app>#wrap{grid-column:1;grid-row:4;min-height:0}
+#app>#guide{grid-column:1;grid-row:5}
+#app>#ctx{grid-column:1;grid-row:6}
+#app>#sheet{grid-column:2;grid-row:3/7;width:clamp(340px,26vw,430px);height:auto!important;max-height:none!important;min-height:0;border-top:0;border-left:1px solid var(--line);overflow-y:auto;overflow-x:hidden;box-shadow:-8px 0 24px rgba(16,26,20,.05)}
+#app>#tabs{grid-column:1/-1;grid-row:7}
+}
+</style>
+<style id="wfTeklif">html:not(.wfteklif) #rsBaslik,html:not(.wfteklif) #rsRow,html:not(.wfteklif) #rsTog{display:none!important}</style>
 </head><body>
 <title>Online Tasarım Stüdyosu · Tişört, Kupa, Canvas · Kendin Tasarla | Wolflano</title>
 <meta name="description" content="Ücretsiz online tasarım stüdyosu: tişört, sweatshirt, kapüşonlu, polo, şapka, kupa ve kanvas tabloyu kendin tasarla. Yazı, fotoğraf ve hazır tasarımlar ekle; gördüğün gibi basıp Türkiye'nin her yerine gönderelim.">
@@ -965,7 +980,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
     <div class="panel" data-p="text" hidden>
       <!-- Sıra: yazıyı yaz/ekle → yazı tipi → hazır stiller → şekil → görünüm → ince ayarlar -->
       <div class="txtop"><label class="fld txin"><span>Yazıyı düzenle</span><textarea id="textIn" rows="1" maxlength="200" placeholder="Yazını buraya yaz" autocomplete="off" enterkeyhint="enter"></textarea></label><button type="button" id="bigTxBtn" aria-label="Büyük kutuda yaz" title="Büyük kutuda yaz (yazıya çift dokunarak da açılır)"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button class="primary" id="addText">+ Yeni yazı</button></div>
-      <div class="mini-title">İsim ve numara <em>her ürüne ayrı basılır</em></div>
+      <div class="mini-title" id="rsBaslik">İsim ve numara <em>her ürüne ayrı basılır</em></div>
       <div class="fxrow" id="rsRow"></div>
       <div class="rstog" id="rsTog" hidden></div>
       <div class="mini-title">Yazı tipi</div>
@@ -5925,7 +5940,8 @@ function openTab(name,focusInput){
   $$('.panel').forEach(function(p){p.hidden=p.dataset.p!==name;});
   $$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===name);});
   /* Kullanıcı kendisi yakınlaştırdıysa (iki parmak ya da büyüteç) panel açılınca görünüm değişmez */
-  if(!view.uz){view.fit='area';resetZoom();}syncFitBtn();
+  /* 2026-12-23: geniş ekranda panel yanda açılır, ürün bütün kalır (baskı alanına yakınlaşma yalnız dar ekranda) */
+  if(!view.uz){view.fit=wfMasaYan()?'shirt':'area';resetZoom();}syncFitBtn();
   if(name==='tpl')apShow(AP.on);
   if(name==='opt')renderOpt();
   sheet.classList.toggle('tall',name==='wolf');
@@ -5937,6 +5953,7 @@ function openTab(name,focusInput){
   if(name==='text'&&focusInput){setTimeout(function(){if(!textIn.disabled){textIn.focus();textIn.select();}},80);}
   layout();
 }
+function wfMasaYan(){try{return matchMedia('(min-width:1000px) and (orientation:landscape)').matches;}catch(_){return false;}}
 function closeTab(){
   apSaveScroll();view.tab=null;sheet.hidden=true;document.body.classList.remove('tabon');setTimeout(syncOpt,0);
   $$('#tabs button').forEach(function(b){b.classList.remove('on');});
@@ -5991,6 +6008,10 @@ var RS_K=[
   {n:'Numara',items:[TX('10','Anton','ink',140,0,0,0,{rs:'num'})],pv:['10','Anton']},
   {n:'İsim',items:[TX('İSİM','Oswald','ink',34,-60,0,0,{rs:'name'})],pv:['İSİM','Oswald']}
 ];
+/* 2026-12-23 (Ergün): İsim ve numara (forma) yalnız kurumsal teklif modunda; normal stüdyoda bölüm ve isim/numaralı şablonlar gizli. Kurumsal mod: adres sonuna &teklif=1 (ya da &kurumsal=1) */
+var WF_TEKLIF=/[?&](teklif|kurumsal)=1(&|$)/.test(location.search);
+if(WF_TEKLIF)document.documentElement.classList.add('wfteklif');
+else{try{TPLS=TPLS.filter(function(t){return !(t.items||[]).some(function(it){return it&&it.fx&&it.fx.rs;});});}catch(_){}}
 function rsRender(){var r=$('#rsRow');if(!r)return;
   if(!r.dataset.ok){r.dataset.ok='1';r.innerHTML=RS_K.map(function(k,i){return '<button class="fx" data-rsk="'+i+'" aria-label="İsim ve numara kalıbı: '+k.n+'"><span class="pv">'+warpSVG({value:k.pv[0],font:k.pv[1],size:30,color:'currentColor',warp:k.pv[2]||'none',wamt:60,look:k.pv[3]||'fill'})+'</span><small>'+k.n+'</small></button>';}).join('');}
   var o=selObj(),t=$('#rsTog');if(!t)return;

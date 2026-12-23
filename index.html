@@ -5457,7 +5457,7 @@ function kynHTML(){
  var tasH=ta&&ta.img?'<div class="ky-tas ky-full"><img src="'+esc(ta.img)+'" alt="Stüdyoda hazırlanan tasarım"><div><b>Stüdyodaki tasarımınız eklendi</b><br><small>'+esc(ta.urun||'')+(ta.renk?' · '+esc(ta.renk):'')+'</small><br><button type="button" class="ky-q" data-kyn="tasSil" style="padding:0;margin-top:4px;background:none;border:0;color:var(--green);font-weight:700;cursor:pointer">Kaldır</button></div></div>':'';
  return kynCss()+'<div class="kyn">'+
  '<section class="ky-hero"><div class="ky-w"><div><p class="ky-eb">Kurumsal · markanız için</p><h1>Markanız, ağır pamukta.</h1><p class="ky-l">Firmanızın logosu ve kendi etiketinizle özel üretim. 100 adetten başlar; her iş baskıdan önce dijital prova ve numuneyle onaylanır.</p>'+
- '<div class="ky-cta"><button type="button" class="ky-b" data-kyn="git" data-v="kynTeklif">Teklif al</button><a class="ky-b o" href="studyo.html?kurumsal=1">Logonu ürün üstünde gör</a></div></div>'+
+ '<div class="ky-cta"><button type="button" class="ky-b" data-kyn="git" data-v="kynTeklif">Teklif al</button><a class="ky-b o" href="studyo.html?kurumsal=1&teklif=1">Logonu ürün üstünde gör</a></div></div>'+
  '<img src="img/kurumsal-kutu-tisort.webp" width="502" height="602" alt="Siyah hediye kutusunda katlanmış Wolflano tişört"></div></section>'+
  '<div class="ky-facts"><div class="ky-w">'+KYN_F.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></div>'+
  '<section class="ky-s"><div class="ky-w"><div class="ky-sh"><h2>Seçki</h2><p>Wolflano\'nun öne çıkardığı kumaşlar. Gramaj, metrekare başına kumaş ağırlığıdır: rakam büyüdükçe kumaş kalınlaşır ve dökümü güzelleşir.</p></div>'+
