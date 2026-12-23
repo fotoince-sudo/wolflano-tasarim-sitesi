@@ -43378,7 +43378,13 @@ function wholesale(d, x, ay) {
   );
   return { p, q, t: money(unit * q), key, pricePending: unit === 0 && base === 0 && !(custom > 0) };
 }
+function withSeedBlanks(d) {
+  const have = d.blanks || [], gone = d.bSeed || [];
+  const add = SEED_BLANKS.filter((s6) => !have.some((b) => b.id === s6.id) && !gone.includes(s6.id));
+  return add.length ? { ...d, blanks: [...have, ...add] } : d;
+}
 function quoteItems(d, input, ay = null) {
+  d = withSeedBlanks(d);
   if (!Array.isArray(input) || !input.length || input.length > 40) {
     throw new CheckoutError("Sepet 1\u201340 kalem i\xE7ermeli.");
   }
@@ -43501,7 +43507,7 @@ function campaignDiscount(d, mugUnits, now = /* @__PURE__ */ new Date(), prize =
   const rate = prize ? 100 : c.rate;
   return discount > 0 ? { label: prize ? "\u015Eifre \xF6d\xFCl\xFC: ikinci kupa \xFCcretsiz" : c.label, rate, count, discount, prize } : null;
 }
-var CheckoutError, money, ADULT, KID, CUT_SIZES, SIDES;
+var CheckoutError, money, ADULT, KID, CUT_SIZES, SIDES, SEED_BLANKS;
 var init_checkout = __esm({
   "../supabase/functions/_shared/checkout.ts"() {
     CheckoutError = class extends Error {
@@ -43536,12 +43542,14 @@ var init_checkout = __esm({
         back: ["a4", "a3"]
       },
       hood: { front: ["a4"], logo: ["logo"], logo2: ["logo2"], back: ["a4", "a3"] },
-      zip: { front: ["logo"], logo2: ["logo2"], back: ["a4", "a3"] },
+      // 2026-12-23: fermuarlılarda fermuarın iki yanına panel (a5l, a5r); ücret kalıbın kendi a5l / a5r değeri
+      zip: { front: ["logo", "a5l"], logo2: ["logo2", "a5r"], back: ["a4", "a3"] },
       polo: { front: ["logo"], logo2: ["logo2"], back: ["a4", "a3"] },
       hat: { front: ["hat"] },
       mug: { front: ["mug"], back: ["mug"] },
       canvas: { front: ["cv3550", "cv5070"] }
     };
+    SEED_BLANKS = [{ "id": "zip-u440", "p": "zip", "cut": "erkek", "name": "A\u011F\u0131r Fermuarl\u0131 Kap\xFC\u015Fonlu (unisex)", "cuts": "Unisex, oversize kesim", "price": 1500, "old": 3e3, "stock": 100, "a4": 150, "logo": 100, "a5l": 120, "a5r": 120, "pv": { "sides": { "front": ["logo", "a5l"], "logo2": ["logo2", "a5r"], "back": ["a4", "a3"] }, "land": { "a4": true }, "areaCm": { "logo": [10, 10], "logo2": [10, 10] }, "panAt": [14, 9.5], "rule": "Fermuar\u0131n iki yan\u0131 ayr\u0131 bas\u0131l\u0131r: sol ve sa\u011F g\xF6\u011F\xFCse 10 \xD7 10 cm logo ya da fermuar\u0131n her iki yan\u0131na A5 dikey (14,8 \xD7 21 cm) panel. Arkada A4 yatay ya da A3 dikey. Hi\xE7bir alan fermuar\u0131n \xFCst\xFCne gelmez." }, "sizes": "S,M,L,XL,2XL", "dims": { "S": [62, 67], "M": [64, 69], "L": [66, 71], "XL": [68, 73], "2XL": [70, 75] }, "phd": { "S": [62, 67], "M": [64, 69], "L": [66, 71], "XL": [68, 73], "2XL": [70, 75] }, "sx": 0.82, "note": "G\xF6\u011F\xFCse logo ya da fermuar\u0131n iki yan\u0131na panel, arkada A4 / A3", "areas": ["\xD6n: sol ve sa\u011F g\xF6\u011F\xFCse 10 \xD7 10 cm logo ya da fermuar\u0131n iki yan\u0131na A5 dikey (14,8 \xD7 21 cm) panel; fermuar\u0131n \xFCst\xFCne bask\u0131 yap\u0131lmaz", "Arka: A4 yatay (29,7 \xD7 21 cm) ya da A3 dikey (29,7 \xD7 42 cm)"], "desc": "440 g/m\xB2 a\u011F\u0131r, %100 pamuk kap\xFC\u015Fonlu. Tam boy fermuar, d\xFC\u015F\xFCk omuz, oversize rahat kesim, iki kanguru cep; man\u015Fet ve etek \xE7ift diki\u015Fli ribana, yaka ve omuz bantl\u0131. Kuma\u015F \xF6nceden \xE7ektirilmi\u015F ve reaktif boyal\u0131d\u0131r; y\u0131kamada \xE7ekmez, rengi uzun s\xFCre canl\u0131 kal\u0131r. Bak\u0131m: ters \xE7evirip so\u011Fuk suda (en \xE7ok 30 \xB0C) hassas programda y\u0131kay\u0131n, \xE7ama\u015F\u0131r suyu kullanmay\u0131n, g\xF6lgede asarak kurutun, kuru temizleme yapmay\u0131n. \xDCr\xFCn kodu: WL-KZ01.", "colors": [{ "name": "Pembe", "hex": "#e7c5c9", "front": "urunler/renk/fermuarli-kapusonlu-440-pembe-on.webp", "back": "urunler/renk/fermuarli-kapusonlu-440-pembe-arka.webp" }, { "name": "A\xE7\u0131k gri", "hex": "#eaeaea", "front": "urunler/renk/fermuarli-kapusonlu-440-acik-gri-on.webp", "back": "urunler/renk/fermuarli-kapusonlu-440-acik-gri-arka.webp" }, { "name": "Gri mavi", "hex": "#47535f", "front": "urunler/renk/fermuarli-kapusonlu-440-gri-mavi-on.webp", "back": "urunler/renk/fermuarli-kapusonlu-440-gri-mavi-arka.webp" }, { "name": "Koyu k\u0131rm\u0131z\u0131", "hex": "#a91125", "front": "urunler/renk/fermuarli-kapusonlu-440-kirmizi-on.webp", "back": "urunler/renk/fermuarli-kapusonlu-440-kirmizi-arka.webp" }], "show": true }, { "id": "scuba-k310", "p": "zip", "cut": "kadin", "tt": "scuba", "name": "Kad\u0131n K\u0131sa Scuba \xDCst", "cuts": "Kad\u0131n, k\u0131sa boy rahat kesim", "price": 1300, "old": 2600, "stock": 100, "a4": 150, "logo": 100, "a5l": 100, "a5r": 100, "sizes": "S,M,L,XL", "dims": { "S": [53, 53], "M": [55, 54], "L": [57, 56], "XL": [59, 57] }, "phd": { "S": [53, 80.7], "M": [55, 83], "L": [57, 85.3], "XL": [59, 87.3] }, "pv": { "name": "K\u0131sa scuba \xFCst", "sides": { "front": ["logo", "a5l"], "logo2": ["logo2", "a5r"], "back": ["a4"] }, "land": { "a4": true }, "dcm": { "back": 20.8 }, "logoAt": [16, 11], "areaCm": { "logo": [10, 10], "logo2": [10, 10], "a5l": [10.5, 14.8], "a5r": [10.5, 14.8] }, "panAt": [16, 7], "rule": "Fermuar\u0131n iki yan\u0131 ayr\u0131 bas\u0131l\u0131r: sol ve sa\u011F g\xF6\u011F\xFCse 10 \xD7 10 cm logo ya da fermuar\u0131n her iki yan\u0131na A6 dikey (10,5 \xD7 14,8 cm) panel. Arkada s\u0131rta A4 yatay (29,7 \xD7 21 cm). K\u0131sa kesim oldu\u011Fu i\xE7in dikey A4 ve A3 s\u0131\u011Fmaz." }, "note": "G\xF6\u011F\xFCse logo ya da fermuar\u0131n iki yan\u0131na panel, arkada A4 yatay", "areas": ["\xD6n: sol ve sa\u011F g\xF6\u011F\xFCse 10 \xD7 10 cm logo ya da fermuar\u0131n iki yan\u0131na A6 dikey (10,5 \xD7 14,8 cm) panel; fermuar\u0131n \xFCst\xFCne bask\u0131 yap\u0131lmaz", "Arka: s\u0131rta A4 yatay (29,7 \xD7 21 cm)"], "desc": "310 g/m\xB2 %100 pamuk, yumu\u015Fak dokulu scuba kuma\u015Ftan k\u0131sa boy \xFCst. Dik huni yaka, yar\u0131m fermuar, raglan kol, \xF6nde kanguru cep, ba\u015Fparmak delikli man\u015Fetler; rahat ve bele oturan k\u0131sa kesim. Kuma\u015F \xF6nceden \xE7ektirilmi\u015F ve reaktif boyal\u0131d\u0131r; y\u0131kamada \xE7ekmez. Bak\u0131m: ters \xE7evirip so\u011Fuk suda (en \xE7ok 30 \xB0C) hassas programda y\u0131kay\u0131n. \xDCr\xFCn kodu: WL-KS01.", "colors": [{ "name": "Beyaz", "hex": "#f4f3f6", "front": "urunler/renk/scuba-ust-beyaz-on.webp", "back": "urunler/renk/scuba-ust-beyaz-arka.webp" }, { "name": "Siyah", "hex": "#1b1b1d", "front": "urunler/renk/scuba-ust-siyah-on.webp", "back": "urunler/renk/scuba-ust-siyah-arka.webp" }, { "name": "Pembe", "hex": "#fccad7", "front": "urunler/renk/scuba-ust-pembe-on.webp", "back": "urunler/renk/scuba-ust-pembe-arka.webp" }, { "name": "Koyu lacivert", "hex": "#151c3a", "front": "urunler/renk/scuba-ust-lacivert-on.webp", "back": "urunler/renk/scuba-ust-lacivert-arka.webp" }], "show": true }];
   }
 });
 
