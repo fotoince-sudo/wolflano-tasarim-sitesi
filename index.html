@@ -5487,10 +5487,16 @@ function katCss(){return '<style id="katCss">'+
  '.kat .kt-tt{background:none;border:0;padding:6px 0 0;color:var(--km);font:700 13px var(--ui);text-align:left;cursor:pointer;text-decoration:underline}'+
  '.kat .kt-end{margin-top:34px;background:#0f1a14;color:#fff;border-radius:20px;padding:26px;display:grid;gap:14px}@media(min-width:700px){.kat .kt-end{grid-template-columns:1fr auto;align-items:center}}.kat .kt-end p{margin:6px 0 0;color:#cfdcd4}'+
  '</style>';}
+/* Kişiselleştir: katalog ürününü stüdyoda en yakın kalıp ve kesimle, teklif modunda açar; ürün kodu ve adı teklif formuna taşınır (gerçek şablonlar gelince eşleme değişir) */
+function katStudyo(p){var u={tisort:'tee',yikamali:'tee',atlet:'tee',sort:'tee',pijama:'tee',uzunkol:'sweat',polo:'polo',gomlek:'polo',kapusonlu:'hood',ceket:'zip',cocuk:'tee',kadin:'sweat'}[p.c]||'tee';
+ if(p.c==='cocuk'&&/kapüşon/i.test(p.n))u='hood';else if(p.c==='cocuk'&&/sweat/i.test(p.n))u='sweat';
+ if(p.c==='kadin'){u=/fermuar/i.test(p.n)?'zip':/kapüşon/i.test(p.n)?'hood':'sweat';}
+ var k=p.x==='k'?'kadin':p.x==='c'?'cocuk':'erkek';
+ return 'studyo.html?kurumsal=1&teklif=1&urun='+u+'&kesim='+k+'&kat='+encodeURIComponent(p.k+' · '+p.n);}
 function katCard(p,pr){var q=p.n+' ('+p.k+')';
  var im=p.i?'<img src="'+p.i+'" width="640" height="800" alt="'+esc(p.n)+'" loading="lazy">':'<div class="kt-ph"><div><b>'+esc(p.n.replace(/^Kadın /,''))+'</b>Görsel hazırlanıyor</div></div>';
  var sp=[p.g?p.g+' g/m²':'',p.f,'Beden '+p.s].filter(Boolean).join(' · ');
- var alt=pr?'<span class="kt-yk">Yakında satışta</span><a class="kt-ks" href="studyo.html">Kişiselleştir</a><button type="button" class="kt-tt" data-kyn="kat" data-v="'+esc(q)+'">Toptan teklif iste</button>':'<button type="button" class="ky-q" data-kyn="kat" data-v="'+esc(q)+'">Teklif iste</button>';
+ var alt=pr?'<span class="kt-yk">Yakında satışta</span><a class="kt-ks" href="'+esc(katStudyo(p))+'">Kişiselleştir</a><button type="button" class="kt-tt" data-kyn="kat" data-v="'+esc(q)+'">Toptan teklif iste</button>':'<button type="button" class="ky-q" data-kyn="kat" data-v="'+esc(q)+'">Teklif iste</button>';
  return '<div class="kt-c" data-c="'+p.c+'" data-x="'+p.x+'"><div class="kt-im">'+im+(pr?'':'<span class="kt-moq">EN AZ 100 ADET</span>')+'</div><div class="kt-b"><span class="kt-k">'+p.k+' · '+esc(KAT_X[p.x]||'')+(p.d?' · desen baskılı':'')+'</span><h3>'+esc(p.n)+'</h3><p class="kt-sp">'+esc(sp)+'</p>'+alt+'</div></div>';}
 function katHTML(pr){
  if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
