@@ -2405,9 +2405,9 @@ function syncUndo(){$('#undoBtn').disabled=hpos<=0;$('#redoBtn').disabled=hpos>=
 var FIYAT_HATA=false;
 function fiyatHazir(){return !!(PH&&PH.site);}
 function fiyatYok(){return FIYAT_HATA?'Fiyat alınamadı':'Fiyat yükleniyor…';}
-function fiyatSync(){var b=$('#addCart'),h=fiyatHazir();if(!b)return;if(!h){b.disabled=!FIYAT_HATA;b.dataset.fy='1';b.textContent=FIYAT_HATA?'Tekrar dene':fiyatYok();}else if(b.dataset.fy){delete b.dataset.fy;b.disabled=false;b.textContent=cartItems.some(function(x){return x.sig===designSig();})?'Sepette ✓':'Sepete ekle';}
+function fiyatSync(){if(window.KURUMSAL){var kb=$('#addCart');if(kb&&kb.textContent!=='Hazırlanıyor…'){kb.disabled=false;kb.textContent='Teklife ekle';}return;}var b=$('#addCart'),h=fiyatHazir();if(!b)return;if(!h){b.disabled=!FIYAT_HATA;b.dataset.fy='1';b.textContent=FIYAT_HATA?'Tekrar dene':fiyatYok();}else if(b.dataset.fy){delete b.dataset.fy;b.disabled=false;b.textContent=cartItems.some(function(x){return x.sig===designSig();})?'Sepette ✓':'Sepete ekle';}
   if(!h){var t=$('#totalOut'),l=$('#priceList');if(t)t.textContent=fiyatYok();if(l)l.innerHTML='<div><dt>'+productLabel()+'</dt><dd>'+fiyatYok()+'</dd></div>';}}
-function livePrice(){var el=$('#livePrice');if(!el)return;if(!fiyatHazir()){el.textContent=fiyatYok();el.hidden=false;fiyatSync();return;}fiyatSync();var p=priceInfo();if(!(p.unit>0)){el.hidden=true;return;}el.textContent=fmt(p.unit);el.hidden=false;}
+function livePrice(){var el=$('#livePrice');if(!el)return;if(window.KURUMSAL){el.hidden=true;fiyatSync();return;}if(!fiyatHazir()){el.textContent=fiyatYok();el.hidden=false;fiyatSync();return;}fiyatSync();var p=priceInfo();if(!(p.unit>0)){el.hidden=true;return;}el.textContent=fmt(p.unit);el.hidden=false;}
 function undo(){if(hpos<=0)return;hpos--;state=JSON.parse(hist[hpos]);afterRestore();try{draftSoon();}catch(_){}}
 function redo(){if(hpos>=hist.length-1)return;hpos++;state=JSON.parse(hist[hpos]);afterRestore();try{draftSoon();}catch(_){}}
 function afterRestore(){if(view.sel&&!objById(view.sel))view.sel=null;renderAll();syncUndo();}
@@ -7233,6 +7233,19 @@ async function saveSoldDesign(pb){
 }
 function freshDesign(){['front','logo','logo2','back'].forEach(function(s){SS(s).objs=[];});view.sel=null;view.grp=false;view.side='front';}
 $('#addCart').addEventListener('click',function(){addToCart();});
+/* Kurumsal teklif modu (23.12.2026): studyo.html?kurumsal=1. Firma logosunu ürün üstünde dener; fiyat gösterilmez, "Sepete ekle" yerine "Teklife ekle".
+   Tasarımın önizlemesi tarayıcıda saklanır (sessionStorage wf_kur_tasarim) ve sitenin Kurumsal teklif formuna eklenir; sepete ya da ödemeye girmez. */
+var KUR_MOD=false;try{KUR_MOD=!!new URLSearchParams(location.search).get('kurumsal');}catch(_){}
+if(KUR_MOD){window.KURUMSAL=true;document.documentElement.classList.add('kurumsal');
+  var kst=document.createElement('style');kst.textContent='html.kurumsal #livePrice,html.kurumsal #cartSec,html.kurumsal #goPay,html.kurumsal .o-foot>div:first-child,html.kurumsal section:has(>#priceList),html.kurumsal #sumSec{display:none!important}html.kurumsal .o-foot{justify-content:flex-end}';document.head.appendChild(kst);
+  setTimeout(function(){try{toast('Kurumsal teklif: logonu ürün üstünde dene, sonra “Teklife ekle”ye bas.');}catch(_){}},1200);
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#addCart');if(!t)return;e.preventDefault();e.stopImmediatePropagation();kurTeklifeEkle();},true);}
+async function kurTeklifeEkle(){var b=$('#addCart');if(b){b.disabled=true;b.textContent='Hazırlanıyor…';}
+  try{var sd=sidesOf(),c=await renderPreview(sd[0],1.2),bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var bx=bg.getContext('2d');bx.fillStyle='#eef1ef';bx.fillRect(0,0,bg.width,bg.height);bx.drawImage(c,0,0);
+    var yz=sd.filter(function(x){return state[x]&&state[x].objs&&state[x].objs.length;}).map(function(x){return SIDE_NAME[x]||x;});
+    var d={urun:productLabel(),renk:colorNameOf(state.tee)||'',img:bg.toDataURL('image/jpeg',0.85),yuzler:yz,satir:(designLines()||[]).slice(0,20).join('\n')};
+    sessionStorage.setItem('wf_kur_tasarim',JSON.stringify(d));location.href='index.html#kurumsal-yeni';
+  }catch(e){toast('Tasarım teklife eklenemedi, tekrar dene.');if(b){b.disabled=false;b.textContent='Teklife ekle';}}}
 $('#added').addEventListener('click',function(e){if(e.target.closest('[data-adx]')){EDIT=LASTADD;hideAdded();/* 2026-12-09: "Bu tasarıma geri dön" önizlemede değil doğrudan stüdyoda açılır */if(e.target.closest('.ad-link')){try{leaveOrder();closeOrder();renderAll();}catch(_){}}}});
 $('#adKy').addEventListener('click',function(){$('#adK1').hidden=true;$('#adK2').hidden=false;$('#adKq').textContent='İkinci kupanı nasıl seçmek istersin?';});
 $('#adKn').addEventListener('click',kmpAskDone);

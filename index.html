@@ -5448,6 +5448,8 @@ function kynTas(){try{return JSON.parse(sessionStorage.getItem('wf_kur_tasarim')
 function kynHTML(){
  if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
  var ta=kynTas(),opt=KYN_P.map(function(p){var v=p.n+' '+p.g+' g';return '<option'+(ta&&ta.urun===v?' selected':'')+'>'+esc(v)+'</option>';}).join('');
+ if(ta&&ta.urun&&!KYN_P.some(function(p){return ta.urun===p.n+' '+p.g+' g';}))opt='<option selected>'+esc(ta.urun)+'</option>'+opt;
+ if(ta&&ta.img)setTimeout(function(){var t=document.getElementById('kynTeklif');if(t)t.scrollIntoView({block:'start'});},300);
  var tasH=ta&&ta.img?'<div class="ky-tas ky-full"><img src="'+esc(ta.img)+'" alt="Stüdyoda hazırlanan tasarım"><div><b>Stüdyodaki tasarımınız eklendi</b><br><small>'+esc(ta.urun||'')+(ta.renk?' · '+esc(ta.renk):'')+'</small><br><button type="button" class="ky-q" data-kyn="tasSil" style="padding:0;margin-top:4px;background:none;border:0;color:var(--green);font-weight:700;cursor:pointer">Kaldır</button></div></div>':'';
  return kynCss()+'<div class="kyn">'+
  '<section class="ky-hero"><div class="ky-w"><div><p class="ky-eb">Kurumsal · markanız için</p><h1>Markanız, ağır pamukta.</h1><p class="ky-l">Firmanızın logosu ve kendi etiketinizle özel üretim. 100 adetten başlar; her iş baskıdan önce dijital prova ve numuneyle onaylanır.</p>'+
@@ -5477,7 +5479,7 @@ function kynHTML(){
  '<fieldset class="ky-full"><legend>Markalama ve ambalaj</legend><div class="ky-ops">'+KYN_MK.map(function(x){return '<label class="ky-chk"><input type="checkbox" name="marka" value="'+x[0]+'">'+esc(x[1])+'</label>';}).join('')+'</div></fieldset>'+
  '<label>İstediğiniz teslim tarihi<input name="teslim_tarihi" type="date"></label>'+
  '<label>Teslim şehri ve ülkesi<input name="teslim_yeri" placeholder="Örn. İzmir, Türkiye"></label>'+
- '<label class="ky-full">Notunuz<textarea name="notu" rows="4"></textarea></label>'+
+ '<label class="ky-full">Notunuz<textarea name="notu" rows="4">'+(ta&&(ta.yuzler||ta.satir)?esc('Stüdyo tasarımı'+(ta.yuzler&&ta.yuzler.length?' · baskı: '+ta.yuzler.join(', '):'')+(ta.satir?'\n'+ta.satir:'')):'')+'</textarea></label>'+
  '<div class="ky-hp" aria-hidden="true"><label>Web sitesi<input name="web" tabindex="-1" autocomplete="off"></label></div>'+
  '<label class="ky-chk ky-full"><input type="checkbox" name="kvkk" value="1"><span><a href="#kvkk" target="_blank" class="lk">KVKK aydınlatma metnini</a> okudum, iletişim bilgilerimin bu teklif için kullanılmasını kabul ediyorum.</span></label>'+
  '<div class="ky-full"><button class="ky-b" type="submit" id="kynGo">Teklif iste</button><p id="kynMsg" aria-live="polite"></p></div>'+
