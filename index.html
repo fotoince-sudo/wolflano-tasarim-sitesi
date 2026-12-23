@@ -1919,7 +1919,7 @@ var KT_ST=['yeni','teklif verildi','numune','üretimde','tamamlandı','kapandı'
 var KT_YER={'sol-gogus':'Sol göğüs',on:'Ön',arka:'Arka',kol:'Kol'},KT_MK={'yaka-etiketi':'Yaka etiketi','askili-etiket':'Askılı etiket','logolu-poset':'Logolu poşet','hediye-kutusu':'Hediye kutusu'};
 function kurTeklifAdmin(){var L=C.kt||[],f=C.kf||'yeni';
   var cnt=function(st){return L.filter(function(x){return x.status===st;}).length;};
-  var h='<p class="note" style="margin:0 0 8px">Kurumsal sayfadaki formdan gelen talepler. Fiyatı MGOO ya da atölyeden alıp e-postayla teklif ver, durumu buradan ilerlet.</p><div class="crmf">'+KT_ST.map(function(x){return '<button type="button" data-crm="kf" data-v="'+esc(x)+'"'+(f===x?' class="on"':'')+'>'+esc(x.charAt(0).toLocaleUpperCase('tr-TR')+x.slice(1))+' ('+cnt(x)+')</button>';}).join('')+'</div>';
+  var h='<p class="note" style="margin:0 0 8px">Kurumsal sayfadaki formdan gelen talepler. Fiyatı tedarikçiden ya da atölyeden alıp e-postayla teklif ver, durumu buradan ilerlet.</p><div class="crmf">'+KT_ST.map(function(x){return '<button type="button" data-crm="kf" data-v="'+esc(x)+'"'+(f===x?' class="on"':'')+'>'+esc(x.charAt(0).toLocaleUpperCase('tr-TR')+x.slice(1))+' ('+cnt(x)+')</button>';}).join('')+'</div>';
   var list=L.filter(function(x){return x.status===f;});
   if(!list.length)return h+'<p class="note">Bu durumda talep yok.</p>';
   return h+list.map(function(x){var bd=x.bedenler?Object.keys(x.bedenler).map(function(k){return k+': '+x.bedenler[k];}).join(', '):(x.beden_sonra?'sonra iletilecek':'yazılmadı');
@@ -1932,7 +1932,7 @@ function kurTeklifAdmin(){var L=C.kt||[],f=C.kf||'yeni';
     '<span class="note" style="margin:0">'+esc(x.yetkili)+(x.tel?' · <a class="lk" href="tel:'+esc(x.tel)+'">'+esc(x.tel)+'</a>':'')+' · '+esc(x.mail)+'</span>'+
     (x.notu?'<span class="note" style="margin:0">Not: '+esc(x.notu)+'</span>':'')+
     '<span class="note" style="margin:0">'+new Date(x.created_at).toLocaleString('tr-TR')+' · '+esc(x.kaynak==='studyo'?'stüdyodan':x.kaynak==='shopify'?'Avrupa mağazası':'siteden')+(x.dil&&x.dil!=='tr'?' · '+esc(x.dil.toUpperCase()):'')+'</span>'+
-    '<label style="display:grid;gap:4px;font-size:13px">Yönetici notu (MGOO fiyatı, teklif, numune)<textarea rows="2" data-ktn="'+esc(x.id)+'">'+esc(x.admin_notu||'')+'</textarea></label>'+
+    '<label style="display:grid;gap:4px;font-size:13px">Yönetici notu (tedarikçi fiyatı, teklif, numune)<textarea rows="2" data-ktn="'+esc(x.id)+'">'+esc(x.admin_notu||'')+'</textarea></label>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+
     (x.logo_path?'<button type="button" class="btn soft sm" data-crm="doc" data-v="'+esc(x.logo_path)+'">Logoyu aç</button>':'<span class="note" style="margin:0">Logo eklenmedi</span>')+
     (x.tasarim_path?'<button type="button" class="btn soft sm" data-crm="doc" data-v="'+esc(x.tasarim_path)+'">Stüdyo tasarımını aç</button>':'')+
