@@ -3332,7 +3332,7 @@ window.__wfSeo=function(){var L=[{h:'ana',path:''}];
   return {ready:ready&&PRODUCTS.length>0,dom:((D.seo||{}).domain||'https://wolflano.com.tr').replace(/\/+$/,''),items:L};};
 function seoUpdate(){
   try{
-  var h=(location.hash||'#ana').slice(1)||'ana';if(/^hazir-(giyim|kupa|kanvas)$/.test(h))h='hazir';var S=D.seo||{},dom=(S.domain||'').replace(/\/+$/,''),pg=(S.pages||{})[h]||(h==='baskisiz'?{t:'Baskısız Koleksiyon | Ağır Pamuk Tişört, Uzun Kollu ve Şort | Wolflano',d:'Kadın, erkek ve çocuk için baskısız ağır pamuk tişört, uzun kollu, şort ve sweatshirt. İster sade alın, ister Kişiselleştir ile kendi tasarımınızı ekleyin.'}:0)||(h==='katalog'?{t:'Toptan Katalog | Firmalara Logolu Tişört, Sweatshirt ve Kapüşonlu | Wolflano',d:'Firmalar için toptan katalog: tişört, uzun kollu, polo, şort, kapüşonlu, pijama ve çocuk ürünleri. En az 100 adet, logonuzla baskı ve etiket. Fiyat teklifle.'}:0)||(S.pages||{}).ana||{},P=null,path,title,desc;
+  var h=(location.hash||'#ana').slice(1)||'ana';if(/^hazir-(giyim|kupa|kanvas)$/.test(h))h='hazir';var S=D.seo||{},dom=(S.domain||'').replace(/\/+$/,''),pg=(S.pages||{})[h]||(h==='koleksiyon'?{t:'Koleksiyon | Ağır Pamuk Tişört, Sweatshirt ve Kapüşonlu; Firmalara 100 Adetten Logolu Üretim | Wolflano',d:'Kadın, erkek ve çocuk için ağır pamuk tişört, uzun kollu, polo, şort, kapüşonlu ve pijama. Tek adet kişiselleştirin ya da firmanız için 100 adetten logonuzla toptan teklif isteyin.'}:0)||(S.pages||{}).ana||{},P=null,path,title,desc;
   var slug=function(t){return String(t||'').toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');};
   var SL={ana:'',hazir:'hazir-urunler',atolye:'baski-atolyesi',hakkimizda:'hakkimizda',baski:'baskiya-uygun-urunler',tasarla:'kendin-tasarla',biz:'biz-tasarlariz',iletisim:'iletisim'};
   if(h.indexOf('urun-')===0)P=ALLP.filter(function(x){return x.id===h.slice(5);})[0]||null;
@@ -3341,7 +3341,7 @@ function seoUpdate(){
   if(TPg){title=TPg.t+' | Wolflano';desc=TPg.d.slice(0,158);}
   else if(CPg){title=(/hediye|dekor/i.test(CPg.title||'')?'Kupa ve Canvas · Fotoğraflı Kupa ve Canvas Tablo':(CPg.title||''))+' | Wolflano';desc=String(CPg.body||'').replace(/^##\s+/gm,'').replace(/\s+/g,' ').trim().slice(0,155);path=h;}
   else if(P){var sn=seoName(P);title=productPageTitle(sn,P.type)+' | Wolflano';desc=(P.desc&&P.desc.trim())||(sn+' - premium kalite, İtalyan estetiği, Wolflano karakteri. KDV dahil '+tl(P.price)+'.');path='urun/'+slug(sn)+'-'+P.id;}
-  else if(/^(tk|bk)-WL-/.test(h)&&typeof KAT!=='undefined'&&KAT.some(function(x){return x.k===h.slice(3);})){var kp=KAT.filter(function(x){return x.k===h.slice(3);})[0];title=katAd(kp)+' ('+kp.k+') | '+(h[0]==='t'?'Toptan, en az 100 adet':'Baskısız Koleksiyon')+' | Wolflano';desc=(katAd(kp)+': '+[kp.g?kp.g+' g/m²':'',kp.f,'beden '+kp.s].filter(Boolean).join(', ')+'. '+(h[0]==='t'?'Logonuzla toptan üretim, en az 100 adet, renk ve beden karışık. Teklif isteyin.':'Yakında satışta; Kişiselleştir ile kendi tasarımınızı ekleyin.')).slice(0,158);path=h;}
+  else if(/^(tk|bk|ko)-WL-/.test(h)&&typeof KAT!=='undefined'&&KAT.some(function(x){return x.k===h.slice(3);})){var kp=KAT.filter(function(x){return x.k===h.slice(3);})[0];title=katAd(kp)+' ('+kp.k+') | Wolflano Koleksiyon';desc=(katAd(kp)+': '+[kp.g?kp.g+' g/m²':'',kp.f,'beden '+kp.s].filter(Boolean).join(', ')+'. '+'Tek adet kişiselleştirin ya da 100 adetten logonuzla toptan teklif isteyin.').slice(0,158);path='ko-'+h.slice(3);}
   else{title=pg.t||'Wolflano';desc=pg.d||'';path=SL[h]!==undefined?SL[h]:h;}
   document.title=title;
   var noidx=/^(odeme|sepet|hesabim|favoriler|yonetim|ara)$/.test(h),sp=P&&seoHead(P)&&seoHead(P).id!==P.id?seoPath('urun-'+seoHead(P).id):seoPath(h),url=dom?dom+'/'+(sp==null?'':sp):''; /* adresi olmayan bölümlerde kanonik adres ana sayfa */
@@ -3724,7 +3724,7 @@ function szBlock(zs,ch){if(!zs.length)return '';return '<div class="szs" data-ch
 function usedTokens(d){var o={};function add(s){if(s&&(s.indexOf('img/')===0||s.indexOf('vid/')===0))o[s]=1;}d.products.forEach(function(p){(p.imgs||[]).forEach(add);add(p.video);});d.blanks.forEach(function(p){(p.imgs||[]).forEach(add);(p.raw||[]).forEach(add);Object.keys(p.rawcut||{}).forEach(function(r){if((p.raw||[]).indexOf(r)>=0)add(p.rawcut[r].file);});add(p.video);(p.colors||[]).forEach(function(c){if(c){add(c.front);add(c.back);}});});add(d.hero);add(d.hero2);add(d.logo);(d.cpages||[]).forEach(function(p){(p.imgs||[]).forEach(add);});((d.kolban||{}).imgs||[]).forEach(add);((d.makine||{}).imgs||[]).forEach(add);Object.keys(d.detail||{}).forEach(function(k){((d.detail[k]||{}).imgs||[]).forEach(add);});['clipCats','tplCats'].forEach(function(k){((d.studio||{})[k]||[]).forEach(function(c){(c.items||[]).forEach(function(it){add(it.img);});});});return o;}
 applyData();
 /* Menü (2026-11-21): önce satış, sonra hikâye. "Kendin Tasarla" doğrudan Ürün seç'e gider; Baskı Atölyesi bilgi sayfası Ürün seç'ten ve alt bilgiden açılır */
-var PAGES=[['ana','Ana Sayfa'],['wolflano','Wolflano Koleksiyon'],['hazir','Baskı Tasarımları'],['tasarla','Kendin Tasarla'],['atolye','Baskı Teknolojimiz'],['kurumsal','Kurumsal'],['baskisiz','Baskısız Koleksiyon'],['katalog','Toptan Katalog'],['hakkimizda','Hakkımızda'],['kurdun','Kurdun İzinde']];
+var PAGES=[['ana','Ana Sayfa'],['wolflano','Wolflano Koleksiyon'],['hazir','Baskı Tasarımları'],['tasarla','Kendin Tasarla'],['atolye','Baskı Teknolojimiz'],['kurumsal','Kurumsal'],['koleksiyon','Koleksiyon'],['hakkimizda','Hakkımızda'],['kurdun','Kurdun İzinde']];
 /* 2026-12-09: menüdeki "Kendin Tasarla" baskıya uygun ürünler sayfasına (#tasarla) değil doğrudan stüdyoya gider; ürün stüdyodaki parlayan "Ürün" düğmesinden seçilir. #tasarla sayfası silinmedi (Google ve ürün sayfaları için açık) */
 function menuHref(id){return id==='tasarla'?'studyo.html':'#'+id;}
 /* 2026-12-09: menüde "Kendin Tasarla" turuncu parlayan buton, "Teslimat noktaları" yeşil, göze çarpsın */
@@ -4217,7 +4217,7 @@ function anaHero(){
  '</style><section class="ah" aria-label="Wolflano"><div class="ah-bg">'+bg+'</div><div class="ah-in"><p class="ah-eb">Wolflano · kadın ve erkek giyim</p>'+
  '<h1>Kumaşın ağırlığı, <em>markanın imzası.</em></h1>'+
  '<p class="ah-l">Ağır pamuk tişörtten kapüşonluya premium koleksiyon. Firmanız için logonuz ve etiketinizle, en az 100 adetten üretiyoruz.</p>'+
- '<div class="ah-cta"><a class="ah-p" href="#katalog">Kataloğu gör</a><button type="button" class="ah-s" data-kyn="kat" data-v="">Teklif iste</button></div></div></section>'+
+ '<div class="ah-cta"><a class="ah-p" href="#koleksiyon">Koleksiyonu gör</a><button type="button" class="ah-s" data-kyn="kat" data-v="">Teklif iste</button></div></div></section>'+
  '<section class="ah-st"><ul><li><b>100 adet</b><span>en az sipariş, renk ve beden karışık</span></li><li><b>Brother DTG</b><span>baskı teknolojisi</span></li><li><b>Türkiye ve Avrupa</b><span>teslimat</span></li><li><b>Kadın, erkek, çocuk</b><span>koleksiyon</span></li></ul></section>';}
 function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   var ok='<svg viewBox="0 0 24 24" fill="none" stroke="#1d7a4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
@@ -5301,10 +5301,8 @@ yorumlar:function(){return rvPage();},
  biz:function(){return bizGate()?gateHTML():bzView();},
  /* 23.12.2026: Kurumsal artık firmalara yönelik yeni sayfa (fiyatsız teklif formu). Eski sayfa (logolu kupa kampanyası) #logolu-kupa adresinde, öne çıkarılmadan durur. */
  kurumsal:function(){return kynHTML();},
- katalog:function(){return katHTML();},
- baskisiz:function(){return katHTML(true);},
- katd:function(id){return katDetay(id,false);},
- katdb:function(id){return katDetay(id,true);},
+ koleksiyon:function(){return katHTML();},
+ kold:function(id){return katDetay(id);},
  'kurumsal-yeni':function(){return kynHTML();},
  'logolu-kupa':function(){return '<div class="wrap page">'+kurKupaHTML()+kurHTML(true).replace('<section class="kur">','<section class="kur" style="margin-top:0">')+'</div>';},
  iletisim:function(){
@@ -5524,23 +5522,22 @@ function katStudyo(p){var u={tisort:'tee',yikamali:'tee',atlet:'tee',sort:'tee',
  if(p.c==='kadin'){u=/fermuar/i.test(p.n)?'zip':/kapüşon/i.test(p.n)?'hood':'sweat';}
  var k=p.x==='k'?'kadin':p.x==='c'?'cocuk':'erkek';
  return 'studyo.html?kurumsal=1&teklif=1&urun='+u+'&kesim='+k+'&kat='+encodeURIComponent(p.k+' · '+katAd(p));}
-function katCard(p,pr){var q=katAd(p)+' ('+p.k+')',dh='#'+(pr?'bk-':'tk-')+p.k;
+function katCard(p){var q=katAd(p)+' ('+p.k+')',dh='#ko-'+p.k;
  var im=p.i?'<a href="'+dh+'"><img src="'+p.i+'" width="640" height="800" alt="'+esc(katAd(p))+'" loading="lazy"></a>':'<div class="kt-ph"><div><b>'+esc(p.n.replace(/^Kadın /,''))+'</b>Görsel hazırlanıyor</div></div>';
  var sp=[p.g?p.g+' g/m²':'',p.f,'Beden '+p.s].filter(Boolean).join(' · ');
- var alt=pr?'<span class="kt-yk">Yakında satışta</span><a class="kt-ks" href="'+esc(katStudyo(p))+'">Kişiselleştir</a><button type="button" class="kt-tt" data-kyn="kat" data-v="'+esc(q)+'">Toptan teklif iste</button>':'<button type="button" class="ky-q" data-kyn="kat" data-v="'+esc(q)+'">Teklif iste</button>';
- return '<div class="kt-c" data-c="'+p.c+'" data-x="'+p.x+'"><div class="kt-im">'+im+(pr?'':'<span class="kt-moq">EN AZ 100 ADET</span>')+'</div><div class="kt-b"><span class="kt-k">'+p.k+' · '+esc(KAT_X[p.x]||'')+(p.d?' · desen baskılı':'')+'</span><h3><a class="kt-a" href="'+dh+'">'+esc(katAd(p))+'</a></h3><p class="kt-sp">'+esc(sp)+'</p><a class="kt-dt" href="'+dh+'">Ürün ayrıntıları</a>'+alt+'</div></div>';}
-function katHTML(pr){
+ return '<div class="kt-c" data-c="'+p.c+'" data-x="'+p.x+'"><div class="kt-im">'+im+'<span class="kt-moq">Toptan da mevcut</span></div><div class="kt-b"><span class="kt-k">'+p.k+' · '+esc(KAT_X[p.x]||'')+(p.d?' · desen baskılı':'')+'</span><h3><a class="kt-a" href="'+dh+'">'+esc(katAd(p))+'</a></h3><p class="kt-sp">'+esc(sp)+'</p><a class="kt-dt" href="'+dh+'">Ürün ayrıntıları</a><span class="kt-yk">Tek adet: yakında satışta</span><a class="kt-ks" href="'+esc(katStudyo(p))+'">Kişiselleştir</a><button type="button" class="kt-tt" data-kyn="kat" data-v="'+esc(q)+'">Toptan teklif iste · 100 adetten</button></div></div>';}
+function katHTML(){
  if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
  var cats=KAT_CAT.filter(function(c){return KAT.some(function(p){return p.c===c[0];});});
  var nav='<button type="button" class="on" data-kat="hepsi">Tümü <small>'+KAT.length+'</small></button>'+cats.map(function(c,i){var n=KAT.filter(function(p){return p.c===c[0];}).length;return '<button type="button" data-kat="'+c[0]+'">'+(i+1)+'. '+esc(c[1])+' <small>'+n+'</small></button>';}).join('');
  return kynCss()+katCss()+'<div class="kyn kat">'+
- (pr?'<section class="kt-hero"><img src="img/katalog/katalog-hero.webp" width="1920" height="800" alt="Ağır pamuk tişört giyen kadın ve erkek modeller"><div class="kt-ov"><div class="ky-w"><p class="ky-eb">Baskısız koleksiyon · kadın, erkek ve çocuk</p><h1>Sade, ağır, iyi kesim.</h1><p>Her şey tasarım eklemek değil. Ağır pamuk tişörtler, uzun kollular, şortlar ve çocuk ürünleri baskısız olarak da satışa geliyor. Dilerseniz Kişiselleştir ile kendi yazınızı ya da fotoğrafınızı ekleyin.</p><div class="ky-cta"><a class="ky-b" href="studyo.html">Kişiselleştir</a><a class="ky-b o" href="#katalog">Firmalar için toptan</a></div></div></div></section>':'<section class="kt-hero"><img src="img/katalog/katalog-hero.webp" width="1920" height="800" alt="Kendi markasıyla basılmış ağır pamuk tişörtler"><div class="kt-ov"><div class="ky-w"><p class="ky-eb">Toptan katalog · firmalar için</p><h1>Markanızın kıyafetleri.</h1><p>Tişörtten kapüşonluya, pijamadan çocuk koleksiyonuna boş ürünler; logonuz, etiketiniz ve ambalajınızla. Her üründe en az 100 adet, renk ve beden karışık olabilir. Fiyat siparişinize göre teklifle verilir.</p><div class="ky-cta"><button type="button" class="ky-b" data-kyn="kat" data-v="">Teklif iste</button><a class="ky-b o" href="#kurumsal">Nasıl çalışıyoruz</a></div></div></div></section>')+
+ '<section class="kt-hero"><img src="img/katalog/katalog-hero.webp" width="1920" height="800" alt="Ağır pamuk tişört giyen kadın ve erkek modeller"><div class="kt-ov"><div class="ky-w"><p class="ky-eb">Koleksiyon · kadın, erkek ve çocuk</p><h1>Sade, ağır, iyi kesim.</h1><p>Ağır pamuk tişörtten kapüşonluya, pijamadan çocuk ürünlerine. Tek adet alın ya da Kişiselleştir ile kendi tasarımınızı ekleyin. Firmanız için aynı ürünler logonuz ve etiketinizle 100 adetten üretilir; renk ve beden karışık olabilir.</p><div class="ky-cta"><a class="ky-b" href="studyo.html">Kişiselleştir</a><button type="button" class="ky-b o" data-kyn="kat" data-v="">Toptan teklif iste</button></div></div></div></section>'+
  '<div class="ky-w kt-lay"><aside class="kt-side"><h2><span>Kategoriler</span><span>'+cats.length+'</span></h2><div class="kt-cats" role="tablist">'+nav+'</div>'+
  '<div class="kt-cin" aria-label="Kimin için">'+[['','Hepsi'],['k','Kadın'],['e','Erkek'],['c','Çocuk']].map(function(x,i){return '<button type="button" data-katx="'+x[0]+'"'+(i?'':' class="on"')+'>'+x[1]+'</button>';}).join('')+'</div>'+
- (pr?'<a class="ky-b kt-q" href="#katalog">Toptan katalog</a></aside>':'<button type="button" class="ky-b kt-q" data-kyn="kat" data-v="">Teklif iste</button></aside>')+
- '<div><div class="kt-head"><h2 id="katBaslik">Tüm ürünler</h2><span id="katSay">'+KAT.length+' ürün</span></div><div class="kt-gr" id="katGr">'+KAT.map(function(p){return katCard(p,pr);}).join('')+'</div>'+
- (pr?'<div class="kt-end"><div><b style="font-size:20px">Firmanız için 100 adet ve üzeri mi?</b><p>Aynı ürünler logonuz, etiketiniz ve ambalajınızla toptan üretilir. Fiyat siparişinize göre teklifle verilir.</p></div><a class="ky-b" href="#katalog">Toptan kataloğa geç</a></div>':'<div class="kt-end"><div><b style="font-size:20px">Aradığınız ürün katalogda yok mu?</b><p>Başka kumaş, gramaj, kesim ya da renk de üretilir. İstediğinizi yazın, teklif hazırlayalım.</p></div><button type="button" class="ky-b" data-kyn="kat" data-v="">Teklif iste</button></div>')+
- '<p class="ky-bayi">'+(pr?'Bu ürünlerin satış fiyatları hazırlanıyor; satışa açılınca bu sayfadan sepete ekleyebileceksiniz. Fotoğraflar renk ve kesim örneğidir.':'Ürün fotoğrafları renk ve kesim örneğidir; siparişinizde renk kartelası ve numune ile onay verirsiniz.')+'</p></div></div></div>';}
+ '<button type="button" class="ky-b kt-q" data-kyn="kat" data-v="">Toptan teklif iste</button></aside>'+
+ '<div><div class="kt-head"><h2 id="katBaslik">Tüm ürünler</h2><span id="katSay">'+KAT.length+' ürün</span></div><div class="kt-gr" id="katGr">'+KAT.map(function(p){return katCard(p);}).join('')+'</div>'+
+ '<div class="kt-end"><div><b style="font-size:20px">Firmanız için 100 adet ve üzeri mi?</b><p>Aynı ürünler logonuz, etiketiniz ve ambalajınızla üretilir. Başka kumaş, gramaj, kesim ya da renk de olur. Fiyat siparişinize göre teklifle verilir.</p></div><button type="button" class="ky-b" data-kyn="kat" data-v="">Toptan teklif iste</button></div>'+
+ '<p class="ky-bayi">Tek adet satış fiyatları hazırlanıyor; satışa açılınca bu sayfadan sepete ekleyebileceksiniz. Fotoğraflar renk ve kesim örneğidir; toptan siparişte renk kartelası ve numune ile onay verirsiniz.</p></div></div></div>';}
 function katFiltre(){var g=document.getElementById('katGr');if(!g)return;var c=(document.querySelector('.kt-cats button.on')||{}).dataset,x=(document.querySelector('.kt-cin button.on')||{}).dataset;c=c?c.kat:'hepsi';x=x?x.katx:'';var n=0;
  [].forEach.call(g.children,function(el){var okc=c==='hepsi'||el.dataset.c===c,okx=!x||el.dataset.x===x||(el.dataset.x==='u'&&(x==='k'||x==='e'));el.hidden=!(okc&&okx);if(!el.hidden)n++;});
  var t=document.getElementById('katBaslik'),s=document.getElementById('katSay');if(t)t.textContent=c==='hepsi'?'Tüm ürünler':((KAT_CAT.filter(function(k){return k[0]===c;})[0]||[0,''])[1]);if(s)s.textContent=n+' ürün';}
@@ -5552,10 +5549,10 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function katAd(p){return 'Wolflano '+(p.g?p.g+' g ':'')+p.n.split(' ').map(function(w){return /^(ve|ile)$/.test(w)?w:w.charAt(0).toLocaleUpperCase('tr')+w.slice(1);}).join(' ');}
 var KATD_L={'Length':'Boy','1/2Chest':'1/2 göğüs','Chest':'Göğüs','1/2Waist':'1/2 bel','1/2Bust':'1/2 göğüs','Shoulder':'Omuz','Sleeve':'Kol','1/2Hip':'1/2 kalça','Hem':'Paça','Height (cm)':'Kişi boyu (cm)','Weight (kg)':'Kilo (kg)'};
 function katdYukle(){if(window.KAT_D||window.__katdY)return;window.__katdY=1;var s=document.createElement('script');s.src='katalog/detay.js?v=1';s.onload=function(){if(/^#(tk|bk)-/.test(location.hash))route();};s.onerror=function(){window.__katdY=0;};document.head.appendChild(s);}
-function katDetay(code,pr){
+function katDetay(code){var pr=false;
  if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
  var p=KAT.filter(function(x){return x.k===code;})[0];
- if(!p)return '<div class="wrap" style="padding:60px 0"><h1>Ürün bulunamadı</h1><p><a href="#'+(pr?'baskisiz':'katalog')+'">Kataloğa dön</a></p></div>';
+ if(!p)return '<div class="wrap" style="padding:60px 0"><h1>Ürün bulunamadı</h1><p><a href="#koleksiyon">Koleksiyona dön</a></p></div>';
  if(!window.KAT_D){katdYukle();return kynCss()+katCss()+katdCss()+'<div class="kyn kat ktd"><div class="ky-w"><p style="padding:80px 0;color:var(--km)">Ürün bilgileri yükleniyor…</p></div></div>';}
  var d=window.KAT_D[code]||{},ad=katAd(p),q=ad+' ('+p.k+')',f=d.f||p.f,sz=d.sz||p.s,g=d.g||p.g,sl=d.sl||'',gr=d.gr||'a';
  var tag=['Premium',g?g+' g/m²':'',f].filter(Boolean).join(' ')+(sl?' | '+sl:'');
@@ -5564,8 +5561,8 @@ function katDetay(code,pr){
  var gal='<div class="ktd-main">'+(ims.length?'<img id="ktdImg" src="'+esc(ims[0])+'" width="640" height="800" alt="'+esc(ad)+'">':'<div class="kt-ph"><div><b>'+esc(p.n)+'</b>Görsel hazırlanıyor</div></div>')+'</div>';
  var cols=d.c||[];
  var colH=cols.length?'<div class="ktd-col"><div class="ktd-ch"><b>'+cols.length+' renk</b><span id="ktdCn">Renge basın, adını görün</span></div><div class="ktd-dots">'+cols.map(function(c,i){var no=(i<9?'0':'')+(i+1);return '<button type="button" data-ktdc="'+esc(no+' · '+c[0])+'" title="'+esc(no+' · '+c[0])+'" aria-label="'+esc(no+' '+c[0])+'" style="background:'+esc(c[1])+'"></button>';}).join('')+'</div></div>':'';
- var bad=pr?'<span>Yakında satışta</span>':'<span>En az 100 adet (renk ve beden karışık)</span><span>Stokta, hazır</span>';
- var btn=pr?'<a class="ky-b" href="'+esc(katStudyo(p))+'">Kişiselleştir</a><button type="button" class="ky-b ktd-o" data-kyn="kat" data-v="'+esc(q)+'">Toptan teklif iste</button>':'<button type="button" class="ky-b" data-kyn="kat" data-v="'+esc(q)+'">Teklif ve teknik föy iste</button>';
+ var bad='';
+ var btn='<div class="ktd-yol"><div><b>Tek adet</b><span>Yakında satışta. Kendi yazınızı ya da fotoğrafınızı ekleyebilirsiniz.</span><a class="ky-b" href="'+esc(katStudyo(p))+'">Kişiselleştir</a></div><div><b>Toptan · 100 adetten itibaren</b><span>Renk ve beden karışık, stokta hazır. Logonuz ve etiketinizle.</span><button type="button" class="ky-b ktd-o" data-kyn="kat" data-v="'+esc(q)+'">Teklif ve teknik föy iste</button></div></div>';
  var th=ims.length>1?'<div class="ktd-sub">Açılar ve detaylar</div><div class="ktd-th">'+ims.map(function(u,i){return '<button type="button" data-ktdi="'+esc(u)+'"'+(i?'':' class="on"')+'><img src="'+esc(u)+'" alt="'+esc(ad)+' görsel '+(i+1)+'" loading="lazy"></button>';}).join('')+'</div>':'';
  var qs='<div class="ktd-sub">Hızlı teknik özellikler</div><dl class="ktd-qs"><div><dt>Kumaş ve malzeme</dt><dd>'+esc(f)+'</dd></div>'+(g?'<div><dt>Gramaj</dt><dd>'+g+' g/m²</dd></div>':'')+'<div><dt>Özelleştirme</dt><dd>3D nakış, baskı ve etiket</dd></div></dl><span class="ktd-tp">Teknik föy hazır</span>';
  var desc;
@@ -5590,11 +5587,11 @@ function katDetay(code,pr){
  else if((d.si||[]).length)chH=d.si.map(function(u){return '<img class="ktd-si" src="'+esc(u)+'" alt="'+esc(ad)+' ölçü tablosu" loading="lazy">';}).join('');
  var chN=gr==='k'?'Elle ölçümde 1–3 cm fark olabilir.':gr==='p'?'Ölçüler cm, giysi üzerinden; ±2 cm tolerans.':'';
  return kynCss()+katCss()+katdCss()+'<div class="kyn kat ktd"><div class="ky-w">'+
- '<nav class="ktd-bc"><a href="#'+(pr?'baskisiz':'katalog')+'">'+(pr?'Baskısız Koleksiyon':'Toptan Katalog')+'</a><span>/</span><span>'+esc(ad)+'</span></nav>'+
- '<div class="ktd-top"><div class="ktd-gal">'+gal+colH+'</div><div class="ktd-in"><p class="ktd-br">WOLFLANO</p><h1>'+esc(ad)+'</h1><p class="ktd-code">#'+p.k+'</p><p class="ktd-tag">'+esc(tag)+'</p><div class="ktd-bd">'+bad+'</div><div class="ky-cta">'+btn+'</div>'+th+qs+'</div></div>'+
+ '<nav class="ktd-bc"><a href="#koleksiyon">Koleksiyon</a><span>/</span><span>'+esc(ad)+'</span></nav>'+
+ '<div class="ktd-top"><div class="ktd-gal">'+gal+colH+'</div><div class="ktd-in"><p class="ktd-br">WOLFLANO</p><h1>'+esc(ad)+'</h1><p class="ktd-code">#'+p.k+'</p><p class="ktd-tag">'+esc(tag)+'</p>'+btn+th+qs+'</div></div>'+
  '<div class="ktd-sec"><section><h2>Ürün detayları</h2><p>'+esc(desc)+'</p></section><section><h2>Teknik özellikler</h2><table class="ktd-ts">'+ts.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table></section></div>'+
  '<div class="ktd-sec"><section><h2>Kumaş performansı</h2><ul class="ktd-ft">'+ft.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></section><section><h2>Ölçü tablosu</h2><p class="ktd-n">Ölçüler santimetre (cm).'+(chN?' '+chN:'')+'</p>'+(chH||'<p>Ölçü tablosu teklifle birlikte gönderilir.</p>')+'</section></div>'+
- '<p class="ky-bayi"><a href="#'+(pr?'baskisiz':'katalog')+'">← '+(pr?'Baskısız Koleksiyon':'Toptan kataloğa')+' dön</a></p></div></div>';}
+ '<p class="ky-bayi"><a href="#koleksiyon">← Koleksiyona dön</a></p></div></div>';}
 function katdCss(){return '<style>'+
  '.ktd .ky-w{padding-top:18px;padding-bottom:40px}.ktd-bc{display:flex;gap:8px;flex-wrap:wrap;font:700 12px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--km);margin:4px 0 18px}.ktd-bc a{color:var(--green,#30703f);text-decoration:none}'+
  '.ktd-top{display:grid;gap:22px}@media(min-width:900px){.ktd-top{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:start}}.ktd-top>*{min-width:0}'+
@@ -5604,7 +5601,7 @@ function katdCss(){return '<style>'+
  '.ktd-br{font:600 13px "Cormorant Garamond",Georgia,serif;letter-spacing:.32em;color:var(--green,#30703f);margin:0 0 6px}'+
  '.ktd-in h1{font:600 clamp(30px,4.2vw,46px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0}.ktd-code{font:800 14px var(--ui);color:var(--km);margin:8px 0 0;letter-spacing:.04em}.ktd-tag{margin:10px 0 0;font-size:16px;color:var(--ink,#101a14)}'+
  '.ktd-bd{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.ktd-bd span{background:var(--mint,#ebf6f0);color:var(--green,#30703f);font:800 12px var(--ui);padding:7px 12px;border-radius:999px}'+
- '.ktd .ky-cta{margin:0 0 6px}.ktd-sub{font:800 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--km);margin:22px 0 10px}'+
+ '.ktd-yol{display:grid;gap:10px;margin:18px 0 4px}@media(min-width:560px){.ktd-yol{grid-template-columns:1fr 1fr}}.ktd-yol>div{background:#fff;border:1px solid var(--kl);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}.ktd-yol b{font-size:15px}.ktd-yol span{color:var(--km);font-size:13px;line-height:1.4;flex:1}.ktd-yol .ky-b{margin-top:6px;justify-content:center;min-height:44px}.ktd-sub{font:800 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--km);margin:22px 0 10px}'+
  '.ktd-th{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.ktd-th button{padding:0;border:1px solid var(--kl);border-radius:10px;overflow:hidden;aspect-ratio:1;background:#eef1ef;cursor:pointer}.ktd-th button.on{border:2px solid #0f1a14}.ktd-th img{width:100%;height:100%;object-fit:cover;display:block}'+
  '.ktd-qs{display:grid;gap:0;margin:0;border:1px solid var(--kl);border-radius:14px;background:#fff;overflow:hidden}.ktd-qs div{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:11px 14px;border-top:1px solid var(--kl)}.ktd-qs div:first-child{border-top:0}.ktd-qs dt{color:var(--km);font-size:14px}.ktd-qs dd{margin:0;font-weight:700;font-size:14px}'+
  '.ktd-tp{display:inline-block;margin-top:10px;border:1px solid var(--green,#30703f);color:var(--green,#30703f);font:800 12px var(--ui);padding:6px 12px;border-radius:999px}'+
@@ -5627,12 +5624,12 @@ function kynHTML(){
  var tasH=ta&&ta.img?'<div class="ky-tas ky-full"><img src="'+esc(ta.img)+'" alt="Stüdyoda hazırlanan tasarım"><div><b>Stüdyodaki tasarımınız eklendi</b><br><small>'+esc(ta.urun||'')+(ta.renk?' · '+esc(ta.renk):'')+'</small><br><button type="button" class="ky-q" data-kyn="tasSil" style="padding:0;margin-top:4px;background:none;border:0;color:var(--green);font-weight:700;cursor:pointer">Kaldır</button></div></div>':'';
  return kynCss()+'<div class="kyn">'+
  '<section class="ky-hero"><div class="ky-w"><div><p class="ky-eb">Kurumsal · markanız için</p><h1>Markanız, ağır pamukta.</h1><p class="ky-l">Firmanızın logosu ve kendi etiketinizle özel üretim. 100 adetten başlar; her iş baskıdan önce dijital prova ve numuneyle onaylanır.</p>'+
- '<div class="ky-cta"><button type="button" class="ky-b" data-kyn="git" data-v="kynTeklif">Teklif al</button><a class="ky-b o" href="#katalog">Toptan kataloğu gör</a><a class="ky-b o" href="studyo.html?kurumsal=1&teklif=1">Logonu ürün üstünde gör</a></div></div>'+
+ '<div class="ky-cta"><button type="button" class="ky-b" data-kyn="git" data-v="kynTeklif">Teklif al</button><a class="ky-b o" href="#koleksiyon">Koleksiyonu gör</a><a class="ky-b o" href="studyo.html?kurumsal=1&teklif=1">Logonu ürün üstünde gör</a></div></div>'+
  '<img src="img/kurumsal-kutu-tisort.webp" width="502" height="602" alt="Siyah hediye kutusunda katlanmış Wolflano tişört"></div></section>'+
  '<div class="ky-facts"><div class="ky-w">'+KYN_F.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></div>'+
  '<section class="ky-s"><div class="ky-w"><div class="ky-sh"><h2>Seçki</h2><p>Wolflano\'nun öne çıkardığı kumaşlar. Gramaj, metrekare başına kumaş ağırlığıdır: rakam büyüdükçe kumaş kalınlaşır ve dökümü güzelleşir.</p></div>'+
  '<div class="ky-gr">'+KYN_P.map(function(p){var v=p.n+' '+p.g+' g';return '<div class="ky-pc"><div class="ky-g">'+p.g+'<small>g/m²</small></div><h3>'+esc(p.n)+'</h3><p>'+esc(p.cut)+' · Beden '+esc(p.s)+'</p><div class="ky-sw">'+p.c.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</div><button type="button" class="ky-q" data-kyn="urun" data-v="'+esc(v)+'">Bu ürün için teklif al</button></div>';}).join('')+'</div>'+
- '<p class="ky-more">Tişörtten kapüşonluya, pijamadan çocuk koleksiyonuna 67 ürün: <a class="lk" href="#katalog"><b>Toptan kataloğun tamamını görün</b></a>. Başka bir kumaş, gramaj ya da kesim de teklif edilir.</p></div></section>'+
+ '<p class="ky-more">Tişörtten kapüşonluya, pijamadan çocuk koleksiyonuna 67 ürün: <a class="lk" href="#koleksiyon"><b>Koleksiyonun tamamını görün</b></a>. Başka bir kumaş, gramaj ya da kesim de teklif edilir.</p></div></section>'+
  '<section class="ky-s ky-dk" id="kynSurec"><div class="ky-w"><div class="ky-sh"><h2>Siparişiniz nasıl ilerler</h2><p>Hiçbir iş onayınız olmadan basılmaz.</p></div><div class="ky-steps">'+KYN_ST.map(function(x){return '<div class="ky-st"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></div></section>'+
  '<section class="ky-s"><div class="ky-w ky-two"><div class="ky-mugs"><figure><img src="img/kurumsal-kupa-kulp-solda.webp" width="800" height="713" alt="Logolu tek beyaz kupa" loading="lazy"><figcaption>Tek kupa · logonuzla</figcaption></figure><figure><img src="img/kurumsal-kutu-kupa.webp" width="502" height="602" alt="Siyah hediye kutusunda iki kupa" loading="lazy"><figcaption>İkili set · siyah hediye kutusunda</figcaption></figure></div><div><h2>Kendi markanız, kendi etiketinizle.</h2><p style="color:var(--km)">Kurumsal siparişte ürün yalnız sizin markanızı taşır.</p>'+
  '<ul class="ky-ck"><li>Logonuzla dokuma yaka etiketi</li><li>Askılı etiket ve logolu poşet</li><li>Pamuğa doğrudan dijital baskı ya da nakış</li><li>Logolu kupa tek tek ya da siyah, içi EVA kutuda ikili set</li></ul>'+
@@ -5874,7 +5871,7 @@ async function vsLoad(){if(VS.busy)return;VS.busy=true;VS.err='';
   catch(_){VS.err='Bağlantı kurulamadı.';VS.rows=[];}
   VS.busy=false;if(cur==='yonetim'&&A&&A.tab==='ziyaret'){var y=window.scrollY;adRender();window.scrollTo(0,y);}}
 var VS_PG={ana:'Ana sayfa',koleksiyon:'Koleksiyon',urun:'Ürün sayfaları',atolye:'Baskı Atölyesi · ürün seçme sayfası','atolye-urun':'Baskı ürün sayfaları',fiyatlar:'Baskı fiyatları',studyo:'Tasarım stüdyosu · tasarım ekranı',sepet:'Sepet',odeme:'Ödeme',hesabim:'Hesabım',favoriler:'Favoriler',hakkimizda:'Hakkımızda',yorumlar:'Yorumlar',sayfa:'Özel sayfalar (6 Aralık öncesi, toplu)',siparis:'Sipariş takibi',sartlar:'Kullanım şartları',diger:'Diğer sayfalar (6 Aralık öncesi, toplu)',
-  sifre:'Wolf\'un Şifresi kampanya sayfası',hediye:'Kupa ve Canvas',kurdun:'Kurdun İzinde',iletisim:'İletişim',kvkk:'KVKK',mesafeli:'Mesafeli satış sözleşmesi',iade:'İade ve değişim',wolflano:'Wolflano',nokta:'Teslim noktası sayfası',teslimal:'Teslim alma',teslim:'Teslim noktaları',konu:'Konu sayfaları',ara:'Arama',kurumsal:'Kurumsal',katalog:'Toptan katalog',baskisiz:'Baskısız koleksiyon',teknoloji:'Baskı teknolojimiz',biz:'Wolf tasarlasın'};
+  sifre:'Wolf\'un Şifresi kampanya sayfası',hediye:'Kupa ve Canvas',kurdun:'Kurdun İzinde',iletisim:'İletişim',kvkk:'KVKK',mesafeli:'Mesafeli satış sözleşmesi',iade:'İade ve değişim',wolflano:'Wolflano',nokta:'Teslim noktası sayfası',teslimal:'Teslim alma',teslim:'Teslim noktaları',konu:'Konu sayfaları',ara:'Arama',kurumsal:'Kurumsal',koleksiyon:'Koleksiyon',katalog:'Koleksiyon',baskisiz:'Koleksiyon',teknoloji:'Baskı teknolojimiz',biz:'Wolf tasarlasın'};
 function vsNames(){var o={};for(var k in VS_PG)o[k]=VS_PG[k];(D.cpages||[]).forEach(function(x){o[('s-'+stSlug(x.id)).slice(0,20)]='Özel sayfa · '+(x.title||x.id);});return o;}
 var VS_SRC={direkt:'Doğrudan / yer imi',google:'Google',instagram:'Instagram',facebook:'Facebook',whatsapp:'WhatsApp',tiktok:'TikTok',youtube:'YouTube',x:'X (Twitter)',diger:'Diğer siteler'};
 function qrNames(){var o={};(D.points||[]).forEach(function(p){if(p&&p.id)o[qrKey(p.id)]=p.ad||p.id;});tnSoonL().forEach(function(x){o[qrKey(x)]=x+' (el ilanı)';});return o;}
@@ -6160,8 +6157,9 @@ function route(){try{document.documentElement.classList.remove('wfpg');}catch(_)
   if(h.indexOf('urun-')===0){pid=h.slice(5);h='urun';}
   else if(h.indexOf('p-')===0){pid=h.slice(2);h='cp';}
   else if(h.indexOf('bu-')===0){pid=h.slice(3);h='bu';}
-  else if(/^tk-WL-/.test(h)){pid=h.slice(3);h='katd';}
-  else if(/^bk-WL-/.test(h)){pid=h.slice(3);h='katdb';}
+  else if(/^(tk|bk)-WL-/.test(h)){try{history.replaceState(null,'','#ko-'+h.slice(3));}catch(_){}pid=h.slice(3);h='kold';}
+  else if(/^ko-WL-/.test(h)){pid=h.slice(3);h='kold';}
+  else if(h==='katalog'||h==='baskisiz'){try{history.replaceState(null,'','#koleksiyon');}catch(_){}h='koleksiyon';}
   else if(h.indexOf('konu-')===0){pid=h.slice(5);h='konu';}
   else if(h.indexOf('nokta/')===0){pid=h.slice(6);h='nokta';}
   else if(h.indexOf('teslim-al/')===0){pid=h.slice(10);h='teslimal';}
@@ -6182,7 +6180,7 @@ function route(){try{document.documentElement.classList.remove('wfpg');}catch(_)
   if(h==='baski')h='tasarla';if(h==='kurdun-izinde')h='kurdun';if(!VIEWS[h])h='ana';
   var fromUrun=rPrev==='urun',fromBu=rPrev==='bu';if(h!=='hazir'){catOpen='';grpOpen='';}
   var act=h==='urun'||h==='konu'||h==='ara'?'hazir':h==='bu'?'tasarla':h==='cp'?'p-'+pid:(/^(tasarla|biz|fiyatlar)$/.test(h)?'tasarla':h);if(katId)act='kat-'+katId;cur=act;
-  if(h==='katd'){act=cur='katalog';}else if(h==='katdb'){act=cur='baskisiz';}
+  if(h==='kold'){act=cur='koleksiyon';}
   var main=$('#main'),giftPreview=$('#wf-gift-preview');
   var showGiftPreview=giftPreview&&!DLOADED&&!CATALOG_BACKUP&&HDTAB==='sub'&&
     (h==='hediye'||(h==='cp'&&giftPreview.dataset.route==='#p-'+pid));
