@@ -156,6 +156,24 @@ async function kurulum() {
       for (const f of NO_EXEC) await c.query(`REVOKE EXECUTE ON FUNCTION public.${f} FROM PUBLIC, ${api}`).catch(() => {});
     });
 
+    // 2026-12-23 (Ergün): Google'daki site açıklaması "erkek giyim" diyordu; kadın ve erkek giyim olarak düzeltilir. Bir kez çalışır.
+    await adim('arama açıklaması kadın ve erkek', async () => {
+      const done = await c.query("select v from public.wf_ayar where k = 'seo-kadin-erkek'");
+      if (done.rows[0]) return;
+      const r = await c.query("select data from public.site_content where id = 'main' for update");
+      if (r.rows[0] && r.rows[0].data && r.rows[0].data.seo) {
+        const data = r.rows[0].data, seo = data.seo;
+        seo.pages = seo.pages || {};
+        const ana = seo.pages.ana = seo.pages.ana || {};
+        ana.t = 'Wolflano | Premium Kadın ve Erkek Giyim, Kişiye Özel Baskı';
+        ana.d = 'Premium kadın ve erkek giyim, ağır pamuk tişört ve sweatshirt. Kişiye özel baskı; firmalara 100 adetten logolu kurumsal üretim. Solmayan, sağlıklı baskı.';
+        if (typeof seo.keywords === 'string') seo.keywords = seo.keywords.replace(/(^|[^a-zçğıöşü])erkek giyim/gi, '$1kadın ve erkek giyim').replace(/kadın ve kadın ve/gi, 'kadın ve');
+        if (typeof seo.keywords === 'string' && !/kurumsal baskı/i.test(seo.keywords)) seo.keywords += ', kurumsal baskı, logolu tişört';
+        await c.query("update public.site_content set data = $1 where id = 'main'", [data]);
+      }
+      await c.query("insert into public.wf_ayar(k, v) values ('seo-kadin-erkek', '2026-12-23') on conflict (k) do nothing");
+    });
+
     await adim('eski adresleri çevir', async () => {
       const done = await c.query("select v from public.wf_ayar where k = 'url'");
       if (done.rows[0] && done.rows[0].v === ayar.publicUrl) return;
