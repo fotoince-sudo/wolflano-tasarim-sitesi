@@ -7,6 +7,7 @@ const KAYNAK = {
   hosgeldin: () => require('../../supabase/functions/hosgeldin/index.ts'),
   'kontrol-rapor': () => require('../../supabase/functions/kontrol-rapor/index.ts'),
   kur: () => require('../../supabase/functions/kur/index.ts'),
+  'kurumsal-teklif': () => require('../../supabase/functions/kurumsal-teklif/index.ts'),
   'mail-gonder': () => require('../../supabase/functions/mail-gonder/index.ts'),
   manken: () => require('../../supabase/functions/manken/index.ts'),
   'order-create': () => require('../../supabase/functions/order-create/index.ts'),
