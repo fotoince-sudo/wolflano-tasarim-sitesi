@@ -4253,7 +4253,8 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
     '<li><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Havale / EFT</b>ile güvenli ödeme</span></li>'+
     '<li><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span><b>Kişiye özel</b>siparişe özel üretim</span></li>'+
     '</ul></div></section>';
-  return '<div class="an">'+anaHero()+kmpSlider()+top+
+  /* 2026-12-23: ana sayfadaki kupa kampanyası bannerı (ikHero, 320 TL değil 200 TL) Ergün'ün isteğiyle kaldırıldı; geri koymak için kmpSlider() buraya eklenir */
+  return '<div class="an">'+anaHero()+top+
   /* Görselli kampanya alanları (Çiçeksepeti gibi): büyük fotoğraf, kısa ve kalın başlık, tek dokunuş */
   '<section class="an-bn"><div class="an-w">'+
     [['#tasarla','img/ana-kart-tisort.webp?v=3','Kendi tişörtünü','tasarla','Fotoğraf, yazı ya da şablon · 2 dakikada','#eef1ef'],
