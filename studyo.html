@@ -6011,7 +6011,7 @@ var RS_K=[
 /* 2026-12-23 (Ergün): İsim ve numara (forma) yalnız kurumsal teklif modunda; normal stüdyoda bölüm ve isim/numaralı şablonlar gizli. Kurumsal mod: adres sonuna &teklif=1 (ya da &kurumsal=1) */
 var WF_TEKLIF=/[?&](teklif|kurumsal)=1(&|$)/.test(location.search);
 if(WF_TEKLIF)document.documentElement.classList.add('wfteklif');
-else{try{TPLS=TPLS.filter(function(t){return !(t.items||[]).some(function(it){return it&&it.fx&&it.fx.rs;});});}catch(_){}}
+else{try{/* aynı dizi kalsın (başka yerler TPLS'e bağlı): yerinde çıkarılır */for(var _ri=TPLS.length-1;_ri>=0;_ri--){if((TPLS[_ri].items||[]).some(function(it){return it&&it.fx&&it.fx.rs;}))TPLS.splice(_ri,1);}}catch(_){}}
 function rsRender(){var r=$('#rsRow');if(!r)return;
   if(!r.dataset.ok){r.dataset.ok='1';r.innerHTML=RS_K.map(function(k,i){return '<button class="fx" data-rsk="'+i+'" aria-label="İsim ve numara kalıbı: '+k.n+'"><span class="pv">'+warpSVG({value:k.pv[0],font:k.pv[1],size:30,color:'currentColor',warp:k.pv[2]||'none',wamt:60,look:k.pv[3]||'fill'})+'</span><small>'+k.n+'</small></button>';}).join('');}
   var o=selObj(),t=$('#rsTog');if(!t)return;
