@@ -1776,7 +1776,7 @@ function crmOk(){return !!(ACCOUNT.user&&String(ACCOUNT.user.email||'').toLowerC
 async function crmLoad(){
   if(C.busy)return;C.busy=true;C.err='';
   try{var tk=await sbToken();if(!tk){C.err='Giriş gerekli.';C.orders=[];C.cust=[];C.notes=[];}
-   else{var rs=await Promise.all([sbReq('/rest/v1/orders?select=*&order=created_at.desc&limit=200',{token:tk}),sbReq('/rest/v1/crm_customers?select=*&order=last_order_at.desc.nullslast&limit=500',{token:tk}),sbReq('/rest/v1/crm_notes?select=*&order=created_at.desc&limit=500',{token:tk}),sbReq('/rest/v1/carts?select=*&order=updated_at.desc&limit=300',{token:tk}),sbReq('/rest/v1/toptan_basvuru?select=*&order=created_at.desc&limit=300',{token:tk}),sbReq('/rest/v1/toptan_ayar?select=data&id=eq.main',{token:tk})]);C.tb=rs[4]&&rs[4].ok&&Array.isArray(rs[4].j)?rs[4].j:[];C.tay=rs[5]&&rs[5].ok&&rs[5].j[0]?rs[5].j[0].data:{tiers:[[50,25],[100,30],[250,35]],min:50,blanks:true,products:true,hide:[]};C.carts=rs[3]&&rs[3].ok&&Array.isArray(rs[3].j)?rs[3].j:[];
+   else{var rs=await Promise.all([sbReq('/rest/v1/orders?select=*&order=created_at.desc&limit=200',{token:tk}),sbReq('/rest/v1/crm_customers?select=*&order=last_order_at.desc.nullslast&limit=500',{token:tk}),sbReq('/rest/v1/crm_notes?select=*&order=created_at.desc&limit=500',{token:tk}),sbReq('/rest/v1/carts?select=*&order=updated_at.desc&limit=300',{token:tk}),sbReq('/rest/v1/toptan_basvuru?select=*&order=created_at.desc&limit=300',{token:tk}),sbReq('/rest/v1/toptan_ayar?select=data&id=eq.main',{token:tk}),sbReq('/rest/v1/kurumsal_teklif?select=*&order=created_at.desc&limit=300',{token:tk})]);C.kt=rs[6]&&rs[6].ok&&Array.isArray(rs[6].j)?rs[6].j:[];C.tb=rs[4]&&rs[4].ok&&Array.isArray(rs[4].j)?rs[4].j:[];C.tay=rs[5]&&rs[5].ok&&rs[5].j[0]?rs[5].j[0].data:{tiers:[[50,25],[100,30],[250,35]],min:50,blanks:true,products:true,hide:[]};C.carts=rs[3]&&rs[3].ok&&Array.isArray(rs[3].j)?rs[3].j:[];
      if(!rs[0].ok||!rs[1].ok||!rs[2].ok){C.err='Veriler okunamadı.';}
      C.orders=(Array.isArray(rs[0].j)?rs[0].j:[]).filter(function(o){return o.status!=='silindi';});C.cust=Array.isArray(rs[1].j)?rs[1].j:[];C.notes=Array.isArray(rs[2].j)?rs[2].j:[];}}
   catch(_){C.err='Bağlantı kurulamadı.';C.orders=C.orders||[];C.cust=C.cust||[];C.notes=C.notes||[];}
@@ -1914,6 +1914,38 @@ function ttProdAdmin(ay){var hide=ay.hide||[],oz=ay.ozel||{},L=ttItems(true,ay),
 function ttCollect(){var ay=C.tay=C.tay||{},hide=(ay.hide||[]).slice(),oz=Object.assign({},ay.ozel||{});
   document.querySelectorAll('[data-tth]').forEach(function(c){var k=c.dataset.tth,i=hide.indexOf(k);if(c.checked&&i>=0)hide.splice(i,1);if(!c.checked&&i<0)hide.push(k);});
   document.querySelectorAll('[data-tto]').forEach(function(c){var v=Math.round((+String(c.value).replace(',','.')||0)*100)/100;if(v>0)oz[c.dataset.tto]=v;else delete oz[c.dataset.tto];});ay.hide=hide;ay.ozel=oz;}
+/* Kurumsal teklif talepleri (23.12.2026): kurumsal sayfadaki formdan ve stüdyonun "Teklife ekle" modundan gelir. Fiyat sitede yok; teklif e-postayla verilir. */
+var KT_ST=['yeni','teklif verildi','numune','üretimde','tamamlandı','kapandı'];
+var KT_YER={'sol-gogus':'Sol göğüs',on:'Ön',arka:'Arka',kol:'Kol'},KT_MK={'yaka-etiketi':'Yaka etiketi','askili-etiket':'Askılı etiket','logolu-poset':'Logolu poşet','hediye-kutusu':'Hediye kutusu'};
+function kurTeklifAdmin(){var L=C.kt||[],f=C.kf||'yeni';
+  var cnt=function(st){return L.filter(function(x){return x.status===st;}).length;};
+  var h='<p class="note" style="margin:0 0 8px">Kurumsal sayfadaki formdan gelen talepler. Fiyatı MGOO ya da atölyeden alıp e-postayla teklif ver, durumu buradan ilerlet.</p><div class="crmf">'+KT_ST.map(function(x){return '<button type="button" data-crm="kf" data-v="'+esc(x)+'"'+(f===x?' class="on"':'')+'>'+esc(x.charAt(0).toLocaleUpperCase('tr-TR')+x.slice(1))+' ('+cnt(x)+')</button>';}).join('')+'</div>';
+  var list=L.filter(function(x){return x.status===f;});
+  if(!list.length)return h+'<p class="note">Bu durumda talep yok.</p>';
+  return h+list.map(function(x){var bd=x.bedenler?Object.keys(x.bedenler).map(function(k){return k+': '+x.bedenler[k];}).join(', '):(x.beden_sonra?'sonra iletilecek':'yazılmadı');
+    return '<div class="panel crmc"><div class="crmh"><b>'+esc(x.firma)+'</b><span class="crmseg">'+esc(x.adet)+' adet</span></div>'+
+    '<span class="note" style="margin:0">'+esc(x.urun||'')+(x.renkler?' · '+esc(x.renkler):'')+'</span>'+
+    '<span class="note" style="margin:0">Beden: '+esc(bd)+'</span>'+
+    ((x.baski_yerleri||[]).length?'<span class="note" style="margin:0">Baskı: '+x.baski_yerleri.map(function(k){return esc(KT_YER[k]||k);}).join(', ')+'</span>':'')+
+    ((x.markalama||[]).length?'<span class="note" style="margin:0">Markalama: '+x.markalama.map(function(k){return esc(KT_MK[k]||k);}).join(', ')+'</span>':'')+
+    ((x.teslim_tarihi||x.teslim_yeri)?'<span class="note" style="margin:0">Teslim: '+esc([x.teslim_tarihi?new Date(x.teslim_tarihi).toLocaleDateString('tr-TR'):'',x.teslim_yeri||''].filter(Boolean).join(' · '))+'</span>':'')+
+    '<span class="note" style="margin:0">'+esc(x.yetkili)+(x.tel?' · <a class="lk" href="tel:'+esc(x.tel)+'">'+esc(x.tel)+'</a>':'')+' · '+esc(x.mail)+'</span>'+
+    (x.notu?'<span class="note" style="margin:0">Not: '+esc(x.notu)+'</span>':'')+
+    '<span class="note" style="margin:0">'+new Date(x.created_at).toLocaleString('tr-TR')+' · '+esc(x.kaynak==='studyo'?'stüdyodan':x.kaynak==='shopify'?'Avrupa mağazası':'siteden')+(x.dil&&x.dil!=='tr'?' · '+esc(x.dil.toUpperCase()):'')+'</span>'+
+    '<label style="display:grid;gap:4px;font-size:13px">Yönetici notu (MGOO fiyatı, teklif, numune)<textarea rows="2" data-ktn="'+esc(x.id)+'">'+esc(x.admin_notu||'')+'</textarea></label>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+
+    (x.logo_path?'<button type="button" class="btn soft sm" data-crm="doc" data-v="'+esc(x.logo_path)+'">Logoyu aç</button>':'<span class="note" style="margin:0">Logo eklenmedi</span>')+
+    (x.tasarim_path?'<button type="button" class="btn soft sm" data-crm="doc" data-v="'+esc(x.tasarim_path)+'">Stüdyo tasarımını aç</button>':'')+
+    '<button type="button" class="btn soft sm" data-crm="mail" data-v="'+esc(x.mail)+'" data-n="'+esc(x.yetkili||x.firma)+'">✉ E-posta</button>'+
+    '<select data-kts="'+esc(x.id)+'" aria-label="Durum" style="width:auto">'+KT_ST.map(function(s){return '<option'+(s===x.status?' selected':'')+'>'+esc(s)+'</option>';}).join('')+'</select>'+
+    '<button type="button" class="btn sm" data-crm="ktsave" data-v="'+esc(x.id)+'">Kaydet</button></div></div>';}).join('');}
+document.addEventListener('click',async function(e){var b=e.target.closest&&e.target.closest('[data-crm]');if(!b)return;var a=b.dataset.crm,v=b.dataset.v;
+  if(a==='kf'){C.kf=v;crmRender();return;}
+  if(a!=='ktsave')return;var tk=await sbToken();if(!tk)return;
+  var st=(document.querySelector('[data-kts="'+v+'"]')||{}).value,nt=(document.querySelector('[data-ktn="'+v+'"]')||{}).value||'';
+  var body={admin_notu:nt.slice(0,4000),updated_at:new Date().toISOString()};if(KT_ST.indexOf(st)>=0)body.status=st;
+  var r=await sbReq('/rest/v1/kurumsal_teklif?id=eq.'+encodeURIComponent(v),{token:tk,method:'PATCH',body:body,prefer:'return=minimal'});
+  if(!r.ok){toast('Kaydedilemedi');return;}var x=(C.kt||[]).filter(function(y){return y.id===v;})[0];if(x)Object.assign(x,body);toast('Kaydedildi');crmRender();});
 function toptanAdmin(){var L=C.tb||[],f=C.tf||'bekliyor',ay=C.tay||{},tr=(ay.tiers||[]).concat([[0,0],[0,0],[0,0]]).slice(0,3);
   var cnt=function(st){return L.filter(function(x){return x.status===st;}).length;};
   var h='<div class="crmf">'+[['bekliyor','Bekleyen'],['onaylandı','Onaylı'],['reddedildi','Reddedilen']].map(function(x){return '<button type="button" data-crm="tf" data-v="'+x[0]+'"'+(f===x[0]?' class="on"':'')+'>'+x[1]+' ('+cnt(x[0])+')</button>';}).join('')+'</div>';
@@ -1947,8 +1979,8 @@ document.addEventListener('click',async function(e){var b=e.target.closest&&e.ta
   toast(st==='onaylandı'?'Onaylandı':'Güncellendi');
   if(x&&st==='onaylandı')mailCompose(x.mail,x.yetkili||x.firma);});
 function crmHTML(){
-  var bsn=(C.carts||[]).filter(function(c){return c.status==='bekliyor';}).length,tbn=(C.tb||[]).filter(function(c){return c.status==='bekliyor';}).length;
-  var tabs=[['sip','Siparişler'],['mus','Müşteriler'],['sep','Bekleyen sepetler'+(bsn?' ('+bsn+')':'')],['top','Toptan'+(tbn?' ('+tbn+')':'')],['tas','Tasarımlar']].map(function(x){return '<button type="button" data-crm="tab" data-v="'+x[0]+'"'+(C.tab===x[0]?' class="on"':'')+'>'+x[1]+'</button>';}).join('');
+  var bsn=(C.carts||[]).filter(function(c){return c.status==='bekliyor';}).length,tbn=(C.tb||[]).filter(function(c){return c.status==='bekliyor';}).length,ktn=(C.kt||[]).filter(function(c){return c.status==='yeni';}).length;
+  var tabs=[['sip','Siparişler'],['mus','Müşteriler'],['sep','Bekleyen sepetler'+(bsn?' ('+bsn+')':'')],['top','Toptan'+(tbn?' ('+tbn+')':'')],['kur','Kurumsal'+(ktn?' ('+ktn+')':'')],['tas','Tasarımlar']].map(function(x){return '<button type="button" data-crm="tab" data-v="'+x[0]+'"'+(C.tab===x[0]?' class="on"':'')+'>'+x[1]+'</button>';}).join('');
   var h='<div class="wrap page crm"><p class="eyebrow">Wolflano</p><div class="crmhd"><h1 class="h2">Yönetim</h1><button type="button" class="btn sm" data-crm="mail">✉ E-posta yaz</button><button type="button" class="btn soft sm" data-crm="reload" aria-label="Yenile">↻</button></div><div class="crmtabs">'+tabs+'</div>';
   if(C.err)h+='<p class="msg">'+esc(C.err)+'</p>';
   if(C.tab==='sip'){
@@ -1967,6 +1999,7 @@ function crmHTML(){
        (list.length?list.map(function(c){return '<button type="button" class="panel crmc crmrow" data-crm="sel" data-v="'+esc(c.email)+'"><div class="crmh"><b>'+esc(c.ad||c.email)+'</b><span class="crmseg">'+esc(c.segment)+'</span></div><span class="note" style="margin:0">'+esc(c.email)+' · '+esc(c.tel||'')+' · '+esc(c.il||'')+'</span><span class="note" style="margin:0">'+c.order_count+' sipariş · '+tl(c.total_spent)+(c.last_order_at?' · son: '+crmDate(c.last_order_at):'')+'</span></button>';}).join(''):'<p class="note">Müşteri bulunamadı. Siparişler geldikçe burada otomatik oluşur.</p>');
     }
   }else if(C.tab==='sep'){h+=cartsAdmin();
+  }else if(C.tab==='kur'){h+=kurTeklifAdmin();
   }else if(C.tab==='top'){h+=toptanAdmin();
   }else{h+=dsAdmin();}
   return h+'</div>';
@@ -5236,6 +5269,7 @@ yorumlar:function(){return rvPage();},
   return '<div class="wrap page bup">'+backLink('#tasarla','← Ürün seç')+'<div class="pd"><div class="gal" id="gal">'+galHTML(buGal(b))+'</div><div class="info">'+(isMugB(b)&&!isSubMug(b)?'':'<small class="ptype">'+esc(String(b.name||'').toLocaleUpperCase('tr').replace(/SWEATSHİRT/g,'SWEATSHIRT'))+'</small>')+bcBlock(b)+(function(){var zs=bSizes(b);if(!zs.length||soldOut(b))return '';return szBlock(zs,szTable({tee:'tee',sweat:'sweat',hood:'sweat',zip:'sweat',polo:'polo'}[b.p||b.id]||szKind(b.name),bCut(b),zs));})()+'<div class="ptop pbl"><h1>'+esc(isMugB(b)&&!isSubMug(b)?mugNm(b).replace(/^./,function(c){return c.toLocaleUpperCase('tr');})+(bColors(b)[bcSel]?' · '+(bColors(b)[bcSel].name||''):''):productPageTitle(b.name,({mug:'Kupa',tee:'Tişört',canvas:'Kanvas Tablo'})[b.p||b.id]))+'</h1><div class="pbig">'+prBig(b)+(isMugB(b)?'<small class="kdvb"><i>KDV dahil</i></small>':'')+'</div><small class="pcode">'+((isMugB(b)?!+b.wrap:(b.hat===0||b.hat==='0'))?'Baskı dahil fiyat · ön yüz ve kenarlar':'Baskısız fiyat · baskı ücreti tasarımda eklenir · <a href="#fiyatlar">Baskı fiyatları</a>')+'</small></div>'+stk(b)+(soldOut(b)?'<p class="note" style="margin:0">Bu ürün şu an stokta yok. Tasarımını yine de yapabilirsin; kaydederiz, stoğa gelince e-postana haber veririz.</p>':'')+'<a class="btn" data-tasarla="'+b.id+'" href="'+studioURL(b.p||b.rid||b.id,b.cut,b.rid||b.id)+kulpQ(b)+(bColors(b)[bcSel]?'&renk='+encodeURIComponent(bColors(b)[bcSel].hex):'')+'">Tasarla</a>'+'<p style="margin:0 0 10px;color:var(--muted)"><strong>Fotoğraflarını yükle. Tasarımını gör. Beğenirsen sipariş ver.</strong></p>'+(bDesc(b)?'<p style="margin:0;color:var(--muted)">'+esc(bDesc(b))+'</p>':'')+izPromo()+btHTML(btNote(b,btKindB(b),bDesc(b)))+blankInfo(b)+'</div></div></div>';
  },
  biz:function(){return bizGate()?gateHTML():bzView();},
+ 'kurumsal-yeni':function(){return kynHTML();},
  kurumsal:function(){return '<div class="wrap page">'+kurKupaHTML()+kurHTML(true).replace('<section class="kur">','<section class="kur" style="margin-top:0">')+'</div>';},
  iletisim:function(){
   var rows=[[IC.phone,'Telefon',CONTACT.tel?'<a href="tel:'+telNo(CONTACT.tel,0)+'">'+esc(CONTACT.tel)+'</a>'+(CONTACT.whatsapp?' · <a href="https://wa.me/'+telNo(CONTACT.whatsapp,1)+'" target="_blank" rel="noopener">WhatsApp</a>':''):(CONTACT.whatsapp?'<a href="https://wa.me/'+telNo(CONTACT.whatsapp,1)+'" target="_blank" rel="noopener">'+esc(CONTACT.whatsapp)+' · WhatsApp</a>':'')],[IC.mail,'E-posta',CONTACT.mail?'<a href="mailto:'+esc(CONTACT.mail)+'">'+esc(CONTACT.mail)+'</a>':''],[IC.pin,'Adres',esc(CONTACT.adres)]].filter(function(r){return r[2];});
@@ -5345,6 +5379,134 @@ function kurHTML(full){
   h+='<div class="kcta"><a class="btn" href="'+esc(wa)+'"'+wt+'>WhatsApp\'tan teklif al '+IC.arrow+'</a></div></section>';
   return h;
 }
+/* Kurumsal (yeni, 23.12.2026): markasını bastırmak isteyen firmalar. Sitede toptan fiyat yok; teklif formu her siparişe özel fiyat için bilgi toplar.
+   Şimdilik taslak: yalnız #kurumsal-yeni adresinden açılır, menüde ve ana sayfada yok. Onay gelince #kurumsal bu sayfaya bağlanır.
+   Form "kurumsal-teklif" sunucu fonksiyonuna gider: kayıt Yönetim → Kurumsal sekmesine düşer, info@ adresine e-posta gelir. */
+var KYN_P=[
+ {g:240,n:'Ağır tişört',cut:'Klasik kesim',s:'S–4XL',c:['#111','#fff','#1d2a4d','#24503a','#444','#f1dcb0','#6b4a33','#7a1f22']},
+ {g:280,n:'Ekstra ağır tişört',cut:'Klasik kesim, 25 renk',s:'S–3XL',c:['#f7f3ea','#111','#0e5a49','#2148c9','#6d1428','#e0a72a','#c8161d','#f2b9b4','#a67fb0']},
+ {g:300,n:'Boxy tişört',cut:'Geniş ve kısa kesim',s:'S–2XL',c:['#111','#fff','#1d2a4d','#444','#f2e6c7']},
+ {g:425,n:'Premium ağır tişört',cut:'Yoğun dokulu, en ağırı',s:'XS–2XL',c:['#efe3c8','#ddd6c8','#111','#1f3d2b','#11999e','#5b2a5e','#a3161b','#c9a98a']},
+ {g:280,n:'Uzun kollu tişört',cut:'Manşetli uzun kol',s:'S–3XL',c:['#efe3c8','#fff','#444','#24503a','#5a3825','#111']},
+ {g:350,n:'Çocuk sweatshirt ve kapüşonlu',cut:'Çocuk, 100–160 cm',s:'100–160',c:['#fff','#111','#2148c9','#f2d33a','#c8161d','#f2b9b4','#9fb8d6','#b9b9b9','#2f8f4e']}
+];
+var KYN_F=[['100 adetten','renk ve beden karışık olabilir'],['Prova ve numune','baskıdan önce onayınız'],['Kendi etiketiniz','yaka etiketi, askılı etiket'],['Hediye kutusu','siyah, içi EVA, isteğe bağlı']];
+var KYN_ST=[['Brief','Logonuzu, ürünü, adedi ve istediğiniz tarihi iletin.'],['Dijital prova','Logonuzu ürün üstünde, ölçüsü ve yeriyle görürsünüz.'],['Numune','Onaylanan tasarımdan tek parça üretilir.'],['Üretim','Numune onayından sonra tüm adet üretilir.'],['Teslim','Koliler, isterseniz hediye kutularıyla gelir.']];
+var KYN_Q=[['En az kaç adet?','Firmaya özel üretim 100 adetten başlar. 100 adet siparişin toplamıdır; renk ve beden karışık olabilir.'],['Fiyatlar neden sitede yok?','Her sipariş ürüne, adede, baskı yerine ve markalama seçeneklerine göre ayrı hesaplanır. Formu doldurduğunuzda siparişinize özel fiyat veriyoruz.'],['Teslim süresi ne kadar?','Süre ürüne ve adede göre değişir; prova onayından sonra teklifte kesin tarih yazılır.'],['Beden dağılımını nasıl iletirim?','Biliyorsanız formda yazın; bilmiyorsanız teklif onaylandığında her renk için bir listeyle iletirsiniz.'],['Fatura kesiliyor mu?','Evet, firmanıza fatura kesilir.'],['Henüz logomuz yok','Logonuzu ya da baskı tasarımınızı sizinle birlikte hazırlarız; notta belirtmeniz yeterli.']];
+var KYN_YER=[['sol-gogus','Sol göğüs'],['on','Ön'],['arka','Arka'],['kol','Kol']];
+var KYN_MK=[['yaka-etiketi','Logolu dokuma yaka etiketi'],['askili-etiket','Askılı etiket'],['logolu-poset','Logolu poşet'],['hediye-kutusu','Hediye kutusu']];
+function kynCss(){return '<style id="kynCss">'+
+ '.kyn{--kd:#0f1a14;--km:#56645c;--kl:#dde7e1;--k2:#b9e3c9;color:var(--ink,#101a14)}'+
+ '.kyn h1,.kyn h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:0}'+
+ '.kyn h1{font-size:clamp(38px,7vw,60px)}.kyn h2{font-size:clamp(32px,5vw,46px)}'+
+ '.kyn .kw{max-width:1180px;margin:0 auto;padding:0 20px}'+
+ '.kyn .kb{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--green,#30703f);color:#fff;border:1.5px solid #111;font:700 15px var(--ui);text-decoration:none;cursor:pointer}'+
+ '.kyn .kb.o{background:transparent;color:#fff;border-color:var(--k2)}'+
+ '.kyn .khero{background:var(--kd);color:#fff}.kyn .khero .kw{display:grid;gap:28px;padding-top:40px;padding-bottom:40px;align-items:center}'+
+ '@media(min-width:860px){.kyn .khero .kw{grid-template-columns:1.05fr .95fr;padding-top:64px;padding-bottom:64px}}'+
+ '.kyn .keb{color:var(--k2);font-size:14px;font-weight:700;margin:0 0 14px}'+
+ '.kyn .khero p.kl{font-size:17px;color:#d8e4dc;max-width:520px;margin:18px 0 26px}'+
+ '.kyn .kcta{display:flex;flex-wrap:wrap;gap:10px}'+
+ '.kyn .khero img,.kyn .ktwo img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:18px;display:block;height:auto}'+
+ '@media(max-width:600px){.kyn .khero img,.kyn .ktwo img{aspect-ratio:4/3}}'+
+ '.kyn .kfacts{background:var(--mint,#ebf6f0);border-bottom:1px solid var(--kl)}.kyn .kfacts .kw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}'+
+ '@media(min-width:860px){.kyn .kfacts .kw{grid-template-columns:repeat(4,minmax(0,1fr))}}'+
+ '.kyn .kfacts div{padding:20px 4px}.kyn .kfacts b{display:block;font-size:17px}.kyn .kfacts span{color:var(--km);font-size:14px}'+
+ '.kyn section.ks{padding:64px 0}.kyn .ksh{max-width:640px;margin-bottom:28px}.kyn .ksh p{color:var(--km);margin:12px 0 0}'+
+ '.kyn .kgr{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}'+
+ '.kyn .kpc{background:#fff;border:1px solid var(--kl);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}'+
+ '.kyn .kpc .kg{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:var(--green,#30703f)}.kyn .kpc .kg small{font:700 14px var(--ui);color:var(--km);margin-left:4px}'+
+ '.kyn .kpc h3{margin:4px 0 0;font-size:18px}.kyn .kpc p{margin:0;color:var(--km);font-size:14px}'+
+ '.kyn .ksw{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.kyn .ksw i{width:16px;height:16px;border-radius:50%;border:1px solid #0002}'+
+ '.kyn .kpc .kq{margin-top:auto;padding-top:10px;font-weight:700;color:var(--green,#30703f);text-decoration:none;font-size:14px;background:none;border:0;text-align:left;cursor:pointer;font-family:var(--ui)}'+
+ '.kyn .kmore{margin-top:18px;color:var(--km)}'+
+ '.kyn .kdk{background:var(--kd);color:#fff}.kyn .kdk .ksh p{color:#cfdcd4}'+
+ '.kyn .ksteps{display:grid;gap:12px;counter-reset:ks}@media(min-width:860px){.kyn .ksteps{grid-template-columns:repeat(5,minmax(0,1fr))}}'+
+ '.kyn .kst{border-top:2px solid var(--k2);padding-top:14px}.kyn .kst b{display:block;font-size:17px;margin-bottom:6px}.kyn .kst span{color:#cfdcd4;font-size:14px}'+
+ '.kyn .kst b::before{counter-increment:ks;content:counter(ks);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--k2);color:var(--kd);font-size:14px;margin-right:10px}'+
+ '.kyn .ktwo{display:grid;gap:24px;align-items:center}@media(min-width:860px){.kyn .ktwo{grid-template-columns:1fr 1fr}}'+
+ '.kyn ul.kck{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}.kyn ul.kck li{padding-left:30px;position:relative}'+
+ '.kyn ul.kck li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--green,#30703f)}'+
+ '.kyn .knote{background:var(--mint,#ebf6f0);border-radius:18px;padding:20px;margin-top:22px}.kyn .knote b{display:block;font-size:17px;margin-bottom:4px}'+
+ '.kyn details{border-bottom:1px solid var(--kl)}.kyn summary{padding:16px 0;font-weight:700;cursor:pointer}.kyn details p{margin:0 0 16px;color:var(--km)}'+
+ '.kyn form{display:grid;gap:14px;background:#fff;border:1px solid var(--kl);border-radius:20px;padding:22px}'+
+ '@media(min-width:700px){.kyn form{grid-template-columns:1fr 1fr}.kyn .kfull{grid-column:1/-1}}'+
+ '.kyn form label{display:grid;gap:6px;font-size:14px;font-weight:700}'+
+ '.kyn fieldset{border:1px solid var(--kl);border-radius:14px;padding:14px;margin:0}.kyn legend{font-weight:700;font-size:14px;padding:0 6px}'+
+ '.kyn .ksz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}@media(min-width:700px){.kyn .ksz{grid-template-columns:repeat(7,minmax(0,1fr))}}'+
+ '.kyn .ksz input{padding:10px 8px;text-align:center}'+
+ '.kyn .kops{display:grid;gap:10px}@media(min-width:700px){.kyn .kops{grid-template-columns:1fr 1fr}}'+
+ '.kyn form input,.kyn form select,.kyn form textarea{font:16px var(--ui);padding:12px 14px;border:1px solid #c9d6ce;border-radius:12px;background:#fff;color:var(--ink,#101a14);width:100%;box-sizing:border-box}'+
+ '.kyn form .kchk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.kyn form .kchk input{width:20px;height:20px;margin-top:2px;flex:none;padding:0}'+
+ '.kyn .khp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}'+
+ '.kyn .ktas{display:flex;gap:12px;align-items:center;background:var(--mint,#ebf6f0);border-radius:14px;padding:12px}.kyn .ktas img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:10px}'+
+ '.kyn #kynMsg{margin:10px 0 0;font-weight:700}.kyn #kynMsg.e{color:#b3261e}.kyn #kynMsg.k{color:var(--green,#30703f)}'+
+ '.kyn .kdone{background:var(--mint,#ebf6f0);border-radius:20px;padding:28px}.kyn .kdone h2{margin-bottom:10px}'+
+ '.kyn .kbayi{color:var(--km);font-size:14px;margin:36px 0 0}'+
+ '</style>';}
+function kynTas(){try{return JSON.parse(sessionStorage.getItem('wf_kur_tasarim')||'null');}catch(_){return null;}}
+function kynHTML(){
+ if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}
+ var ta=kynTas(),opt=KYN_P.map(function(p){var v=p.n+' '+p.g+' g';return '<option'+(ta&&ta.urun===v?' selected':'')+'>'+esc(v)+'</option>';}).join('');
+ var tasH=ta&&ta.img?'<div class="ktas kfull"><img src="'+esc(ta.img)+'" alt="Stüdyoda hazırlanan tasarım"><div><b>Stüdyodaki tasarımınız eklendi</b><br><small>'+esc(ta.urun||'')+(ta.renk?' · '+esc(ta.renk):'')+'</small><br><button type="button" class="kq" data-kyn="tasSil" style="padding:0;margin-top:4px;background:none;border:0;color:var(--green);font-weight:700;cursor:pointer">Kaldır</button></div></div>':'';
+ return kynCss()+'<div class="kyn">'+
+ '<section class="khero"><div class="kw"><div><p class="keb">Kurumsal · markanız için</p><h1>Markanız, ağır pamukta.</h1><p class="kl">Firmanızın logosu ve kendi etiketinizle özel üretim. 100 adetten başlar; her iş baskıdan önce dijital prova ve numuneyle onaylanır.</p>'+
+ '<div class="kcta"><button type="button" class="kb" data-kyn="git" data-v="kynTeklif">Teklif al</button><a class="kb o" href="studyo.html?kurumsal=1">Logonu ürün üstünde gör</a></div></div>'+
+ '<img src="img/kurumsal-kutu-tisort.webp" width="502" height="602" alt="Siyah hediye kutusunda katlanmış Wolflano tişört"></div></section>'+
+ '<div class="kfacts"><div class="kw">'+KYN_F.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></div>'+
+ '<section class="ks"><div class="kw"><div class="ksh"><h2>Seçki</h2><p>Wolflano\'nun öne çıkardığı kumaşlar. Gramaj, metrekare başına kumaş ağırlığıdır: rakam büyüdükçe kumaş kalınlaşır ve dökümü güzelleşir.</p></div>'+
+ '<div class="kgr">'+KYN_P.map(function(p){var v=p.n+' '+p.g+' g';return '<div class="kpc"><div class="kg">'+p.g+'<small>g/m²</small></div><h3>'+esc(p.n)+'</h3><p>'+esc(p.cut)+' · Beden '+esc(p.s)+'</p><div class="ksw">'+p.c.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</div><button type="button" class="kq" data-kyn="urun" data-v="'+esc(v)+'">Bu ürün için teklif al</button></div>';}).join('')+'</div>'+
+ '<p class="kmore">Firmanızın istediği başka bir kumaş, gramaj ya da kesim de teklif edilir: polo, sweatshirt, kapüşonlu, kupa ve daha fazlası.</p></div></section>'+
+ '<section class="ks kdk" id="kynSurec"><div class="kw"><div class="ksh"><h2>Siparişiniz nasıl ilerler</h2><p>Hiçbir iş onayınız olmadan basılmaz.</p></div><div class="ksteps">'+KYN_ST.map(function(x){return '<div class="kst"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div></div></section>'+
+ '<section class="ks"><div class="kw ktwo"><img src="img/kurumsal-kutu-kupa.webp" width="502" height="602" alt="Siyah kutuda beyaz kupa ve tişört" loading="lazy"><div><h2>Kendi markanız, kendi etiketinizle.</h2><p style="color:var(--km)">Kurumsal siparişte ürün yalnız sizin markanızı taşır.</p>'+
+ '<ul class="kck"><li>Logonuzla dokuma yaka etiketi</li><li>Askılı etiket ve logolu poşet</li><li>Pamuğa doğrudan dijital baskı ya da nakış</li><li>Siyah, içi EVA hediye kutusu: kupa ve tişört için</li></ul>'+
+ '<div class="knote"><b>Numune</b>Onaylanan tasarımdan tek parça numune üretilir. Numune ücreti siparişinizde düşülür.</div></div></div></section>'+
+ '<section class="ks" style="padding-top:0"><div class="kw"><div class="ksh"><h2>Sık sorulanlar</h2></div>'+KYN_Q.map(function(x){return '<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>';}).join('')+'</div></section>'+
+ '<section class="ks" id="kynTeklif" style="padding-top:0"><div class="kw"><div class="ksh"><h2>Teklif alın</h2><p>Formu doldurun, logonuzu ekleyin; siparişinize özel fiyatı hazırlayıp bir iş günü içinde size dönelim.</p></div>'+
+ '<form id="kynForm" novalidate>'+tasH+
+ '<label>Firma adı<input name="firma" required autocomplete="organization"></label>'+
+ '<label>Yetkili kişi<input name="yetkili" required autocomplete="name"></label>'+
+ '<label>E-posta<input name="mail" type="email" required autocomplete="email"></label>'+
+ '<label>Telefon<input name="tel" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>'+
+ '<label>Ürün<select name="urun" id="kynUrun">'+opt+'<option>Başka bir ürün (notta yazın)</option></select></label>'+
+ '<label>Toplam adet (en az 100)<input name="adet" type="number" min="100" step="1" inputmode="numeric" placeholder="100" required></label>'+
+ '<label class="kfull">Renkler<input name="renkler" placeholder="Örn. siyah 60, beyaz 40"></label>'+
+ '<fieldset class="kfull"><legend>Beden dağılımı (adet)</legend><div class="ksz">'+['XS','S','M','L','XL','2XL','3XL'].map(function(z){return '<label>'+z+'<input name="b_'+z+'" type="number" min="0" inputmode="numeric"></label>';}).join('')+'</div><label class="kchk"><input type="checkbox" name="beden_sonra" value="1">Beden dağılımını sonra ileteceğim</label></fieldset>'+
+ '<fieldset class="kfull"><legend>Baskı yerleri</legend><div class="kops">'+KYN_YER.map(function(x){return '<label class="kchk"><input type="checkbox" name="yer" value="'+x[0]+'">'+esc(x[1])+'</label>';}).join('')+'</div></fieldset>'+
+ '<label class="kfull">Logo dosyası (PNG, SVG, PDF, AI · en çok 25 MB)<input name="logo" type="file" accept=".png,.svg,.pdf,.ai,.jpg,.jpeg,image/png,image/svg+xml,application/pdf,image/jpeg"></label>'+
+ '<fieldset class="kfull"><legend>Markalama ve ambalaj</legend><div class="kops">'+KYN_MK.map(function(x){return '<label class="kchk"><input type="checkbox" name="marka" value="'+x[0]+'">'+esc(x[1])+'</label>';}).join('')+'</div></fieldset>'+
+ '<label>İstediğiniz teslim tarihi<input name="teslim_tarihi" type="date"></label>'+
+ '<label>Teslim şehri ve ülkesi<input name="teslim_yeri" placeholder="Örn. İzmir, Türkiye"></label>'+
+ '<label class="kfull">Notunuz<textarea name="notu" rows="4"></textarea></label>'+
+ '<div class="khp" aria-hidden="true"><label>Web sitesi<input name="web" tabindex="-1" autocomplete="off"></label></div>'+
+ '<label class="kchk kfull"><input type="checkbox" name="kvkk" value="1"><span><a href="#kvkk" target="_blank" class="lk">KVKK aydınlatma metnini</a> okudum, iletişim bilgilerimin bu teklif için kullanılmasını kabul ediyorum.</span></label>'+
+ '<div class="kfull"><button class="kb" type="submit" id="kynGo">Teklif iste</button><p id="kynMsg" aria-live="polite"></p></div>'+
+ '</form>'+
+ '<p class="kbayi">Bayiler için baskısız ürün ve süblimasyon kâğıdı: <a class="lk" href="#" data-kyn="bayi">Bayi girişi</a></p></div></section></div>';}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kyn]');if(!b)return;var a=b.dataset.kyn;
+ if(a==='bayi'){e.preventDefault();var tp=(typeof ttPage==='function'&&ttPage())||'#iletisim';location.hash=tp;return;}
+ if(a==='git'){var t=document.getElementById(b.dataset.v);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return;}
+ if(a==='urun'){var s=document.getElementById('kynUrun');if(s){s.value=b.dataset.v;}var f=document.getElementById('kynTeklif');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});return;}
+ if(a==='tasSil'){try{sessionStorage.removeItem('wf_kur_tasarim');}catch(_){}var w=b.closest('.ktas');if(w)w.remove();return;}});
+function kynDataURLBlob(u){try{var p=u.split(','),m=(p[0].match(/:(.*?);/)||[])[1]||'image/png',bs=atob(p[1]),n=bs.length,a=new Uint8Array(n);while(n--)a[n]=bs.charCodeAt(n);return new Blob([a],{type:m});}catch(_){return null;}}
+document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='kynForm')return;e.preventDefault();var f=e.target,out=document.getElementById('kynMsg'),go=document.getElementById('kynGo');
+ var err=function(m,el){out.className='e';out.textContent=m;if(el)el.focus();};
+ var v=function(n){return String((f.elements[n]||{}).value||'').trim();};
+ if(v('firma').length<2)return err('Firma adını yazın.',f.elements.firma);
+ if(v('yetkili').length<2)return err('Yetkili kişinin adını yazın.',f.elements.yetkili);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('mail')))return err('E-posta adresini kontrol edin.',f.elements.mail);
+ var ad=Math.round(+v('adet')||0);if(ad<100)return err('Kurumsal özelleştirme 100 adetten başlar.',f.elements.adet);
+ var lg=f.elements.logo&&f.elements.logo.files[0];if(lg&&lg.size>25e6)return err('Logo dosyası en çok 25 MB olabilir.',f.elements.logo);
+ if(!f.elements.kvkk.checked)return err('KVKK onayını işaretleyin.',f.elements.kvkk);
+ var fd=new FormData(f);fd.set('dil','tr');var ta=kynTas();fd.set('kaynak',ta?'studyo':'site');
+ if(ta&&ta.img){var bl=kynDataURLBlob(ta.img);if(bl)fd.append('tasarim',bl,'tasarim.png');}
+ go.disabled=true;out.className='k';out.textContent='Gönderiliyor…';
+ fetch(SB.url+'/functions/v1/kurumsal-teklif',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key},body:fd}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});}).then(function(x){
+  if(!x.ok||!x.j.ok){go.disabled=false;return err((x.j&&x.j.message)||'Talep gönderilemedi. Tekrar deneyin ya da info@wolflano.com.tr adresine yazın.');}
+  try{sessionStorage.removeItem('wf_kur_tasarim');}catch(_){}
+  try{if(window.wfFb)wfFb('Lead',{content_name:'Kurumsal teklif'});}catch(_){}
+  var w=f.parentNode;f.outerHTML='<div class="kdone"><h2>Talebiniz bize ulaştı.</h2><p>Siparişinize özel fiyatı hazırlayıp bir iş günü içinde '+esc(v('mail'))+' adresine yazacağız. Ardından logonuzun ürün üstündeki dijital provasını göndereceğiz.</p></div>';if(w)w.scrollIntoView({behavior:'smooth',block:'start'});
+ }).catch(function(){go.disabled=false;err('Bağlantı kurulamadı. Tekrar deneyin ya da info@wolflano.com.tr adresine yazın.');});});
 /* Ürün seç kartının rengini değiştirir (renk noktası ya da kendiliğinden dönüş) */
 function tcShow(card,id,k,fade){var b=BLANKS.filter(function(x){return x.id===id;})[0],c=b&&bColors(b)[k];if(!c||!card)return;
   /* Seçili renk, kartta görünen fotoğrafla aynı anda değişir (geçiş sırasında dokunan müşteri gördüğü rengin sayfasına gider) */
