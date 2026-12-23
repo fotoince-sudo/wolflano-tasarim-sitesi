@@ -1353,6 +1353,7 @@ body:has(.ttlanding) #ann{display:none!important}
 .tsp .card .row .price{font:700 15px var(--ui)}
 .tsp .eyebrow{font-size:12px;letter-spacing:.12em}.tsp h1.kolh{font:700 22px var(--ui)!important;letter-spacing:-.01em!important}
 .tsp .tsatl{font:500 13.5px var(--ui)}
+.tsdv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:14px 16px;border:1.5px solid var(--green,#30703f);border-radius:14px;background:#ebf6f0}.tsdv b{display:block;font-size:15px}.tsdv span{font-size:13.5px;color:#3d4a42}.tsdv .btn{white-space:nowrap}
 .blv{position:fixed;inset:0;z-index:200;background:rgba(10,16,12,.94);display:flex;flex-direction:column}
 .blv-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;color:#fff}
 .blv-n{font:600 15px var(--ui);opacity:.85}.blv-h{font:400 12px var(--ui);opacity:.7}
@@ -3726,7 +3727,7 @@ applyData();
 /* Menü (2026-11-21): önce satış, sonra hikâye. "Kendin Tasarla" doğrudan Ürün seç'e gider; Baskı Atölyesi bilgi sayfası Ürün seç'ten ve alt bilgiden açılır */
 var PAGES=[['ana','Ana Sayfa'],['wolflano','Wolflano Koleksiyon'],['hazir','Baskı Tasarımları'],['tasarla','Kendin Tasarla'],['atolye','Baskı Teknolojimiz'],['kurumsal','Kurumsal'],['koleksiyon','Koleksiyon'],['hakkimizda','Hakkımızda'],['kurdun','Kurdun İzinde']];
 /* 2026-12-09: menüdeki "Kendin Tasarla" baskıya uygun ürünler sayfasına (#tasarla) değil doğrudan stüdyoya gider; ürün stüdyodaki parlayan "Ürün" düğmesinden seçilir. #tasarla sayfası silinmedi (Google ve ürün sayfaları için açık) */
-function menuHref(id){return id==='tasarla'?'studyo.html':'#'+id;}
+function menuHref(id){return '#'+id;}/* 2026-12-23: Kendin Tasarla önce Ürün seç adımını açar (Ergün) */
 /* 2026-12-09: menüde "Kendin Tasarla" turuncu parlayan buton, "Teslimat noktaları" yeşil, göze çarpsın */
 function menuCls(p){return p[0]==='tasarla'?'mn-tas':(/teslim/i.test(p[1]||'')?'mn-tes':'');}
 function pagesNow(){var l=PAGES.map(function(p){var m={hazir:'menuHazir',tasarla:'menuTasarla',hakkimizda:'menuAbout'}[p[0]],v=m&&TX(m);if(p[0]==='hazir'&&/koleksiyon/i.test(v||''))v='';/* 2026-12-10 menü adları */if(p[0]==='hazir')v='Mağaza';return [p[0],v?v:p[1]];}).filter(function(p){return p[0]!=='wolflano';});/* 2026-12-12: tek Mağaza */
@@ -4224,10 +4225,10 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   var ar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var fr=0;/* ücretsiz kargo sınırı kaldırıldı (30.11) */
   var wa='#kurumsal';try{wa=kurWa('Merhaba, kurumumuz için toplu baskı teklifi almak istiyoruz.');}catch(_){}
-  var cats=[['studyo.html','img/ana-kart-tisort.webp?v=3','Tişört','Kadın, erkek, çocuk','Tanrı Haldi baskılı yeşil tişört'],
+  var cats=[['#tasarla','img/ana-kart-tisort.webp?v=3','Tişört','Kadın, erkek, çocuk','Tanrı Haldi baskılı yeşil tişört'],
     ['#hediye','img/ana-kart-kupa.webp','Kupa','Fotoğraflı, renkli, sihirli','Suluboya kurt baskılı beyaz kupa'],
     ['#hediye','img/ana-kart-canvas.webp?v=4','Canvas tablo','35×50 ve 50×70','Simetrik fotoğraf kolajı canvas tablo'],
-    ['studyo.html','img/ana-kart-sweatshirt.webp?v=3','Sweatshirt','Kapüşonlu, fermuarlı','Ride Free motosikletli kurt baskılı lacivert sweatshirt']];
+    ['#tasarla','img/ana-kart-sweatshirt.webp?v=3','Sweatshirt','Kapüşonlu, fermuarlı','Ride Free motosikletli kurt baskılı lacivert sweatshirt']];
   var tps=[['suluboya-kurt.png','Suluboya kurt'],['retro-gunbatimi.png','Retro gün batımı'],['geometrik-kurt.png','Geometrik kurt'],['tribal-kurt.png','Tribal kurt']];
   var tpl='studyo.html?sablon='+encodeURIComponent('Wolf tasarımları');
   /* Çiçeksepeti düzeni: arama, yuvarlak kategoriler, kampanya alanı, güven şeridi, ürün vitrini */
@@ -4242,12 +4243,12 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   return '<div class="an">'+anaHero()+kmpSlider()+top+
   /* Görselli kampanya alanları (Çiçeksepeti gibi): büyük fotoğraf, kısa ve kalın başlık, tek dokunuş */
   '<section class="an-bn"><div class="an-w">'+
-    [['studyo.html','img/ana-kart-tisort.webp?v=3','Kendi tişörtünü','tasarla','Fotoğraf, yazı ya da şablon · 2 dakikada','#eef1ef'],
+    [['#tasarla','img/ana-kart-tisort.webp?v=3','Kendi tişörtünü','tasarla','Fotoğraf, yazı ya da şablon · 2 dakikada','#eef1ef'],
      ['#hediye','img/ana-kupa-aile.webp','Fotoğraflı kupa','yılbaşı hediyesi','Özel Wolflano kutusunda','#f6ece4'],
      ['studyo.html?wolf=1','assets/ana/ban-cizgi.webp?v=2','Fotoğrafın','çizgi karakter olsun','Wolf çizsin, kupa ve tişörte basalım','#e8f4ee']]
     .map(function(b){return '<a class="an-bi" href="'+b[0]+'" style="background:'+b[5]+'"><img src="'+b[1]+'" alt="" loading="lazy"><span><b>'+b[2]+'</b><b>'+b[3]+'</b><small>'+b[4]+'</small></span></a>';}).join('')+
   '</div></section>'+trust+whyWolf()+homeReady()+
-  '<section class="an-sec an-wh"><div class="an-w"><div class="an-hd"><h2>Ne tasarlamak istersin?</h2><a href="studyo.html">Tümü</a></div><div class="an-cats">'+
+  '<section class="an-sec an-wh"><div class="an-w"><div class="an-hd"><h2>Ne tasarlamak istersin?</h2><a href="#tasarla">Tümü</a></div><div class="an-cats">'+
     cats.map(function(c,ci){var L=anaKartPics(['tisort','kupa','canvas','sweat'][ci],c[1]);return '<a class="an-cat" href="'+c[0]+'"><i><img src="'+esc(L[0])+'" alt="'+esc(c[2])+'" loading="lazy"'+(L.length>1?' data-akp="'+esc(JSON.stringify(L))+'"':'')+'></i><b>'+c[2]+'</b><small>'+c[3]+'</small></a>';}).join('')+
   '</div></div></section>'+
   /* 2026-12-07: atölye videosu ana sayfadan kaldırıldı (sayfayı yavaşlatıyordu) */
@@ -4255,7 +4256,7 @@ function anaYeni(){akpStart();setTimeout(anVidWatch,300);
   /* 2026-12-12: "Nasıl çalışır" sadeleşti (kupa kampanya kartı gibi): 6 ekran görüntüsü yerine kısa başlık, 3 adım, 2 düğme */
   '<section class="an-sec an-dk an-how2"><div class="an-w"><h2>2 dakikada kendi tasarımın</h2>'+
     '<ol class="an-st"><li><em>1</em>Ürünü seç</li><li><em>2</em>Fotoğrafını ekle</li><li><em>3</em>Sepete ekle</li></ol>'+
-    '<div class="an-hb"><a class="an-b1" href="studyo.html">Hemen tasarla '+ar+'</a><a class="an-b2" href="#hazir">Hazır tasarımlar</a></div></div></section>'+
+    '<div class="an-hb"><a class="an-b1" href="#tasarla">Hemen tasarla '+ar+'</a><a class="an-b2" href="#hazir">Hazır tasarımlar</a></div></div></section>'+
 '<section class="an-sec"><div class="an-w an-gc an-gc1">'+
     '<div class="an-gift"><img src="img/ana-hediye-trabzon.webp" alt="Elde tutulan Trabzon Hamsi baskılı kupa" loading="lazy"><div><p class="an-ey">Yılbaşı hediyesi</p><h2>Sevdiklerinin fotoğrafı, her sabah kahvesinde</h2>'+
       '<p class="an-lead">Aile, sevgili, anne, baba: fotoğrafını yükle, hazır yılbaşı tasarımına yerleşsin. Kupan özel Wolflano kutusunda gelir.</p><a class="an-b1" href="#hediye">Hediye seç</a></div></div>'+
@@ -4930,7 +4931,7 @@ function ikHero(){
   return '<section class="ikh" aria-label="320 TL değil, indirimli 200 TL\'ye tasarım kupa"><a class="ikh-top" href="#hediye"><img src="img/kmp-kupa-200.webp" width="1600" height="815" alt="Aybüke ve Wolf · 320₺ değil, indirimli 200₺\'ye tasarım kupa" fetchpriority="high" onload="khFit(this.closest(\'.khc\'))"></a>'+
    '<div class="ikh-in"><p class="ikh-t">Tasarım kupa <s>320₺</s> değil, <b>200₺</b></p>'+
    '<ul class="ikh-l"><li>Kendi fotoğrafınla</li><li>Özel Wolflano kutusunda</li></ul>'+
-   '<div class="kh-bt"><a class="kh-b1" href="#hediye">Kupanı seç</a><a class="kh-b2" href="studyo.html">Kendin tasarla</a></div></div></section>';}
+   '<div class="kh-bt"><a class="kh-b1" href="#hediye">Kupanı seç</a><a class="kh-b2" href="#tasarla" data-tsgo="kupa">Kendin tasarla</a></div></div></section>';}
 /* 2026-12-07: Wolf'un Şifresi ana sayfadan kaldırıldı (iptal); yalnız ikinci kupa yarı fiyatına kartı kalır */
 function kmpSlider(){var a=ikHero(),b='';if(!b)return a;
   return '<div class="khs"><div class="khc" data-khc>'+'<div class="khi">'+a+'</div><div class="khi">'+b+'</div></div>'+
@@ -5132,7 +5133,7 @@ var VIEWS={
    shop+
    '<section class="wk-kum"><p class="wk-ey">Kumaş sözümüz</p><div class="wk-kg">'+K.map(function(x){return '<div><b>'+x[0]+'<small>'+x[1]+'</small></b><span>'+x[2]+'</span></div>';}).join('')+'</div><p class="wk-kn">%100 penye pamuk · ring iplik · OEKO-TEX® Standard 100 belgeli kumaş · polyester yok</p><p class="wk-q">Logoya değil, kumaşa öde.</p></section>'+
    '<section class="wk-ilk">'+P.map(function(x,i){return '<div><i>0'+(i+1)+'</i><h2>'+x[0]+'</h2><p>'+x[1]+'</p></div>';}).join('')+'</section>'+
-   '<p class="wk-alt">Kendi tasarımını yapmak istersen: <a href="studyo.html">Kendin Tasarla →</a></p>'+
+   '<p class="wk-alt">Kendi tasarımını yapmak istersen: <a href="#tasarla">Kendin Tasarla →</a></p>'+
   '</div>';},
  kurdun:function(){return kurtHTML();},
  yonetim:function(){return adminView();},
@@ -5278,7 +5279,7 @@ yorumlar:function(){return rvPage();},
  },
  baski:function(){return VIEWS.tasarla();},
  hediye:function(){if(!DLOADED&&!CATALOG_BACKUP)return ldWait();var hh=hdHref();if(hh!=='#hediye'){setTimeout(function(){location.replace(hh);},0);return '';}return '<div class="wrap page cpg">'+hdHead()+izPromo()+(hdGrid()||'<p class="empty">Bu bölümde henüz ürün yok.</p>')+'</div>';},
- tasarla:function(){if(!DLOADED&&!CATALOG_BACKUP)return ldWait();
+ tasarla:function(){tsDevamBak();if(!DLOADED&&!CATALOG_BACKUP)return ldWait();
   /* Sekmeler: Tümü · Kadın · Erkek · Çocuk · Kupa · Canvas; giyim sekmelerinde tür kutusu (Tişört, Sweatshirt, Polo, Şapka) */
   var all=BLANKS.filter(function(b){return bVisible(b);}),inTab=all.filter(function(b){return !tsSel||bGen(b).indexOf(tsSel)>=0;}),types=[];
   inTab.forEach(function(b){var t=bTypeOf(b)||'diger';if(types.indexOf(t)<0)types.push(t);});
@@ -5290,7 +5291,7 @@ yorumlar:function(){return rvPage();},
     it=function(v,name){var on=tsType===v;return '<button type="button" data-tst="'+v+'"'+(on?' class="on" aria-checked="true"':' aria-checked="false"')+' role="menuitemradio"><span>'+esc(name)+'</span>'+(on?OK:'')+'</button>';};
   var dd=types.length>1?'<div class="dd'+(tsOpen?' open':'')+'"><button type="button" class="ddb" data-tsdd aria-haspopup="true" aria-expanded="'+tsOpen+'"><span>'+esc(tsType?tsName(tsType):'Tümü')+'</span><i class="cv">'+CV+'</i></button>'+
     (tsOpen?'<div class="ddl" role="menu">'+it('','Tümü')+types.map(function(t){return it(t,tsName(t));}).join('')+'</div>':'')+'</div>':'';
-  return '<div class="wrap page kolp tsp"><p class="eyebrow">Kendin tasarla</p><h1 class="h2 kolh"><span class="adm1">1. Adım</span> Ürün seç</h1>'+pageBan('tasarla',(D.banners||{}).tasarla)+'<a class="tsatl" href="#atolye">Baskı teknolojimiz '+IC.arrow+'</a>'+izPromo()+'<div class="catbar">'+
+  return '<div class="wrap page kolp tsp"><p class="eyebrow">Kendin tasarla</p><h1 class="h2 kolh"><span class="adm1">1. Adım</span> Ürün seç</h1>'+tsDevamH()+pageBan('tasarla',(D.banners||{}).tasarla)+'<a class="tsatl" href="#atolye">Baskı teknolojimiz '+IC.arrow+'</a>'+izPromo()+'<div class="catbar">'+
   '<div class="chips tsc" role="tablist">'+TS_TABS.map(function(c){var on=tsSel===c[0];return '<button role="tab" data-ts="'+c[0]+'"'+(on?' class="on" aria-selected="true"':'')+'>'+c[1]+'</button>';}).join('')+'</div>'+dd+'</div>'+
   (list.length?'<div class="grid">'+tsExpand(list).map(function(E){return tsCard(E.b,E.kh,E.cj);}).join('')+'</div>':'<p class="empty">Bu grupta henüz baskıya uygun ürün yok.</p>')+
   '</div>';
@@ -5734,6 +5735,15 @@ function kulpImg(u,hex,cb){var k=u+'|'+hex;if(KULP_IC[k]){cb(KULP_IC[k]);return;
     var L=(a[i]+a[i+1]+a[i+2])/3,f=Math.min(1.05,L/235),sp=Math.max(0,Math.min(1,(L-225)/30))*0.6;for(var q=0;q<3;q++){var v=cc[q]*f;a[i+q]=Math.round(v+(255-v)*sp);}}
   x.putImageData(D,0,0);KULP_IC[k]=c.toDataURL('image/png');cb(KULP_IC[k]);}catch(_){}};im.src=u;}
 var tsSel='',bcSel=0;
+/* 2026-12-23: Ürün seç adımında yarım kalan stüdyo tasarımı: "Son tasarımına devam et" (stüdyo taslağı IndexedDB wf_studio/kv/draft, 7 gün) */
+var TS_DEV=null,TS_DEV_OK=false;
+function tsDevamH(){if(!TS_DEV)return '';var N={tee:'Tişört',sweat:'Sweatshirt',hood:'Kapüşonlu sweatshirt',zip:'Fermuarlı sweatshirt',polo:'Polo',hat:'Şapka',mug:'Kupa',canvas:'Canvas tablo'},n=N[TS_DEV]||'';
+ return '<div class="tsdv"><div><b>Yarım kalan bir tasarımın var</b><span>'+(n?esc(n)+' · ':'')+'stüdyoda kaldığın yerden sürdürebilirsin.</span></div><a class="btn" href="studyo.html?devam=1">Son tasarımına devam et</a></div>';}
+function tsDevamBak(){if(TS_DEV_OK)return;TS_DEV_OK=true;try{if(new URLSearchParams(location.search).get('studioPicker')==='1'||!window.indexedDB)return;
+ var r=indexedDB.open('wf_studio',1);r.onupgradeneeded=function(){try{r.result.createObjectStore('kv');}catch(_){}};
+ r.onsuccess=function(){try{var db=r.result,q=db.transaction('kv','readonly').objectStore('kv').get('draft');q.onsuccess=function(){var d=q.result;try{if(d&&d.state&&Date.now()-(d.at||0)<7*864e5){var st=JSON.parse(d.state),n=0;['front','logo','logo2','back'].forEach(function(k){n+=((st[k]&&st[k].objs)||[]).length;});
+   if(n&&st.product){TS_DEV=st.product;if(/^#tasarla/.test(location.hash)&&!document.querySelector('.tsdv'))tsRe();}}}catch(_){}db.close();};}catch(_){}};}catch(_){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#tasarla"]');if(!a)return;tsSel=a.dataset.tsgo||'';tsType='';tsOpen=false;if(location.hash==='#tasarla'){e.preventDefault();$('#main').innerHTML=VIEWS.tasarla();window.scrollTo(0,0);}});
 var tsType='',tsOpen=false,tcSel={};
 var TS_TABS=[['','Tümü'],['kadin','Kadın'],['erkek','Erkek'],['cocuk','Çocuk'],['kupa','Kupa'],['canvas','Canvas']],TS_ORD=['tee','sweat','hood','zip','polo','hat','mug','canvas','diger'];
 /* Sitede görünmez: stoğu girilmemiş ya da hiç fotoğrafı yüklenmemiş baskıya uygun ürün. Stoğu bitenler "Tükendi · yakında gelecek" etiketiyle görünür */
@@ -6147,7 +6157,7 @@ function topicChips(cur){return '<div class="kchips">'+TOPICS.filter(function(t)
 VIEWS.konu=function(s){var t=topicOf(s);if(!t&&(!DFETCHED||DFAIL))return ldWait();if(!t)return '<div class="wrap page"><p class="empty">Sayfa bulunamadı.</p></div>';var L=topicList(t);
   return '<div class="wrap page kolp"><p class="eyebrow">Wolflano koleksiyon</p><h1 class="h2">'+esc(t.t)+'</h1><p class="lead" style="max-width:62ch">'+esc(t.d)+'</p>'+topicChips(s)+
    (L.length?'<div class="grid">'+grpP(L).map(card).join('')+'</div>':'<p class="empty">Bu konuda henüz ürün yok.</p>')+
-   '<div class="panel" style="margin-top:28px;max-width:560px;gap:10px"><h3>Aradığın tasarım yok mu?</h3><p class="note" style="margin:0">Kendi yazın, fotoğrafın ya da logonla tişört, sweatshirt, kupa veya kanvas tasarla; gördüğün gibi basıp gönderelim.</p><a class="btn" href="studyo.html">Kendin tasarla</a></div></div>';};
+   '<div class="panel" style="margin-top:28px;max-width:560px;gap:10px"><h3>Aradığın tasarım yok mu?</h3><p class="note" style="margin:0">Kendi yazın, fotoğrafın ya da logonla tişört, sweatshirt, kupa veya kanvas tasarla; gördüğün gibi basıp gönderelim.</p><a class="btn" href="#tasarla">Kendin tasarla</a></div></div>';};
 var ARA={q:'',t:0,sent:{}};
 document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('an-q'))return;e.preventDefault();var v=String(f.q.value||'').trim();if(!v)return;ARA.q=v;location.hash='#ara';});
 function araRes(q){var w=trN(q).split(' ').filter(Boolean);if(!w.length)return {p:[],b:[]};
@@ -6158,7 +6168,7 @@ function araBody(){var q=ARA.q,r=araRes(q),n=r.p.length+r.b.length;
   var h='<p class="note">'+(n?n+' sonuç':'Sonuç bulunamadı.')+'</p>';
   if(r.p.length)h+='<div class="grid">'+grpP(r.p).map(card).join('')+'</div>';
   if(r.b.length)h+='<h2 class="h3" style="margin:26px 0 10px">Kendin tasarla</h2><div class="kchips">'+r.b.map(function(b){return '<a href="studyo.html?urun='+encodeURIComponent(b.p||b.id)+(b.cut?'&kesim='+encodeURIComponent(b.cut):'')+'&model='+encodeURIComponent(b.id)+'">'+esc(b.name)+'</a>';}).join('')+'</div>';
-  if(!n)h+='<div class="panel" style="max-width:560px;gap:10px"><p class="note" style="margin:0">Bu tasarım henüz koleksiyonda yok. Stüdyoda kendin tasarlayabilir ya da bize yazabilirsin; aranan tasarımları yeni ürünlere dönüştürüyoruz.</p><a class="btn" href="studyo.html">Kendin tasarla</a></div>'+topicChips('');
+  if(!n)h+='<div class="panel" style="max-width:560px;gap:10px"><p class="note" style="margin:0">Bu tasarım henüz koleksiyonda yok. Stüdyoda kendin tasarlayabilir ya da bize yazabilirsin; aranan tasarımları yeni ürünlere dönüştürüyoruz.</p><a class="btn" href="#tasarla">Kendin tasarla</a></div>'+topicChips('');
   return h;}
 VIEWS.ara=function(){return '<div class="wrap page kolp"><h1 class="h2">Ara</h1><label class="sr" for="araQ">Ara</label><input id="araQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="Kurt, Atatürk, kupa, İzmir…" value="'+esc(ARA.q)+'" style="width:100%;font-size:17px;margin:10px 0 14px"><div id="araR">'+araBody()+'</div></div>';};
 function araLog(q){var k=trN(q).slice(0,60);if(k.length<3||ARA.sent[k])return;ARA.sent[k]=1;if(stOff())return;var r=araRes(q);
