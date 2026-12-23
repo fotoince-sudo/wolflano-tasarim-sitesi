@@ -1,6 +1,7 @@
 // Kurumsal teklif talebi (23.12.2026). Üyelik gerekmez: firma formu doldurur, logo dosyasını ekler.
 // Kayıt "kurumsal_teklif" tablosuna, logo ve stüdyo tasarımı özel "belgeler" deposuna (kurumsal/<id>-logo.*) yazılır.
 // info@ adresine bildirim, firmaya kısa bir "talebiniz bize ulaştı" e-postası gider. Sitede fiyat yok; teklif elle verilir.
+// Betiksiz form (Shopify sayfası): "donus" alanında izinli bir adres gelirse JSON yerine o adrese 303 ile döner (#teklif-ok ya da #teklif-hata).
 // Kötüye kullanıma karşı: gizli "web" alanı dolu gelirse sessizce kabul edilmiş gibi döner; aynı IP'den saatte en çok 5 talep.
 import { sendMail, smtpReady, esc, frame } from "../_shared/posta.ts";
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
@@ -21,6 +22,10 @@ const OK_T: Record<Dil, { t: string; b: (n: string, a: number) => string }> = {
   en: { t: "We've received your quote request", b: (n, a) => `<p>Hello ${n},</p><p>Your request for ${a} branded pieces has reached us. We'll price it for your product, print and packaging choices and get back to you within one business day. Then we'll send a digital proof of your logo on the product; nothing is printed until you approve it.</p><p>To add anything, simply reply to this email.</p>` },
   de: { t: "Ihre Angebotsanfrage ist bei uns eingegangen", b: (n, a) => `<p>Guten Tag ${n},</p><p>Ihre Anfrage über ${a} Stück mit Ihrem Logo ist bei uns eingegangen. Wir kalkulieren Ihr Angebot nach Produkt, Druck und Verpackung und melden uns innerhalb eines Werktags. Danach erhalten Sie einen digitalen Entwurf Ihres Logos auf dem Produkt; gedruckt wird erst nach Ihrer Freigabe.</p><p>Wenn Sie etwas ergänzen möchten, antworten Sie einfach auf diese E-Mail.</p>` },
 };
+const DONUS_HOSTS = ["wolflano.com.tr", "www.wolflano.com.tr", "wolflano.com", "www.wolflano.com", "imuqms-ja.myshopify.com"];
+function donusUrl(v: unknown): string | null {
+  try { const u = new URL(String(v ?? "")); if (u.protocol !== "https:" || !DONUS_HOSTS.includes(u.hostname)) return null; u.hash = ""; return u.toString(); } catch { return null; }
+}
 const BEDEN = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
 const YER = ["sol-gogus", "on", "arka", "kol"];
 const MARKA = ["yaka-etiketi", "askili-etiket", "logolu-poset", "hediye-kutusu"];
@@ -52,25 +57,28 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return j({ error: "method" }, 405);
   let dil: Dil = "tr";
+  let donus: string | null = null;
+  const yanit = (o: { ok?: boolean; error?: string; message?: string }, st = 200) => donus ? new Response(null, { status: 303, headers: { ...cors, Location: donus + (o.ok ? "#teklif-ok" : "#teklif-hata") } }) : j(o, st);
   try {
     const fd = await req.formData();
+    donus = donusUrl(fd.get("donus"));
     const d = s(fd.get("dil"), 2);
     if (d === "en" || d === "de") dil = d;
     const T = M[dil];
-    if (s(fd.get("web"), 200)) return j({ ok: true }); // gizli alan: bot
+    if (s(fd.get("web"), 200)) return yanit({ ok: true }); // gizli alan: bot
     const firma = s(fd.get("firma"), 200), yetkili = s(fd.get("yetkili"), 120), mail = s(fd.get("mail"), 160).toLowerCase(), urun = s(fd.get("urun"), 160);
-    if (firma.length < 2 || yetkili.length < 2 || !urun) return j({ error: "bad", message: T.bad }, 400);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return j({ error: "mail", message: T.mail }, 400);
+    if (firma.length < 2 || yetkili.length < 2 || !urun) return yanit({ error: "bad", message: T.bad }, 400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return yanit({ error: "mail", message: T.mail }, 400);
     const adet = Math.round(+s(fd.get("adet"), 9) || 0);
-    if (!(adet >= 100 && adet <= 1_000_000)) return j({ error: "adet", message: T.adet }, 400);
-    if (fd.get("kvkk") !== "1") return j({ error: "kvkk", message: T.kvkk }, 400);
+    if (!(adet >= 100 && adet <= 1_000_000)) return yanit({ error: "adet", message: T.adet }, 400);
+    if (fd.get("kvkk") !== "1") return yanit({ error: "kvkk", message: T.kvkk }, 400);
 
     const ih = await ipHash(req);
     if (ih) {
       const since = new Date(Date.now() - 3600_000).toISOString();
       const c = await sb(`/rest/v1/kurumsal_teklif?select=id&ip_hash=eq.${ih}&created_at=gte.${encodeURIComponent(since)}`, { headers: { Prefer: "count=exact", Range: "0-0" } });
       const n = +(c.headers.get("content-range") || "").split("/")[1] || 0;
-      if (n >= 5) return j({ error: "rate", message: T.rate }, 429);
+      if (n >= 5) return yanit({ error: "rate", message: T.rate }, 429);
     }
 
     const bedenler: Record<string, number> = {};
@@ -84,7 +92,7 @@ Deno.serve(async (req) => {
     let lExt: string | null = null, tExt: string | null = null;
     if (logo instanceof File && logo.size > 0) {
       lExt = fileExt(logo);
-      if (!lExt || logo.size > 25_000_000) return j({ error: "logo", message: T.logo }, 400);
+      if (!lExt || logo.size > 25_000_000) return yanit({ error: "logo", message: T.logo }, 400);
     }
     if (tas instanceof File && tas.size > 0) {
       tExt = fileExt(tas);
@@ -102,7 +110,7 @@ Deno.serve(async (req) => {
     if (tExt && tas instanceof File) { const p = `kurumsal/${id}-tasarim.${tExt}`; if (await put(p, tas, tExt)) row.tasarim_path = p; }
 
     const r = await sb(`/rest/v1/kurumsal_teklif`, { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });
-    if (!r.ok) { console.error("kurumsal", r.status, (await r.text()).slice(0, 200)); return j({ error: "fail", message: T.fail }, 500); }
+    if (!r.ok) { console.error("kurumsal", r.status, (await r.text()).slice(0, 200)); return yanit({ error: "fail", message: T.fail }, 500); }
 
     if (smtpReady()) {
       const info = Deno.env.get("SMTP_USER")!;
@@ -119,9 +127,9 @@ Deno.serve(async (req) => {
       ]);
       try { (globalThis as any).EdgeRuntime?.waitUntil(p); } catch { /* */ }
     }
-    return j({ ok: true });
+    return yanit({ ok: true });
   } catch (e) {
     console.error("kurumsal-teklif", String(e));
-    return j({ error: "fail", message: M[dil].fail }, 500);
+    return yanit({ error: "fail", message: M[dil].fail }, 500);
   }
 });
