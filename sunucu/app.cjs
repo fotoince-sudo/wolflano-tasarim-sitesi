@@ -42711,6 +42711,7 @@ var init_kurumsal_teklif = __esm({
           renkler: s(fd.get("renkler"), 400),
           bedenler: Object.keys(bedenler).length ? bedenler : null,
           beden_sonra: fd.get("beden_sonra") === "1",
+          numune: fd.get("numune") === "1",
           baski_yerleri: yerler,
           markalama: marka,
           teslim_tarihi: /^\d{4}-\d{2}-\d{2}$/.test(tt) ? tt : null,
@@ -42741,7 +42742,7 @@ var init_kurumsal_teklif = __esm({
           const html = frame({
             title: `Yeni kurumsal teklif talebi \xB7 ${firma}`,
             pre: `${adet} adet \xB7 ${urun}`,
-            body: `<table role="presentation" style="font-size:14px">${satir("Firma", firma)}${satir("Yetkili", yetkili)}${satir("E-posta", mail)}${satir("Telefon", row.tel)}${satir("\xDCr\xFCn", urun)}${satir("Adet", String(adet))}${satir("Renkler", row.renkler)}${satir("Bedenler", row.bedenler ? Object.entries(row.bedenler).map(([k, v]) => k + ": " + v).join(", ") : row.beden_sonra ? "sonra iletilecek" : "")}${satir("Bask\u0131 yerleri", yerler.join(", "))}${satir("Markalama", marka.join(", "))}${satir("Teslim tarihi", row.teslim_tarihi || "")}${satir("Teslim yeri", row.teslim_yeri)}${satir("Kaynak", kaynak + " \xB7 " + dil)}${satir("Logo", row.logo_path ? "eklendi" : "yok")}${satir("St\xFCdyo tasar\u0131m\u0131", row.tasarim_path ? "eklendi" : "")}</table>${row.notu ? `<p style="margin:14px 0 0"><b>Not:</b> ${esc(row.notu)}</p>` : ""}<p style="margin:14px 0 0">${kayitli ? "Ayr\u0131nt\u0131lar: Y\xF6netim \u2192 Kurumsal sekmesi." : "<b>Bu talep y\xF6netim paneline kaydedilemedi; bu e-posta tek kay\u0131tt\u0131r.</b>"} Logo ve st\xFCdyo tasar\u0131m\u0131 ekte (varsa).</p>`
+            body: `<table role="presentation" style="font-size:14px">${satir("Firma", firma)}${satir("Yetkili", yetkili)}${satir("E-posta", mail)}${satir("Telefon", row.tel)}${satir("\xDCr\xFCn", urun)}${satir("Adet", String(adet))}${satir("Renkler", row.renkler)}${satir("Bedenler", row.bedenler ? Object.entries(row.bedenler).map(([k, v]) => k + ": " + v).join(", ") : row.beden_sonra ? "sonra iletilecek" : "")}${satir("Numune", row.numune ? "istendi (\xFCcretli, sipari\u015Ften d\xFC\u015F\xFCl\xFCr)" : "")}${satir("Bask\u0131 yerleri", yerler.join(", "))}${satir("Markalama", marka.join(", "))}${satir("Teslim tarihi", row.teslim_tarihi || "")}${satir("Teslim yeri", row.teslim_yeri)}${satir("Kaynak", kaynak + " \xB7 " + dil)}${satir("Logo", row.logo_path ? "eklendi" : "yok")}${satir("St\xFCdyo tasar\u0131m\u0131", row.tasarim_path ? "eklendi" : "")}</table>${row.notu ? `<p style="margin:14px 0 0"><b>Not:</b> ${esc(row.notu)}</p>` : ""}<p style="margin:14px 0 0">${kayitli ? "Ayr\u0131nt\u0131lar: Y\xF6netim \u2192 Kurumsal sekmesi." : "<b>Bu talep y\xF6netim paneline kaydedilemedi; bu e-posta tek kay\u0131tt\u0131r.</b>"} Logo ve st\xFCdyo tasar\u0131m\u0131 ekte (varsa).</p>`
           });
           const o = OK_T[dil];
           const ekler = [];
@@ -42750,7 +42751,7 @@ var init_kurumsal_teklif = __esm({
             if (tExt && tas instanceof File) ekler.push({ filename: `studyo-tasarim.${tExt}`, content: new Uint8Array(await tas.arrayBuffer()), contentType: CT[tExt] });
           } catch {
           }
-          const bilgi2 = sendMail({ to: info, replyTo: mail, subject: `Kurumsal teklif \xB7 ${firma} \xB7 ${adet} adet`, html, text: `${firma} ${adet} adet ${urun} i\xE7in teklif istedi. ${yetkili} \xB7 ${mail} \xB7 ${row.tel}`, attachments: ekler });
+          const bilgi2 = sendMail({ to: info, replyTo: mail, subject: `Kurumsal teklif \xB7 ${firma} \xB7 ${adet} adet${row.numune ? " \xB7 numune istiyor" : ""}`, html, text: `${firma} ${adet} adet ${urun} i\xE7in teklif istedi. ${yetkili} \xB7 ${mail} \xB7 ${row.tel}`, attachments: ekler });
           const onay = sendMail({ to: mail, subject: `Wolflano \xB7 ${o.t}`, html: frame({ title: o.t, body: o.b(esc(yetkili), adet) }) });
           if (!kayitli) {
             try {
