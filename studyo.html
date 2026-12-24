@@ -7973,6 +7973,15 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var fin=function(x,m,kad,ren){x.price=Math.round(PRICE[m[0]]/vatK('ready')*100)/100;x.old=null;x.sizes=PO?'S,M,L,XL':'S,M,L,XL,2XL';
       if(x.desc&&x.desc!=='-'){var od=ON[ren]||'';if(od)x.desc=String(x.desc).split('– '+od).join('– '+m[2]).split('- '+od+'.').join('- '+m[2]+'.');if(PO){if(!/oversize/i.test(x.desc)){var t0=String(x.desc).split('%100 pamuk pike kumaş, en az 280 gram.').join('%100 taranmış pamuk, 240 g/m² kumaş; oversize kesim.');if(!/oversize/i.test(t0))t0=t0.replace(/\s*$/,'')+' %100 taranmış pamuk, 240 g/m² kumaş; oversize kesim.';x.desc=t0+(kad?' Daha oturan görünüm için bir beden küçük seçebilirsin.':'');}}else if(SW){if(!/oversize/i.test(x.desc))x.desc=String(x.desc).replace(/\s*$/,'')+(kad?' 370 g/m² %100 pamuk, oversize kesim; daha oturan görünüm için bir beden küçük seçebilirsin.':' 370 g/m² %100 pamuk, oversize kesim.');}else if(!/boxy/i.test(x.desc))x.desc=String(x.desc).replace(/\s*$/,'')+(kad?' Bol (boxy) kesim; daha oturan görünüm için bir beden küçük seçebilirsin.':' Bol (boxy) kesim.');}
       x.boxy.v=2;};
+    /* 2026-12-24: ?yenile=1 — taşınmış ürünlerin görselleri kalıbın bugünkü fotoğrafıyla yeniden çizilir (polo çizimi gerçek fotoğrafla değişti); veri, fiyat, renk aynı kalır */
+    if(q.get('yenile')==='1'){var rl=(d.products||[]).filter(function(x){return x.boxy&&!x.boxy.gizli&&x.show!==false&&(x.boxy.m||'tee')===MOD&&x.dsg&&(!only||x.id===only)&&x.boxy.r!==3;}).slice(0,lim),rn=0;
+      for(var ri=0;ri<rl.length;ri++){var rp=rl[ri];say('Görsel yenileme: '+(ri+1)+'/'+rl.length+'\n'+(rp.name||rp.id)+' · '+(rp.color||''));
+        applyDesign(rp.dsg,true);try{phApplyColors();}catch(_){}teeSwap(rp.dsg.tee,true);renderShirt();renderObjects();await phWait(rp.dsg.tee);renderShirt();renderObjects();await new Promise(function(r){setTimeout(r,300);});
+        var rss=sidesWith();if(!rss.length)continue;var rim=await prodImgs(rss),rkeep=(rp.imgs||[]).filter(function(k){return !/^img\/(tas|ortam)-/.test(String(k));});
+        rp.imgs=rim.concat(rkeep);rp.boxy.r=3;rn++;
+        if(rp.adesign){try{await rq('/rest/v1/admin_designs?id=eq.'+rp.adesign,{method:'PATCH',body:{thumb:pubUrl(rim[0])}});}catch(e){if(e&&e.code==='auth')throw e;}}
+        if(rn%5===0&&!dry)await boxySave(d);}
+      if(!dry)await boxySave(d);say('Görsel yenileme bitti: '+rn+' ürün yeniden çizildi.');return;}
     var fixed=0;(d.products||[]).forEach(function(x){if(x.boxy&&!x.boxy.gizli&&x.boxy.v!==2&&MAP[x.boxy.ren]&&((x.boxy.m||'tee')===MOD)){fin(x,MAP[x.boxy.ren],x.boxy.cut==='kadin',x.boxy.ren);fixed++;}});if(fixed&&!dry)await boxySave(d);
     var rest=all.filter(function(x){return !only||x.id===only;}),plan=rest.slice(0,lim),done=[],hid=[],skip=[],warn=[];
     if(!plan.length){say('Boxy taşıma bitti: taşınacak tişört kalmadı.'+(fixed?' '+fixed+' ürünün fiyatı ve bedeni düzeltildi.':''));return;}
