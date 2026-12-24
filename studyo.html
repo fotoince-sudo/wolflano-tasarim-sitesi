@@ -7958,29 +7958,30 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     await rq('/rest/v1/site_content?on_conflict=id',{method:'POST',body:{id:'main',data:f,updated_at:new Date().toISOString()},prefer:'resolution=merge-duplicates,return=minimal'});}
   async function boxyTasi(){
     var q=new URLSearchParams(location.search),lim=+q.get('adet')||20,only=q.get('id')||'',dry=q.get('kuru')==='1';
-    var MAP={'beyaz':['pod-boxy','#f7f8fa','Beyaz'],'siyah':['pod-boxy','#212426','Siyah'],'lacivert':['pod-boxy','#19328e','Safir mavi'],'mavi':['pod-boxy','#19328e','Safir mavi'],'yeşil':['pod-boxy-280','#353e35','Koyu orman yeşili']},PRICE={'pod-boxy':950,'pod-boxy-280':1050};
+    var SW=q.get('tasi')==='sweat';/* 2026-12-24 Ergün: eski sweatler 370 g PODpartner sweatshirt'e (hazır tasarım ₺1.650) */
+    var MAP=SW?{'beyaz':['pod-sweat-370','#f7f8fa','Beyaz'],'siyah':['pod-sweat-370','#212426','Siyah'],'lacivert':['pod-sweat-370','#393a57','Lacivert'],'mavi':['pod-sweat-370','#393a57','Lacivert'],'yeşil':['pod-sweat-370','#817e65','Adaçayı yeşili']}:{'beyaz':['pod-boxy','#f7f8fa','Beyaz'],'siyah':['pod-boxy','#212426','Siyah'],'lacivert':['pod-boxy','#19328e','Safir mavi'],'mavi':['pod-boxy','#19328e','Safir mavi'],'yeşil':['pod-boxy-280','#353e35','Koyu orman yeşili']},PRICE={'pod-boxy':1050,'pod-boxy-280':1150,'pod-sweat-370':1650};
     var box=document.createElement('div');box.id='boxyTasi';box.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99999;background:#101a14;color:#fff;font:600 13px/1.45 system-ui,sans-serif;padding:10px 14px;border-radius:12px;max-width:440px;white-space:pre-wrap';document.body.appendChild(box);
     var say=function(m){box.textContent=m;try{console.log('[boxy] '+m);}catch(_){}};
     var rows=await rq('/rest/v1/site_content?select=data&id=eq.main');var d=rows&&rows[0]&&rows[0].data;if(!d)throw {msg:'Site verisi okunamadı'};
-    var ok=function(x){var b=x&&x.dsg&&(x.dsg.bid||(x.pc&&x.pc.b));return !!(x&&x.dsg&&x.dsg.product==='tee'&&(b==='tee'||b==='tee-k')&&!x.boxy);};
+    var ok=function(x){var b=x&&x.dsg&&(x.dsg.bid||(x.pc&&x.pc.b));if(SW)return !!(x&&x.dsg&&x.dsg.product==='sweat'&&(b==='sweat'||b==='sweat-k')&&!x.boxy);return !!(x&&x.dsg&&x.dsg.product==='tee'&&(b==='tee'||b==='tee-k')&&!x.boxy);};
     var cl=function(x){return String(x.color||'').trim().toLocaleLowerCase('tr');},keyOf=function(x){return (x.dsg.cut||'')+'|'+String(x.name||'').trim();};
     var all=(d.products||[]).filter(ok),lac={};all.forEach(function(x){if(cl(x)==='lacivert')lac[keyOf(x)]=1;});
-    (d.products||[]).forEach(function(x){if(x.boxy&&x.dsg&&cl(x)==='safir mavi'&&x.boxy.ren==='lacivert')lac[(x.boxy.cut||'')+'|'+String(x.name||'').trim()]=1;});
+    (d.products||[]).forEach(function(x){if(x.boxy&&x.dsg&&(cl(x)==='safir mavi'||(SW&&x.boxy.m==='sweat'&&cl(x)==='lacivert'))&&x.boxy.ren==='lacivert')lac[(x.boxy.cut||'')+'|'+String(x.name||'').trim()]=1;});
     /* Fiyat sitede KDV dahil gösterilir: ₺950 / ₺1.050 görünsün diye KDV hariç tutar yazılır. Beden Boxy'nin bedenleri; açıklamada eski renk adı yenisiyle değişir, kesim notu eklenir. */
     var ON={'beyaz':'Beyaz','siyah':'Siyah','lacivert':'Lacivert','mavi':'Mavi','yeşil':'Yeşil'};
     var fin=function(x,m,kad,ren){x.price=Math.round(PRICE[m[0]]/vatK('ready')*100)/100;x.old=null;x.sizes='S,M,L,XL,2XL';
-      if(x.desc&&x.desc!=='-'){var od=ON[ren]||'';if(od)x.desc=String(x.desc).split('– '+od).join('– '+m[2]).split('- '+od+'.').join('- '+m[2]+'.');if(!/boxy/i.test(x.desc))x.desc=String(x.desc).replace(/\s*$/,'')+(kad?' Bol (boxy) kesim; daha oturan görünüm için bir beden küçük seçebilirsin.':' Bol (boxy) kesim.');}
+      if(x.desc&&x.desc!=='-'){var od=ON[ren]||'';if(od)x.desc=String(x.desc).split('– '+od).join('– '+m[2]).split('- '+od+'.').join('- '+m[2]+'.');if(SW){if(!/oversize/i.test(x.desc))x.desc=String(x.desc).replace(/\s*$/,'')+(kad?' 370 g/m² %100 pamuk, oversize kesim; daha oturan görünüm için bir beden küçük seçebilirsin.':' 370 g/m² %100 pamuk, oversize kesim.');}else if(!/boxy/i.test(x.desc))x.desc=String(x.desc).replace(/\s*$/,'')+(kad?' Bol (boxy) kesim; daha oturan görünüm için bir beden küçük seçebilirsin.':' Bol (boxy) kesim.');}
       x.boxy.v=2;};
-    var fixed=0;(d.products||[]).forEach(function(x){if(x.boxy&&!x.boxy.gizli&&x.boxy.v!==2&&MAP[x.boxy.ren]){fin(x,MAP[x.boxy.ren],x.boxy.cut==='kadin',x.boxy.ren);fixed++;}});if(fixed&&!dry)await boxySave(d);
+    var fixed=0;(d.products||[]).forEach(function(x){if(x.boxy&&!x.boxy.gizli&&x.boxy.v!==2&&MAP[x.boxy.ren]&&(!!SW===(x.boxy.m==='sweat'))){fin(x,MAP[x.boxy.ren],x.boxy.cut==='kadin',x.boxy.ren);fixed++;}});if(fixed&&!dry)await boxySave(d);
     var rest=all.filter(function(x){return !only||x.id===only;}),plan=rest.slice(0,lim),done=[],hid=[],skip=[],warn=[];
     if(!plan.length){say('Boxy taşıma bitti: taşınacak tişört kalmadı.'+(fixed?' '+fixed+' ürünün fiyatı ve bedeni düzeltildi.':''));return;}
-    if(!dry){var bk='yedek/boxy-oncesi-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';await upload('site',bk,new Blob([JSON.stringify(plan)],{type:'application/json'}));}
+    if(!dry){var bk='yedek/'+(SW?'sweat':'boxy')+'-oncesi-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';await upload('site',bk,new Blob([JSON.stringify(plan)],{type:'application/json'}));}
     for(var i=0;i<plan.length;i++){var p=plan[i],ck=cl(p),m=MAP[ck];
       say('Boxy taşıma: '+(i+1)+'/'+plan.length+' (kalan toplam '+rest.length+')\n'+(p.name||p.id)+' · '+(p.color||''));
       if(!m){skip.push(p.id+' ('+(p.color||'renksiz')+')');continue;}
-      if(ck==='mavi'&&lac[keyOf(p)]){hid.push(p.id);if(!dry){p.show=false;p.boxy={t:Date.now(),gizli:1,ren:ck,cut:p.dsg.cut};}continue;}
+      if(ck==='mavi'&&lac[keyOf(p)]){hid.push(p.id);if(!dry){p.show=false;p.boxy={t:Date.now(),gizli:1,ren:ck,cut:p.dsg.cut,m:SW?'sweat':'tee'};}continue;}
       var g=JSON.parse(JSON.stringify(p.dsg)),kad=g.cut==='kadin',oc=g.cut;
-      g.bid=m[0];g.cut='erkek';if(kad)g.cins='kadin';else delete g.cins;g.tee=m[1];g.product='tee';
+      g.bid=m[0];g.cut='erkek';if(kad)g.cins='kadin';else delete g.cins;g.tee=m[1];g.product=SW?'sweat':'tee';
       var lg=((g.logo&&g.logo.objs)||[]).map(function(o){o.__s='logo';return o;}).concat(((g.logo2&&g.logo2.objs)||[]).map(function(o){o.__s='logo2';return o;}));
       g.logo={area:'logo',land:false,objs:[]};g.logo2={area:'logo2',land:false,objs:[]};if(!g.front||!g.front.objs)g.front={area:'a4',land:false,objs:[]};
       if(g.front.area!=='a4'&&g.front.area!=='a3')g.front.area='a4';
@@ -7990,8 +7991,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       if(dry){done.push(p.id);continue;}
       var ss=sidesWith();if(!ss.length){skip.push(p.id+' (tasarım boş)');continue;}
       var imgs=await prodImgs(ss),keep=(p.imgs||[]).filter(function(k){return !/^img\/(tas|ortam)-/.test(String(k));}),data=await collect();if(p.dsg&&p.dsg.code)data.code=p.dsg.code;
-      p.dsg=data;p.imgs=imgs.concat(keep);p.color=m[2];delete p.pc;delete p.pcOld;delete p.bkOld;p.boxy={t:Date.now(),ren:ck,cut:oc};fin(p,m,kad,ck);
-      if(p.adesign){try{await rq('/rest/v1/admin_designs?id=eq.'+p.adesign,{method:'PATCH',body:{data:data,thumb:pubUrl(imgs[0]),product:'tee',cut:'erkek',color:m[1]}});}catch(e){if(e&&e.code==='auth')throw e;warn.push(p.id+' tasarım kaydı');}}
+      p.dsg=data;p.imgs=imgs.concat(keep);p.color=m[2];delete p.pc;delete p.pcOld;delete p.bkOld;p.boxy={t:Date.now(),ren:ck,cut:oc,m:SW?'sweat':'tee'};fin(p,m,kad,ck);
+      if(p.adesign){try{await rq('/rest/v1/admin_designs?id=eq.'+p.adesign,{method:'PATCH',body:{data:data,thumb:pubUrl(imgs[0]),product:SW?'sweat':'tee',cut:'erkek',color:m[1]}});}catch(e){if(e&&e.code==='auth')throw e;warn.push(p.id+' tasarım kaydı');}}
       done.push(p.id);if(done.length%5===0)await boxySave(d);}
     if(!dry)await boxySave(d);
     var rep='Parti bitti: '+done.length+' taşındı, '+hid.length+' gizlendi (mavi kopya), '+skip.length+' atlandı'+(warn.length?', '+warn.length+' uyarı':'')+'. Kalan: '+(rest.length-plan.length)+(skip.length?'\nAtlanan: '+skip.join(', '):'')+(warn.length?'\nAlan dışı: '+warn.join(', '):'');
@@ -8926,7 +8927,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var s=sess();ADM.on=true;ADM.email=(s&&s.user&&s.user.email)||'';document.body.classList.add('wfadm');try{syncChips();}catch(_){}
     try{var rows=await rq('/rest/v1/site_content?select=data&id=eq.main',{anon:true});ADM.site=rows&&rows[0]&&rows[0].data||null;}catch(_){}
     var b=$('#admBtn');if(b)b.hidden=false;wolfBox();loadTpls();
-    if(new URLSearchParams(location.search).get('tasi')==='boxy'){setTimeout(function(){boxyTasi().catch(function(e){try{console.error('boxy',e);}catch(_){}var bx=document.getElementById('boxyTasi');var m='Boxy taşıma durdu: '+((e&&e.msg)||(e&&e.code==='auth'?'oturum süresi doldu':'')||(e&&e.status?'sunucu '+e.status:'')||String(e));if(bx)bx.textContent=m;else longToast(m);});},1500);}
+    if(/^(boxy|sweat)$/.test(new URLSearchParams(location.search).get('tasi')||'')){setTimeout(function(){boxyTasi().catch(function(e){try{console.error('boxy',e);}catch(_){}var bx=document.getElementById('boxyTasi');var m='Boxy taşıma durdu: '+((e&&e.msg)||(e&&e.code==='auth'?'oturum süresi doldu':'')||(e&&e.status?'sunucu '+e.status:'')||String(e));if(bx)bx.textContent=m;else longToast(m);});},1500);}
     await loadDepo();
     var dq=new URLSearchParams(location.search).get('depo');if(dq)useDepo(dq,true);
     /* Yayındaki ürünü düzenleme: "Stüdyoda düzenle" (duzenle=) ya da yönetici "Bu tasarımı düzenle" (hazir=) ile açınca her zaman Güncelle çıkar;
