@@ -2521,7 +2521,7 @@ function depoBlank(product,cut){var d=DEPO.cur;if(!d||d.product!==product||(d.cu
   if(window.visualViewport){var h0=visualViewport.height;visualViewport.addEventListener('resize',function(){var h=visualViewport.height;if(h>h0-40)setTimeout(fix,80);h0=Math.max(h0,h);});}
   document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t&&t.id==='textIn'&&t.tagName!=='TEXTAREA'){try{t.blur();}catch(_){}}},true);})();
 /* 2026-11-25: Standart (süblimasyon) tişört artık Unisex değil; erkek ya da kadın olarak, seçilen kesimle kaydedilir */
-function isUni(bid){bid=bid==null?(state&&state.bid)||'':bid;if(/^sub-/.test(bid))return false;try{var l=(PH.site&&PH.site.blanks)||[],b=l.filter(function(x){return x.id===bid;})[0];return !!(b&&/unisex|uniseks/i.test(String(b.name||'')+' '+String(b.cuts||'')));}catch(_){return false;}}
+function isUni(bid){bid=bid==null?(state&&state.bid)||'':bid;if(/^(sub-|pod-boxy)/.test(bid))return false;try{var l=(PH.site&&PH.site.blanks)||[],b=l.filter(function(x){return x.id===bid;})[0];return !!(b&&/unisex|uniseks/i.test(String(b.name||'')+' '+String(b.cuts||'')));}catch(_){return false;}}
 function phBlank(product,cut){var db=depoBlank(product,cut);if(db)return db;var l=(PH.site&&PH.site.blanks)||[];var m=l.filter(function(b){return b.show!==false&&(b.p||b.id)===product&&(!b.cut||b.cut===cut);});return blankPick(m,cut);}
 /* Yönetimdeki "Ürün fotoğrafları (otomatik)": zemini temizlenmiş fotoğraflar standart renk sırasıyla (sitedeki kodun aynısı) */
 var STDC=[{name:'Beyaz',hex:'#f4f4f2'},{name:'Lacivert',hex:'#2b3d82'},{name:'Siyah',hex:'#1b1b1d'},{name:'Mavi',hex:'#2a64c4'},{name:'Yeşil',hex:'#2d5a43'}];
@@ -5265,9 +5265,9 @@ async function applyOilTemplate(t,silent){
   }catch(_){/* The existing photo remains visible if its new crop cannot be generated. */}
 }
 
-/* Standart (süblimasyon) tişört tek kalıp; Erkek ya da Kadın olarak seçilir: kalıp kesimi değişmez, yalnız ürünün kimin için olduğu (ad, kategori) state.cins ile tutulur */
-function cinsCut(){return (/^sub-/.test(String(state.bid||''))&&/^(erkek|kadin)$/.test(state.cins||''))?state.cins:state.cut;}
-function cinsFix(model,k){if(/^sub-/.test(String(model||''))&&/^(erkek|kadin)$/.test(k||'')){state.cins=k;var b=null;try{b=((PH.site&&PH.site.blanks)||[]).filter(function(x){return x.id===model;})[0];}catch(_){}return (b&&b.cut)||'erkek';}state.cins='';return k;}
+/* 2026-12-24: PODpartner Boxy tişört de (pod-boxy, pod-boxy-280) aynı yolla Kadın / Erkek seçilir. Standart (süblimasyon) tişört tek kalıp; Erkek ya da Kadın olarak seçilir: kalıp kesimi değişmez, yalnız ürünün kimin için olduğu (ad, kategori) state.cins ile tutulur */
+function cinsCut(){return (/^(sub-|pod-boxy)/.test(String(state.bid||''))&&/^(erkek|kadin)$/.test(state.cins||''))?state.cins:state.cut;}
+function cinsFix(model,k){if(/^(sub-|pod-boxy)/.test(String(model||''))&&/^(erkek|kadin)$/.test(k||'')){state.cins=k;var b=null;try{b=((PH.site&&PH.site.blanks)||[]).filter(function(x){return x.id===model;})[0];}catch(_){}return (b&&b.cut)||'erkek';}state.cins='';return k;}
 function chooseProduct(p,c,skipTransferPrompt){
   var ch=state.product!==p||state.cut!==c;
   /* Her ürünün tasarımı bağımsızdır; farklı ürüne nesne aktarılmaz. */
@@ -5339,12 +5339,15 @@ function pgShow(card,n,fade){var bid=card.dataset.b,b=((PH.site&&PH.site.blanks)
 /* Süblimasyon kupa Ürün seç'te üç ayrı kart: beyaz, kırmızı ve siyah kulp (sayfa renklensin) */
 /* Renkli kupa: her renk ayrı kart */
 function pgExpand(l){var o=[];l.forEach(function(b){if((b.p||b.id)==='mug'&&b.v==='renkli'&&phColors(b).length>1)phColors(b).forEach(function(c,i){o.push({b:b,kh:'',cj:i});});else o.push({b:b,kh:''});});return o;}
-function pgKey(b){return b.id||((b.p||'')+'-'+(b.cut||''));}
+function pgKey(b){return (b.id||((b.p||'')+'-'+(b.cut||'')))+(b._g?'|'+b._g:'');}
 function renderProdPage(){
   var nm='',sw='',h='';
   teeOK().forEach(function(t){if(t[1]===state.tee)nm=teeLabel(t[0]);sw+='<button class="csw'+(t[1]===state.tee?' on':'')+'" data-tee="'+t[1]+'" style="background:'+t[1]+'" aria-label="'+t[0]+'"></button>';});
   $('#pgColors').innerHTML=sw;$('#pgColorName').textContent=nm;
   var bl=((PH.site&&PH.site.blanks)||[]).filter(function(b){return b&&b.show!==false&&PRODUCTS[b.p||b.id]&&!(b.stock!=null&&b.stock!==''&&+b.stock<=0)&&(phColors(b).length||(b.imgs&&b.imgs.length));});
+  /* 2026-12-24 Ergün: kişiye özel giyimde yalnız PODpartner kalıpları (sitedeki Ürün seç ile aynı); Boxy tişört aynı kalıptan Kadın ve Erkek olarak ayrı kart */
+  bl=bl.filter(function(b){return !/^(tee|sweat|hood|zip|polo)$/.test(b.p||b.id)||/^pod-/.test(b.id)||['zip-u440','scuba-k310'].indexOf(b.id)>=0;});
+  bl=[].concat.apply([],bl.map(function(b){var N={'pod-boxy':['Erkek Boxy Tişört 240g','Kadın Boxy Tişört 240g'],'pod-boxy-280':['Erkek Boxy Tişört 280g','Kadın Boxy Tişört 280g']}[b.id];if(!N)return [b];return [Object.assign({},b,{name:N[0],gen:'erkek',_g:'erkek'}),Object.assign({},b,{name:N[1],gen:'kadin',_g:'kadin'})];}));
   if(bl.length){
     var inTab=bl.filter(function(b){return !PG.tab||pgGen(b).indexOf(PG.tab)>=0;}),types=[];
     inTab.forEach(function(b){var t=b.p||b.id;if(types.indexOf(t)<0)types.push(t);});types.sort(function(a,b){return PG_ORD.indexOf(a)-PG_ORD.indexOf(b);});
@@ -5358,7 +5361,7 @@ function renderProdPage(){
       fx=E.cj!=null,j=fx?E.cj:(PG.col[k]!=null?PG.col[k]:(PG.col[k]=pgRand(cs))),co=cs[Math.min(j,cs.length-1)],
       u=co?(co.front||co.back||''):((b.imgs||[])[0]||''),on=state.product===p&&state.cut===c&&siteBlank(p,c)===b;
       var kc=p==='mug'&&c==='sub'&&!b.v,kh=kc?E.kh:'',knm=kc?(KULP.filter(function(x){return x[1]===(kh||KULP[0][1]);})[0]||KULP[0])[0]+' kulp':'';if(kc)on=on&&(kulpHex()||'')===kh;if(fx){on=on&&String(state.tee||'').toLowerCase()===String(co.hex||'').toLowerCase();knm=co.name||'';}if(kc&&u&&kh){var tu=kulpPhoto(phSrc(u),kh);u=tu||u;}
-      return '<div class="pcard'+(on?' on':'')+'" role="button" tabindex="0" data-p="'+p+'" data-c="'+c+'" data-b="'+escX(b.id||'')+'"'+(kc?' data-kulp="'+escX(kh)+'"':'')+' data-hex="'+(co?escX(co.hex):'')+'" aria-label="'+escX(b.name||q.name)+'"><span class="pth">'+(u?'<img src="'+escX(phSrc(u))+'" alt="'+escX((b.name||q.name)+(co&&co.name?' – '+co.name:''))+'" loading="lazy">':productSVG('front',state.tee,p,c,true))+'</span><b>'+escX(b.name||q.name)+(knm?'<br><span style="font-weight:600;font-size:.86em;color:var(--muted)">'+knm+'</span>':'')+'</b><small>'+fmt(blankPrice(b,p,c))+'</small>'+
+      return '<div class="pcard'+(on?' on':'')+'" role="button" tabindex="0" data-p="'+p+'" data-c="'+c+'" data-b="'+escX(b.id||'')+'"'+(b._g?' data-g="'+b._g+'"':'')+(kc?' data-kulp="'+escX(kh)+'"':'')+' data-hex="'+(co?escX(co.hex):'')+'" aria-label="'+escX(b.name||q.name)+'"><span class="pth">'+(u?'<img src="'+escX(phSrc(u))+'" alt="'+escX((b.name||q.name)+(co&&co.name?' – '+co.name:''))+'" loading="lazy">':productSVG('front',state.tee,p,c,true))+'</span><b>'+escX(b.name||q.name)+(knm?'<br><span style="font-weight:600;font-size:.86em;color:var(--muted)">'+knm+'</span>':'')+'</b><small>'+fmt(blankPrice(b,p,c))+'</small>'+
         (cs.length>1&&!fx?'<span class="pgdots">'+cs.map(function(x,n){return '<button type="button" class="pgdot'+(x===co?' on':'')+'" data-pgk="'+escX(k)+'" data-pgc="'+n+'" style="background:'+x.hex+'" aria-label="'+escX(x.name||x.hex)+'"></button>';}).join('')+'</span>':'')+'</div>';}).join('')+'</div>':'<p class="note">Bu grupta henüz ürün yok.</p>';
     $('#pgList').innerHTML=h;return;}
   $('#pgFilter').innerHTML='';
@@ -6357,7 +6360,7 @@ $('#pgColors').addEventListener('click',function(e){var b=e.target.closest('[dat
 $('#pgList').addEventListener('click',function(e){
   var kd=e.target.closest('[data-pgkulp]');if(kd){e.stopPropagation();PG.kulp[kd.dataset.pgkulp]=kd.dataset.kh;renderProdPage();return;}
   var d=e.target.closest('[data-pgc]');if(d){e.stopPropagation();var cd=d.closest('.pcard');if(cd){cd.dataset.pgman=1;pgShow(cd,+d.dataset.pgc,false);}else{PG.col[d.dataset.pgk]=+d.dataset.pgc;renderProdPage();}return;}
-  var b=e.target.closest('[data-p]');if(!b)return;var hx=b.dataset.hex,nb=b.dataset.b||'',bch=nb!==(state.bid||'');state.bid=nb;if(b.dataset.kulp!=null){if((state.kulp||'')!==b.dataset.kulp)bch=true;state.kulp=b.dataset.kulp;}chooseProduct(b.dataset.p,b.dataset.c);var t0=state.tee;teeFix();if(bch||t0!==state.tee){try{phApplyColors();}catch(_){}renderAll();layout();pushHist();}
+  var b=e.target.closest('[data-p]');if(!b)return;var hx=b.dataset.hex,nb=b.dataset.b||'',bch=nb!==(state.bid||'')||(state.cins||'')!==(b.dataset.g||'');state.bid=nb;state.cins=b.dataset.g||'';if(b.dataset.kulp!=null){if((state.kulp||'')!==b.dataset.kulp)bch=true;state.kulp=b.dataset.kulp;}chooseProduct(b.dataset.p,b.dataset.c);var t0=state.tee;teeFix();if(bch||t0!==state.tee){try{phApplyColors();}catch(_){}renderAll();layout();pushHist();}
   /* Seçilen kartın rengiyle açılır; ardından renk ve beden paneli açılır ki müşteri bedenini seçsin */
   if(hx&&TEES.some(function(t){return String(t[1]).toLowerCase()===hx.toLowerCase();})&&String(state.tee).toLowerCase()!==hx.toLowerCase()){teeSwap(hx);renderAll();pushHist();}
   if(!isStd()&&(sizeList()||[]).length){setTimeout(function(){openTab('opt');toast('Bedenini seç. Rengi de buradan değiştirebilirsin.');},60);}});
@@ -7230,7 +7233,7 @@ async function buildSaved(bid,lean){
     var out=await savedAssets(lean);
     var c=await renderPreview(sidesOf()[0],0.35),bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var bx=bg.getContext('2d');bx.fillStyle='#eef1ef';bx.fillRect(0,0,bg.width,bg.height);bx.drawImage(c,0,0);
     return {id:Date.now().toString(36),sig:designSig(),bid:bid,label:productLabel(),thumb:bg.toDataURL('image/jpeg',0.75),ts:Date.now(),
-      data:{v:1,product:state.product,cut:state.cut,cins:(/^sub-/.test(String(state.bid||''))&&state.cins)||undefined,bid:state.bid||undefined,tee:state.tee,kulp:kulpHex()||undefined,brand:state.brand!==false,front:JSON.parse(JSON.stringify(state.front)),logo:JSON.parse(JSON.stringify(SS('logo'))),logo2:JSON.parse(JSON.stringify(SS('logo2'))),back:JSON.parse(JSON.stringify(state.back)),assets:out}};}
+      data:{v:1,product:state.product,cut:state.cut,cins:(/^(sub-|pod-boxy)/.test(String(state.bid||''))&&state.cins)||undefined,bid:state.bid||undefined,tee:state.tee,kulp:kulpHex()||undefined,brand:state.brand!==false,front:JSON.parse(JSON.stringify(state.front)),logo:JSON.parse(JSON.stringify(SS('logo'))),logo2:JSON.parse(JSON.stringify(SS('logo2'))),back:JSON.parse(JSON.stringify(state.back)),assets:out}};}
 function sfavPut(it){var l=sfavGet().filter(function(x){return x.sig!==it.sig;});l.push(it);
   for(;;){try{localStorage.setItem('wf_sfav',JSON.stringify(l));return true;}catch(_){if(l.length>1)l.shift();else return false;}}}
 /* Hesaba kaydet: üye ise sunucuya (her cihazdan açılır, son açılıştan itibaren 1 yıl saklanır), değilse yalnız bu cihaza */
@@ -7252,7 +7255,7 @@ async function saveSoldDesign(pb){
     var c=await renderPreview(sidesOf()[0],0.35),bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var bx=bg.getContext('2d');bx.fillStyle='#eef1ef';bx.fillRect(0,0,bg.width,bg.height);bx.drawImage(c,0,0);
     var sig=designSig(),l=sfavGet().filter(function(x){return x.sig!==sig;});
     var it={id:Date.now().toString(36),sig:sig,bid:pb.id,label:productLabel(),thumb:bg.toDataURL('image/jpeg',0.75),ts:Date.now(),
-      data:{v:1,product:state.product,cut:state.cut,cins:(/^sub-/.test(String(state.bid||''))&&state.cins)||undefined,bid:state.bid||undefined,tee:state.tee,kulp:kulpHex()||undefined,brand:state.brand!==false,front:JSON.parse(JSON.stringify(state.front)),logo:JSON.parse(JSON.stringify(SS('logo'))),logo2:JSON.parse(JSON.stringify(SS('logo2'))),back:JSON.parse(JSON.stringify(state.back)),assets:out}};
+      data:{v:1,product:state.product,cut:state.cut,cins:(/^(sub-|pod-boxy)/.test(String(state.bid||''))&&state.cins)||undefined,bid:state.bid||undefined,tee:state.tee,kulp:kulpHex()||undefined,brand:state.brand!==false,front:JSON.parse(JSON.stringify(state.front)),logo:JSON.parse(JSON.stringify(SS('logo'))),logo2:JSON.parse(JSON.stringify(SS('logo2'))),back:JSON.parse(JSON.stringify(state.back)),assets:out}};
     l.push(it);
     for(;;){try{localStorage.setItem('wf_sfav',JSON.stringify(l));break;}catch(_){if(l.length>1)l.shift();else{toast('Tasarım çok büyük, kaydedilemedi.');break;}}}
     var p;try{p=JSON.parse(localStorage.getItem('wf_waitp')||'[]')||[];}catch(_){p=[];}
@@ -7786,7 +7789,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
         var ext=/png/.test(b.type)?'png':(/webp/.test(b.type)?'webp':'jpg');var p='tas/g-'+rnd()+'.'+ext;await upload('site',p,b);u=pubUrl(p);a.url=u;}
       out[id]={url:u,w:a.w,h:a.h};if(a.hi)out[id].hi=a.hi;if(a.holes){out[id].holes=a.holes;if(a.part)out[id].part=1;}
     }
-    return {v:1,product:state.product,cut:state.cut,cins:(/^sub-/.test(String(state.bid||''))&&state.cins)||undefined,bid:state.bid||undefined,tee:state.tee,kulp:kulpHex()||undefined,brand:state.brand!==false,front:JSON.parse(JSON.stringify(state.front)),logo:JSON.parse(JSON.stringify(SS('logo'))),logo2:JSON.parse(JSON.stringify(SS('logo2'))),back:JSON.parse(JSON.stringify(state.back)),assets:out};
+    return {v:1,product:state.product,cut:state.cut,cins:(/^(sub-|pod-boxy)/.test(String(state.bid||''))&&state.cins)||undefined,bid:state.bid||undefined,tee:state.tee,kulp:kulpHex()||undefined,brand:state.brand!==false,front:JSON.parse(JSON.stringify(state.front)),logo:JSON.parse(JSON.stringify(SS('logo'))),logo2:JSON.parse(JSON.stringify(SS('logo2'))),back:JSON.parse(JSON.stringify(state.back)),assets:out};
   }
   async function thumb(){
     var s=sidesWith()[0]||'front',c=await (state.product==='hat'?renderPreview(s,0.5):renderComposite(s,0.5)),bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;
