@@ -5025,7 +5025,7 @@ function galViews(p){
   if(p.cv)return p.cv;
   var im=((p.imgs&&p.imgs.length)?p.imgs:[null]).slice(0,5),vs=im.map(function(s){return {s:s,z:1,x:50,y:50};}),k=0;
   /* Ürün türünün detay fotoğrafları (Yönetim → Ürünler → Detay fotoğrafları) ürünün kendi görsellerinden sonra */
-  try{var dk=detKind(p),dd=dk&&D.detail&&D.detail[dk],dl=(dd&&dd.imgs)||[],pc0=String(p.color||'').toLocaleLowerCase('tr').trim();if(im[0])dl.slice(0,12).forEach(function(s){if(DT_SKIP[s])return;var c=DT_HEPSI[s]?'':String((dd.col||{})[detKey(s)]||'').toLocaleLowerCase('tr').trim();if(c&&c!==pc0)return;vs.push({s:s,z:1,x:50,y:50,dt:1});});
+  /* 2026-12-24: PODpartner Boxy'ye bağlı ürünlerde eski tişörtün detay ve sandalye fotoğrafları gösterilmez (başka kalıp) */try{if(p.dsg&&/^pod-/.test(String(p.dsg.bid||'')))throw 0;var dk=detKind(p),dd=dk&&D.detail&&D.detail[dk],dl=(dd&&dd.imgs)||[],pc0=String(p.color||'').toLocaleLowerCase('tr').trim();if(im[0])dl.slice(0,12).forEach(function(s){if(DT_SKIP[s])return;var c=DT_HEPSI[s]?'':String((dd.col||{})[detKey(s)]||'').toLocaleLowerCase('tr').trim();if(c&&c!==pc0)return;vs.push({s:s,z:1,x:50,y:50,dt:1});});
     /* Hazır renk sahnesi: sandalyedeki Wolflano tişörtü, ürünün kendi renginde (assets/detay) */
     var sc=dk==='tee'&&im[0]&&!(p.imgs||[]).some(function(k){return /img\/tas-snd-/.test(String(k));})?DT_SAHNE[pc0]:'';/* ürünün kendi sandalye fotoğrafı varsa hazır sahne gösterilmez */if(sc)vs.push({s:'assets/detay/sandalye-'+sc+'.jpg',z:1,x:50,y:50,dt:1});}catch(_){}
   /* Bilgi görselleri (Çiçeksepeti gibi): baskı alanı, nasıl tasarlanır, sipariş ve kargo; ürün türüne göre en sona */
