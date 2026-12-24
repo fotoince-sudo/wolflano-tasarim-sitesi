@@ -5301,7 +5301,8 @@ yorumlar:function(){return rvPage();},
  hediye:function(){if(!DLOADED&&!CATALOG_BACKUP)return ldWait();var hh=hdHref();if(hh!=='#hediye'){setTimeout(function(){location.replace(hh);},0);return '';}return '<div class="wrap page cpg">'+hdHead()+izPromo()+(hdGrid()||'<p class="empty">Bu bölümde henüz ürün yok.</p>')+'</div>';},
  tasarla:function(){tsDevamBak();if(tsMod==='toptan'&&!TS_PICK)return tsToptanH();if(!DLOADED&&!CATALOG_BACKUP)return ldWait();
   /* Sekmeler: Tümü · Kadın · Erkek · Çocuk · Kupa · Canvas; giyim sekmelerinde tür kutusu (Tişört, Sweatshirt, Polo, Şapka) */
-  var all=BLANKS.filter(function(b){return bVisible(b);}),inTab=all.filter(function(b){return !tsSel||bGen(b).indexOf(tsSel)>=0;}),types=[];
+  /* 2026-12-23 Ergün: kişiye özel giyim yalnız PODpartner kalıpları (pod-…, fermuarlı kapüşonlu, scuba üst); kupa ve canvas kendi atölyemizden, kalır */
+  var all=BLANKS.filter(function(b){return bVisible(b)&&(!GAR_T.test(bTypeOf(b))||/^pod-/.test(b.id)||['zip-u440','scuba-k310'].indexOf(b.id)>=0);}),inTab=all.filter(function(b){return !tsSel||bGen(b).indexOf(tsSel)>=0;}),types=[];
   inTab.forEach(function(b){var t=bTypeOf(b)||'diger';if(types.indexOf(t)<0)types.push(t);});
   types.sort(function(a,b){return TS_ORD.indexOf(a)-TS_ORD.indexOf(b);});if(tsType&&types.indexOf(tsType)<0)tsType='';
   /* Giyim her zaman üstte; şapka, sonra kupa, en altta canvas (kendi içlerinde yüklenme sırası korunur) */
