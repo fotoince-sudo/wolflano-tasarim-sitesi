@@ -4,6 +4,7 @@ const KAYNAK = {
   'baski-dosya': () => require('../../supabase/functions/baski-dosya/index.ts'),
   'bz-image': () => require('../../supabase/functions/bz-image/index.ts'),
   'dogum-gunu': () => require('../../supabase/functions/dogum-gunu/index.ts'),
+  'giyim-kupon': () => require('../../supabase/functions/giyim-kupon/index.ts'),
   hosgeldin: () => require('../../supabase/functions/hosgeldin/index.ts'),
   'kontrol-rapor': () => require('../../supabase/functions/kontrol-rapor/index.ts'),
   kur: () => require('../../supabase/functions/kur/index.ts'),
