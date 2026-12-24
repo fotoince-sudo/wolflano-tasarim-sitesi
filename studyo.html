@@ -2583,10 +2583,10 @@ function phSc(cal,d){return d[1]*PPC/Math.max(1,cal.bot-cal.top+1);}
 function phSX(cal,d,sc){var b=null;try{b=phBlank(state.product,state.cut);}catch(_){}var f=b&&+b.sx;return f>0.5&&f<1.5?sc*f:sc;}/* 2026-12-23: kalıbın sx değeri, fotoğrafı gerçek en/boy oranına getirir (çizim fotoğraflar enine geniş) */
 /* Ürün fotoğrafı yalnız köşeden büyütülür gibi (en ve boy aynı oranda) ölçeklenir; hiçbir yönde çekilmez/gerilmez.
    Bu yüzden fotoğraftaki gövdenin en/boy oranı beden tablosuyla aynı olmalı. Uymayan fotoğrafta yöneticiye uyarı gösterilir. */
-function phOwner(u){var l=(PH.site&&PH.site.blanks)||[];for(var i=0;i<l.length;i++){var b=l[i];if(!b)continue;var cs=b.colors||[];for(var j=0;j<cs.length;j++){if(phSrc(cs[j].front)===u||phSrc(cs[j].back)===u)return {p:b.p||b.id,cut:b.cut,name:b.name||''};}}return {p:state.product,cut:state.cut,name:''};}
+function phOwner(u){var l=(PH.site&&PH.site.blanks)||[];for(var i=0;i<l.length;i++){var b=l[i];if(!b)continue;var cs=b.colors||[];for(var j=0;j<cs.length;j++){if(phSrc(cs[j].front)===u||phSrc(cs[j].back)===u)return {p:b.p||b.id,cut:b.cut,name:b.name||'',sx:+b.sx||1};}}return {p:state.product,cut:state.cut,name:''};}
 var PH_WARNED={};
 function phRatioCheck(rec,u){var o=phOwner(u),m=(SZM[o.p]||{})[o.cut];if(!m)return;var ref=m.M||m['7-8'];if(!ref)return;var body=rec.cw||rec.bw;if(!body)return;
-  var got=body/(rec.bot-rec.top+1),want=ref[0]/ref[1];rec.ratio=got;rec.ratioWant=want;
+  var got=body/(rec.bot-rec.top+1)*((o.sx>0.5&&o.sx<1.5)?o.sx:1),want=ref[0]/ref[1];rec.ratio=got;rec.ratioWant=want;
   if(Math.abs(got/want-1)>.1&&!PH_WARNED[u]&&document.body.classList.contains('wfadm')){PH_WARNED[u]=1;
     setTimeout(function(){try{longToast('Yönetici notu: '+(o.name||'bu ürün')+' fotoğrafında gövde en/boy oranı %'+Math.round(got*100)+', beden tablosuna göre %'+Math.round(want*100)+' olmalı. Ürün gerçek oranında görünsün diye bu fotoğrafı oranı doğru olanla değiştir.');}catch(_){}},1200);}}
 function phCalib(u){
