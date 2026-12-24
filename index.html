@@ -3342,7 +3342,7 @@ window.__wfSeo=function(){var L=[{h:'ana',path:''}];
   return {ready:ready&&PRODUCTS.length>0,dom:((D.seo||{}).domain||'https://wolflano.com.tr').replace(/\/+$/,''),items:L};};
 function seoUpdate(){
   try{
-  var h=(location.hash||'#ana').slice(1)||'ana';if(/^hazir-(giyim|kupa|kanvas)$/.test(h))h='hazir';var S=D.seo||{},dom=(S.domain||'').replace(/\/+$/,''),pg=(S.pages||{})[h]||(h==='koleksiyon'?{t:'Koleksiyon | Ağır Pamuk Tişört, Sweatshirt ve Kapüşonlu; Firmalara 100 Adetten Logolu Üretim | Wolflano',d:'Kadın, erkek ve çocuk için ağır pamuk tişört, uzun kollu, polo, şort, kapüşonlu ve pijama. Tek adet kişiselleştirin ya da firmanız için 100 adetten logonuzla toptan teklif isteyin.'}:0)||(S.pages||{}).ana||{},P=null,path,title,desc;
+  var h=(location.hash||'#ana').slice(1)||'ana';if(/^hazir-(giyim|kupa|kanvas)$/.test(h))h='hazir';var S=D.seo||{},dom=(S.domain||'').replace(/\/+$/,''),pg=(S.pages||{})[h]||(h==='koleksiyon'?{t:'Toptan Koleksiyon | Firmalara 100 Adetten Logolu Tişört, Sweatshirt ve Kapüşonlu | Wolflano',d:'Kadın, erkek ve çocuk için ağır pamuk tişört, uzun kollu, polo, şort, kapüşonlu ve pijama. Tek adet kişiselleştirin ya da firmanız için 100 adetten logonuzla toptan teklif isteyin.'}:0)||(S.pages||{}).ana||{},P=null,path,title,desc;
   var slug=function(t){return String(t||'').toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');};
   var SL={ana:'',hazir:'hazir-urunler',atolye:'baski-atolyesi',hakkimizda:'hakkimizda',baski:'baskiya-uygun-urunler',tasarla:'kendin-tasarla',biz:'biz-tasarlariz',iletisim:'iletisim'};
   if(h.indexOf('urun-')===0)P=ALLP.filter(function(x){return x.id===h.slice(5);})[0]||null;
