@@ -6824,7 +6824,7 @@ function mnCompose(img,maskImg,area,hex,layers,tol){
   var bx=Math.round(area.x*W),by=Math.round(area.y*H),bw=Math.round(area.w*W),bh=Math.round(area.h*H),arr=[];
   var sarr=[];for(var yy=by;yy<by+bh;yy+=3)for(var xx=bx;xx<bx+bw;xx+=3){if(xx<0||yy<0||xx>=W||yy>=H)continue;i=yy*W+xx;sarr.push(S[i]);if(S[i]<.3)arr.push(L[i]);}
   sarr.sort(function(a,b){return a-b;});var sMed=sarr.length?sarr[sarr.length>>1]:.05;
-  arr.sort(function(a,b){return a-b;});var ref=arr.length?arr[Math.floor(arr.length*.9)]:.9;ref=Math.max(.35,ref);
+  arr.sort(function(a,b){return a-b;});var ref=arr.length?arr[Math.floor(arr.length*.9)]:.9;ref=Math.max(area&&area.dogal?.04:.35,ref);
   tol=tol==null?.5:tol;
   var M=new Uint8Array(N),satMax=Math.max(.16,sMed+.12),lowL=ref*.3;
   if(maskImg){
@@ -8349,7 +8349,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       var m6=/^#?([0-9a-f]{6})$/i.exec(hex),hv=m6?parseInt(m6[1],16):0xffffff,white=((0.2126*((hv>>16)&255)+0.7152*((hv>>8)&255)+0.0722*(hv&255))/255)>.93;
       var img=await mnLoadImg(p.url+(String(p.url).indexOf('?')<0?'?':'&')+'olc=1'),W=img.naturalWidth,H=img.naturalHeight,mask=null;/* Safari: ekranda gösterilen kopya okunamaz, ayrı adres */
       /* Renkli tişört: önce tarayıcıda tişört haritası (yapay zekâsız, anında); olmazsa sunucudaki eski yöntem */
-      if(!white)mask=mnLocalMask(img);
+      if(p.area&&p.area.dogal)white=true;if(!white)mask=mnLocalMask(img);
       if(!white&&!mask){
         if(!p.mask){
           if(btn)btn.textContent='Tişört haritası hazırlanıyor (bir kerelik, 1–2 dk)…';
@@ -8369,7 +8369,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
         if(W>H)throw {msg:(MN_NAME[p.mk]||p.mk)+' için önden tek kişilik fotoğraf gerekli. Manken stüdyosunda önden bir fotoğraf üretip Baskı alanı\'nı işaretle.'};
         if(!au)throw {msg:(MN_NAME[p.mk]||p.mk)+' fotoğrafında tişört bulunamadı. Manken stüdyosunda Baskı alanı\'nı elle işaretle.'};
         ar={x:au.x,y:au.y,w:au.w,h:au.w*(W*29.7/21)/H,side:'front'};}
-      else if(au&&(ar.w>au.w*1.3||ar.w<au.w/1.3)){ar={x:au.x,y:au.y,w:au.w,h:au.w*(W*29.7/21)/H,side:ar.side};}
+      else if(!ar.fix&&au&&(ar.w>au.w*1.3||ar.w<au.w/1.3)){ar={x:au.x,y:au.y,w:au.w,h:au.w*(W*29.7/21)/H,side:ar.side};}
       var side=ar.side==='back'?'back':'front',ref=areaBox(side,'a4',false),bxl=ar.x*W,bxt=ar.y*H,k=(ar.w*W)/ref.w,layers=[];
       var ss=side==='back'?['back']:['front','logo','logo2'];
       for(var i=0;i<ss.length;i++){var s=ss[i];if(!P().sides[s]||!state[s]||!state[s].objs.length)continue;
@@ -8974,7 +8974,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     if(new URLSearchParams(location.search).get('mnornek')){setTimeout(async function(){var q=new URLSearchParams(location.search),bx=document.createElement('div');bx.id='mnOrnek';bx.style.cssText='position:fixed;inset:0;z-index:99999;background:#e9ece9;display:flex;align-items:center;justify-content:center;font:600 14px system-ui';bx.textContent='Örnek hazırlanıyor…';document.body.appendChild(bx);
       try{var rows=await rq('/rest/v1/site_content?select=data&id=eq.main');var d=rows[0].data,pp=(d.products||[]).filter(function(x){return x.id===q.get('mnornek');})[0];if(!pp)throw {msg:'ürün yok'};
         applyDesign(pp.dsg,true);try{if(typeof visFit==='function')await visFit();}catch(_){}try{phApplyColors();}catch(_){}teeSwap(pp.dsg.tee,true);renderShirt();renderObjects();await phWait(pp.dsg.tee);renderShirt();renderObjects();await new Promise(function(r){setTimeout(r,300);});
-        var fu=q.get('foto'),im=await mnLoadImg(fu),al=(q.get('alan')||'').split(',').map(Number),ar={x:al[0],y:al[1],w:al[2],side:q.get('yuz')==='arka'?'back':'front'};ar.h=ar.w*(im.naturalWidth*29.7/21)/im.naturalHeight;
+        var fu=q.get('foto'),im=await mnLoadImg(fu),al=(q.get('alan')||'').split(',').map(Number),ar={x:al[0],y:al[1],w:al[2],side:q.get('yuz')==='arka'?'back':'front'};ar.h=ar.w*(im.naturalWidth*29.7/21)/im.naturalHeight;ar.fix=1;if(q.get('dogal')==='1')ar.dogal=1;/* dogal: fotoğraftaki tişört zaten o renkte (PODpartner renkli manken), boyanmaz */
         var r=await mnRender({id:'ornek',mk:q.get('mk')||'kerem',url:fu,area:ar},q.get('renk')||pp.dsg.tee);bx.textContent='';r.canvas.style.cssText='max-height:100vh;max-width:100vw';bx.appendChild(r.canvas);}
       catch(e){bx.textContent='Örnek yapılamadı: '+((e&&e.msg)||String(e));}},1500);}
     if(/^(boxy|sweat|polo)$/.test(new URLSearchParams(location.search).get('tasi')||'')){setTimeout(function(){boxyTasi().catch(function(e){try{console.error('boxy',e);}catch(_){}var bx=document.getElementById('boxyTasi');var m='Boxy taşıma durdu: '+((e&&e.msg)||(e&&e.code==='auth'?'oturum süresi doldu':'')||(e&&e.status?'sunucu '+e.status:'')||String(e));if(bx)bx.textContent=m;else longToast(m);});},1500);}
