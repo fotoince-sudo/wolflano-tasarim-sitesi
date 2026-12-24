@@ -3619,8 +3619,8 @@ function applyData(){wfEk(D);wfBek(D);try{if(window.wfClarity)window.wfClarity((
 /* Kupa: KDV hariç fiyat büyük, hemen altında KDV dahil fiyat (Fiyatlandırma'daki boş ürün KDV oranıyla) */
 function kdvNet(x){var r=parseFloat((D.vat||{}).blank);if(isNaN(r))r=20;return Math.round(x.price/(1+r/100)*100)/100;}
 function mugNm(b){return String(b.name||'').replace(/^renkli\s+/i,'');}
-function prBig(x){if(x.old&&x.old>x.price){var pc=Math.round((1-x.price/x.old)*100);return '<s class="old">'+tl(x.old)+'</s><span class="now">'+tl(x.price)+'</span>'+(pc>0?'<em class="pct">%'+pc+' indirim</em>':'');}return '<span class="now">'+tl(x.price)+'</span>';}
-function pr(x){return (x.old&&x.old>x.price?'<s class="old">'+tl(x.old)+'</s>':'')+tl(x.price);}
+/* 2026-12-24 Ergün: sitede çizili eski fiyat ve indirim yüzdesi gösterilmez, yalnız gerçek fiyat */function prBig(x){if(false){var pc=Math.round((1-x.price/x.old)*100);return '<s class="old">'+tl(x.old)+'</s><span class="now">'+tl(x.price)+'</span>'+(pc>0?'<em class="pct">%'+pc+' indirim</em>':'');}return '<span class="now">'+tl(x.price)+'</span>';}
+function pr(x){return tl(x.price);}
 function hasStock0(x){return x.stock!==null&&x.stock!==undefined&&x.stock!=='';}
 /* Koleksiyon ve Hediye & Dekor ürünleri kendi stoğunu tutmaz: bağlı olduğu boş ürünün (Ürün seç) stoğuna bakar.
    Boş üründe stok girilmemişse (Ürün seç'te görünmüyorsa) hazır ürün de "stokta yok" sayılır. */
@@ -4181,7 +4181,7 @@ function pdView(p){try{if(RV.list===null&&!RV.busy)rvLoad();}catch(_){}
    ((desc||bt||pn)?'<section class="pds"><h2>Ürün açıklaması</h2>'+(desc?'<p>'+esc(desc)+'</p>':'')+bt+(pn?'<div class="pnote"><b>'+esc(TX('pnoteTitle'))+'</b><p>'+esc(pn)+'</p></div>':'')+'</section>':'')+
    (ad?'<div class="pdadm">'+((p.adesign||p.dsg)&&sbAdmin()?'<a href="studyo.html?duzenle='+encodeURIComponent(p.id)+'">✎ Stüdyoda düzenle</a>':'')+'<button type="button" data-walink="'+esc(p.id)+'">🔗 WhatsApp linkini kopyala</button><button type="button" class="pdel" data-pdel="'+esc(p.id)+'" data-pback="1">🗑 Bu ürünü sil</button><small>yalnız sen görürsün</small></div>':'')+
    '</div>'+pdInfoHTML(p)+'</div></div>'+
-   '<div class="sbar pbar"><div class="in"><div class="pbp">'+(p.old&&p.old>p.price?'<s>'+tl(p.old)+'</s>':'')+'<b>'+tl(p.price)+'</b></div>'+add+'</div></div>';}
+   '<div class="sbar pbar"><div class="in"><div class="pbp">'+'<b>'+tl(p.price)+'</b></div>'+add+'</div></div>';}
 function pdBack(p){return backLink('#hazir-'+mgK(p),'← Mağaza');}
 function backLink(def,lbl){return '<a class="link back" href="'+def+'" data-goback>'+(NAVPREV&&NAVPREV!==def?'← Geri':esc(lbl))+'</a>';}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-goback]');if(!a||!NAVPREV)return;e.preventDefault();history.back();});
