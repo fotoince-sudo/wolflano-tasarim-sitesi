@@ -8015,6 +8015,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
       if(Math.abs(k-1)<.01&&Math.abs(t-na.t)<.5&&Math.abs(cx-na.cx)<.5)continue;
       S.objs.forEach(function(o){o.x=na.cx+(o.x-cx)*k;o.y=na.t+(o.y-t)*k;o.w*=k;o.h*=k;if(o.size)o.size*=k;});n++;}
     renderShirt();renderObjects();return {n:n,skip:skip};}
+  try{if(new URLSearchParams(location.search).get('kuru')==='1')window.__wf={ad:applyDesign,ts:teeSwap,pw:phWait,pac:phApplyColors,st:function(){return state;},areaBox:areaBox,fillFit:fillFit,renderShirt:renderShirt,renderObjects:renderObjects,renderComposite:renderComposite,fabricLook:fabricLook,stoneBg:stoneBg,PPC:PPC,dimsOf:dimsOf,isLand:isLand};}catch(_){}
   async function boxyTasi(){
     var q=new URLSearchParams(location.search),lim=+q.get('adet')||20,only=q.get('id')||'',dry=q.get('kuru')==='1';
     var SW=q.get('tasi')==='sweat',PO=q.get('tasi')==='polo';if(PO)SW=false;/* 2026-12-24 Ergün: eski polo 240 g PODpartner poloya (₺1.450); beyaz aynı, siyah antrasit, diğer renkler gizli */
