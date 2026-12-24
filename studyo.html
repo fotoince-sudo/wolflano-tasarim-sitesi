@@ -7949,6 +7949,48 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
   /* Yayındaki ürünü güncelle: yalnız tasarım görselleri yenilenir; kod, fiyat, kategori, açıklama aynı kalır */
   function saveMusicColors(){return musicLayers().map(function(o){return [o,o.musicInk,o.assetId,o.musicLightInk];});}
   function restoreMusicColors(saved){saved.forEach(function(v){v[0].musicInk=v[1];v[0].assetId=v[2];if(v[3]===undefined)delete v[0].musicLightInk;else v[0].musicLightInk=v[3];});}
+  /* 2026-12-24 Ergün: eski tişört tasarımları PODpartner Boxy'ye taşınır. Yönetici: studyo.html?tasi=boxy (&adet=N parti, &id=tek ürün, &kuru=1 yalnız sayım).
+     Renk: beyaz ve siyah 240g'de aynı; lacivert ve mavi 240g safir mavi; yeşil 280g koyu orman yeşili. Fiyat: 240g ₺950, 280g ₺1.050.
+     Baskı alanı yakadan aynı cm'de başladığı için tasarım koordinatları değişmez; sol göğüs logosu aynı ölçüde A4 alanının sağ üst köşesine (sağ logo sol üste) girer.
+     Aynı tasarımın hem lacivert hem mavi ürünü varsa ikisi de safir mavi olacağından mavi olan gizlenir (silinmez). Her parti başlamadan o partinin eski hali depoya yedeklenir. */
+  async function boxySave(d){var rows=await rq('/rest/v1/site_content?select=data&id=eq.main');var f=rows&&rows[0]&&rows[0].data;if(!f)throw {msg:'Site verisi okunamadı'};var by={};(d.products||[]).forEach(function(x){if(x.boxy)by[x.id]=x;});f.products=(f.products||[]).map(function(x){return by[x.id]||x;});
+    await rq('/rest/v1/site_content?on_conflict=id',{method:'POST',body:{id:'main',data:f,updated_at:new Date().toISOString()},prefer:'resolution=merge-duplicates,return=minimal'});}
+  async function boxyTasi(){
+    var q=new URLSearchParams(location.search),lim=+q.get('adet')||20,only=q.get('id')||'',dry=q.get('kuru')==='1';
+    var MAP={'beyaz':['pod-boxy','#f7f8fa','Beyaz'],'siyah':['pod-boxy','#212426','Siyah'],'lacivert':['pod-boxy','#19328e','Safir mavi'],'mavi':['pod-boxy','#19328e','Safir mavi'],'yeşil':['pod-boxy-280','#353e35','Koyu orman yeşili']},PRICE={'pod-boxy':950,'pod-boxy-280':1050};
+    var box=document.createElement('div');box.id='boxyTasi';box.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99999;background:#101a14;color:#fff;font:600 13px/1.45 system-ui,sans-serif;padding:10px 14px;border-radius:12px;max-width:440px;white-space:pre-wrap';document.body.appendChild(box);
+    var say=function(m){box.textContent=m;try{console.log('[boxy] '+m);}catch(_){}};
+    var rows=await rq('/rest/v1/site_content?select=data&id=eq.main');var d=rows&&rows[0]&&rows[0].data;if(!d)throw {msg:'Site verisi okunamadı'};
+    var ok=function(x){var b=x&&x.dsg&&(x.dsg.bid||(x.pc&&x.pc.b));return !!(x&&x.dsg&&x.dsg.product==='tee'&&(b==='tee'||b==='tee-k')&&!x.boxy);};
+    var cl=function(x){return String(x.color||'').trim().toLocaleLowerCase('tr');},keyOf=function(x){return (x.dsg.cut||'')+'|'+String(x.name||'').trim();};
+    var all=(d.products||[]).filter(ok),lac={};all.forEach(function(x){if(cl(x)==='lacivert')lac[keyOf(x)]=1;});
+    (d.products||[]).forEach(function(x){if(x.boxy&&x.dsg&&cl(x)==='safir mavi'&&x.boxy.ren==='lacivert')lac[(x.boxy.cut||'')+'|'+String(x.name||'').trim()]=1;});
+    var rest=all.filter(function(x){return !only||x.id===only;}),plan=rest.slice(0,lim),done=[],hid=[],skip=[],warn=[];
+    if(!plan.length){say('Boxy taşıma bitti: taşınacak tişört kalmadı.');return;}
+    if(!dry){var bk='yedek/boxy-oncesi-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';await upload('site',bk,new Blob([JSON.stringify(plan)],{type:'application/json'}));}
+    for(var i=0;i<plan.length;i++){var p=plan[i],ck=cl(p),m=MAP[ck];
+      say('Boxy taşıma: '+(i+1)+'/'+plan.length+' (kalan toplam '+rest.length+')\n'+(p.name||p.id)+' · '+(p.color||''));
+      if(!m){skip.push(p.id+' ('+(p.color||'renksiz')+')');continue;}
+      if(ck==='mavi'&&lac[keyOf(p)]){hid.push(p.id);if(!dry){p.show=false;p.boxy={t:Date.now(),gizli:1,ren:ck,cut:p.dsg.cut};}continue;}
+      var g=JSON.parse(JSON.stringify(p.dsg)),kad=g.cut==='kadin',oc=g.cut;
+      g.bid=m[0];g.cut='erkek';if(kad)g.cins='kadin';else delete g.cins;g.tee=m[1];g.product='tee';
+      var lg=((g.logo&&g.logo.objs)||[]).map(function(o){o.__s='logo';return o;}).concat(((g.logo2&&g.logo2.objs)||[]).map(function(o){o.__s='logo2';return o;}));
+      g.logo={area:'logo',land:false,objs:[]};g.logo2={area:'logo2',land:false,objs:[]};if(!g.front||!g.front.objs)g.front={area:'a4',land:false,objs:[]};
+      if(g.front.area!=='a4'&&g.front.area!=='a3')g.front.area='a4';
+      if(lg.length){applyDesign(g,true);var A=areaBox('front',state.front.area,!!state.front.land);lg.forEach(function(o){var sd=o.__s;delete o.__s;o.x=sd==='logo2'?A.l+o.w/2+3:A.r-o.w/2-3;o.y=A.t+o.h/2+3;g.front.objs.push(o);});}
+      applyDesign(g,true);try{phApplyColors();}catch(_){}teeSwap(m[1],true);renderShirt();renderObjects();await phWait(m[1]);renderShirt();renderObjects();await new Promise(function(r){setTimeout(r,250);});
+      ['front','back'].forEach(function(sd){if(!state[sd]||!state[sd].objs||!state[sd].objs.length)return;var B=areaBox(sd,state[sd].area,!!state[sd].land);state[sd].objs.forEach(function(o){if(o.x-o.w/2<B.l-3||o.x+o.w/2>B.r+3||o.y-o.h/2<B.t-3||o.y+o.h/2>B.b+3)warn.push(p.id+' '+sd);});});
+      if(dry){done.push(p.id);continue;}
+      var ss=sidesWith();if(!ss.length){skip.push(p.id+' (tasarım boş)');continue;}
+      var imgs=await prodImgs(ss),keep=(p.imgs||[]).filter(function(k){return !/^img\/(tas|ortam)-/.test(String(k));}),data=await collect();if(p.dsg&&p.dsg.code)data.code=p.dsg.code;
+      p.dsg=data;p.imgs=imgs.concat(keep);p.color=m[2];p.price=PRICE[m[0]];p.old=null;delete p.pc;delete p.pcOld;delete p.bkOld;p.boxy={t:Date.now(),ren:ck,cut:oc};
+      if(p.adesign){try{await rq('/rest/v1/admin_designs?id=eq.'+p.adesign,{method:'PATCH',body:{data:data,thumb:pubUrl(imgs[0]),product:'tee',cut:'erkek',color:m[1]}});}catch(e){if(e&&e.code==='auth')throw e;warn.push(p.id+' tasarım kaydı');}}
+      done.push(p.id);if(done.length%5===0)await boxySave(d);}
+    if(!dry)await boxySave(d);
+    var rep='Parti bitti: '+done.length+' taşındı, '+hid.length+' gizlendi (mavi kopya), '+skip.length+' atlandı'+(warn.length?', '+warn.length+' uyarı':'')+'. Kalan: '+(rest.length-plan.length)+(skip.length?'\nAtlanan: '+skip.join(', '):'')+(warn.length?'\nAlan dışı: '+warn.join(', '):'');
+    try{localStorage.setItem('wf_boxy_log',(localStorage.getItem('wf_boxy_log')||'')+'\n'+new Date().toISOString()+' '+rep);}catch(_){}
+    say(rep);if(!dry&&!only&&rest.length>plan.length&&q.get('oto')==='1')setTimeout(function(){location.reload();},2500);
+  }
   async function doUpdate(){
     var E=ADM.edit;if(!E)throw {msg:'Düzenlenen ürün yok.'};
     var ss=sidesWith();if(!ss.length)throw {msg:'Önce bir tasarım yap.'};
@@ -8877,6 +8919,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var s=sess();ADM.on=true;ADM.email=(s&&s.user&&s.user.email)||'';document.body.classList.add('wfadm');try{syncChips();}catch(_){}
     try{var rows=await rq('/rest/v1/site_content?select=data&id=eq.main',{anon:true});ADM.site=rows&&rows[0]&&rows[0].data||null;}catch(_){}
     var b=$('#admBtn');if(b)b.hidden=false;wolfBox();loadTpls();
+    if(new URLSearchParams(location.search).get('tasi')==='boxy'){setTimeout(function(){boxyTasi().catch(function(e){try{console.error('boxy',e);}catch(_){}var bx=document.getElementById('boxyTasi');var m='Boxy taşıma durdu: '+((e&&e.msg)||(e&&e.code==='auth'?'oturum süresi doldu':'')||(e&&e.status?'sunucu '+e.status:'')||String(e));if(bx)bx.textContent=m;else longToast(m);});},1500);}
     await loadDepo();
     var dq=new URLSearchParams(location.search).get('depo');if(dq)useDepo(dq,true);
     /* Yayındaki ürünü düzenleme: "Stüdyoda düzenle" (duzenle=) ya da yönetici "Bu tasarımı düzenle" (hazir=) ile açınca her zaman Güncelle çıkar;
