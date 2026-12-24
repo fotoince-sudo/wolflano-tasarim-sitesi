@@ -4445,7 +4445,7 @@ var KBA=null;function kbAnimStart(){if(KBA)return;var rm=false;try{rm=matchMedia
   KBA=setInterval(function(){[].forEach.call(document.querySelectorAll('.kban .kbph'),function(ph){var im=ph.querySelectorAll('img'),n=im.length;if(n<5)return;var st=((+ph.dataset.st||0)+1)%n;ph.dataset.st=st;
     [].forEach.call(im,function(e,i){var pos=(i+st)%n;e.className='kbp kbq'+kbSlot(pos,n);});});},3600);}
 var WBAN_DEF={
-  hazir:{e:'Yeni sezon',t:'Paranı savurma, logo algısına değil kumaşa öde.',x:'240 gr tişört · 280 gr polo · 380 gr sweatshirt',l:'İtalyan estetiği · Wolflano karakteri'},
+  hazir:{e:'Yeni sezon',t:'Paranı savurma, logo algısına değil kumaşa öde.',x:'240 gr tişört · 280 gr polo · 370 gr sweatshirt',l:'İtalyan estetiği · Wolflano karakteri'},
   hediye:{e:'Wolflano',h1:'Kupa ve Canvas',t:'',x:'Tasarım kupa 320₺ değil, 200₺',l:'İndirimli tasarım kupa · kendi fotoğrafınla'},
   tasarla:{e:'Kendin tasarla',t:'Fikrin senin, kalitesi bizim.',x:'Tişört · Sweatshirt · Şapka · Kupa · Canvas',l:'Wolf seninle tasarlar',anim:true},
   ana:{e:'',t:'Fotoğrafın, tasarımın. 2 dakikada ürünün.',x:'Tişört · Sweatshirt · Kupa · Canvas tablo',l:'Ekranda ne görüyorsan onu basıyoruz',anim:true},
