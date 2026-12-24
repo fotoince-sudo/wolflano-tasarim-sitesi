@@ -8937,6 +8937,13 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){clea
     var s=sess();ADM.on=true;ADM.email=(s&&s.user&&s.user.email)||'';document.body.classList.add('wfadm');try{syncChips();}catch(_){}
     try{var rows=await rq('/rest/v1/site_content?select=data&id=eq.main',{anon:true});ADM.site=rows&&rows[0]&&rows[0].data||null;}catch(_){}
     var b=$('#admBtn');if(b)b.hidden=false;wolfBox();loadTpls();
+    /* 2026-12-24 Ergün: PODpartner'ın gerçek manken fotoğrafına tasarım giydirme örneği (yalnız gösterir, kaydetmez): ?mnornek=<ürün id>&foto=<adres>&alan=x,y,w (0-1) */
+    if(new URLSearchParams(location.search).get('mnornek')){setTimeout(async function(){var q=new URLSearchParams(location.search),bx=document.createElement('div');bx.id='mnOrnek';bx.style.cssText='position:fixed;inset:0;z-index:99999;background:#e9ece9;display:flex;align-items:center;justify-content:center;font:600 14px system-ui';bx.textContent='Örnek hazırlanıyor…';document.body.appendChild(bx);
+      try{var rows=await rq('/rest/v1/site_content?select=data&id=eq.main');var d=rows[0].data,pp=(d.products||[]).filter(function(x){return x.id===q.get('mnornek');})[0];if(!pp)throw {msg:'ürün yok'};
+        applyDesign(pp.dsg,true);try{phApplyColors();}catch(_){}teeSwap(pp.dsg.tee,true);renderShirt();renderObjects();await phWait(pp.dsg.tee);renderShirt();renderObjects();await new Promise(function(r){setTimeout(r,300);});
+        var fu=q.get('foto'),im=await mnLoadImg(fu),al=(q.get('alan')||'').split(',').map(Number),ar={x:al[0],y:al[1],w:al[2],side:q.get('yuz')==='arka'?'back':'front'};ar.h=ar.w*(im.naturalWidth*29.7/21)/im.naturalHeight;
+        var r=await mnRender({id:'ornek',mk:q.get('mk')||'kerem',url:fu,area:ar},q.get('renk')||pp.dsg.tee);bx.textContent='';r.canvas.style.cssText='max-height:100vh;max-width:100vw';bx.appendChild(r.canvas);}
+      catch(e){bx.textContent='Örnek yapılamadı: '+((e&&e.msg)||String(e));}},1500);}
     if(/^(boxy|sweat|polo)$/.test(new URLSearchParams(location.search).get('tasi')||'')){setTimeout(function(){boxyTasi().catch(function(e){try{console.error('boxy',e);}catch(_){}var bx=document.getElementById('boxyTasi');var m='Boxy taşıma durdu: '+((e&&e.msg)||(e&&e.code==='auth'?'oturum süresi doldu':'')||(e&&e.status?'sunucu '+e.status:'')||String(e));if(bx)bx.textContent=m;else longToast(m);});},1500);}
     await loadDepo();
     var dq=new URLSearchParams(location.search).get('depo');if(dq)useDepo(dq,true);
