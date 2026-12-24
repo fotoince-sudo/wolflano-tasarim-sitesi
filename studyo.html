@@ -1287,7 +1287,7 @@ function kidK(key,d){if(state.cut!=='cocuk'||!AREAS[key]||AREAS[key].at||key==='
   var hb=hoodBackDrop(z),ah=z[1]-Math.max(ndrop('front',z),hb==null?0:hb)/PPC-DROP_CM_COCUK-(SWEATY[state.product]?5:3),aw=z[0]-4;return Math.max(.5,Math.min(1,ah/d[1],aw/d[0]));}
 function landFor(side,key){if(!AREAS[key].rot)return false;if(P().noLand&&P().noLand[key])return false;return forcedLand(key)?true:!!state[side].land;}
 function isLand(side){return landFor(side,state[side].area);}
-function areaTitle(side){return AREAS[state[side].area].name+(isLand(side)?' yatay':'');}
+function areaTitle(side){var k=state[side].area,q=P(),n=q&&q.areaNm&&q.areaNm[k]?q.areaNm[k][0]:AREAS[k].name;return n+(isLand(side)?' yatay':'');}
 function areaBox(side,key,land){
   if(land===undefined)land=landFor(side,key);
   var d=dimsOf(key,land),w=d[0]*PPC,h=d[1]*PPC,cx,top,at=AREAS[key].at;
