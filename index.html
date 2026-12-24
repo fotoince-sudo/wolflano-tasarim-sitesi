@@ -1936,6 +1936,7 @@ function kurTeklifAdmin(){var L=C.kt||[],f=C.kf||'yeni';
     return '<div class="panel crmc"><div class="crmh"><b>'+esc(x.firma)+'</b><span class="crmseg">'+esc(x.adet)+' adet</span></div>'+
     '<span class="note" style="margin:0">'+esc(x.urun||'')+(x.renkler?' · '+esc(x.renkler):'')+'</span>'+
     '<span class="note" style="margin:0">Beden: '+esc(bd)+'</span>'+
+    (x.numune?'<span class="note" style="margin:0"><b>Numune istiyor</b> (ücretli, siparişten düşülür)</span>':'')+
     ((x.baski_yerleri||[]).length?'<span class="note" style="margin:0">Baskı: '+x.baski_yerleri.map(function(k){return esc(KT_YER[k]||k);}).join(', ')+'</span>':'')+
     ((x.markalama||[]).length?'<span class="note" style="margin:0">Markalama: '+x.markalama.map(function(k){return esc(KT_MK[k]||k);}).join(', ')+'</span>':'')+
     ((x.teslim_tarihi||x.teslim_yeri)?'<span class="note" style="margin:0">Teslim: '+esc([x.teslim_tarihi?new Date(x.teslim_tarihi).toLocaleDateString('tr-TR'):'',x.teslim_yeri||''].filter(Boolean).join(' · '))+'</span>':'')+
