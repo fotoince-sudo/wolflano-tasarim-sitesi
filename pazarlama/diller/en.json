@@ -1,0 +1,149 @@
+{
+  "dil": "en",
+  "kisaltma_kaliplari": [
+    ", 925 Sterling Silver", " in 925 Sterling Silver", " in Sterling Silver", " in Fine Silver",
+    " in 925 Silver", ", Sterling Silver Posts", ", 925 Silver", " 925 Sterling Silver"
+  ],
+  "cta": {
+    "pin": ["Shop now", "Tap to shop", "See details", "Get yours"],
+    "video_son": "Shop now",
+    "video_alt": "Link in bio",
+    "instagram": ["Tap the link in our bio to shop.", "Shop it through the link in our bio.", "Find it via the link in our bio."],
+    "youtube": ["Shop it at {alan}", "Find it at {alan}"],
+    "pinterest": ["Tap to shop at Wolflano.", "Shop it now at Wolflano.", "See it at Wolflano."]
+  },
+  "genel_etiketler": ["#wolflano", "#giftideas", "#shopsmall"],
+  "kategoriler": {
+    "gumus-taki": {
+      "etiket": "925 Sterling Silver",
+      "kancalar": [
+        "The gift she'll never take off.",
+        "Her new everyday favorite.",
+        "Wait for the sparkle.",
+        "Small piece. Big meaning.",
+        "Found her gift. You're welcome.",
+        "Quiet luxury, in silver."
+      ],
+      "avantajlar": [
+        "Crafted in 925 sterling silver",
+        "Made for everyday wear",
+        "A gift that feels personal",
+        "Easy to layer and style",
+        "Delicate shine, timeless look",
+        "Thoughtful from the first glance"
+      ],
+      "etiketler": ["#sterlingsilver", "#925silver", "#silverjewelry", "#silverjewellery", "#giftforher", "#daintyjewelry", "#minimalistjewelry", "#jewelrygift", "#everydayjewelry", "#finejewelry"],
+      "youtube_etiketleri": ["sterling silver jewelry", "925 silver", "gift for her", "dainty jewelry", "jewelry gift ideas", "silver jewellery uk"]
+    },
+    "ev-isik-dekor": {
+      "etiket": "Home Lights & Decor",
+      "kancalar": [
+        "Your room at night, upgraded.",
+        "The glow your space was missing.",
+        "Turn the big light off.",
+        "Cozy, in one switch.",
+        "A small light with a big mood."
+      ],
+      "avantajlar": [
+        "Soft, warm light for calm evenings",
+        "A cozy touch for bedroom or desk",
+        "A gift that lights up a room",
+        "Looks beautiful on any shelf",
+        "Instant mood, zero effort"
+      ],
+      "etiketler": ["#homedecor", "#cozyhome", "#roomdecor", "#bedroomdecor", "#moodlighting", "#nightlight", "#homedecorideas", "#cosyhome", "#aestheticroom", "#giftideas"],
+      "youtube_etiketleri": ["room decor", "cozy lighting", "night light", "bedroom decor ideas", "home decor gift", "cosy home uk"]
+    },
+    "dogal-tas": {
+      "etiket": "Natural Stone",
+      "kancalar": [
+        "Made by nature. Chosen by you.",
+        "Every stone is one of a kind.",
+        "A little calm for your shelf.",
+        "Nature's art, in your space."
+      ],
+      "avantajlar": [
+        "Natural stone, unique pattern",
+        "A calm accent for any room",
+        "A thoughtful gift for crystal lovers",
+        "Beautiful on desks and shelves"
+      ],
+      "etiketler": ["#crystals", "#naturalstone", "#crystaldecor", "#crystalcollection", "#shelfdecor", "#homedecor", "#crystallovers", "#giftideas"],
+      "youtube_etiketleri": ["crystal decor", "natural stone", "crystal collection", "crystal gift", "shelf decor"]
+    },
+    "deri-bakim": {
+      "etiket": "Leather & Self-Care",
+      "kancalar": [
+        "Small upgrade. Every single day.",
+        "Classic never goes out of style.",
+        "The details that make a routine.",
+        "Built to be used. Made to last."
+      ],
+      "avantajlar": [
+        "Classic look, everyday use",
+        "A practical gift that lasts",
+        "Simple, clean and useful",
+        "Made for your daily routine"
+      ],
+      "etiketler": ["#leathergoods", "#selfcare", "#everydaycarry", "#giftforhim", "#giftforher", "#selfcaregift", "#leatheraccessories", "#giftideas"],
+      "youtube_etiketleri": ["leather accessories", "self care gift", "everyday carry", "gift for him", "practical gift"]
+    },
+    "evcil-hayvan": {
+      "etiket": "For Dogs & Cats",
+      "kancalar": [
+        "Your pet deserves this.",
+        "Spoil them a little.",
+        "Approved by the real boss of the house.",
+        "Happy pet, happy home.",
+        "Made for their favorite moments."
+      ],
+      "avantajlar": [
+        "Made for happy pets",
+        "Comfort they will love",
+        "Fun for playtime and walks",
+        "A sweet gift for pet lovers",
+        "Simple to use every day"
+      ],
+      "etiketler": ["#doglover", "#catlover", "#dogsofinstagram", "#catsofinstagram", "#petgifts", "#dogmom", "#catmom", "#petlovers", "#doggifts", "#catgifts"],
+      "youtube_etiketleri": ["dog gifts", "cat gifts", "pet products", "dog lover", "cat lover", "pet accessories"]
+    }
+  },
+  "sezonlar": [
+    {
+      "ad": "valentines",
+      "baslangic": "01-02", "bitis": "02-14",
+      "kategoriler": ["gumus-taki", "ev-isik-dekor", "dogal-tas"],
+      "kanca": "Valentine's gift, sorted.",
+      "avantaj": "Ready for Valentine's Day",
+      "etiketler": ["#valentinesgift", "#valentinesday", "#giftforher"]
+    },
+    {
+      "ad": "mothering-sunday-uk",
+      "baslangic": "02-10", "bitis": "03-14",
+      "kategoriler": ["gumus-taki"],
+      "kanca": "For the mum who deserves it all.",
+      "avantaj": "A Mother's Day gift she'll treasure",
+      "etiketler": ["#mothersday", "#giftformum", "#mumgift"]
+    },
+    {
+      "ad": "mothers-day-us",
+      "baslangic": "04-10", "bitis": "05-12",
+      "kategoriler": ["gumus-taki", "ev-isik-dekor"],
+      "kanca": "For the mom who deserves it all.",
+      "avantaj": "A Mother's Day gift she'll treasure",
+      "etiketler": ["#mothersday", "#giftformom", "#momgift"]
+    },
+    {
+      "ad": "holiday",
+      "baslangic": "11-15", "bitis": "12-24",
+      "kategoriler": ["gumus-taki", "ev-isik-dekor", "dogal-tas", "deri-bakim", "evcil-hayvan"],
+      "kanca": "The gift they'll actually use.",
+      "avantaj": "A Christmas gift they'll love",
+      "etiketler": ["#christmasgift", "#giftguide", "#holidaygifts"]
+    }
+  ],
+  "ingiliz_yazimi": {
+    "jewelry": "jewellery", "Jewelry": "Jewellery", "favorite": "favourite", "Favorite": "Favourite",
+    "color": "colour", "Color": "Colour", "mom": "mum", "Mom": "Mum", "cozy": "cosy", "Cozy": "Cosy"
+  }
+}

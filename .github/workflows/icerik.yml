@@ -1,0 +1,107 @@
+# İçerik otomasyonu (pazarlama/): ürün görsellerinden pin, dikey video ve metin üretir, takvimi doldurur, zamanı gelenleri yayınlar.
+# Üretilen dosyalar ve takvim "icerik-ciktilari" dalında durur (siteye karışmaz).
+# CANLI yayın için üç şart: pazar ayarında "yayin.acik": true, depo değişkeni YAYIN_ONAY = evet, bu iş main dalından çalışıyor olmalı.
+name: İçerik otomasyonu
+on:
+  push:
+    branches: [icerik-otomasyonu]
+    paths: ['pazarlama/**', '.github/workflows/icerik.yml']
+  workflow_dispatch:
+    inputs:
+      komut:
+        description: 'hepsi | uret | plan | yayinla'
+        default: 'hepsi'
+      adet:
+        description: 'Kaç ürün üretilsin (boş = ayardaki günlük sayı)'
+        default: ''
+      pazar:
+        description: 'Pazar adı (boş = tüm aktif pazarlar)'
+        default: ''
+  schedule:
+    - cron: '7 13 * * *'          # her gün TR 16:07: yeni ürünler üretilir, takvim doldurulur
+    - cron: '*/20 14-22 * * *'    # TR 17:00–01:00 arası 20 dakikada bir: zamanı gelenler yayınlanır
+permissions:
+  contents: write
+concurrency:
+  group: icerik
+  cancel-in-progress: false
+jobs:
+  icerik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PAZARLAMA_CIKTI: ${{ github.workspace }}/cikti
+      PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
+      WEBHOOK_INSTAGRAM: ${{ secrets.WEBHOOK_INSTAGRAM }}
+      WEBHOOK_YOUTUBE: ${{ secrets.WEBHOOK_YOUTUBE }}
+      WEBHOOK_FACEBOOK: ${{ secrets.WEBHOOK_FACEBOOK }}
+      WEBHOOK_TIKTOK: ${{ secrets.WEBHOOK_TIKTOK }}
+      WEBHOOK_SIRRI: ${{ secrets.WEBHOOK_SIRRI }}
+      YAYIN_ONAY: ${{ github.ref == 'refs/heads/main' && vars.YAYIN_ONAY || 'hayir' }}
+    steps:
+      - name: Ne yapılacak
+        id: is
+        run: |
+          K="${{ github.event.inputs.komut }}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "7 13 * * *" ]; then K=uret-plan; else K=yayinla; fi
+          fi
+          [ -z "$K" ] && K=hepsi
+          [ "${{ github.event_name }}" = "push" ] && K=ornek
+          echo "komut=$K" >> "$GITHUB_OUTPUT"
+          P="${{ github.event.inputs.pazar }}"; echo "pazar=${P:+--pazar $P}" >> "$GITHUB_OUTPUT"
+          A="${{ github.event.inputs.adet }}"; echo "adet=${A:+--adet $A}" >> "$GITHUB_OUTPUT"
+          echo "İş: $K"
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pazarlama
+      - name: Önceki çıktıları ve takvimi al
+        run: |
+          git config --global user.name "fotoince-sudo"; git config --global user.email "fotoince@gmail.com"
+          if git ls-remote --exit-code --heads origin icerik-ciktilari >/dev/null; then
+            git clone -q --depth 1 --branch icerik-ciktilari "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" cikti
+          else
+            mkdir cikti && cd cikti && git init -q -b icerik-ciktilari && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            printf '.onbellek/\n' > .gitignore
+            printf '# İçerik otomasyonu çıktıları\nBu dalı GitHub Actions yazar; elle düzenleme. Kaynak kod: main dalında pazarlama/\n' > README.md
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Araçlar
+        working-directory: pazarlama
+        run: |
+          case "${{ steps.is.outputs.komut }}" in yayinla) ;; *) sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null ;; esac
+          npm install --no-audit --no-fund --omit=dev
+      - name: Testler
+        if: steps.is.outputs.komut == 'ornek'
+        working-directory: pazarlama
+        run: npm test
+      - name: Üret
+        if: contains(fromJSON('["hepsi","uret","uret-plan","ornek"]'), steps.is.outputs.komut)
+        working-directory: pazarlama
+        run: |
+          if [ "${{ steps.is.outputs.komut }}" = "ornek" ]; then node src/cli.js uret --pazar wed2c-us-uk --adet 8 --karisik
+          else node src/cli.js uret ${{ steps.is.outputs.pazar }} ${{ steps.is.outputs.adet }}; fi
+      - name: Takvim
+        if: contains(fromJSON('["hepsi","plan","uret-plan","ornek"]'), steps.is.outputs.komut)
+        working-directory: pazarlama
+        run: node src/cli.js plan ${{ steps.is.outputs.pazar }}
+      - name: Yayınla
+        if: contains(fromJSON('["hepsi","yayinla","ornek"]'), steps.is.outputs.komut)
+        working-directory: pazarlama
+        run: |
+          if [ "${{ steps.is.outputs.komut }}" = "ornek" ]; then node src/cli.js yayinla --pazar wed2c-us-uk
+          else node src/cli.js yayinla ${{ steps.is.outputs.pazar }} --canli; fi
+      - name: Durum
+        if: always()
+        working-directory: pazarlama
+        run: node src/cli.js durum ${{ steps.is.outputs.pazar }} | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - name: Çıktıları kaydet
+        if: always()
+        working-directory: cikti
+        run: |
+          git add -A
+          git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
+          git commit -q -m "İçerik: ${{ steps.is.outputs.komut }} ($(date -u +%F' '%H:%M) UTC)"
+          for i in 1 2 3; do git push -q origin HEAD:icerik-ciktilari && break; sleep 5; git pull -q --rebase origin icerik-ciktilari || true; done

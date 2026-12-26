@@ -1,0 +1,33 @@
+{
+  "dil": "de",
+  "kisaltma_kaliplari": [],
+  "cta": {
+    "pin": ["Jetzt ansehen", "Jetzt shoppen"],
+    "video_son": "Jetzt shoppen",
+    "video_alt": "Link in der Bio",
+    "instagram": ["Den Link findest du in unserer Bio."],
+    "youtube": ["Jetzt ansehen auf {alan}"],
+    "pinterest": ["Jetzt bei Wolflano ansehen."]
+  },
+  "genel_etiketler": ["#wolflano", "#geschenkidee"],
+  "kategoriler": {
+    "tisort": {
+      "etiket": "Personalisiertes T-Shirt",
+      "kancalar": ["Dein Design. Dein Shirt.", "Ein Geschenk, das es nur einmal gibt."],
+      "avantajlar": ["Mit deinem Text oder Foto", "Ein Geschenk mit Bedeutung"],
+      "etiketler": ["#tshirtdesign", "#personalisiert", "#geschenkideen", "#tshirtdruck"],
+      "youtube_etiketleri": ["personalisiertes t-shirt", "geschenkidee"]
+    },
+    "kupa": {
+      "etiket": "Personalisierte Tasse",
+      "kancalar": ["Kaffee schmeckt besser mit Bedeutung.", "Die Tasse, die nur dir gehört."],
+      "avantajlar": ["Mit Name oder Foto", "Ein Geschenk für jeden Tag"],
+      "etiketler": ["#tasse", "#personalisiert", "#geschenkideen", "#kaffeeliebe"],
+      "youtube_etiketleri": ["personalisierte tasse", "geschenkidee"]
+    }
+  },
+  "sezonlar": [
+    { "ad": "valentinstag", "baslangic": "01-02", "bitis": "02-14", "kategoriler": ["tisort", "kupa"], "kanca": "Das Valentinstagsgeschenk ist gefunden.", "avantaj": "Perfekt zum Valentinstag", "etiketler": ["#valentinstag"] }
+  ],
+  "ingiliz_yazimi": {}
+}

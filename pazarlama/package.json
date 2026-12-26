@@ -1,0 +1,19 @@
+{
+  "name": "wolflano-pazarlama",
+  "private": true,
+  "description": "Wolflano organik trafik ve içerik otomasyonu: ürün görselinden dikey video ve Pinterest pini, İngilizce SEO metinleri, zamanlama ve yayın köprüsü",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "pazarlama": "src/cli.js" },
+  "scripts": {
+    "uret": "node src/cli.js uret",
+    "plan": "node src/cli.js plan",
+    "yayinla": "node src/cli.js yayinla",
+    "durum": "node src/cli.js durum",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.65",
+    "sharp": "0.34.5"
+  }
+}

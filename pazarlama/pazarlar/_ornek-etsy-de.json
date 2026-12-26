@@ -1,0 +1,28 @@
+{
+  "ad": "etsy-de",
+  "aciklama": "ÖRNEK: Etsy mağazası, Almanya alıcıları. Kullanmak için aktif: true yap ve ürün listesini ekle.",
+  "aktif": false,
+  "magaza": { "ad": "Wolflano", "alan_adi": "wolflano.etsy.com", "urun_listesi": "veri/etsy-urunler.json" },
+  "ulkeler": ["DE", "AT"],
+  "dil": "de",
+  "yazim": "de-DE",
+  "para_birimi": "EUR",
+  "fiyat_goster": false,
+  "kargo_rozeti": "Versand nach Deutschland",
+  "kargo_cumlesi": "Versand nach Deutschland und Österreich",
+  "utm": { "aktif": true, "kampanya": "etsy-de-organik" },
+  "kategoriler": { "tisort": "Personalisierte T-Shirts", "kupa": "Personalisierte Tassen" },
+  "uretim": { "gunluk_urun": 4, "pin_tasarimlari": ["krem", "gece"], "video_saniye": 13 },
+  "yayin": {
+    "acik": false,
+    "saat_dilimi": "Europe/Berlin",
+    "pencere": { "baslangic": "18:00", "bitis": "22:30" },
+    "gecikme_siniri_saat": 6,
+    "plan_gun": 7,
+    "platformlar": {
+      "pinterest": { "aktif": true, "tur": "pin", "gunluk": 6, "min_ara_dk": 30, "kopru": "pinterest-api" },
+      "instagram": { "aktif": true, "tur": "video", "gunluk": 1, "min_ara_dk": 180, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_INSTAGRAM_DE" }
+    }
+  },
+  "medya_adresi": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/"
+}

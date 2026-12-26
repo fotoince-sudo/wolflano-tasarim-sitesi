@@ -1,0 +1,47 @@
+{
+  "ad": "wed2c-us-uk",
+  "aciklama": "WED2C mağazası, ABD ve İngiltere alıcıları",
+  "aktif": true,
+  "magaza": {
+    "ad": "Wolflano",
+    "alan_adi": "wolflano.wed2c.com",
+    "urun_listesi": "veri/wed2c-urunler.json"
+  },
+  "ulkeler": ["US", "GB"],
+  "dil": "en",
+  "yazim": "en-US",
+  "ek_yazim": "en-GB",
+  "para_birimi": "USD",
+  "fiyat_goster": false,
+  "kargo_rozeti": "Free Shipping US & UK",
+  "kargo_cumlesi": "Free shipping to the US & UK",
+  "utm": { "aktif": true, "kampanya": "wed2c-organik" },
+  "kategoriler": {
+    "gumus-taki": "Sterling Silver Jewelry Gifts",
+    "ev-isik-dekor": "Cozy Home Lights & Decor",
+    "dogal-tas": "Crystals & Natural Stone Decor",
+    "deri-bakim": "Leather & Self-Care Essentials",
+    "evcil-hayvan": "Gifts for Dog & Cat Lovers"
+  },
+  "uretim": {
+    "gunluk_urun": 6,
+    "pin_tasarimlari": ["gece", "krem"],
+    "video_saniye": 13
+  },
+  "yayin": {
+    "acik": false,
+    "saat_dilimi": "Europe/Istanbul",
+    "pencere": { "baslangic": "17:00", "bitis": "01:00" },
+    "gecikme_siniri_saat": 6,
+    "plan_gun": 7,
+    "platformlar": {
+      "pinterest": { "aktif": true, "tur": "pin", "gunluk": 10, "min_ara_dk": 35, "tekrar_gun": 4, "kopru": "pinterest-api", "pano_olustur": true },
+      "pinterest-video": { "aktif": false, "tur": "video", "gunluk": 2, "min_ara_dk": 120, "kopru": "pinterest-api" },
+      "instagram": { "aktif": true, "tur": "video", "gunluk": 2, "min_ara_dk": 180, "tekrar_gun": 21, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_INSTAGRAM" },
+      "youtube": { "aktif": true, "tur": "video", "gunluk": 2, "min_ara_dk": 180, "tekrar_gun": 21, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_YOUTUBE" },
+      "facebook": { "aktif": false, "tur": "video", "gunluk": 1, "min_ara_dk": 240, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_FACEBOOK" },
+      "tiktok": { "aktif": false, "tur": "video", "gunluk": 1, "min_ara_dk": 240, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_TIKTOK" }
+    }
+  },
+  "medya_adresi": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/"
+}

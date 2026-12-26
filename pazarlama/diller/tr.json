@@ -1,0 +1,33 @@
+{
+  "dil": "tr",
+  "kisaltma_kaliplari": [],
+  "cta": {
+    "pin": ["Hemen incele", "Şimdi al"],
+    "video_son": "Hemen incele",
+    "video_alt": "Bağlantı profilde",
+    "instagram": ["Bağlantı profilimizde."],
+    "youtube": ["{alan} adresinde incele"],
+    "pinterest": ["Wolflano'da incele."]
+  },
+  "genel_etiketler": ["#wolflano", "#hediyefikirleri"],
+  "kategoriler": {
+    "kupa": {
+      "etiket": "Kişiye Özel Kupa",
+      "kancalar": ["Kahveni anlamlı iç.", "Sadece ona ait bir kupa."],
+      "avantajlar": ["İsim ya da fotoğrafla", "Her gün kullanılan bir hediye"],
+      "etiketler": ["#kupa", "#kisiyeozel", "#hediye", "#kahve"],
+      "youtube_etiketleri": ["kişiye özel kupa", "hediye fikirleri"]
+    },
+    "tisort": {
+      "etiket": "Baskılı Tişört",
+      "kancalar": ["Tasarım senin, tişört senin.", "Bir tane daha yok."],
+      "avantajlar": ["Kendi yazın ya da fotoğrafınla", "Anlamı olan bir hediye"],
+      "etiketler": ["#tisort", "#baskilitisort", "#kisiyeozel", "#hediye"],
+      "youtube_etiketleri": ["baskılı tişört", "kişiye özel hediye"]
+    }
+  },
+  "sezonlar": [
+    { "ad": "sevgililer-gunu", "baslangic": "01-15", "bitis": "02-14", "kategoriler": ["kupa", "tisort"], "kanca": "Sevgililer Günü hediyesi hazır.", "avantaj": "Sevgililer Günü'ne özel", "etiketler": ["#sevgililergunu"] }
+  ],
+  "ingiliz_yazimi": {}
+}

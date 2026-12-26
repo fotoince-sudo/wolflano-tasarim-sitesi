@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const SKIP = new Set(['.git', '.github', 'supabase', 'okul-robot', 'node_modules', 'dist', 'README.md', 'wrangler.jsonc', '.assetsignore', 'package.json', 'package-lock.json']);
+const SKIP = new Set(['.git', '.github', 'supabase', 'pazarlama', 'okul-robot', 'node_modules', 'dist', 'README.md', 'wrangler.jsonc', '.assetsignore', 'package.json', 'package-lock.json']);
 const out = 'dist';
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);

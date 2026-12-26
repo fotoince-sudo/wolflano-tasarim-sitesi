@@ -1,0 +1,27 @@
+{
+  "ad": "trendyol-tr",
+  "aciklama": "ÖRNEK: Trendyol mağazası, Türkiye alıcıları. Kullanmak için aktif: true yap ve ürün listesini ekle.",
+  "aktif": false,
+  "magaza": { "ad": "Wolflano", "alan_adi": "trendyol.com/magaza/wolflano", "urun_listesi": "veri/trendyol-urunler.json" },
+  "ulkeler": ["TR"],
+  "dil": "tr",
+  "yazim": "tr-TR",
+  "para_birimi": "TRY",
+  "fiyat_goster": true,
+  "kargo_rozeti": "Hızlı Kargo",
+  "kargo_cumlesi": "Türkiye'nin her yerine hızlı kargo",
+  "utm": { "aktif": false, "kampanya": "trendyol-organik" },
+  "kategoriler": { "kupa": "Kişiye Özel Kupalar", "tisort": "Baskılı Tişörtler" },
+  "uretim": { "gunluk_urun": 4, "pin_tasarimlari": ["gece"], "video_saniye": 13 },
+  "yayin": {
+    "acik": false,
+    "saat_dilimi": "Europe/Istanbul",
+    "pencere": { "baslangic": "12:00", "bitis": "23:00" },
+    "gecikme_siniri_saat": 6,
+    "plan_gun": 7,
+    "platformlar": {
+      "instagram": { "aktif": true, "tur": "video", "gunluk": 2, "min_ara_dk": 180, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_INSTAGRAM_TR" }
+    }
+  },
+  "medya_adresi": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/"
+}
