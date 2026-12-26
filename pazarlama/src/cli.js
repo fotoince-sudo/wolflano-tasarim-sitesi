@@ -63,7 +63,7 @@ async function uret(ad, a) {
       for (const g of u.gorseller) {
         try {
           const aday = await gorselHazirla(g, path.join(k, '.onbellek'));
-          if (aday.metinli && (pazar.uretim.metinli_gorsel || 'atla') === 'atla') { reddedilen.push(`görselde reklam yazısı var (${aday.yazi.slice(0, 5).join(' ')})`); continue; }
+          if (aday.metinli && (pazar.uretim.metinli_gorsel || 'atla') === 'atla') { reddedilen.push(`görselde reklam yazısı var: "${aday.yazi.slice(0, 2).join('", "')}"`); continue; }
           gorsel = aday; break;
         } catch (e) { reddedilen.push(e.message); }
       }

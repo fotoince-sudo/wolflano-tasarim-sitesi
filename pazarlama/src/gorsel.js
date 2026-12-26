@@ -5,15 +5,41 @@ import crypto from 'node:crypto';
 import sharp from 'sharp';
 import { execFileSync } from 'node:child_process';
 
-// Tedarikçi fotoğraflarındaki reklam yazılarını ("3 Colors with Remote" gibi) yakalar; varsa görsel lüks çizgiye uymaz.
+// Tedarikçi fotoğraflarındaki reklam yazılarını ("Smart Cat Toys" gibi) yakalar; varsa görsel lüks çizgiye uymaz.
 let tesseractVar;
-function gorseldekiKelimeler(dosya) {
+// Reklam bandı yazısı genelde Baş Harfi Büyük kelime dizisidir ("Smart Cat Toys", "Rotation Moon Table Lamp").
+// Fotoğraf dokusundan çıkan rastgele harfler böyle art arda dizilmez; bu yüzden en az iki ardışık böyle kelime aranır.
+const KELIME = /^([A-Z][a-z]{2,}|[A-Z]{3,})$/;
+export function reklamYazisiBul(metin) {
+  const bulunan = [];
+  for (const satir of metin.split('\n')) {
+    const t = satir.replace(/[|“”"‘’]/g, ' ').split(/\s+/).filter(Boolean);
+    let dizi = [];
+    for (const k of [...t, '']) {
+      const temiz = k.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+      if (KELIME.test(temiz) && /[aeiouyAEIOUY]/.test(temiz) && temiz === k.replace(/[,:]$/, '')) dizi.push(temiz);
+      else { if (dizi.length >= 2) bulunan.push(dizi.join(' ')); dizi = []; }
+    }
+  }
+  return bulunan;
+}
+async function gorseldekiYazi(dosya) {
   if (tesseractVar === undefined) { try { execFileSync('tesseract', ['--version'], { stdio: 'ignore' }); tesseractVar = true; } catch { tesseractVar = false; } }
   if (!tesseractVar) return null;
-  try {
-    const cikti = execFileSync('tesseract', [dosya, 'stdout', '--psm', '11', '-l', 'eng'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 60000 });
-    return cikti.split(/\s+/).filter(w => /^[A-Za-z]{4,}$/.test(w));
-  } catch { return null; }
+  // OCR her ölçekte aynı sonucu vermiyor; birkaç ölçek ve okuma kipi birlikte denenir.
+  const sonuc = new Set();
+  const m = await sharp(dosya).metadata();
+  const denemeler = [[1, '11'], [2, '11'], [2, '3'], [3, '11']];
+  for (const [kat, psm] of denemeler) {
+    const f = dosya.replace(/\.png$/, `.ocr${kat}.png`);
+    try {
+      if (!fs.existsSync(f)) await sharp(dosya).grayscale().resize({ width: Math.min(3200, Math.round(m.width * kat)) }).png().toFile(f);
+      const cikti = execFileSync('tesseract', [f, 'stdout', '--psm', psm, '-l', 'eng'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 60000 });
+      for (const x of reklamYazisiBul(cikti)) sonuc.add(x);
+    } catch { /* OCR çalışmazsa görsel elenmez */ }
+  }
+  for (const [kat] of denemeler) fs.rmSync(dosya.replace(/\.png$/, `.ocr${kat}.png`), { force: true });
+  return [...sonuc];
 }
 
 async function indir(url, hedef) {
@@ -63,8 +89,8 @@ export async function gorselHazirla(url, onbellek) {
   }
   fs.writeFileSync(temiz, son);
   const m2 = await sharp(son).metadata();
-  const kelimeler = gorseldekiKelimeler(temiz);
-  const bilgi = { beyazZemin, en: m2.width, boy: m2.height, yazi: kelimeler ? kelimeler.slice(0, 12) : null, metinli: kelimeler ? kelimeler.length >= 4 : null };
+  const yazi = await gorseldekiYazi(temiz);
+  const bilgi = { beyazZemin, en: m2.width, boy: m2.height, yazi, metinli: yazi ? yazi.length > 0 : null };
   fs.writeFileSync(bilgiDosya, JSON.stringify(bilgi));
   return { dosya: temiz, ...bilgi };
 }
