@@ -102,6 +102,8 @@ function plan(ad, a) {
   const urunMap = Object.fromEntries(urunler.map(u => [u.id, u]));
   // yalnızca hâlâ satışta olan ürünler planlanır
   const gecerli = Object.fromEntries(Object.entries(uretilen).filter(([id]) => urunMap[id]));
+  // artık uygun olmayan (satıştan kalkan ya da elenen) ürünlerin bekleyen paylaşımlarını çıkar
+  kuyruk.ogeler = kuyruk.ogeler.filter(o => o.durum !== 'bekliyor' || gecerli[o.urun_id]);
   const secici = siradakiIcerikSecici(kuyruk, gecerli, pazar);
   const eklenen = planla(kuyruk, pazar, (platform, gun, zaman) => {
     const ic = secici(platform, gun, zaman);
