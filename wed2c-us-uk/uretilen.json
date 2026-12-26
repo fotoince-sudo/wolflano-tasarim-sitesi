@@ -1,0 +1,79 @@
+{
+ "w5": {
+  "tarih": "2026-12-26T18:04:48.984Z",
+  "pinler": {
+   "gece": "urunler/w5/pin-gece.jpg",
+   "krem": "urunler/w5/pin-krem.jpg"
+  },
+  "video": "urunler/w5/video.mp4",
+  "kapak": "urunler/w5/kapak.jpg",
+  "metin": "urunler/w5/metin.json",
+  "beyaz_zemin": false
+ },
+ "w17": {
+  "tarih": "2026-12-26T18:05:14.670Z",
+  "pinler": {
+   "gece": "urunler/w17/pin-gece.jpg",
+   "krem": "urunler/w17/pin-krem.jpg"
+  },
+  "video": "urunler/w17/video.mp4",
+  "kapak": "urunler/w17/kapak.jpg",
+  "metin": "urunler/w17/metin.json",
+  "beyaz_zemin": false
+ },
+ "w4": {
+  "tarih": "2026-12-26T18:05:39.295Z",
+  "pinler": {
+   "gece": "urunler/w4/pin-gece.jpg",
+   "krem": "urunler/w4/pin-krem.jpg"
+  },
+  "video": "urunler/w4/video.mp4",
+  "kapak": "urunler/w4/kapak.jpg",
+  "metin": "urunler/w4/metin.json",
+  "beyaz_zemin": false
+ },
+ "w9": {
+  "tarih": "2026-12-26T18:06:05.473Z",
+  "pinler": {
+   "gece": "urunler/w9/pin-gece.jpg",
+   "krem": "urunler/w9/pin-krem.jpg"
+  },
+  "video": "urunler/w9/video.mp4",
+  "kapak": "urunler/w9/kapak.jpg",
+  "metin": "urunler/w9/metin.json",
+  "beyaz_zemin": false
+ },
+ "w6": {
+  "tarih": "2026-12-26T18:06:30.492Z",
+  "pinler": {
+   "gece": "urunler/w6/pin-gece.jpg",
+   "krem": "urunler/w6/pin-krem.jpg"
+  },
+  "video": "urunler/w6/video.mp4",
+  "kapak": "urunler/w6/kapak.jpg",
+  "metin": "urunler/w6/metin.json",
+  "beyaz_zemin": false
+ },
+ "w23": {
+  "tarih": "2026-12-26T18:06:53.566Z",
+  "pinler": {
+   "gece": "urunler/w23/pin-gece.jpg",
+   "krem": "urunler/w23/pin-krem.jpg"
+  },
+  "video": "urunler/w23/video.mp4",
+  "kapak": "urunler/w23/kapak.jpg",
+  "metin": "urunler/w23/metin.json",
+  "beyaz_zemin": false
+ },
+ "w207": {
+  "tarih": "2026-12-26T18:07:18.308Z",
+  "pinler": {
+   "gece": "urunler/w207/pin-gece.jpg",
+   "krem": "urunler/w207/pin-krem.jpg"
+  },
+  "video": "urunler/w207/video.mp4",
+  "kapak": "urunler/w207/kapak.jpg",
+  "metin": "urunler/w207/metin.json",
+  "beyaz_zemin": false
+ }
+}
