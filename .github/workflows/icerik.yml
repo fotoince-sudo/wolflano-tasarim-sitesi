@@ -71,7 +71,7 @@ jobs:
       - name: Araçlar
         working-directory: pazarlama
         run: |
-          case "${{ steps.is.outputs.komut }}" in yayinla) ;; *) sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg tesseract-ocr >/dev/null ;; esac
+          case "${{ steps.is.outputs.komut }}" in yayinla) ;; *) sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg tesseract-ocr wamerican >/dev/null ;; esac
           npm install --no-audit --no-fund --omit=dev
       - name: Testler
         if: steps.is.outputs.komut == 'ornek'
@@ -81,7 +81,7 @@ jobs:
         if: contains(fromJSON('["hepsi","uret","uret-plan","ornek"]'), steps.is.outputs.komut)
         working-directory: pazarlama
         run: |
-          if [ "${{ steps.is.outputs.komut }}" = "ornek" ]; then node src/cli.js uret --pazar wed2c-us-uk --adet 12 --karisik --yeniden
+          if [ "${{ steps.is.outputs.komut }}" = "ornek" ]; then node src/cli.js uret --pazar wed2c-us-uk --adet 16 --karisik --yeniden
           else node src/cli.js uret ${{ steps.is.outputs.pazar }} ${{ steps.is.outputs.adet }}; fi
       - name: Takvim
         if: contains(fromJSON('["hepsi","plan","uret-plan","ornek"]'), steps.is.outputs.komut)

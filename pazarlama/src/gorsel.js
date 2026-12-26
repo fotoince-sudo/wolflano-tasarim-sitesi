@@ -10,6 +10,14 @@ let tesseractVar;
 // Reklam bandı yazısı genelde Baş Harfi Büyük kelime dizisidir ("Smart Cat Toys", "Rotation Moon Table Lamp").
 // Fotoğraf dokusundan çıkan rastgele harfler böyle art arda dizilmez; bu yüzden en az iki ardışık böyle kelime aranır.
 const KELIME = /^([A-Z][a-z]{2,}|[A-Z]{3,})$/;
+// Sözlük varsa (Ubuntu: wamerican) her kelime gerçek İngilizce kelime olmalı; "Lathe Mek" gibi doku gürültüsü elenir.
+let sozluk;
+function sozlukte(k) {
+  if (sozluk === undefined) {
+    try { sozluk = new Set(fs.readFileSync('/usr/share/dict/words', 'utf8').split('\n').map(x => x.toLowerCase())); } catch { sozluk = null; }
+  }
+  return !sozluk || sozluk.has(k.toLowerCase());
+}
 export function reklamYazisiBul(metin) {
   const bulunan = [];
   for (const satir of metin.split('\n')) {
@@ -17,7 +25,7 @@ export function reklamYazisiBul(metin) {
     let dizi = [];
     for (const k of [...t, '']) {
       const temiz = k.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
-      if (KELIME.test(temiz) && /[aeiouyAEIOUY]/.test(temiz) && temiz === k.replace(/[,:]$/, '')) dizi.push(temiz);
+      if (KELIME.test(temiz) && /[aeiouyAEIOUY]/.test(temiz) && temiz === k.replace(/[,:]$/, '') && sozlukte(temiz)) dizi.push(temiz);
       else { if (dizi.length >= 2) bulunan.push(dizi.join(' ')); dizi = []; }
     }
   }
