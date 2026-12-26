@@ -310,6 +310,84 @@
    }
   },
   {
+   "id": "pinterest-w13-huff7",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798388340000,
+   "zaman_yerel": "27/12 19:19",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w13",
+   "medya": {
+    "gorsel": "urunler/w13/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Smart Rolling Ball Cat Toy | Kitten Toy",
+    "aciklama": "A USB rechargeable rolling ball cat toy. Simple to use every day. A sweet gift for pet lovers. Free shipping to the US & UK. See it at Wolflano.\n\nSmart cat toy · Rolling ball · Kitten toy",
+    "alt_metin": "Smart Rolling Ball Cat Toy from the Wolflano Gifts for Dog & Cat Lovers collection. A USB rechargeable rolling ball cat toy.",
+    "pano": "Gifts for Dog & Cat Lovers",
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2402190013240333100&recommendProductId=2612260033400338600&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w13",
+    "anahtar_kelimeler": [
+     "smart cat toy",
+     "rolling ball",
+     "kitten toy"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w64-hufhi",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798393320000,
+   "zaman_yerel": "27/12 20:42",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w64",
+   "medya": {
+    "gorsel": "urunler/w64/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Self-Cleaning Detangling Hair Brush | Self Care",
+    "aciklama": "A self-cleaning anti-static detangling brush. Made for your daily routine. Simple, clean and useful. Free shipping to the US & UK. See it at Wolflano.\n\nHair brush · Detangling brush · Self care",
+    "alt_metin": "Self-Cleaning Detangling Hair Brush from the Wolflano Leather & Self-Care Essentials collection. A self-cleaning anti-static detangling brush.",
+    "pano": "Leather & Self-Care Essentials",
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=1562016948324360192&recommendProductId=2612260204180330300&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w64",
+    "anahtar_kelimeler": [
+     "hair brush",
+     "detangling brush",
+     "self care"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w7-hufin",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798395780000,
+   "zaman_yerel": "27/12 21:23",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w7",
+   "medya": {
+    "gorsel": "urunler/w7/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Twin Lasso Sterling Silver Necklace | Layering Necklace",
+    "aciklama": "A delicate twin lasso necklace. Delicate shine, timeless look. Crafted in 925 sterling silver. Free shipping to the US & UK. Shop it now at Wolflano.\n\nSterling silver necklace · Minimalist necklace · Layering necklace",
+    "alt_metin": "Twin Lasso Sterling Silver Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A delicate twin lasso necklace.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2407272101400344000&recommendProductId=2612260021320358100&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w7",
+    "anahtar_kelimeler": [
+     "sterling silver necklace",
+     "minimalist necklace",
+     "layering necklace"
+    ]
+   }
+  },
+  {
    "id": "instagram-w23-hufkr",
    "platform": "instagram",
    "tur": "video",
@@ -626,6 +704,72 @@
    }
   },
   {
+   "id": "instagram-w13-huiql",
+   "platform": "instagram",
+   "tur": "video",
+   "zaman": 1798646220000,
+   "zaman_yerel": "30/12 18:57",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w13",
+   "medya": {
+    "video": "urunler/w13/video.mp4",
+    "kapak": "urunler/w13/kapak.jpg"
+   },
+   "metin": {
+    "altyazi": "Spoil them a little.\n\nA USB rechargeable rolling ball cat toy.\n✦ Simple to use every day\n✦ A sweet gift for pet lovers\n✦ Free shipping to the US & UK\n\nFind it via the link in our bio.\n\n#smartcattoy #rollingball #kittentoy #dogmom #doggifts #catgifts #catmom #petlovers #dogsofinstagram #catsofinstagram #petgifts #doglover #catlover #wolflano #giftideas",
+    "etiketler": [
+     "#smartcattoy",
+     "#rollingball",
+     "#kittentoy",
+     "#dogmom",
+     "#doggifts",
+     "#catgifts",
+     "#catmom",
+     "#petlovers",
+     "#dogsofinstagram",
+     "#catsofinstagram",
+     "#petgifts",
+     "#doglover",
+     "#catlover",
+     "#wolflano",
+     "#giftideas"
+    ],
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2402190013240333100&recommendProductId=2612260033400338600&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w13"
+   }
+  },
+  {
+   "id": "youtube-w13-huiqr",
+   "platform": "youtube",
+   "tur": "video",
+   "zaman": 1798646580000,
+   "zaman_yerel": "30/12 19:03",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w13",
+   "medya": {
+    "video": "urunler/w13/video.mp4",
+    "kapak": "urunler/w13/kapak.jpg"
+   },
+   "metin": {
+    "baslik": "Spoil them a little | Smart Rolling Ball Cat Toy #Shorts",
+    "aciklama": "A USB rechargeable rolling ball cat toy. Simple to use every day.\n\nFind it at wolflano.wed2c.com\nFree shipping to the US & UK.\n\n#smartcattoy #rollingball #kittentoy",
+    "etiketler": [
+     "smart cat toy",
+     "rolling ball",
+     "kitten toy",
+     "dog gifts",
+     "cat gifts",
+     "pet products",
+     "dog lover",
+     "cat lover",
+     "pet accessories",
+     "smart rolling ball cat toy"
+    ],
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2402190013240333100&recommendProductId=2612260033400338600&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w13"
+   }
+  },
+  {
    "id": "pinterest-w17-huiur",
    "platform": "pinterest",
    "tur": "pin",
@@ -675,6 +819,68 @@
      "crystal point",
      "crystal decor"
     ]
+   }
+  },
+  {
+   "id": "youtube-w64-huixu",
+   "platform": "youtube",
+   "tur": "video",
+   "zaman": 1798661880000,
+   "zaman_yerel": "30/12 23:18",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w64",
+   "medya": {
+    "video": "urunler/w64/video.mp4",
+    "kapak": "urunler/w64/kapak.jpg"
+   },
+   "metin": {
+    "baslik": "Classic never goes out of style | Self-Cleaning Detangling Hair Brush #Shorts",
+    "aciklama": "A self-cleaning anti-static detangling brush. Made for your daily routine.\n\nFind it at wolflano.wed2c.com\nFree shipping to the US & UK.\n\n#hairbrush #detanglingbrush #selfcare",
+    "etiketler": [
+     "hair brush",
+     "detangling brush",
+     "self care",
+     "leather accessories",
+     "self care gift",
+     "everyday carry",
+     "gift for him",
+     "practical gift",
+     "self-cleaning detangling hair brush"
+    ],
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=1562016948324360192&recommendProductId=2612260204180330300&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w64"
+   }
+  },
+  {
+   "id": "instagram-w64-huiy1",
+   "platform": "instagram",
+   "tur": "video",
+   "zaman": 1798662300000,
+   "zaman_yerel": "30/12 23:25",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w64",
+   "medya": {
+    "video": "urunler/w64/video.mp4",
+    "kapak": "urunler/w64/kapak.jpg"
+   },
+   "metin": {
+    "altyazi": "Classic never goes out of style.\n\nA self-cleaning anti-static detangling brush.\n✦ Made for your daily routine\n✦ Simple, clean and useful\n✦ Free shipping to the US & UK\n\nFind it via the link in our bio.\n\n#hairbrush #detanglingbrush #selfcare #selfcaregift #giftideas #giftforher #leathergoods #everydaycarry #leatheraccessories #giftforhim #wolflano #shopsmall",
+    "etiketler": [
+     "#hairbrush",
+     "#detanglingbrush",
+     "#selfcare",
+     "#selfcaregift",
+     "#giftideas",
+     "#giftforher",
+     "#leathergoods",
+     "#everydaycarry",
+     "#leatheraccessories",
+     "#giftforhim",
+     "#wolflano",
+     "#shopsmall"
+    ],
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=1562016948324360192&recommendProductId=2612260204180330300&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w64"
    }
   },
   {
@@ -782,6 +988,72 @@
    }
   },
   {
+   "id": "youtube-w7-huju6",
+   "platform": "youtube",
+   "tur": "video",
+   "zaman": 1798731720000,
+   "zaman_yerel": "31/12 18:42",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w7",
+   "medya": {
+    "video": "urunler/w7/video.mp4",
+    "kapak": "urunler/w7/kapak.jpg"
+   },
+   "metin": {
+    "baslik": "Quiet luxury, in silver | Twin Lasso Sterling Silver Necklace #Shorts",
+    "aciklama": "A delicate twin lasso necklace. A gift that feels personal.\n\nShop it at wolflano.wed2c.com\nFree shipping to the US & UK.\n\n#sterlingsilvernecklace #minimalistnecklace #layeringnecklace",
+    "etiketler": [
+     "sterling silver necklace",
+     "minimalist necklace",
+     "layering necklace",
+     "sterling silver jewelry",
+     "925 silver",
+     "gift for her",
+     "dainty jewelry",
+     "jewelry gift ideas",
+     "silver jewellery uk",
+     "twin lasso sterling silver necklace"
+    ],
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2407272101400344000&recommendProductId=2612260021320358100&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w7"
+   }
+  },
+  {
+   "id": "instagram-w7-hujud",
+   "platform": "instagram",
+   "tur": "video",
+   "zaman": 1798732140000,
+   "zaman_yerel": "31/12 18:49",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w7",
+   "medya": {
+    "video": "urunler/w7/video.mp4",
+    "kapak": "urunler/w7/kapak.jpg"
+   },
+   "metin": {
+    "altyazi": "Quiet luxury, in silver.\n\nA delicate twin lasso necklace.\n✦ A gift that feels personal\n✦ Thoughtful from the first glance\n✦ Free shipping to the US & UK\n\nShop it through the link in our bio.\n\n#sterlingsilvernecklace #minimalistnecklace #layeringnecklace #finejewelry #daintyjewelry #minimalistjewelry #silverjewellery #giftforher #sterlingsilver #jewelrygift #everydayjewelry #silverjewelry #925silver #wolflano #giftideas",
+    "etiketler": [
+     "#sterlingsilvernecklace",
+     "#minimalistnecklace",
+     "#layeringnecklace",
+     "#finejewelry",
+     "#daintyjewelry",
+     "#minimalistjewelry",
+     "#silverjewellery",
+     "#giftforher",
+     "#sterlingsilver",
+     "#jewelrygift",
+     "#everydayjewelry",
+     "#silverjewelry",
+     "#925silver",
+     "#wolflano",
+     "#giftideas"
+    ],
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2407272101400344000&recommendProductId=2612260021320358100&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w7"
+   }
+  },
+  {
    "id": "pinterest-w9-hujus",
    "platform": "pinterest",
    "tur": "pin",
@@ -804,6 +1076,84 @@
      "mini wallet",
      "leather wallet",
      "gift for her"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w13-hujw2",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798735800000,
+   "zaman_yerel": "31/12 19:50",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w13",
+   "medya": {
+    "gorsel": "urunler/w13/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Smart Rolling Ball Cat Toy | Kitten Toy",
+    "aciklama": "A USB rechargeable rolling ball cat toy. Simple to use every day. A sweet gift for pet lovers. Free shipping to the US & UK. Tap to shop at Wolflano.\n\nSmart cat toy · Rolling ball · Kitten toy",
+    "alt_metin": "Smart Rolling Ball Cat Toy from the Wolflano Gifts for Dog & Cat Lovers collection. A USB rechargeable rolling ball cat toy.",
+    "pano": "Gifts for Dog & Cat Lovers",
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2402190013240333100&recommendProductId=2612260033400338600&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w13",
+    "anahtar_kelimeler": [
+     "smart cat toy",
+     "rolling ball",
+     "kitten toy"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w64-hujyj",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798741140000,
+   "zaman_yerel": "31/12 21:19",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w64",
+   "medya": {
+    "gorsel": "urunler/w64/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Self-Cleaning Detangling Hair Brush | Self Care",
+    "aciklama": "A self-cleaning anti-static detangling brush. Made for your daily routine. Classic look, everyday use. Free shipping to the US & UK. Shop it now at Wolflano.\n\nHair brush · Detangling brush · Self care",
+    "alt_metin": "Self-Cleaning Detangling Hair Brush from the Wolflano Leather & Self-Care Essentials collection. A self-cleaning anti-static detangling brush.",
+    "pano": "Leather & Self-Care Essentials",
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=1562016948324360192&recommendProductId=2612260204180330300&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w64",
+    "anahtar_kelimeler": [
+     "hair brush",
+     "detangling brush",
+     "self care"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w7-hujzy",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798744200000,
+   "zaman_yerel": "31/12 22:10",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w7",
+   "medya": {
+    "gorsel": "urunler/w7/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Twin Lasso Sterling Silver Necklace | Layering Necklace",
+    "aciklama": "A delicate twin lasso necklace. A gift that feels personal. Thoughtful from the first glance. Free shipping to the US & UK. See it at Wolflano.\n\nSterling silver necklace · Minimalist necklace · Layering necklace",
+    "alt_metin": "Twin Lasso Sterling Silver Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A delicate twin lasso necklace.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2407272101400344000&recommendProductId=2612260021320358100&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w7",
+    "anahtar_kelimeler": [
+     "sterling silver necklace",
+     "minimalist necklace",
+     "layering necklace"
     ]
    }
   }
