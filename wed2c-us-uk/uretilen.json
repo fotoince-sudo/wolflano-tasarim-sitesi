@@ -108,5 +108,16 @@
   "kapak": "urunler/w14/kapak.jpg",
   "metin": "urunler/w14/metin.json",
   "beyaz_zemin": false
+ },
+ "w12": {
+  "tarih": "2026-12-26T18:37:56.563Z",
+  "pinler": {
+   "gece": "urunler/w12/pin-gece.jpg",
+   "krem": "urunler/w12/pin-krem.jpg"
+  },
+  "video": "urunler/w12/video.mp4",
+  "kapak": "urunler/w12/kapak.jpg",
+  "metin": "urunler/w12/metin.json",
+  "beyaz_zemin": false
  }
 }
