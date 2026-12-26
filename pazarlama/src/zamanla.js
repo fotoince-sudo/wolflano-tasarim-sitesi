@@ -43,6 +43,7 @@ export function planla(kuyruk, pazar, icerik, { simdi = Date.now(), gunSayisi } 
     if (bit <= simdi) continue;
     for (const [platform, ayar] of Object.entries(yayin.platformlar)) {
       if (!ayar.aktif) continue;
+      if (ayar.baslangic && gun < ayar.baslangic) continue; // bu platform belirtilen günden önce planlanmaz
       const mevcut = kuyruk.ogeler.filter(o => o.platform === platform && o.zaman >= bas && o.zaman < bit && o.durum !== 'atlandi');
       const eksik = ayar.gunluk - mevcut.length;
       if (eksik <= 0) continue;
