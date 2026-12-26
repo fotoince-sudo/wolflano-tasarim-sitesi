@@ -1,32 +1,6 @@
 {
  "ogeler": [
   {
-   "id": "pinterest-w17-hueek",
-   "platform": "pinterest",
-   "tur": "pin",
-   "zaman": 1798309200000,
-   "zaman_yerel": "26/12 21:20",
-   "durum": "bekliyor",
-   "deneme": 0,
-   "urun_id": "w17",
-   "medya": {
-    "gorsel": "urunler/w17/pin-gece.jpg",
-    "tasarim": "gece"
-   },
-   "metin": {
-    "baslik": "Floating Moon Lamp, Magnetic Levitation | Unique Gift",
-    "aciklama": "A magnetic floating moon lamp with touch control and 3 colors. A cozy touch for bedroom or desk. Looks beautiful on any shelf. Free shipping to the US & UK. See it at Wolflano.\n\nMoon lamp · Levitating lamp · Unique gift",
-    "alt_metin": "Floating Moon Lamp, Magnetic Levitation from the Wolflano Cozy Home Lights & Decor collection. A magnetic floating moon lamp with touch control and 3 colors.",
-    "pano": "Cozy Home Lights & Decor",
-    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=1619108530214846464&recommendProductId=2612260034530320400&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w17",
-    "anahtar_kelimeler": [
-     "moon lamp",
-     "levitating lamp",
-     "unique gift"
-    ]
-   }
-  },
-  {
    "id": "pinterest-w207-hueg5",
    "platform": "pinterest",
    "tur": "pin",
@@ -76,72 +50,6 @@
      "bedside lamp",
      "cozy lighting"
     ]
-   }
-  },
-  {
-   "id": "youtube-w17-huehs",
-   "platform": "youtube",
-   "tur": "video",
-   "zaman": 1798316160000,
-   "zaman_yerel": "26/12 23:16",
-   "durum": "bekliyor",
-   "deneme": 0,
-   "urun_id": "w17",
-   "medya": {
-    "video": "urunler/w17/video.mp4",
-    "kapak": "urunler/w17/kapak.jpg"
-   },
-   "metin": {
-    "baslik": "A small light with a big mood | Floating Moon Lamp, Magnetic Levitation #Shorts",
-    "aciklama": "A magnetic floating moon lamp with touch control and 3 colors. A cozy touch for bedroom or desk.\n\nShop it at wolflano.wed2c.com\nFree shipping to the US & UK.\n\n#moonlamp #levitatinglamp #uniquegift",
-    "etiketler": [
-     "moon lamp",
-     "levitating lamp",
-     "unique gift",
-     "room decor",
-     "cozy lighting",
-     "night light",
-     "bedroom decor ideas",
-     "home decor gift",
-     "cosy home uk",
-     "floating moon lamp, magnetic levitation"
-    ],
-    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=1619108530214846464&recommendProductId=2612260034530320400&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w17"
-   }
-  },
-  {
-   "id": "instagram-w17-huei0",
-   "platform": "instagram",
-   "tur": "video",
-   "zaman": 1798316640000,
-   "zaman_yerel": "26/12 23:24",
-   "durum": "bekliyor",
-   "deneme": 0,
-   "urun_id": "w17",
-   "medya": {
-    "video": "urunler/w17/video.mp4",
-    "kapak": "urunler/w17/kapak.jpg"
-   },
-   "metin": {
-    "altyazi": "A small light with a big mood.\n\nA magnetic floating moon lamp with touch control and 3 colors.\n✦ A cozy touch for bedroom or desk\n✦ Looks beautiful on any shelf\n✦ Free shipping to the US & UK\n\nFind it via the link in our bio.\n\n#moonlamp #levitatinglamp #uniquegift #aestheticroom #cosyhome #roomdecor #bedroomdecor #moodlighting #homedecor #nightlight #giftideas #cozyhome #homedecorideas #wolflano #shopsmall",
-    "etiketler": [
-     "#moonlamp",
-     "#levitatinglamp",
-     "#uniquegift",
-     "#aestheticroom",
-     "#cosyhome",
-     "#roomdecor",
-     "#bedroomdecor",
-     "#moodlighting",
-     "#homedecor",
-     "#nightlight",
-     "#giftideas",
-     "#cozyhome",
-     "#homedecorideas",
-     "#wolflano",
-     "#shopsmall"
-    ],
-    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=1619108530214846464&recommendProductId=2612260034530320400&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w17"
    }
   },
   {
@@ -377,6 +285,32 @@
    "metin": {
     "baslik": "Twin Lasso Sterling Silver Necklace | Layering Necklace",
     "aciklama": "A delicate twin lasso necklace. Delicate shine, timeless look. Crafted in 925 sterling silver. Free shipping to the US & UK. Shop it now at Wolflano.\n\nSterling silver necklace · Minimalist necklace · Layering necklace",
+    "alt_metin": "Twin Lasso Sterling Silver Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A delicate twin lasso necklace.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2407272101400344000&recommendProductId=2612260021320358100&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w7",
+    "anahtar_kelimeler": [
+     "sterling silver necklace",
+     "minimalist necklace",
+     "layering necklace"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w7-hufjt",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798398300000,
+   "zaman_yerel": "27/12 22:05",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w7",
+   "medya": {
+    "gorsel": "urunler/w7/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Twin Lasso Sterling Silver Necklace | Layering Necklace",
+    "aciklama": "A delicate twin lasso necklace. Delicate shine, timeless look. A gift that feels personal. Free shipping to the US & UK. Shop it now at Wolflano.\n\nSterling silver necklace · Minimalist necklace · Layering necklace",
     "alt_metin": "Twin Lasso Sterling Silver Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A delicate twin lasso necklace.",
     "pano": "Sterling Silver Jewelry Gifts",
     "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2407272101400344000&recommendProductId=2612260021320358100&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w7",
@@ -770,32 +704,6 @@
    }
   },
   {
-   "id": "pinterest-w17-huiur",
-   "platform": "pinterest",
-   "tur": "pin",
-   "zaman": 1798655220000,
-   "zaman_yerel": "30/12 21:27",
-   "durum": "bekliyor",
-   "deneme": 0,
-   "urun_id": "w17",
-   "medya": {
-    "gorsel": "urunler/w17/pin-gece.jpg",
-    "tasarim": "gece"
-   },
-   "metin": {
-    "baslik": "Floating Moon Lamp, Magnetic Levitation | Unique Gift",
-    "aciklama": "A magnetic floating moon lamp with touch control and 3 colors. A cozy touch for bedroom or desk. Looks beautiful on any shelf. Free shipping to the US & UK. See it at Wolflano.\n\nMoon lamp · Levitating lamp · Unique gift",
-    "alt_metin": "Floating Moon Lamp, Magnetic Levitation from the Wolflano Cozy Home Lights & Decor collection. A magnetic floating moon lamp with touch control and 3 colors.",
-    "pano": "Cozy Home Lights & Decor",
-    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=1619108530214846464&recommendProductId=2612260034530320400&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w17",
-    "anahtar_kelimeler": [
-     "moon lamp",
-     "levitating lamp",
-     "unique gift"
-    ]
-   }
-  },
-  {
    "id": "pinterest-w207-huixf",
    "platform": "pinterest",
    "tur": "pin",
@@ -1147,6 +1055,32 @@
    "metin": {
     "baslik": "Twin Lasso Sterling Silver Necklace | Layering Necklace",
     "aciklama": "A delicate twin lasso necklace. A gift that feels personal. Thoughtful from the first glance. Free shipping to the US & UK. See it at Wolflano.\n\nSterling silver necklace · Minimalist necklace · Layering necklace",
+    "alt_metin": "Twin Lasso Sterling Silver Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A delicate twin lasso necklace.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2407272101400344000&recommendProductId=2612260021320358100&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w7",
+    "anahtar_kelimeler": [
+     "sterling silver necklace",
+     "minimalist necklace",
+     "layering necklace"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w7-huk1e",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798747320000,
+   "zaman_yerel": "31/12 23:02",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w7",
+   "medya": {
+    "gorsel": "urunler/w7/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Twin Lasso Sterling Silver Necklace | Layering Necklace",
+    "aciklama": "A delicate twin lasso necklace. Crafted in 925 sterling silver. Made for everyday wear. Free shipping to the US & UK. Tap to shop at Wolflano.\n\nSterling silver necklace · Minimalist necklace · Layering necklace",
     "alt_metin": "Twin Lasso Sterling Silver Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A delicate twin lasso necklace.",
     "pano": "Sterling Silver Jewelry Gifts",
     "link": "https://wolflano.wed2c.com/goodsDetails?jobsProductId=2407272101400344000&recommendProductId=2612260021320358100&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w7",
