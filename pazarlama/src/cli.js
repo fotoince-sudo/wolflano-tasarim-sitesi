@@ -59,7 +59,15 @@ async function uret(ad, a) {
     const t0 = Date.now();
     try {
       const uk = path.join(k, 'urunler', u.id); fs.mkdirSync(uk, { recursive: true });
-      const gorsel = await gorselHazirla(u.gorseller[0], path.join(k, '.onbellek'));
+      let gorsel = null; const reddedilen = [];
+      for (const g of u.gorseller) {
+        try {
+          const aday = await gorselHazirla(g, path.join(k, '.onbellek'));
+          if (aday.metinli && (pazar.uretim.metinli_gorsel || 'atla') === 'atla') { reddedilen.push(`görselde reklam yazısı var (${aday.yazi.slice(0, 5).join(' ')})`); continue; }
+          gorsel = aday; break;
+        } catch (e) { reddedilen.push(e.message); }
+      }
+      if (!gorsel) throw new Error(reddedilen.join('; ') || 'görsel yok');
       const metin = metinUret(u, pazar, dil);
       fs.writeFileSync(path.join(uk, 'metin.json'), JSON.stringify(metin, null, 1));
       fs.writeFileSync(path.join(uk, 'metin.txt'), metniTxt(metin));
@@ -76,7 +84,10 @@ async function uret(ad, a) {
       jsonYaz(uretilenDosya, uretilen);
       sonuc.tamam++;
       log(`✓ ${u.id} ${u.baslik} (${((Date.now() - t0) / 1000).toFixed(0)} sn)`);
-    } catch (e) { sonuc.hata.push(`${u.id}: ${e.message}`); log(`✗ ${u.id}: ${e.message}`); }
+    } catch (e) {
+      sonuc.hata.push(`${u.id}: ${e.message}`); log(`✗ ${u.id}: ${e.message}`);
+      if (uretilen[u.id]) { delete uretilen[u.id]; jsonYaz(uretilenDosya, uretilen); } // uygun olmayan ürün takvime girmesin
+    }
   }
   return sonuc;
 }

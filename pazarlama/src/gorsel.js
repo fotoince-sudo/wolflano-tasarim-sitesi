@@ -3,6 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import sharp from 'sharp';
+import { execFileSync } from 'node:child_process';
+
+// Tedarikçi fotoğraflarındaki reklam yazılarını ("3 Colors with Remote" gibi) yakalar; varsa görsel lüks çizgiye uymaz.
+let tesseractVar;
+function gorseldekiKelimeler(dosya) {
+  if (tesseractVar === undefined) { try { execFileSync('tesseract', ['--version'], { stdio: 'ignore' }); tesseractVar = true; } catch { tesseractVar = false; } }
+  if (!tesseractVar) return null;
+  try {
+    const cikti = execFileSync('tesseract', [dosya, 'stdout', '--psm', '11', '-l', 'eng'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 60000 });
+    return cikti.split(/\s+/).filter(w => /^[A-Za-z]{4,}$/.test(w));
+  } catch { return null; }
+}
 
 async function indir(url, hedef) {
   if (fs.existsSync(hedef) && fs.statSync(hedef).size > 0) return;
@@ -51,7 +63,8 @@ export async function gorselHazirla(url, onbellek) {
   }
   fs.writeFileSync(temiz, son);
   const m2 = await sharp(son).metadata();
-  const bilgi = { beyazZemin, en: m2.width, boy: m2.height };
+  const kelimeler = gorseldekiKelimeler(temiz);
+  const bilgi = { beyazZemin, en: m2.width, boy: m2.height, yazi: kelimeler ? kelimeler.slice(0, 12) : null, metinli: kelimeler ? kelimeler.length >= 4 : null };
   fs.writeFileSync(bilgiDosya, JSON.stringify(bilgi));
   return { dosya: temiz, ...bilgi };
 }

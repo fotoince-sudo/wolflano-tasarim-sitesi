@@ -26,7 +26,8 @@
   "uretim": {
     "gunluk_urun": 6,
     "pin_tasarimlari": ["gece", "krem"],
-    "video_saniye": 13
+    "video_saniye": 13,
+    "metinli_gorsel": "atla"
   },
   "yayin": {
     "acik": false,
