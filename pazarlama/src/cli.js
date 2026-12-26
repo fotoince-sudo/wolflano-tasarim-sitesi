@@ -14,7 +14,7 @@ import { metinUret, metniTxt } from './metin.js';
 import { gorselHazirla } from './gorsel.js';
 import { pinUret } from './pin.js';
 import { videoUret } from './video.js';
-import { planla, siradakiIcerikSecici, yerelSaat } from './zamanla.js';
+import { planla, siradakiIcerikSecici, yerelSaat, yerelGun } from './zamanla.js';
 import { zamaniGelenleriYayinla, canliMi } from './yayinla/index.js';
 import { panolariGetir } from './yayinla/pinterest.js';
 import { jsonOku, jsonYaz, log } from './ortak.js';
@@ -104,6 +104,12 @@ function plan(ad, a) {
   const gecerli = Object.fromEntries(Object.entries(uretilen).filter(([id]) => urunMap[id]));
   // artık uygun olmayan (satıştan kalkan ya da elenen) ürünlerin bekleyen paylaşımlarını çıkar
   kuyruk.ogeler = kuyruk.ogeler.filter(o => o.durum !== 'bekliyor' || gecerli[o.urun_id]);
+  // ayarı değişen platformların (kapatılan ya da başlangıcı ileri alınan) bekleyen paylaşımlarını çıkar
+  kuyruk.ogeler = kuyruk.ogeler.filter(o => {
+    if (o.durum !== 'bekliyor') return true;
+    const ay = pazar.yayin.platformlar[o.platform];
+    return ay?.aktif && !(ay.baslangic && yerelGun(o.zaman, pazar.yayin.saat_dilimi) < ay.baslangic);
+  });
   const secici = siradakiIcerikSecici(kuyruk, gecerli, pazar);
   const eklenen = planla(kuyruk, pazar, (platform, gun, zaman) => {
     const ic = secici(platform, gun, zaman);
