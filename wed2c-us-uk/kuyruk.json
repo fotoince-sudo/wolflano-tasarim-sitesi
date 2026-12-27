@@ -32,72 +32,6 @@
    "adres": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/wed2c-us-uk/rss/gumus-taki.xml"
   },
   {
-   "id": "youtube-w12-hufem",
-   "platform": "youtube",
-   "tur": "video",
-   "zaman": 1798387080000,
-   "zaman_yerel": "27/12 18:58",
-   "durum": "bekliyor",
-   "deneme": 0,
-   "urun_id": "w12",
-   "medya": {
-    "video": "urunler/w12/video.mp4",
-    "kapak": "urunler/w12/kapak.jpg"
-   },
-   "metin": {
-    "baslik": "Small piece. Big meaning | Open Cross Heart Ring #Shorts",
-    "aciklama": "An adjustable open ring with a heart and cross. Crafted in 925 sterling silver.\n\nShop it at wolflano.com\nFree shipping to the US & UK.\n\n#crossring #openring #daintyring",
-    "etiketler": [
-     "cross ring",
-     "open ring",
-     "dainty ring",
-     "sterling silver jewelry",
-     "925 silver",
-     "gift for her",
-     "dainty jewelry",
-     "jewelry gift ideas",
-     "silver jewellery uk",
-     "open cross heart ring"
-    ],
-    "link": "https://wolflano.com/goodsDetails?jobsProductId=1608377837457387520&recommendProductId=2612260032310353700&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w12"
-   }
-  },
-  {
-   "id": "instagram-w12-hufez",
-   "platform": "instagram",
-   "tur": "video",
-   "zaman": 1798387860000,
-   "zaman_yerel": "27/12 19:11",
-   "durum": "bekliyor",
-   "deneme": 0,
-   "urun_id": "w12",
-   "medya": {
-    "video": "urunler/w12/video.mp4",
-    "kapak": "urunler/w12/kapak.jpg"
-   },
-   "metin": {
-    "altyazi": "Small piece. Big meaning.\n\nAn adjustable open ring with a heart and cross.\n✦ Crafted in 925 sterling silver\n✦ Made for everyday wear\n✦ Free shipping to the US & UK\n\nTap the link in our bio to shop.\n\n#crossring #openring #daintyring #silverjewellery #giftforher #everydayjewelry #jewelrygift #silverjewelry #925silver #finejewelry #minimalistjewelry #sterlingsilver #daintyjewelry #wolflano #giftideas",
-    "etiketler": [
-     "#crossring",
-     "#openring",
-     "#daintyring",
-     "#silverjewellery",
-     "#giftforher",
-     "#everydayjewelry",
-     "#jewelrygift",
-     "#silverjewelry",
-     "#925silver",
-     "#finejewelry",
-     "#minimalistjewelry",
-     "#sterlingsilver",
-     "#daintyjewelry",
-     "#wolflano",
-     "#giftideas"
-    ],
-    "link": "https://wolflano.com/goodsDetails?jobsProductId=1608377837457387520&recommendProductId=2612260032310353700&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w12"
-   }
-  },
-  {
    "id": "pinterest-w14-huffx",
    "platform": "pinterest",
    "tur": "pin",
@@ -191,6 +125,129 @@
    "adres": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/wed2c-us-uk/rss/ev-isik-dekor.xml"
   },
   {
+   "id": "pinterest-w265-hufo6",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798366565524,
+   "zaman_yerel": "28/12 00:42",
+   "durum": "yayinlandi",
+   "deneme": 0,
+   "urun_id": "w265",
+   "medya": {
+    "gorsel": "urunler/w265/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Seven Chakra Raw Crystal Set | Crystal Collection",
+    "aciklama": "A seven chakra raw crystal set. A thoughtful gift for crystal lovers. A calm accent for any room. Free shipping to the US & UK. Tap to shop at Wolflano.\n\nChakra stones · Raw crystals · Crystal collection",
+    "alt_metin": "Seven Chakra Raw Crystal Set from the Wolflano Crystals & Natural Stone Decor collection. A seven chakra raw crystal set.",
+    "pano": "Crystals & Natural Stone Decor",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=1644370760019673088&recommendProductId=2612260418430340200&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w265",
+    "anahtar_kelimeler": [
+     "chakra stones",
+     "raw crystals",
+     "crystal collection"
+    ]
+   },
+   "planlanan_ilk": 1798407720000,
+   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)",
+   "yayin_zamani": 1798366741085,
+   "dis_id": null,
+   "adres": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/wed2c-us-uk/rss/dogal-tas.xml"
+  },
+  {
+   "id": "youtube-w12-hufem",
+   "platform": "youtube",
+   "tur": "video",
+   "zaman": 1798387080000,
+   "zaman_yerel": "27/12 18:58",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w12",
+   "medya": {
+    "video": "urunler/w12/video.mp4",
+    "kapak": "urunler/w12/kapak.jpg"
+   },
+   "metin": {
+    "baslik": "Small piece. Big meaning | Open Cross Heart Ring #Shorts",
+    "aciklama": "An adjustable open ring with a heart and cross. Crafted in 925 sterling silver.\n\nShop it at wolflano.com\nFree shipping to the US & UK.\n\n#crossring #openring #daintyring",
+    "etiketler": [
+     "cross ring",
+     "open ring",
+     "dainty ring",
+     "sterling silver jewelry",
+     "925 silver",
+     "gift for her",
+     "dainty jewelry",
+     "jewelry gift ideas",
+     "silver jewellery uk",
+     "open cross heart ring"
+    ],
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=1608377837457387520&recommendProductId=2612260032310353700&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w12"
+   }
+  },
+  {
+   "id": "instagram-w12-hufez",
+   "platform": "instagram",
+   "tur": "video",
+   "zaman": 1798387860000,
+   "zaman_yerel": "27/12 19:11",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w12",
+   "medya": {
+    "video": "urunler/w12/video.mp4",
+    "kapak": "urunler/w12/kapak.jpg"
+   },
+   "metin": {
+    "altyazi": "Small piece. Big meaning.\n\nAn adjustable open ring with a heart and cross.\n✦ Crafted in 925 sterling silver\n✦ Made for everyday wear\n✦ Free shipping to the US & UK\n\nTap the link in our bio to shop.\n\n#crossring #openring #daintyring #silverjewellery #giftforher #everydayjewelry #jewelrygift #silverjewelry #925silver #finejewelry #minimalistjewelry #sterlingsilver #daintyjewelry #wolflano #giftideas",
+    "etiketler": [
+     "#crossring",
+     "#openring",
+     "#daintyring",
+     "#silverjewellery",
+     "#giftforher",
+     "#everydayjewelry",
+     "#jewelrygift",
+     "#silverjewelry",
+     "#925silver",
+     "#finejewelry",
+     "#minimalistjewelry",
+     "#sterlingsilver",
+     "#daintyjewelry",
+     "#wolflano",
+     "#giftideas"
+    ],
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=1608377837457387520&recommendProductId=2612260032310353700&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w12"
+   }
+  },
+  {
+   "id": "pinterest-w16-hufk4",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798398960000,
+   "zaman_yerel": "27/12 22:16",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w16",
+   "medya": {
+    "gorsel": "urunler/w16/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Heart Pendant Necklace in Fine Silver | Valentines Gift",
+    "aciklama": "A heart pendant necklace. A gift that feels personal. Thoughtful from the first glance. Free shipping to the US & UK. Shop it now at Wolflano.\n\nHeart necklace · Silver heart pendant · Valentines gift",
+    "alt_metin": "Heart Pendant Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A heart pendant necklace.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2405071835040339400&recommendProductId=2612260034480330800&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w16",
+    "anahtar_kelimeler": [
+     "heart necklace",
+     "silver heart pendant",
+     "valentines gift"
+    ]
+   }
+  },
+  {
    "id": "instagram-w14-hufkr",
    "platform": "instagram",
    "tur": "video",
@@ -257,35 +314,30 @@
    }
   },
   {
-   "id": "pinterest-w265-hufo6",
+   "id": "pinterest-w18-hufo6",
    "platform": "pinterest",
    "tur": "pin",
-   "zaman": 1798366565524,
+   "zaman": 1798407720000,
    "zaman_yerel": "28/12 00:42",
-   "durum": "yayinlandi",
+   "durum": "bekliyor",
    "deneme": 0,
-   "urun_id": "w265",
+   "urun_id": "w18",
    "medya": {
-    "gorsel": "urunler/w265/pin-gece.jpg",
+    "gorsel": "urunler/w18/pin-gece.jpg",
     "tasarim": "gece"
    },
    "metin": {
-    "baslik": "Seven Chakra Raw Crystal Set | Crystal Collection",
-    "aciklama": "A seven chakra raw crystal set. A thoughtful gift for crystal lovers. A calm accent for any room. Free shipping to the US & UK. Tap to shop at Wolflano.\n\nChakra stones · Raw crystals · Crystal collection",
-    "alt_metin": "Seven Chakra Raw Crystal Set from the Wolflano Crystals & Natural Stone Decor collection. A seven chakra raw crystal set.",
-    "pano": "Crystals & Natural Stone Decor",
-    "link": "https://wolflano.com/goodsDetails?jobsProductId=1644370760019673088&recommendProductId=2612260418430340200&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w265",
+    "baslik": "Geometric Sparkle Earrings, Sterling Silver Posts | Party Earrings",
+    "aciklama": "Geometric statement earrings on sterling silver posts. Easy to layer and style. A gift that feels personal. Free shipping to the US & UK. See it at Wolflano.\n\nGeometric earrings · Sparkly earrings · Party earrings",
+    "alt_metin": "Geometric Sparkle Earrings from the Wolflano Sterling Silver Jewelry Gifts collection. Geometric statement earrings on sterling silver posts.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2407281935470367500&recommendProductId=2612260035320324000&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w18",
     "anahtar_kelimeler": [
-     "chakra stones",
-     "raw crystals",
-     "crystal collection"
+     "geometric earrings",
+     "sparkly earrings",
+     "party earrings"
     ]
-   },
-   "planlanan_ilk": 1798407720000,
-   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)",
-   "yayin_zamani": 1798366741085,
-   "dis_id": null,
-   "adres": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/wed2c-us-uk/rss/dogal-tas.xml"
+   }
   },
   {
    "id": "pinterest-w4-hugg2",
@@ -397,6 +449,32 @@
      "angel wings necklace",
      "sterling silver necklace",
      "gift for her"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w20-huglw",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798480560000,
+   "zaman_yerel": "28/12 20:56",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w20",
+   "medya": {
+    "gorsel": "urunler/w20/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Pearl Starfish Necklace in Sterling Silver | Beach Jewelry",
+    "aciklama": "A freshwater pearl and starfish beach necklace. Thoughtful from the first glance. Crafted in 925 sterling silver. Free shipping to the US & UK. Shop it now at Wolflano.\n\nStarfish necklace · Pearl necklace · Beach jewelry",
+    "alt_metin": "Pearl Starfish Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A freshwater pearl and starfish beach necklace.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2407272059420364700&recommendProductId=2612260038320331400&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w20",
+    "anahtar_kelimeler": [
+     "starfish necklace",
+     "pearl necklace",
+     "beach jewelry"
     ]
    }
   },
@@ -601,6 +679,58 @@
      "#shopsmall"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=1644370760019673088&recommendProductId=2612260418430340200&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w265"
+   }
+  },
+  {
+   "id": "pinterest-w26-huhng",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798561680000,
+   "zaman_yerel": "29/12 19:28",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w26",
+   "medya": {
+    "gorsel": "urunler/w26/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Sterling Silver Pearl Earrings | Bridal Earrings",
+    "aciklama": "Classic pearl earrings in sterling silver. Thoughtful from the first glance. Made for everyday wear. Free shipping to the US & UK. Tap to shop at Wolflano.\n\nPearl earrings · Sterling silver earrings · Bridal earrings",
+    "alt_metin": "Sterling Silver Pearl Earrings from the Wolflano Sterling Silver Jewelry Gifts collection. Classic pearl earrings in sterling silver.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2406160151300364800&recommendProductId=2612260041400331200&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w26",
+    "anahtar_kelimeler": [
+     "pearl earrings",
+     "sterling silver earrings",
+     "bridal earrings"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w39-huhqs",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798568880000,
+   "zaman_yerel": "29/12 21:28",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w39",
+   "medya": {
+    "gorsel": "urunler/w39/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Four-Prong Stud Earrings in 925 Sterling Silver | Everyday Earrings",
+    "aciklama": "Four-prong solitaire stud earrings. A gift that feels personal. Thoughtful from the first glance. Free shipping to the US & UK. Tap to shop at Wolflano.\n\nStud earrings · Solitaire earrings · Everyday earrings",
+    "alt_metin": "Four-Prong Stud Earrings from the Wolflano Sterling Silver Jewelry Gifts collection. Four-prong solitaire stud earrings.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2506150333550351200&recommendProductId=2612260111240342400&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w39",
+    "anahtar_kelimeler": [
+     "stud earrings",
+     "solitaire earrings",
+     "everyday earrings"
+    ]
    }
   },
   {
@@ -1192,6 +1322,72 @@
    }
   },
   {
+   "id": "youtube-w16-hul5i",
+   "platform": "youtube",
+   "tur": "video",
+   "zaman": 1798833960000,
+   "zaman_yerel": "01/01 23:06",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w16",
+   "medya": {
+    "video": "urunler/w16/video.mp4",
+    "kapak": "urunler/w16/kapak.jpg"
+   },
+   "metin": {
+    "baslik": "Found her gift. You're welcome | Heart Pendant Necklace #Shorts",
+    "aciklama": "A heart pendant necklace. Easy to layer and style.\n\nShop it at wolflano.com\nFree shipping to the US & UK.\n\n#heartnecklace #silverheartpendant #valentinesgift",
+    "etiketler": [
+     "heart necklace",
+     "silver heart pendant",
+     "valentines gift",
+     "sterling silver jewelry",
+     "925 silver",
+     "gift for her",
+     "dainty jewelry",
+     "jewelry gift ideas",
+     "silver jewellery uk",
+     "heart pendant necklace"
+    ],
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2405071835040339400&recommendProductId=2612260034480330800&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w16"
+   }
+  },
+  {
+   "id": "instagram-w16-hul5s",
+   "platform": "instagram",
+   "tur": "video",
+   "zaman": 1798834560000,
+   "zaman_yerel": "01/01 23:16",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w16",
+   "medya": {
+    "video": "urunler/w16/video.mp4",
+    "kapak": "urunler/w16/kapak.jpg"
+   },
+   "metin": {
+    "altyazi": "Found her gift. You're welcome.\n\nA heart pendant necklace.\n✦ Easy to layer and style\n✦ A gift that feels personal\n✦ Free shipping to the US & UK\n\nTap the link in our bio to shop.\n\n#heartnecklace #silverheartpendant #valentinesgift #everydayjewelry #silverjewellery #finejewelry #sterlingsilver #minimalistjewelry #daintyjewelry #jewelrygift #925silver #silverjewelry #giftforher #wolflano #giftideas",
+    "etiketler": [
+     "#heartnecklace",
+     "#silverheartpendant",
+     "#valentinesgift",
+     "#everydayjewelry",
+     "#silverjewellery",
+     "#finejewelry",
+     "#sterlingsilver",
+     "#minimalistjewelry",
+     "#daintyjewelry",
+     "#jewelrygift",
+     "#925silver",
+     "#silverjewelry",
+     "#giftforher",
+     "#wolflano",
+     "#giftideas"
+    ],
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2405071835040339400&recommendProductId=2612260034480330800&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w16"
+   }
+  },
+  {
    "id": "pinterest-w65-hul6v",
    "platform": "pinterest",
    "tur": "pin",
@@ -1244,6 +1440,37 @@
    }
   },
   {
+   "id": "youtube-w18-hum2f",
+   "platform": "youtube",
+   "tur": "video",
+   "zaman": 1798905060000,
+   "zaman_yerel": "02/01 18:51",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w18",
+   "medya": {
+    "video": "urunler/w18/video.mp4",
+    "kapak": "urunler/w18/kapak.jpg"
+   },
+   "metin": {
+    "baslik": "Valentine's gift, sorted | Geometric Sparkle Earrings #Shorts",
+    "aciklama": "Geometric statement earrings on sterling silver posts. Made for everyday wear.\n\nShop it at wolflano.com\nFree shipping to the US & UK.\n\n#geometricearrings #sparklyearrings #partyearrings",
+    "etiketler": [
+     "geometric earrings",
+     "sparkly earrings",
+     "party earrings",
+     "sterling silver jewelry",
+     "925 silver",
+     "gift for her",
+     "dainty jewelry",
+     "jewelry gift ideas",
+     "silver jewellery uk",
+     "geometric sparkle earrings"
+    ],
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2407281935470367500&recommendProductId=2612260035320324000&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w18"
+   }
+  },
+  {
    "id": "pinterest-w9-hum2r",
    "platform": "pinterest",
    "tur": "pin",
@@ -1266,6 +1493,185 @@
      "mini wallet",
      "leather wallet",
      "gift for her"
+    ]
+   }
+  },
+  {
+   "id": "instagram-w18-hum2z",
+   "platform": "instagram",
+   "tur": "video",
+   "zaman": 1798906260000,
+   "zaman_yerel": "02/01 19:11",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w18",
+   "medya": {
+    "video": "urunler/w18/video.mp4",
+    "kapak": "urunler/w18/kapak.jpg"
+   },
+   "metin": {
+    "altyazi": "Valentine's gift, sorted.\n\nGeometric statement earrings on sterling silver posts.\n✦ Made for everyday wear\n✦ Ready for Valentine's Day\n✦ Free shipping to the US & UK\n\nShop it through the link in our bio.\n\n#geometricearrings #sparklyearrings #partyearrings #valentinesgift #valentinesday #giftforher #sterlingsilver #everydayjewelry #minimalistjewelry #jewelrygift #925silver #finejewelry #silverjewelry #daintyjewelry #silverjewellery",
+    "etiketler": [
+     "#geometricearrings",
+     "#sparklyearrings",
+     "#partyearrings",
+     "#valentinesgift",
+     "#valentinesday",
+     "#giftforher",
+     "#sterlingsilver",
+     "#everydayjewelry",
+     "#minimalistjewelry",
+     "#jewelrygift",
+     "#925silver",
+     "#finejewelry",
+     "#silverjewelry",
+     "#daintyjewelry",
+     "#silverjewellery"
+    ],
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2407281935470367500&recommendProductId=2612260035320324000&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w18"
+   }
+  },
+  {
+   "id": "pinterest-w16-hum6d",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798913580000,
+   "zaman_yerel": "02/01 21:13",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w16",
+   "medya": {
+    "gorsel": "urunler/w16/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Heart Pendant Necklace in Fine Silver | Valentines Gift",
+    "aciklama": "A heart pendant necklace. Easy to layer and style. Ready for Valentine's Day. Free shipping to the US & UK. Tap to shop at Wolflano.\n\nHeart necklace · Silver heart pendant · Valentines gift",
+    "alt_metin": "Heart Pendant Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A heart pendant necklace.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2405071835040339400&recommendProductId=2612260034480330800&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w16",
+    "anahtar_kelimeler": [
+     "heart necklace",
+     "silver heart pendant",
+     "valentines gift"
+    ]
+   }
+  },
+  {
+   "id": "pinterest-w18-hum89",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798917660000,
+   "zaman_yerel": "02/01 22:21",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w18",
+   "medya": {
+    "gorsel": "urunler/w18/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Geometric Sparkle Earrings, Sterling Silver Posts | Party Earrings",
+    "aciklama": "Geometric statement earrings on sterling silver posts. Made for everyday wear. Ready for Valentine's Day. Free shipping to the US & UK. Shop it now at Wolflano.\n\nGeometric earrings · Sparkly earrings · Party earrings",
+    "alt_metin": "Geometric Sparkle Earrings from the Wolflano Sterling Silver Jewelry Gifts collection. Geometric statement earrings on sterling silver posts.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2407281935470367500&recommendProductId=2612260035320324000&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w18",
+    "anahtar_kelimeler": [
+     "geometric earrings",
+     "sparkly earrings",
+     "party earrings"
+    ]
+   }
+  },
+  {
+   "id": "instagram-w20-hum98",
+   "platform": "instagram",
+   "tur": "video",
+   "zaman": 1798919760000,
+   "zaman_yerel": "02/01 22:56",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w20",
+   "medya": {
+    "video": "urunler/w20/video.mp4",
+    "kapak": "urunler/w20/kapak.jpg"
+   },
+   "metin": {
+    "altyazi": "The gift she'll never take off.\n\nA freshwater pearl and starfish beach necklace.\n✦ A gift that feels personal\n✦ Ready for Valentine's Day\n✦ Free shipping to the US & UK\n\nFind it via the link in our bio.\n\n#starfishnecklace #pearlnecklace #beachjewelry #valentinesgift #valentinesday #giftforher #silverjewellery #jewelrygift #everydayjewelry #silverjewelry #925silver #daintyjewelry #minimalistjewelry #sterlingsilver #finejewelry",
+    "etiketler": [
+     "#starfishnecklace",
+     "#pearlnecklace",
+     "#beachjewelry",
+     "#valentinesgift",
+     "#valentinesday",
+     "#giftforher",
+     "#silverjewellery",
+     "#jewelrygift",
+     "#everydayjewelry",
+     "#silverjewelry",
+     "#925silver",
+     "#daintyjewelry",
+     "#minimalistjewelry",
+     "#sterlingsilver",
+     "#finejewelry"
+    ],
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2407272059420364700&recommendProductId=2612260038320331400&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w20"
+   }
+  },
+  {
+   "id": "youtube-w20-hum9e",
+   "platform": "youtube",
+   "tur": "video",
+   "zaman": 1798920120000,
+   "zaman_yerel": "02/01 23:02",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w20",
+   "medya": {
+    "video": "urunler/w20/video.mp4",
+    "kapak": "urunler/w20/kapak.jpg"
+   },
+   "metin": {
+    "baslik": "The gift she'll never take off | Pearl Starfish Necklace #Shorts",
+    "aciklama": "A freshwater pearl and starfish beach necklace. A gift that feels personal.\n\nFind it at wolflano.com\nFree shipping to the US & UK.\n\n#starfishnecklace #pearlnecklace #beachjewelry",
+    "etiketler": [
+     "starfish necklace",
+     "pearl necklace",
+     "beach jewelry",
+     "sterling silver jewelry",
+     "925 silver",
+     "gift for her",
+     "dainty jewelry",
+     "jewelry gift ideas",
+     "silver jewellery uk",
+     "pearl starfish necklace"
+    ],
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2407272059420364700&recommendProductId=2612260038320331400&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w20"
+   }
+  },
+  {
+   "id": "pinterest-w20-humat",
+   "platform": "pinterest",
+   "tur": "pin",
+   "zaman": 1798923180000,
+   "zaman_yerel": "02/01 23:53",
+   "durum": "bekliyor",
+   "deneme": 0,
+   "urun_id": "w20",
+   "medya": {
+    "gorsel": "urunler/w20/pin-gece.jpg",
+    "tasarim": "gece"
+   },
+   "metin": {
+    "baslik": "Pearl Starfish Necklace in Sterling Silver | Beach Jewelry",
+    "aciklama": "A freshwater pearl and starfish beach necklace. A gift that feels personal. Ready for Valentine's Day. Free shipping to the US & UK. Tap to shop at Wolflano.\n\nStarfish necklace · Pearl necklace · Beach jewelry",
+    "alt_metin": "Pearl Starfish Necklace from the Wolflano Sterling Silver Jewelry Gifts collection. A freshwater pearl and starfish beach necklace.",
+    "pano": "Sterling Silver Jewelry Gifts",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=2407272059420364700&recommendProductId=2612260038320331400&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w20",
+    "anahtar_kelimeler": [
+     "starfish necklace",
+     "pearl necklace",
+     "beach jewelry"
     ]
    }
   }
