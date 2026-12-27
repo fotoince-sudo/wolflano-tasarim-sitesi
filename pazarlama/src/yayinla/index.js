@@ -10,8 +10,17 @@ import { log } from '../ortak.js';
 
 const KOPRULER = { 'pinterest-api': pinterestPaylas, webhook: webhookPaylas, rss: rssPaylas };
 
+// YAYIN_ONAY=evet: zamanı gelen her şey gider. YAYIN_ONAY=liste: yalnızca yayin.onayli_ogeler listesindekiler gider.
 export function canliMi(pazar, bayrak) {
-  return pazar.yayin.acik === true && bayrak === true && process.env.YAYIN_ONAY === 'evet';
+  if (pazar.yayin.acik !== true || bayrak !== true) return false;
+  if (process.env.YAYIN_ONAY === 'evet') return true;
+  return process.env.YAYIN_ONAY === 'liste' && Array.isArray(pazar.yayin.onayli_ogeler) && pazar.yayin.onayli_ogeler.length > 0;
+}
+
+// Onay listesi varsa (hangi modda olursa olsun) yalnızca listedeki paylaşımlar canlı gönderilir.
+export function onayliMi(pazar, oge) {
+  const liste = pazar.yayin.onayli_ogeler;
+  return !Array.isArray(liste) || liste.includes(oge.id);
 }
 
 export async function zamaniGelenleriYayinla(kuyruk, pazar, klasor, { canli = false, simdi = Date.now(), enCokPlatformBasina = 3 } = {}) {
@@ -27,6 +36,7 @@ export async function zamaniGelenleriYayinla(kuyruk, pazar, klasor, { canli = fa
     if ((sayac[oge.platform] = (sayac[oge.platform] || 0) + 1) > enCokPlatformBasina) continue;
     for (const k of ['gorsel', 'video', 'kapak']) if (oge.medya[k] && !fs.existsSync(medyaYolu(oge.medya[k]))) { oge.durum = 'hata'; oge.not = `dosya yok: ${oge.medya[k]}`; }
     if (oge.durum === 'hata') { sonuc.hata++; continue; }
+    if (canli && !onayliMi(pazar, oge)) continue; // onay bekliyor: takvimde kalır
     if (!canli) {
       log(`PROVA ${oge.platform} ${oge.zaman_yerel} ${oge.urun_id} → ${oge.metin.baslik || (oge.metin.altyazi || '').split('\n')[0]}`);
       sonuc.prova++; continue;

@@ -1,6 +1,7 @@
 # İçerik otomasyonu (pazarlama/): ürün görsellerinden pin, dikey video ve metin üretir, takvimi doldurur, zamanı gelenleri yayınlar.
 # Üretilen dosyalar ve takvim "icerik-ciktilari" dalında durur (siteye karışmaz).
-# CANLI yayın için üç şart: pazar ayarında "yayin.acik": true, depo değişkeni YAYIN_ONAY = evet, bu iş main dalından çalışıyor olmalı.
+# CANLI yayın için şartlar: pazar ayarında "yayin.acik": true, iş main dalından çalışıyor olmalı ve ya depo değişkeni YAYIN_ONAY = evet
+# ya da (değişken yoksa) yalnızca pazar ayarındaki "yayin.onayli_ogeler" listesindeki paylaşımlar gider.
 name: İçerik otomasyonu
 on:
   push:
@@ -41,7 +42,7 @@ jobs:
       WEBHOOK_FACEBOOK: ${{ secrets.WEBHOOK_FACEBOOK }}
       WEBHOOK_TIKTOK: ${{ secrets.WEBHOOK_TIKTOK }}
       WEBHOOK_SIRRI: ${{ secrets.WEBHOOK_SIRRI }}
-      YAYIN_ONAY: ${{ github.ref == 'refs/heads/main' && vars.YAYIN_ONAY || 'hayir' }}
+      YAYIN_ONAY: ${{ github.ref == 'refs/heads/main' && (vars.YAYIN_ONAY || 'liste') || 'hayir' }}
     steps:
       - name: Ne yapılacak
         id: is

@@ -40,7 +40,7 @@
     "metinli_gorsel": "atla"
   },
   "yayin": {
-    "acik": false,
+    "acik": true,
     "saat_dilimi": "Europe/Istanbul",
     "pencere": {
       "baslangic": "17:00",
@@ -106,7 +106,15 @@
         "kopru": "webhook",
         "webhook_degiskeni": "WEBHOOK_TIKTOK"
       }
-    }
+    },
+    "onayli_ogeler": [
+      "pinterest-w12-hufc6",
+      "pinterest-w14-huffx",
+      "pinterest-w207-hufhf",
+      "pinterest-w23-hufk4",
+      "pinterest-w265-hufo6"
+    ],
+    "onay_notu": "27 Ara: Ergün yalnızca bugünün 5 pinini onayladı (\"Pinleri onaylıyorum\"). Sonraki günler için ayrı onay gelince listeye eklenir."
   },
   "medya_adresi": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/"
 }

@@ -34,3 +34,15 @@ test('RSS öğesi panonun beslemesine bir kez eklenir, XML kaçırılır', async
   assert.match(xml, /length="1234"/);
   assert.doesNotMatch(beslemeXml(pazar, 'evcil-hayvan', []), /<item>/);
 });
+
+test('canlı yayın: liste modunda yalnızca onaylı paylaşımlar', async () => {
+  const { canliMi, onayliMi } = await import('../src/yayinla/index.js');
+  const p = { yayin: { acik: true, onayli_ogeler: ['a'] } };
+  const once = process.env.YAYIN_ONAY;
+  process.env.YAYIN_ONAY = 'liste'; assert.equal(canliMi(p, true), true);
+  assert.equal(canliMi({ yayin: { acik: true } }, true), false);
+  assert.equal(canliMi({ yayin: { acik: false, onayli_ogeler: ['a'] } }, true), false);
+  process.env.YAYIN_ONAY = 'hayir'; assert.equal(canliMi(p, true), false);
+  assert.equal(onayliMi(p, { id: 'a' }), true); assert.equal(onayliMi(p, { id: 'b' }), false);
+  if (once === undefined) delete process.env.YAYIN_ONAY; else process.env.YAYIN_ONAY = once;
+});
