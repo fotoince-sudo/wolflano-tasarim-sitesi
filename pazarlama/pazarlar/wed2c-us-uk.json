@@ -4,10 +4,14 @@
   "aktif": true,
   "magaza": {
     "ad": "Wolflano",
-    "alan_adi": "wolflano.wed2c.com",
-    "urun_listesi": "veri/wed2c-urunler.json"
+    "alan_adi": "wolflano.com",
+    "urun_listesi": "veri/wed2c-urunler.json",
+    "link_alan_adi": "wolflano.com"
   },
-  "ulkeler": ["US", "GB"],
+  "ulkeler": [
+    "US",
+    "GB"
+  ],
   "dil": "en",
   "yazim": "en-US",
   "ek_yazim": "en-GB",
@@ -15,7 +19,10 @@
   "fiyat_goster": false,
   "kargo_rozeti": "Free Shipping US & UK",
   "kargo_cumlesi": "Free shipping to the US & UK",
-  "utm": { "aktif": true, "kampanya": "wed2c-organik" },
+  "utm": {
+    "aktif": true,
+    "kampanya": "wed2c-organik"
+  },
   "kategoriler": {
     "gumus-taki": "Sterling Silver Jewelry Gifts",
     "ev-isik-dekor": "Cozy Home Lights & Decor",
@@ -25,23 +32,81 @@
   },
   "uretim": {
     "gunluk_urun": 6,
-    "pin_tasarimlari": ["gece", "krem"],
+    "pin_tasarimlari": [
+      "gece",
+      "krem"
+    ],
     "video_saniye": 13,
     "metinli_gorsel": "atla"
   },
   "yayin": {
     "acik": false,
     "saat_dilimi": "Europe/Istanbul",
-    "pencere": { "baslangic": "17:00", "bitis": "01:00" },
+    "pencere": {
+      "baslangic": "17:00",
+      "bitis": "01:00"
+    },
     "gecikme_siniri_saat": 6,
     "plan_gun": 7,
     "platformlar": {
-      "pinterest": { "aktif": true, "tur": "pin", "baslangic": "2027-01-06", "not": "27 Ara–5 Oca arası elle hazırlanan 100 pin günde 10 yayınlanıyor; çakışmasın diye otomatik pinler 6 Ocak'ta başlar", "gunluk": 10, "min_ara_dk": 35, "tekrar_gun": 4, "kopru": "pinterest-api", "pano_olustur": true },
-      "pinterest-video": { "aktif": false, "tur": "video", "gunluk": 2, "min_ara_dk": 120, "kopru": "pinterest-api" },
-      "instagram": { "aktif": true, "tur": "video", "gunluk": 2, "min_ara_dk": 180, "tekrar_gun": 21, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_INSTAGRAM" },
-      "youtube": { "aktif": true, "tur": "video", "gunluk": 2, "min_ara_dk": 180, "tekrar_gun": 21, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_YOUTUBE" },
-      "facebook": { "aktif": false, "tur": "video", "gunluk": 1, "min_ara_dk": 240, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_FACEBOOK" },
-      "tiktok": { "aktif": false, "tur": "video", "gunluk": 1, "min_ara_dk": 240, "kopru": "webhook", "webhook_degiskeni": "WEBHOOK_TIKTOK" }
+      "pinterest": {
+        "aktif": true,
+        "tur": "pin",
+        "gunluk": 5,
+        "gunluk_tarihli": [
+          {
+            "baslangic": "2027-01-06",
+            "gunluk": 10
+          }
+        ],
+        "not": "27 Ara–5 Oca arası elle hazırlanan 100 pin günde 10 çıkıyor; bu yüzden otomatik pin o tarihe kadar günde 5",
+        "min_ara_dk": 35,
+        "tekrar_gun": 4,
+        "kopru": "webhook",
+        "webhook_degiskeni": "WEBHOOK_PINTEREST",
+        "pano_idleri": {}
+      },
+      "pinterest-video": {
+        "aktif": false,
+        "tur": "video",
+        "gunluk": 2,
+        "min_ara_dk": 120,
+        "kopru": "pinterest-api"
+      },
+      "instagram": {
+        "aktif": true,
+        "tur": "video",
+        "gunluk": 2,
+        "min_ara_dk": 180,
+        "tekrar_gun": 21,
+        "kopru": "webhook",
+        "webhook_degiskeni": "WEBHOOK_INSTAGRAM"
+      },
+      "youtube": {
+        "aktif": true,
+        "tur": "video",
+        "gunluk": 2,
+        "min_ara_dk": 180,
+        "tekrar_gun": 21,
+        "kopru": "webhook",
+        "webhook_degiskeni": "WEBHOOK_YOUTUBE"
+      },
+      "facebook": {
+        "aktif": false,
+        "tur": "video",
+        "gunluk": 1,
+        "min_ara_dk": 240,
+        "kopru": "webhook",
+        "webhook_degiskeni": "WEBHOOK_FACEBOOK"
+      },
+      "tiktok": {
+        "aktif": false,
+        "tur": "video",
+        "gunluk": 1,
+        "min_ara_dk": 240,
+        "kopru": "webhook",
+        "webhook_degiskeni": "WEBHOOK_TIKTOK"
+      }
     }
   },
   "medya_adresi": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/"

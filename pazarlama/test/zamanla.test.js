@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { yereldenUTC, pencere, planla, siradakiIcerikSecici, yerelSaat } from '../src/zamanla.js';
+import { yereldenUTC, pencere, planla, siradakiIcerikSecici, yerelSaat, gunlukSayi } from '../src/zamanla.js';
 import { pazarYukle } from '../src/ayarlar.js';
 
 test('İstanbul saati UTC+3', () => {
@@ -31,12 +31,27 @@ test('takvim: pencere içinde, aralıklı, tekrar yok', () => {
   assert.equal(new Set(pin.map(o => o.urun_id)).size, 30, 'pinler 3 gün içinde tekrar etmemeli');
 });
 
-test('platform başlangıç tarihinden önce planlanmaz', () => {
+test('platform başlangıç tarihinden önce planlanmaz, günlük sayı tarihe göre değişir', () => {
   const { pazar } = pazarYukle('wed2c-us-uk');
+  pazar.yayin.platformlar.pinterest.baslangic = '2027-01-06';
   const uretilen = { a: { pinler: { gece: 'a.jpg' }, video: 'v.mp4', kapak: 'k.jpg' } };
   const kuyruk = { ogeler: [] };
   const secici = siradakiIcerikSecici(kuyruk, uretilen, pazar);
   planla(kuyruk, pazar, (p, g, z) => secici(p, g, z), { simdi: Date.parse('2026-12-27T09:00:00Z'), gunSayisi: 5 });
   assert.equal(kuyruk.ogeler.filter(o => o.platform === 'pinterest').length, 0);
   assert.ok(kuyruk.ogeler.some(o => o.platform === 'instagram'));
+});
+
+test('günlük sayı: 5 Ocak sonuna kadar 5, sonra 10', () => {
+  const { pazar } = pazarYukle('wed2c-us-uk');
+  const ay = pazar.yayin.platformlar.pinterest;
+  assert.equal(gunlukSayi(ay, '2026-12-28'), 5);
+  assert.equal(gunlukSayi(ay, '2027-01-06'), 10);
+});
+
+test('bağlantılar wolflano.com alan adına gider', async () => {
+  const { sonEkliLink } = await import('../src/urunler.js');
+  const { pazar } = pazarYukle('wed2c-us-uk');
+  const l = sonEkliLink('https://wolflano.wed2c.com/goodsDetails?jobsProductId=1', pazar, 'pinterest', 'w1');
+  assert.match(l, /^https:\/\/wolflano\.com\/goodsDetails\?jobsProductId=1&utm_source=pinterest/);
 });

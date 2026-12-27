@@ -102,6 +102,7 @@ function plan(ad, a) {
   const urunMap = Object.fromEntries(urunler.map(u => [u.id, u]));
   // yalnızca hâlâ satışta olan ürünler planlanır
   const gecerli = Object.fromEntries(Object.entries(uretilen).filter(([id]) => urunMap[id]));
+  if (a.yenile) { const once = kuyruk.ogeler.length; kuyruk.ogeler = kuyruk.ogeler.filter(o => o.durum !== 'bekliyor'); log(`${ad}: bekleyen ${once - kuyruk.ogeler.length} paylaşım silindi, takvim yeniden kuruluyor`); }
   // artık uygun olmayan (satıştan kalkan ya da elenen) ürünlerin bekleyen paylaşımlarını çıkar
   kuyruk.ogeler = kuyruk.ogeler.filter(o => o.durum !== 'bekliyor' || gecerli[o.urun_id]);
   // ayarı değişen platformların (kapatılan ya da başlangıcı ileri alınan) bekleyen paylaşımlarını çıkar

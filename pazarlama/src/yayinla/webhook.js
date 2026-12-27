@@ -12,6 +12,7 @@ export async function webhookPaylas(oge, { pazar, medyaAdresi, ayar }) {
     platform: oge.platform, tur: oge.tur, oge_id: oge.id, urun_id: oge.urun_id,
     planlanan_zaman: new Date(oge.zaman).toISOString(),
     metin: oge.metin,
+    pinterest_pano_id: (ayar.pano_idleri || {})[oge.metin.pano] || null,
     medya: {
       video_url: oge.medya.video ? medyaAdresi(oge.medya.video) : null,
       kapak_url: oge.medya.kapak ? medyaAdresi(oge.medya.kapak) : null,

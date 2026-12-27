@@ -31,6 +31,13 @@ export function pencere(gun, yayin) {
   return [bas, bit];
 }
 
+// Günlük sayı tarihe göre değişebilir: gunluk_tarihli: [{ baslangic: 'YYYY-AA-GG', gunluk: N }]
+export function gunlukSayi(ayar, gun) {
+  let n = ayar.gunluk;
+  for (const g of ayar.gunluk_tarihli || []) if (gun >= g.baslangic) n = g.gunluk;
+  return n;
+}
+
 // Takvime yeni öğeler ekler. `icerik(platform, gun, zaman)` → { urun_id, medya, metin } ya da null döndürür.
 export function planla(kuyruk, pazar, icerik, { simdi = Date.now(), gunSayisi } = {}) {
   const yayin = pazar.yayin, tz = yayin.saat_dilimi;
@@ -45,15 +52,16 @@ export function planla(kuyruk, pazar, icerik, { simdi = Date.now(), gunSayisi } 
       if (!ayar.aktif) continue;
       if (ayar.baslangic && gun < ayar.baslangic) continue; // bu platform belirtilen günden önce planlanmaz
       const mevcut = kuyruk.ogeler.filter(o => o.platform === platform && o.zaman >= bas && o.zaman < bit && o.durum !== 'atlandi');
-      const eksik = ayar.gunluk - mevcut.length;
+      const gunluk = gunlukSayi(ayar, gun);
+      const eksik = gunluk - mevcut.length;
       if (eksik <= 0) continue;
       const r = tohumlu(pazar.ad, platform, gun);
-      const dilim = (bit - bas) / ayar.gunluk;
+      const dilim = (bit - bas) / gunluk;
       const minAra = (ayar.min_ara_dk || 30) * 60000;
       let eklendi = 0;
       // Her paylaşım kendi diliminin ortasına yakın, rastgele kaydırılmış; kaydırma payı iki paylaşım arası min_ara'yı korur.
       const pay = Math.max(0, Math.min(0.38 * dilim, (dilim - minAra) / 2));
-      for (let k = 0; k < ayar.gunluk && eklendi < eksik; k++) {
+      for (let k = 0; k < gunluk && eklendi < eksik; k++) {
         let zaman = Math.round(bas + dilim * (k + 0.5) + (r() * 2 - 1) * pay);
         zaman = Math.floor(zaman / 60000) * 60000;
         if (zaman % 3600000 === 0) zaman += 7 * 60000; // tam saat olmasın

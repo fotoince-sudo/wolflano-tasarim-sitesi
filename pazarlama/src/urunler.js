@@ -23,8 +23,10 @@ export function kisaAd(baslik, dil) {
 }
 
 export function sonEkliLink(link, pazar, kaynak, icerik) {
-  if (!pazar.utm?.aktif) return link;
   const u = new URL(link);
+  // mağazanın kendi alan adı (ör. WED2C mağazası wolflano.com üzerinde açılıyor)
+  if (pazar.magaza?.link_alan_adi) u.hostname = pazar.magaza.link_alan_adi;
+  if (!pazar.utm?.aktif) return u.toString();
   u.searchParams.set('utm_source', kaynak);
   u.searchParams.set('utm_medium', 'organic_social');
   u.searchParams.set('utm_campaign', pazar.utm.kampanya || pazar.ad);
