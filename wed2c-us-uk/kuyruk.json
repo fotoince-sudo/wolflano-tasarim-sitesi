@@ -161,7 +161,7 @@
    "tur": "video",
    "zaman": 1798387080000,
    "zaman_yerel": "27/12 18:58",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w12",
    "medya": {
@@ -184,7 +184,8 @@
      "open cross heart ring"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=1608377837457387520&recommendProductId=2612260032310353700&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w12"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "instagram-w12-hufez",
@@ -192,7 +193,7 @@
    "tur": "video",
    "zaman": 1798387860000,
    "zaman_yerel": "27/12 19:11",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w12",
    "medya": {
@@ -219,7 +220,8 @@
      "#giftideas"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=1608377837457387520&recommendProductId=2612260032310353700&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w12"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w16-hufk4",
