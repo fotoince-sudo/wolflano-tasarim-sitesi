@@ -165,7 +165,7 @@
    "tur": "pin",
    "zaman": 1798366565524,
    "zaman_yerel": "27/12 22:16",
-   "durum": "bekliyor",
+   "durum": "yayinlandi",
    "deneme": 0,
    "urun_id": "w23",
    "medya": {
@@ -185,7 +185,10 @@
     ]
    },
    "planlanan_ilk": 1798398960000,
-   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)"
+   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)",
+   "yayin_zamani": 1798366741084,
+   "dis_id": null,
+   "adres": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/wed2c-us-uk/rss/ev-isik-dekor.xml"
   },
   {
    "id": "instagram-w14-hufkr",
@@ -259,7 +262,7 @@
    "tur": "pin",
    "zaman": 1798366565524,
    "zaman_yerel": "28/12 00:42",
-   "durum": "bekliyor",
+   "durum": "yayinlandi",
    "deneme": 0,
    "urun_id": "w265",
    "medya": {
@@ -279,7 +282,10 @@
     ]
    },
    "planlanan_ilk": 1798407720000,
-   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)"
+   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)",
+   "yayin_zamani": 1798366741085,
+   "dis_id": null,
+   "adres": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/wed2c-us-uk/rss/dogal-tas.xml"
   },
   {
    "id": "pinterest-w4-hugg2",
