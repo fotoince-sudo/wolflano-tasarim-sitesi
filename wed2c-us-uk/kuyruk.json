@@ -6,7 +6,7 @@
    "tur": "pin",
    "zaman": 1798366565524,
    "zaman_yerel": "27/12 17:30",
-   "durum": "bekliyor",
+   "durum": "yayinlandi",
    "deneme": 0,
    "urun_id": "w12",
    "medya": {
@@ -26,7 +26,10 @@
     ]
    },
    "planlanan_ilk": 1798381800000,
-   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)"
+   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)",
+   "yayin_zamani": 1798366664604,
+   "dis_id": null,
+   "adres": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/wed2c-us-uk/rss/gumus-taki.xml"
   },
   {
    "id": "youtube-w12-hufem",
@@ -100,7 +103,7 @@
    "tur": "pin",
    "zaman": 1798366565524,
    "zaman_yerel": "27/12 19:45",
-   "durum": "bekliyor",
+   "durum": "yayinlandi",
    "deneme": 0,
    "urun_id": "w14",
    "medya": {
@@ -120,7 +123,10 @@
     ]
    },
    "planlanan_ilk": 1798389900000,
-   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)"
+   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)",
+   "yayin_zamani": 1798366664604,
+   "dis_id": null,
+   "adres": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/wed2c-us-uk/rss/evcil-hayvan.xml"
   },
   {
    "id": "pinterest-w207-hufhf",
@@ -128,7 +134,7 @@
    "tur": "pin",
    "zaman": 1798366565524,
    "zaman_yerel": "27/12 20:39",
-   "durum": "bekliyor",
+   "durum": "yayinlandi",
    "deneme": 0,
    "urun_id": "w207",
    "medya": {
@@ -148,7 +154,10 @@
     ]
    },
    "planlanan_ilk": 1798393140000,
-   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)"
+   "not": "27 Ara: Ergün onayıyla erkene alındı (RSS beslemesi boş kabul edilmediği için)",
+   "yayin_zamani": 1798366664605,
+   "dis_id": null,
+   "adres": "https://raw.githubusercontent.com/fotoince-sudo/wolflano-tasarim-sitesi/icerik-ciktilari/wed2c-us-uk/rss/dogal-tas.xml"
   },
   {
    "id": "pinterest-w23-hufk4",
