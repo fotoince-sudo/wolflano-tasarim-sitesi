@@ -401,56 +401,31 @@
    }
   },
   {
-   "id": "pinterest-w6-huglw",
-   "platform": "pinterest",
-   "tur": "pin",
-   "zaman": 1798480560000,
-   "zaman_yerel": "28/12 20:56",
-   "durum": "bekliyor",
-   "deneme": 0,
-   "urun_id": "w6",
-   "medya": {
-    "gorsel": "urunler/w6/pin-gece.jpg",
-    "tasarim": "gece"
-   },
-   "metin": {
-    "baslik": "Heart Moissanite Ring in 925 Sterling Silver | Promise Ring",
-    "aciklama": "A heart-shaped moissanite ring. Delicate shine, timeless look. Thoughtful from the first glance. Free shipping to the US & UK. See it at Wolflano.\n\nMoissanite ring · Heart ring · Promise ring",
-    "alt_metin": "Heart Moissanite Ring from the Wolflano Sterling Silver Jewelry Gifts collection. A heart-shaped moissanite ring.",
-    "pano": "Sterling Silver Jewelry Gifts",
-    "link": "https://wolflano.com/goodsDetails?jobsProductId=2602221841430357200&recommendProductId=2612260021100353100&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w6",
-    "anahtar_kelimeler": [
-     "moissanite ring",
-     "heart ring",
-     "promise ring"
-    ]
-   }
-  },
-  {
-   "id": "pinterest-w65-hugny",
+   "id": "pinterest-w9-hugny",
    "platform": "pinterest",
    "tur": "pin",
    "zaman": 1798485000000,
    "zaman_yerel": "28/12 22:10",
    "durum": "bekliyor",
    "deneme": 0,
-   "urun_id": "w65",
+   "urun_id": "w9",
    "medya": {
-    "gorsel": "urunler/w65/pin-gece.jpg",
+    "gorsel": "urunler/w9/pin-gece.jpg",
     "tasarim": "gece"
    },
    "metin": {
-    "baslik": "Heart Amethyst Roller and Gua Sha Set | Self Care Gift",
-    "aciklama": "An amethyst roller and heart gua sha set. Simple, clean and useful. Made for your daily routine. Free shipping to the US & UK. See it at Wolflano.\n\nGua sha · Face roller · Self care gift",
-    "alt_metin": "Heart Amethyst Roller and Gua Sha Set from the Wolflano Leather & Self-Care Essentials collection. An amethyst roller and heart gua sha set.",
+    "baslik": "Leather Mini Wallet for Women | Gift for Her",
+    "aciklama": "A Japanese-style mini leather wallet. Simple, clean and useful. Made for your daily routine. Free shipping to the US & UK. Tap to shop at Wolflano.\n\nMini wallet · Leather wallet · Gift for her",
+    "alt_metin": "Leather Mini Wallet for Women from the Wolflano Leather & Self-Care Essentials collection. A Japanese-style mini leather wallet.",
     "pano": "Leather & Self-Care Essentials",
-    "link": "https://wolflano.com/goodsDetails?jobsProductId=1572110663235571712&recommendProductId=2612260204230354100&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w65",
+    "link": "https://wolflano.com/goodsDetails?jobsProductId=1687188327251480576&recommendProductId=2612260023050333100&hyId=kibt-fe-cj&utm_source=pinterest&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w9",
     "anahtar_kelimeler": [
-     "gua sha",
-     "face roller",
-     "self care gift"
+     "mini wallet",
+     "leather wallet",
+     "gift for her"
     ]
-   }
+   },
+   "not": "28 Ara: elle hazırlanan planla aynı gün çakışmasın diye w65 yerine w9"
   },
   {
    "id": "youtube-w23-hugpf",
