@@ -17,6 +17,7 @@ import { videoUret } from './video.js';
 import { planla, siradakiIcerikSecici, yerelSaat, yerelGun } from './zamanla.js';
 import { zamaniGelenleriYayinla, canliMi } from './yayinla/index.js';
 import { panolariGetir } from './yayinla/pinterest.js';
+import { beslemeleriHazirla } from './yayinla/rss.js';
 import { jsonOku, jsonYaz, log } from './ortak.js';
 
 function argumanlar(argv) {
@@ -122,6 +123,7 @@ function plan(ad, a) {
   const sinir = Date.now() - 30 * 864e5;
   kuyruk.ogeler = kuyruk.ogeler.filter(o => o.durum === 'bekliyor' || o.zaman > sinir);
   jsonYaz(kuyrukDosya, kuyruk);
+  if (Object.values(pazar.yayin.platformlar).some(p => p.aktif && p.kopru === 'rss')) beslemeleriHazirla(k, pazar);
   log(`${ad}: takvime ${eklenen.length} paylaşım eklendi`);
   return eklenen;
 }

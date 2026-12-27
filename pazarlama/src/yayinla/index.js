@@ -5,9 +5,10 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { pinterestPaylas } from './pinterest.js';
 import { webhookPaylas } from './webhook.js';
+import { rssPaylas } from './rss.js';
 import { log } from '../ortak.js';
 
-const KOPRULER = { 'pinterest-api': pinterestPaylas, webhook: webhookPaylas };
+const KOPRULER = { 'pinterest-api': pinterestPaylas, webhook: webhookPaylas, rss: rssPaylas };
 
 export function canliMi(pazar, bayrak) {
   return pazar.yayin.acik === true && bayrak === true && process.env.YAYIN_ONAY === 'evet';

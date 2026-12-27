@@ -62,9 +62,8 @@
         "not": "27 Ara–5 Oca arası elle hazırlanan 100 pin günde 10 çıkıyor; bu yüzden otomatik pin o tarihe kadar günde 5",
         "min_ara_dk": 35,
         "tekrar_gun": 4,
-        "kopru": "webhook",
-        "webhook_degiskeni": "WEBHOOK_PINTEREST",
-        "pano_idleri": {}
+        "kopru": "rss",
+        "kopru_notu": "Pinterest RSS otomatik yayın: her pano için <medya_adresi>/wed2c-us-uk/rss/<kategori>.xml; wolflano.com Pinterest'te sahiplenilmiş olmalı"
       },
       "pinterest-video": {
         "aktif": false,
