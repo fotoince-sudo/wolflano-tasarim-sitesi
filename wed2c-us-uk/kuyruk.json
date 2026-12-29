@@ -468,7 +468,7 @@
    "tur": "pin",
    "zaman": 1798480560000,
    "zaman_yerel": "28/12 20:56",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w20",
    "medya": {
@@ -486,7 +486,8 @@
      "pearl necklace",
      "beach jewelry"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w9-hugny",
@@ -494,7 +495,7 @@
    "tur": "pin",
    "zaman": 1798485000000,
    "zaman_yerel": "28/12 22:10",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w9",
    "medya": {
@@ -513,7 +514,7 @@
      "gift for her"
     ]
    },
-   "not": "28 Ara: elle hazırlanan planla aynı gün çakışmasın diye w65 yerine w9"
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "youtube-w23-hugpf",
@@ -521,7 +522,7 @@
    "tur": "video",
    "zaman": 1798488180000,
    "zaman_yerel": "28/12 23:03",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w23",
    "medya": {
@@ -542,7 +543,8 @@
      "mini rechargeable led night light"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=2410291555070338500&recommendProductId=2612260039320335900&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w23"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "instagram-w23-hugpp",
@@ -550,7 +552,7 @@
    "tur": "video",
    "zaman": 1798488780000,
    "zaman_yerel": "28/12 23:13",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w23",
    "medya": {
@@ -576,7 +578,8 @@
      "#shopsmall"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=2410291555070338500&recommendProductId=2612260039320335900&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w23"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w7-hugru",
@@ -584,7 +587,7 @@
    "tur": "pin",
    "zaman": 1798493400000,
    "zaman_yerel": "29/12 00:30",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w7",
    "medya": {
@@ -602,7 +605,8 @@
      "minimalist necklace",
      "layering necklace"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w9-huhku",
@@ -610,7 +614,7 @@
    "tur": "pin",
    "zaman": 1798556040000,
    "zaman_yerel": "29/12 17:54",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w9",
    "medya": {
@@ -628,7 +632,8 @@
      "leather wallet",
      "gift for her"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "youtube-w265-huhm6",
