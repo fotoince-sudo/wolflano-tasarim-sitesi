@@ -284,5 +284,60 @@
   "kapak": "urunler/w135/kapak.jpg",
   "metin": "urunler/w135/metin.json",
   "beyaz_zemin": false
+ },
+ "w139": {
+  "tarih": "2026-12-30T20:11:18.717Z",
+  "pinler": {
+   "gece": "urunler/w139/pin-gece.jpg",
+   "krem": "urunler/w139/pin-krem.jpg"
+  },
+  "video": "urunler/w139/video.mp4",
+  "kapak": "urunler/w139/kapak.jpg",
+  "metin": "urunler/w139/metin.json",
+  "beyaz_zemin": false
+ },
+ "w142": {
+  "tarih": "2026-12-30T20:11:41.284Z",
+  "pinler": {
+   "gece": "urunler/w142/pin-gece.jpg",
+   "krem": "urunler/w142/pin-krem.jpg"
+  },
+  "video": "urunler/w142/video.mp4",
+  "kapak": "urunler/w142/kapak.jpg",
+  "metin": "urunler/w142/metin.json",
+  "beyaz_zemin": false
+ },
+ "w147": {
+  "tarih": "2026-12-30T20:12:06.227Z",
+  "pinler": {
+   "gece": "urunler/w147/pin-gece.jpg",
+   "krem": "urunler/w147/pin-krem.jpg"
+  },
+  "video": "urunler/w147/video.mp4",
+  "kapak": "urunler/w147/kapak.jpg",
+  "metin": "urunler/w147/metin.json",
+  "beyaz_zemin": false
+ },
+ "w159": {
+  "tarih": "2026-12-30T20:12:26.244Z",
+  "pinler": {
+   "gece": "urunler/w159/pin-gece.jpg",
+   "krem": "urunler/w159/pin-krem.jpg"
+  },
+  "video": "urunler/w159/video.mp4",
+  "kapak": "urunler/w159/kapak.jpg",
+  "metin": "urunler/w159/metin.json",
+  "beyaz_zemin": false
+ },
+ "w172": {
+  "tarih": "2026-12-30T20:12:45.566Z",
+  "pinler": {
+   "gece": "urunler/w172/pin-gece.jpg",
+   "krem": "urunler/w172/pin-krem.jpg"
+  },
+  "video": "urunler/w172/video.mp4",
+  "kapak": "urunler/w172/kapak.jpg",
+  "metin": "urunler/w172/metin.json",
+  "beyaz_zemin": true
  }
 }
