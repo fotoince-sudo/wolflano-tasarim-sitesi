@@ -902,7 +902,7 @@
    "tur": "video",
    "zaman": 1798646220000,
    "zaman_yerel": "30/12 18:57",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w5",
    "medya": {
@@ -929,7 +929,8 @@
      "#shopsmall"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=2404281434320335200&recommendProductId=2612260020430349100&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w5"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "youtube-w5-huiqr",
@@ -937,7 +938,7 @@
    "tur": "video",
    "zaman": 1798646580000,
    "zaman_yerel": "30/12 19:03",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w5",
    "medya": {
@@ -958,7 +959,8 @@
      "silver jewellery uk"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=2404281434320335200&recommendProductId=2612260020430349100&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w5"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w54-huirq",
@@ -966,7 +968,7 @@
    "tur": "pin",
    "zaman": 1798648680000,
    "zaman_yerel": "30/12 19:38",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w54",
    "medya": {
@@ -984,7 +986,8 @@
      "mothers day gift",
      "heartbeat necklace"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w55-huitt",
@@ -992,7 +995,7 @@
    "tur": "pin",
    "zaman": 1798653180000,
    "zaman_yerel": "30/12 20:53",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w55",
    "medya": {
@@ -1010,7 +1013,8 @@
      "green ring",
      "nature jewelry"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w113-huix7",
