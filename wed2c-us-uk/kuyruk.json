@@ -1022,7 +1022,7 @@
    "tur": "pin",
    "zaman": 1798660500000,
    "zaman_yerel": "30/12 22:55",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w113",
    "medya": {
@@ -1040,7 +1040,8 @@
      "stacking ring",
      "adjustable ring"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "youtube-w6-huixu",
@@ -1048,7 +1049,7 @@
    "tur": "video",
    "zaman": 1798661880000,
    "zaman_yerel": "30/12 23:18",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w6",
    "medya": {
@@ -1071,7 +1072,8 @@
      "heart moissanite ring"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=2602221841430357200&recommendProductId=2612260021100353100&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w6"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "instagram-w6-huiy1",
@@ -1079,7 +1081,7 @@
    "tur": "video",
    "zaman": 1798662300000,
    "zaman_yerel": "30/12 23:25",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w6",
    "medya": {
@@ -1106,7 +1108,8 @@
      "#giftideas"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=2602221841430357200&recommendProductId=2612260021100353100&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w6"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w117-huizk",
@@ -1114,7 +1117,7 @@
    "tur": "pin",
    "zaman": 1798665600000,
    "zaman_yerel": "31/12 00:20",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w117",
    "medya": {
@@ -1132,7 +1135,8 @@
      "white stone ring",
      "geometric ring"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w122-hujrv",
@@ -1140,7 +1144,7 @@
    "tur": "pin",
    "zaman": 1798726740000,
    "zaman_yerel": "31/12 17:19",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w122",
    "medya": {
@@ -1158,7 +1162,8 @@
      "fidget ring",
      "sterling silver ring"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "instagram-w65-hujud",
