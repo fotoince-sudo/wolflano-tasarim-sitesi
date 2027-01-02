@@ -6293,72 +6293,75 @@ function jwCss(){return '<style>'+
  '.jw-hero{text-align:center;padding:34px 0 18px}.jw-hero .jw-word{font:600 clamp(30px,6vw,52px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.18em}'+
  '.jw-hero p{margin:10px auto 0;max-width:560px;color:var(--muted);font:400 15px/1.55 var(--ui)}'+
  '.jw-ey{font:600 12px var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--jw-gold)}'+
- '.jw-tabs{display:flex;gap:8px;overflow-x:auto;margin:4px 0 16px;padding-bottom:2px}.jw-tabs a{flex:0 0 auto;padding:9px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font:700 14px var(--ui);color:var(--ink);text-decoration:none}.jw-tabs a.on{background:var(--green);border-color:#000;color:#fff}'+
+ '.jw-f{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding-bottom:2px}.jw-f button{flex:0 0 auto;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;font:500 13px var(--ui);color:var(--ink);cursor:pointer}.jw-f button.jw-on{background:var(--ink);color:#fff;border-color:var(--ink)}'+
+ '.jw-tabs{display:flex;gap:8px;overflow-x:auto;margin:4px 0 16px;padding-bottom:2px}.jw-tabs a{flex:0 0 auto;padding:9px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font:700 14px var(--ui);color:var(--ink);text-decoration:none}.jw-tabs a.jw-on{background:var(--green);border-color:#000;color:#fff}'+
  '.jw-band{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:14px 0 22px;font:500 13px var(--ui);color:var(--ink)}.jw-band span:before{content:"✦ ";color:var(--jw-gold)}'+
  '.jw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:760px){.jw-grid{grid-template-columns:repeat(4,1fr);gap:20px}}'+
- '.jw-c{display:block;color:inherit;text-decoration:none;position:relative}.jw-c .im{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f4f1ec}.jw-c img{width:100%;height:100%;object-fit:cover;display:block}'+
+ '.jw-c{display:block;color:inherit;text-decoration:none;position:relative}.jw-c .jw-im{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f4f1ec}.jw-c img{width:100%;height:100%;object-fit:cover;display:block}'+
  '.jw-c b{display:block;margin:9px 0 2px;font:500 14px/1.3 var(--ui)}.jw-c small{color:var(--muted);font:400 12px var(--ui);letter-spacing:.06em;text-transform:uppercase}'+
- '.jw-c .in{position:absolute;top:8px;left:8px;background:var(--jw-gold);color:#fff;font:600 11px var(--ui);padding:3px 8px;border-radius:999px}'+
+ '.jw-c .jw-in{position:absolute;top:8px;left:8px;background:var(--jw-gold);color:#fff;font:600 11px var(--ui);padding:3px 8px;border-radius:999px}'+
  '.jw-pd{display:grid;gap:22px;padding-top:10px}@media(min-width:860px){.jw-pd{grid-template-columns:1.1fr 1fr;gap:40px}}'+
- '.jw-gal .mn{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#f4f1ec}.jw-gal .mn img{width:100%;height:100%;object-fit:cover}'+
- '.jw-th{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.jw-th button{flex:none;width:62px;height:62px;border-radius:8px;overflow:hidden;border:1px solid var(--line);padding:0;background:none}.jw-th button.on{border-color:var(--jw-gold)}.jw-th img{width:100%;height:100%;object-fit:cover}'+
+ '.jw-gal .jw-mn{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#f4f1ec}.jw-gal .jw-mn img{width:100%;height:100%;object-fit:cover}'+
+ '.jw-th{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.jw-th button{flex:none;width:62px;height:62px;border-radius:8px;overflow:hidden;border:1px solid var(--line);padding:0;background:none}.jw-th button.jw-on{border-color:var(--jw-gold)}.jw-th img{width:100%;height:100%;object-fit:cover}'+
  '.jw-pd h1{font:600 clamp(24px,4vw,34px)/1.15 "Cormorant Garamond",Georgia,serif;margin:6px 0 8px}'+
  '.jw-pr{font:600 18px var(--ui);margin:0 0 4px}.jw-pr s{color:var(--muted);font-weight:400;margin-left:8px;font-size:14px}'+
- '.jw-pd .note{color:var(--muted);font:400 13px/1.5 var(--ui)}'+
+ '.jw-pd .jw-note{color:var(--muted);font:400 13px/1.5 var(--ui)}'+
  '.jw-btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;padding:14px;border-radius:999px;border:0;background:var(--ink,#111);color:#fff;font:600 14px var(--ui);letter-spacing:.04em;cursor:pointer;text-decoration:none}'+
- '.jw-btn.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}.jw-btn[disabled]{opacity:.45;cursor:default}'+
+ '.jw-btn.jw-o{background:transparent;color:var(--ink);border:1px solid var(--ink)}.jw-btn[disabled]{opacity:.45;cursor:default}'+
  '.jw-ul{list-style:none;padding:0;margin:16px 0;border-top:1px solid var(--line)}.jw-ul li{padding:11px 0;border-bottom:1px solid var(--line);font:400 14px/1.5 var(--ui)}.jw-ul li b{font-weight:600}'+
  '.jw-bag{position:sticky;bottom:0;z-index:20;background:var(--bg,#fff);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);padding:10px 16px;margin:24px -16px 0}'+
- '.jw-bag .r{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto}.jw-bag .sl{display:flex;gap:6px;flex:none}'+
- '.jw-bag .sl i{width:40px;height:40px;border-radius:8px;border:1px dashed var(--jw-gold);overflow:hidden;display:block;background:#f8f5f0}.jw-bag .sl img{width:100%;height:100%;object-fit:cover}'+
- '.jw-bag .tx{flex:1;min-width:0;font:500 13px/1.3 var(--ui)}.jw-bag .tx small{display:block;color:var(--muted);font-weight:400}.jw-bag .jw-btn{width:auto;padding:11px 18px;flex:none}'+
- '.jw-sum{max-width:560px;margin:0 auto}.jw-sum .it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.jw-sum .it img{width:64px;height:64px;border-radius:8px;object-fit:cover}'+
- '.jw-sum .it button{background:none;border:0;color:var(--muted);text-decoration:underline;font:500 12px var(--ui);cursor:pointer}'+
+ '.jw-bag .jw-r{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto}.jw-bag .jw-sl{display:flex;gap:6px;flex:none}'+
+ '.jw-bag .jw-sl i{width:40px;height:40px;border-radius:8px;border:1px dashed var(--jw-gold);overflow:hidden;display:block;background:#f8f5f0}.jw-bag .jw-sl img{width:100%;height:100%;object-fit:cover}'+
+ '.jw-bag .jw-tx{flex:1;min-width:0;font:500 13px/1.3 var(--ui)}.jw-bag .jw-tx small{display:block;color:var(--muted);font-weight:400}.jw-bag .jw-btn{width:auto;padding:11px 18px;flex:none}'+
+ '.jw-sum{max-width:560px;margin:0 auto}.jw-sum .jw-it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.jw-sum .jw-it img{width:64px;height:64px;border-radius:8px;object-fit:cover}'+
+ '.jw-sum .jw-it button{background:none;border:0;color:var(--muted);text-decoration:underline;font:500 12px var(--ui);cursor:pointer}'+
  '.jw-tot{display:flex;justify-content:space-between;font:700 17px var(--ui);margin:16px 0}'+
  '.jw-slo{text-align:center;font:500 12px var(--ui);letter-spacing:.2em;margin:34px 0 0;color:var(--muted)}'+
  '</style>';}
 function jwFont(){if(!document.getElementById('wkFont')){var l=document.createElement('link');l.id='wkFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';document.head.appendChild(l);}}
-function jwWait(){if(JW.err)return '<p class="empty" style="text-align:center;padding:40px 0">The collection could not be loaded. Please refresh the page.</p>';return '<p class="note" style="text-align:center;padding:40px 0">Loading…</p>';}
+function jwWait(){if(JW.err)return '<p class="jw-empty" style="text-align:center;padding:40px 0">The collection could not be loaded. Please refresh the page.</p>';return '<p class="jw-note" style="text-align:center;padding:40px 0">Loading…</p>';}
 function jwN(){return (JW.d&&JW.d.setSize)||3;}
 function jwBag(){var n=jwN(),s=JW.set,sl='';
   for(var i=0;i<n;i++){var it=jwItem(s[i]);sl+='<i>'+(it?'<img src="'+jwB()+esc(it.img[0])+'" alt="">':'')+'</i>';}
   var full=s.length>=n;
-  return '<div class="jw-bag" id="jwBag"><div class="r"><div class="sl">'+sl+'</div><div class="tx">'+(full?'Your set is complete':'Pick '+(n-s.length)+' more')+'<small>Any '+n+' pieces · '+jwMoney(JW.d.setPrice)+' · free shipping</small></div>'+
+  return '<div class="jw-bag" id="jwBag"><div class="jw-r"><div class="jw-sl">'+sl+'</div><div class="jw-tx">'+(full?'Your set is complete':'Pick '+(n-s.length)+' more')+'<small>Any '+n+' pieces · '+jwMoney(JW.d.setPrice)+' · free shipping</small></div>'+
    '<a class="jw-btn" href="#jw-set"'+(full?'':' aria-disabled="true" style="opacity:.45;pointer-events:none"')+'>View set</a></div></div>';}
-function jwTabs(){return '<nav class="jw-tabs" aria-label="Store"><a href="#hazir-giyim">Clothing</a><a href="#hazir-kupa" data-hdgo="sub">Mugs</a><a href="#hazir-kanvas" data-hdgo="canvas">Canvas</a><a class="on" href="#jewelry" aria-current="page">Jewelry</a></nav>';}
+function jwTabs(){return '<nav class="jw-tabs" aria-label="Store"><a href="#hazir-giyim">Clothing</a><a href="#hazir-kupa" data-hdgo="sub">Mugs</a><a href="#hazir-kanvas" data-hdgo="canvas">Canvas</a><a class="jw-on" href="#jewelry" aria-current="page">Jewelry</a></nav>';}
 function jwHead(){var d=JW.d;return jwTabs()+'<section class="jw-hero"><p class="jw-ey">Wolflano Jewelry</p><div class="jw-word">WOLFLANO</div>'+
   '<p>Gold-plated stainless steel jewelry. Build your own set of '+jwN()+' pieces for '+jwMoney(d.setPrice)+'.</p></section>'+
   '<div class="jw-band">'+(d.perks||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>';}
 VIEWS.jewelry=function(){jwFont();jwLoad();if(!JW.d)return jwCss()+'<div class="jwp">'+jwWait()+'</div>';
-  var d=JW.d,T=[''].concat((d.types||[]));
-  var cards=(d.items||[]).map(function(it){var inS=JW.set.indexOf(it.id)>=0;
-    return '<a class="jw-c" href="#jw-'+esc(it.id)+'"><div class="im"><img loading="lazy" src="'+jwB()+esc(it.img[0])+'" alt="'+esc(it.name)+'"></div>'+(inS?'<span class="in">In your set</span>':'')+'<b>'+esc(it.name)+'</b><small>'+esc(it.type||'')+'</small></a>';}).join('');
-  return jwCss()+'<div class="jwp">'+jwHead()+'<div class="jw-grid">'+cards+'</div>'+
+  var d=JW.d,T=[''].concat((d.types||[])),ft=JW.t||'';
+  var chips='<div class="jw-f" role="group" aria-label="Filter">'+T.map(function(t){return '<button type="button" data-jwt="'+esc(t)+'"'+(t===ft?' class="jw-on" aria-pressed="true"':' aria-pressed="false"')+'>'+(t?esc(t):'All')+'</button>';}).join('')+'</div>';
+  var cards=(d.items||[]).filter(function(it){return !ft||it.type===ft;}).map(function(it){var inS=JW.set.indexOf(it.id)>=0;
+    return '<a class="jw-c" href="#jw-'+esc(it.id)+'"><div class="jw-im"><img loading="lazy" src="'+jwB()+esc(it.img[0])+'" alt="'+esc(it.name)+'"></div>'+(inS?'<span class="jw-in">In your set</span>':'')+'<b>'+esc(it.name)+'</b><small>'+esc(it.type||'')+'</small></a>';}).join('');
+  return jwCss()+'<div class="jwp">'+jwHead()+chips+'<div class="jw-grid">'+cards+'</div>'+
    '<p class="jw-slo">LEADER • INDEPENDENT • FEARLESS</p>'+jwBag()+'</div>';};
 VIEWS.jw=function(pid){jwFont();jwLoad();if(!JW.d)return jwCss()+'<div class="jwp">'+jwWait()+'</div>';
   if(pid==='set')return jwSetView();
-  var it=jwItem(pid);if(!it)return jwCss()+'<div class="jwp"><p class="empty" style="text-align:center;padding:40px 0">This piece is no longer available. <a href="#jewelry">See the collection</a></p></div>';
+  var it=jwItem(pid);if(!it)return jwCss()+'<div class="jwp"><p class="jw-empty" style="text-align:center;padding:40px 0">This piece is no longer available. <a href="#jewelry">See the collection</a></p></div>';
   var d=JW.d,n=jwN(),inS=JW.set.indexOf(it.id)>=0,full=JW.set.length>=n;
-  var th=(it.img||[]).length>1?'<div class="jw-th">'+it.img.map(function(s,i){return '<button type="button" data-jwi="'+i+'" class="'+(i?'':'on')+'"><img src="'+jwB()+esc(s)+'" alt=""></button>';}).join('')+'</div>':'';
-  var btn=inS?'<button type="button" class="jw-btn o" data-jwrm="'+esc(it.id)+'">Remove from my set</button>':
+  var th=(it.img||[]).length>1?'<div class="jw-th">'+it.img.map(function(s,i){return '<button type="button" data-jwi="'+i+'" class="'+(i?'':'jw-on')+'"><img src="'+jwB()+esc(s)+'" alt=""></button>';}).join('')+'</div>':'';
+  var btn=inS?'<button type="button" class="jw-btn jw-o" data-jwrm="'+esc(it.id)+'">Remove from my set</button>':
    '<button type="button" class="jw-btn" data-jwadd="'+esc(it.id)+'"'+(full?' disabled':'')+'>'+(full?'Your set is full':'Add to my set ('+(JW.set.length+1)+'/'+n+')')+'</button>';
-  return jwCss()+'<div class="jwp"><div class="jw-pd"><div class="jw-gal"><div class="mn"><img id="jwMain" src="'+jwB()+esc(it.img[0])+'" alt="'+esc(it.name)+'"></div>'+th+'</div>'+
+  return jwCss()+'<div class="jwp"><div class="jw-pd"><div class="jw-gal"><div class="jw-mn"><img id="jwMain" src="'+jwB()+esc(it.img[0])+'" alt="'+esc(it.name)+'"></div>'+th+'</div>'+
    '<div><p class="jw-ey">'+esc(it.type||'Jewelry')+'</p><h1>'+esc(it.name)+'</h1>'+
-   '<p class="jw-pr">Any '+n+' pieces for '+jwMoney(d.setPrice)+'</p><p class="note">'+esc(d.setNote||'')+'</p>'+
+   '<p class="jw-pr">Any '+n+' pieces for '+jwMoney(d.setPrice)+'</p><p class="jw-note">'+esc(d.setNote||'')+'</p>'+
    '<div style="height:14px"></div>'+btn+
    '<ul class="jw-ul">'+(it.desc?'<li>'+esc(it.desc)+'</li>':'')+'<li><b>Material:</b> '+esc(it.material||d.material||'')+'</li>'+(it.size?'<li><b>Size:</b> '+esc(it.size)+'</li>':'')+
    '<li><b>Shipping:</b> '+esc(d.shipping||'')+'</li><li><b>Returns:</b> '+esc(d.returns||'')+'</li></ul>'+
-   '<p class="note">'+esc(d.slogan||'')+'</p></div></div>'+jwBag()+'</div>';};
-function jwSetView(){var d=JW.d,n=jwN(),rows=JW.set.map(function(id){var it=jwItem(id);return '<div class="it"><img src="'+jwB()+esc(it.img[0])+'" alt=""><div><b style="font:500 14px var(--ui)">'+esc(it.name)+'</b><br><small class="note">'+esc(it.type||'')+'</small></div><button type="button" data-jwrm="'+esc(id)+'">Remove</button></div>';}).join('');
+   '<p class="jw-note">'+esc(d.slogan||'')+'</p></div></div>'+jwBag()+'</div>';};
+function jwSetView(){var d=JW.d,n=jwN(),rows=JW.set.map(function(id){var it=jwItem(id);return '<div class="jw-it"><img src="'+jwB()+esc(it.img[0])+'" alt=""><div><b style="font:500 14px var(--ui)">'+esc(it.name)+'</b><br><small class="jw-note">'+esc(it.type||'')+'</small></div><button type="button" data-jwrm="'+esc(id)+'">Remove</button></div>';}).join('');
   var full=JW.set.length>=n;
-  return jwCss()+'<div class="jwp"><div class="jw-sum"><p class="jw-ey" style="text-align:center;margin-top:24px">Your set</p><h1 class="h2" style="text-align:center;font-family:\'Cormorant Garamond\',Georgia,serif">'+n+' pieces, one price</h1>'+
-   (rows||'<p class="note">Your set is empty.</p>')+
-   (full?'':'<p class="note" style="margin-top:12px">Pick '+(n-JW.set.length)+' more to complete your set. <a href="#jewelry">Back to the collection</a></p>')+
-   '<div class="jw-tot"><span>Set of '+n+'</span><span>'+jwMoney(d.setPrice)+'</span></div><p class="note">'+esc(d.shipping||'')+'</p><div style="height:12px"></div>'+
+  return jwCss()+'<div class="jwp"><div class="jw-sum"><p class="jw-ey" style="text-align:center;margin-top:24px">Your set</p><h1 class="jw-h2" style="text-align:center;font-family:\'Cormorant Garamond\',Georgia,serif">'+n+' pieces, one price</h1>'+
+   (rows||'<p class="jw-note">Your set is empty.</p>')+
+   (full?'':'<p class="jw-note" style="margin-top:12px">Pick '+(n-JW.set.length)+' more to complete your set. <a href="#jewelry">Back to the collection</a></p>')+
+   '<div class="jw-tot"><span>Set of '+n+'</span><span>'+jwMoney(d.setPrice)+'</span></div><p class="jw-note">'+esc(d.shipping||'')+'</p><div style="height:12px"></div>'+
    '<button type="button" class="jw-btn" id="jwCheckout"'+(full&&d.checkout?'':' disabled')+'>'+(d.checkout?'Checkout':'Checkout opens soon')+'</button>'+
-   '<div style="height:10px"></div><a class="jw-btn o" href="#jewelry">Keep browsing</a></div></div>';}
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-jwadd],[data-jwrm],[data-jwi]');if(!t)return;
-  if(t.hasAttribute('data-jwi')){var it=jwItem((location.hash||'').slice(4));if(it){var m=document.getElementById('jwMain');if(m)m.src=jwB()+it.img[+t.getAttribute('data-jwi')];Array.prototype.forEach.call(t.parentNode.children,function(b){b.classList.toggle('on',b===t);});}return;}
+   '<div style="height:10px"></div><a class="jw-btn jw-o" href="#jewelry">Keep browsing</a></div></div>';}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-jwadd],[data-jwrm],[data-jwi],[data-jwt]');if(!t)return;
+  if(t.hasAttribute('data-jwt')){JW.t=t.getAttribute('data-jwt');var y=window.scrollY;$('#main').innerHTML=VIEWS.jewelry();window.scrollTo(0,y);return;}
+  if(t.hasAttribute('data-jwi')){var it=jwItem((location.hash||'').slice(4));if(it){var m=document.getElementById('jwMain');if(m)m.src=jwB()+it.img[+t.getAttribute('data-jwi')];Array.prototype.forEach.call(t.parentNode.children,function(b){b.classList.toggle('jw-on',b===t);});}return;}
   e.preventDefault();var y=window.scrollY;
   if(t.hasAttribute('data-jwadd')){var id=t.getAttribute('data-jwadd');if(JW.set.indexOf(id)<0&&JW.set.length<jwN())JW.set.push(id);}
   else{var r=t.getAttribute('data-jwrm');JW.set=JW.set.filter(function(x){return x!==r;});}
