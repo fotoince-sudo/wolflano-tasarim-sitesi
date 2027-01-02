@@ -1437,7 +1437,7 @@
    "tur": "video",
    "zaman": 1798818060000,
    "zaman_yerel": "01/01 18:41",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w9",
    "medya": {
@@ -1461,7 +1461,8 @@
      "#shopsmall"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=1687188327251480576&recommendProductId=2612260023050333100&hyId=kibt-fe-cj&utm_source=instagram&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w9"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "youtube-w9-hukyx",
@@ -1469,7 +1470,7 @@
    "tur": "video",
    "zaman": 1798819740000,
    "zaman_yerel": "01/01 19:09",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w9",
    "medya": {
@@ -1491,7 +1492,8 @@
      "leather mini wallet for women"
     ],
     "link": "https://wolflano.com/goodsDetails?jobsProductId=1687188327251480576&recommendProductId=2612260023050333100&hyId=kibt-fe-cj&utm_source=youtube&utm_medium=organic_social&utm_campaign=wed2c-organik&utm_content=w9"
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w4-hukz4",
@@ -1499,7 +1501,7 @@
    "tur": "pin",
    "zaman": 1798820160000,
    "zaman_yerel": "01/01 19:16",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w4",
    "medya": {
@@ -1517,7 +1519,8 @@
      "crystal decor",
      "jewelry box"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w5-hul1z",
@@ -1525,7 +1528,7 @@
    "tur": "pin",
    "zaman": 1798826340000,
    "zaman_yerel": "01/01 20:59",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w5",
    "medya": {
@@ -1543,7 +1546,8 @@
      "sterling silver necklace",
      "gift for her"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "pinterest-w6-hul4p",
@@ -1551,7 +1555,7 @@
    "tur": "pin",
    "zaman": 1798832220000,
    "zaman_yerel": "01/01 22:37",
-   "durum": "bekliyor",
+   "durum": "atlandi",
    "deneme": 0,
    "urun_id": "w6",
    "medya": {
@@ -1569,7 +1573,8 @@
      "heart ring",
      "promise ring"
     ]
-   }
+   },
+   "not": "zamanı çok geçti, yeniden planlanacak"
   },
   {
    "id": "youtube-w16-hul5i",
