@@ -4256,6 +4256,7 @@ function anaRC(){var wa='#kurumsal';try{wa=kurWa('Merhaba, kurumumuz için toplu
   var tc=['img/ana-kart-tisort.webp?v=3','img/ana-kart-kupa.webp','img/ana-kart-canvas.webp?v=4','img/ana-kart-sweatshirt.webp?v=3'];try{tc=['tisort','kupa','canvas','sweat'].map(function(k,i){return anaKartPics(k,tc[i])[0];});}catch(_){}
   /* 2026-11-28: giyim yuvarlakları Wolflano Koleksiyon'a, kupa ve canvas Hediye & Dekor'un kendi sekmesine gider */
   var hdH=hdHref(),rc=[['#hazir-giyim',tc[0],'Tişört'],['#hazir-giyim',tc[3],'Sweatshirt'],['#hazir-kupa',tc[1],'Kupa','','sub'],['#hazir-kanvas',tc[2],'Canvas','','canvas']];
+  if(WF_JW)rc.push(['#jewelry','jewelry/img/D506122279-3.webp','Jewelry']);
   /* 2026-12-12: Koleksiyon, Wolf çizsin, Hediye ve Toplu baskı yuvarlakları kaldırıldı (menüde yerleri var) */
   return '<nav class="an-rc" aria-label="Kategoriler">'+rc.map(function(c){var ext=/^https?:/.test(c[0]);return '<a href="'+esc(c[0])+'"'+(ext?' target="_blank" rel="noopener"':'')+(c[4]?' data-hdgo="'+c[4]+'"':'')+'><i>'+(c[1]?'<img src="'+esc(c[1])+'" alt="" loading="lazy">':c[3])+'</i><span>'+c[2]+'</span></a>';}).join('')+'</nav>';}
 /* 2026-12-23: Ana sayfa en üst bölüm (PODpartner hakkımızda sayfasındaki yapı, içerik Wolflano'nun): yavaş geçişli model fotoğrafları, iki parçalı slogan, iki düğme, gerçek bilgilerden güven şeridi. Video gelince .ah-bg içine eklenir. */
@@ -5324,7 +5325,7 @@ yorumlar:function(){return rvPage();},
   var MT=[['giyim','Giyim'],['kupa','Kupa'],['kanvas','Kanvas']].filter(function(t){return pool.some(function(p){return mgK(p)===t[0];});});
   if(!MT.some(function(t){return t[0]===MG_TAB;}))MG_TAB=MT.length?MT[0][0]:'giyim';
   var TIC={giyim:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3c-.5 1.7-2 3-4 3S8.5 4.7 8 3z"/></svg>',kupa:IC_HD.kupa,kanvas:IC_HD.canvas};
-  var tabs=MT.length>1?'<div class="mgt" role="tablist">'+MT.map(function(t){var on=t[0]===MG_TAB;return '<button type="button" role="tab" data-mgtab="'+t[0]+'" aria-selected="'+on+'"'+(on?' class="on"':'')+'>'+TIC[t[0]]+'<span>'+t[1]+'</span></button>';}).join('')+'</div>':'';
+  var tabs=MT.length>1?'<div class="mgt" role="tablist">'+MT.map(function(t){var on=t[0]===MG_TAB;return '<button type="button" role="tab" data-mgtab="'+t[0]+'" aria-selected="'+on+'"'+(on?' class="on"':'')+'>'+TIC[t[0]]+'<span>'+t[1]+'</span></button>';}).join('')+(WF_JW?'<button type="button" onclick="location.hash=\'#jewelry\'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M9 5h6l-3 4z"/></svg><span>Jewelry</span></button>':'')+'</div>':'';
   var EN=(typeof LANG!=='undefined'&&LANG==='en');
   var head='<div class="wrap page kolp"><h1 class="kolx">'+(EN?'STORE':'MAĞAZA')+'</h1>'+(MG_TAB==='giyim'?kolBan():hdHead())+'<label class="sr" for="kolQ">Mağazada ara</label><input id="kolQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ara: kurt, Atatürk, kupa, İzmir…" style="width:100%;margin:12px 0 4px">'+tabs;
   if(MG_TAB!=='giyim'){
@@ -6283,7 +6284,7 @@ function jwSave(){try{localStorage.setItem('wf_jw_set',JSON.stringify(JW.set));}
 function jwLoad(){if(JW.ld)return;JW.ld=true;
   fetch((window.JW_SRC||'/jewelry/products.json')+'?v='+Date.now().toString(36).slice(0,-3)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){JW.d=d;
     JW.set=JW.set.filter(function(id){return jwItem(id);});jwSave();
-    if((/^#(jewelry|jw-)/.test(location.hash||'')||(!location.hash&&window.WF_JW)))route();}).catch(function(){JW.err=true;if((/^#(jewelry|jw-)/.test(location.hash||'')||(!location.hash&&window.WF_JW)))route();});}
+    if(/^#(jewelry|jw-)/.test(location.hash||''))route();}).catch(function(){JW.err=true;if(/^#(jewelry|jw-)/.test(location.hash||''))route();});}
 function jwB(){return window.JW_BASE||'/';}
 function jwItem(id){return JW.d&&(JW.d.items||[]).filter(function(x){return x.id===id;})[0];}
 function jwMoney(n){return '$'+(+n).toFixed(2);}
@@ -6292,6 +6293,7 @@ function jwCss(){return '<style>'+
  '.jw-hero{text-align:center;padding:34px 0 18px}.jw-hero .jw-word{font:600 clamp(30px,6vw,52px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.18em}'+
  '.jw-hero p{margin:10px auto 0;max-width:560px;color:var(--muted);font:400 15px/1.55 var(--ui)}'+
  '.jw-ey{font:600 12px var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--jw-gold)}'+
+ '.jw-tabs{display:flex;gap:8px;overflow-x:auto;margin:4px 0 16px;padding-bottom:2px}.jw-tabs a{flex:0 0 auto;padding:9px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font:700 14px var(--ui);color:var(--ink);text-decoration:none}.jw-tabs a.on{background:var(--green);border-color:#000;color:#fff}'+
  '.jw-band{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:14px 0 22px;font:500 13px var(--ui);color:var(--ink)}.jw-band span:before{content:"✦ ";color:var(--jw-gold)}'+
  '.jw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:760px){.jw-grid{grid-template-columns:repeat(4,1fr);gap:20px}}'+
  '.jw-c{display:block;color:inherit;text-decoration:none;position:relative}.jw-c .im{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f4f1ec}.jw-c img{width:100%;height:100%;object-fit:cover;display:block}'+
@@ -6323,7 +6325,8 @@ function jwBag(){var n=jwN(),s=JW.set,sl='';
   var full=s.length>=n;
   return '<div class="jw-bag" id="jwBag"><div class="r"><div class="sl">'+sl+'</div><div class="tx">'+(full?'Your set is complete':'Pick '+(n-s.length)+' more')+'<small>Any '+n+' pieces · '+jwMoney(JW.d.setPrice)+' · free shipping</small></div>'+
    '<a class="jw-btn" href="#jw-set"'+(full?'':' aria-disabled="true" style="opacity:.45;pointer-events:none"')+'>View set</a></div></div>';}
-function jwHead(){var d=JW.d;return '<section class="jw-hero"><p class="jw-ey">Wolflano Jewelry</p><div class="jw-word">WOLFLANO</div>'+
+function jwTabs(){return '<nav class="jw-tabs" aria-label="Store"><a href="#hazir-giyim">Clothing</a><a href="#hazir-kupa" data-hdgo="sub">Mugs</a><a href="#hazir-kanvas" data-hdgo="canvas">Canvas</a><a class="on" href="#jewelry" aria-current="page">Jewelry</a></nav>';}
+function jwHead(){var d=JW.d;return jwTabs()+'<section class="jw-hero"><p class="jw-ey">Wolflano Jewelry</p><div class="jw-word">WOLFLANO</div>'+
   '<p>Gold-plated stainless steel jewelry. Build your own set of '+jwN()+' pieces for '+jwMoney(d.setPrice)+'.</p></section>'+
   '<div class="jw-band">'+(d.perks||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>';}
 VIEWS.jewelry=function(){jwFont();jwLoad();if(!JW.d)return jwCss()+'<div class="jwp">'+jwWait()+'</div>';
@@ -6362,7 +6365,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   jwSave();route();window.scrollTo(0,y);});
 if(!WF_JW){delete VIEWS.jewelry;delete VIEWS.jw;}
 function route(){try{document.documentElement.classList.remove('wfpg');}catch(_){}
-  var h=(location.hash||(WF_JW?'#jewelry':'#ana')).slice(1),pid=null;if(rPrev==='hazir')hzY=window.scrollY;if(rPrev==='tasarla')tsY=window.scrollY;
+  var h=(location.hash||'#ana').slice(1),pid=null;if(rPrev==='hazir')hzY=window.scrollY;if(rPrev==='tasarla')tsY=window.scrollY;
   if(h.indexOf('urun-')===0){pid=h.slice(5);h='urun';}
   else if(h.indexOf('p-')===0){pid=h.slice(2);h='cp';}
   else if(h.indexOf('bu-')===0){pid=h.slice(3);h='bu';}
