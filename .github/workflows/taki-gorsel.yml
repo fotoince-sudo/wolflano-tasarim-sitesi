@@ -1,0 +1,27 @@
+# wolflano.com takı mağazası (2027-01-02): jewelry/indir.json değişince NH görsellerini indirip aynı dala kaydeder.
+name: Takı görselleri
+on:
+  push:
+    branches: [taki-magazasi]
+    paths: ['jewelry/indir.json', '.github/taki-indir.py', '.github/workflows/taki-gorsel.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pillow
+      - run: python3 .github/taki-indir.py
+      - name: Kaydet
+        run: |
+          git config user.name "fotoince-sudo"
+          git config user.email "fotoince@gmail.com"
+          git add jewelry/img
+          git commit -q -m "Takı görselleri (NH)" || exit 0
+          git push -q origin HEAD:${GITHUB_REF_NAME}
