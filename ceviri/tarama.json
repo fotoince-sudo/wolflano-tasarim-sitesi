@@ -16,19 +16,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -40,23 +28,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -132,18 +108,6 @@
   ],
   [
    "text",
-   "T-shirt"
-  ],
-  [
-   "text",
-   "Sweatshirt"
-  ],
-  [
-   "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Canvas"
   ],
   [
@@ -204,10 +168,6 @@
   ],
   [
    "text",
-   "Bank transfer / EFT"
-  ],
-  [
-   "text",
    "ile güvenli ödeme"
   ],
   [
@@ -217,10 +177,6 @@
   [
    "text",
    "siparişe özel üretim"
-  ],
-  [
-   "text",
-   "Why Wolflano?"
   ],
   [
    "text",
@@ -276,14 +232,6 @@
   ],
   [
    "text",
-   "Featured"
-  ],
-  [
-   "text",
-   "See all"
-  ],
-  [
-   "text",
    "Babamın Kızı"
   ],
   [
@@ -292,19 +240,11 @@
   ],
   [
    "text",
-   "STANDARD"
-  ],
-  [
-   "text",
    "Babamın Oğlu"
   ],
   [
    "text",
    "Çocuk Tişört"
-  ],
-  [
-   "text",
-   "STANDARD"
   ],
   [
    "text",
@@ -340,15 +280,7 @@
   ],
   [
    "text",
-   "T-shirt"
-  ],
-  [
-   "text",
    "Kadın, erkek, çocuk"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -361,10 +293,6 @@
   [
    "text",
    "35×50 ve 50×70"
-  ],
-  [
-   "text",
-   "Sweatshirt"
   ],
   [
    "text",
@@ -384,15 +312,7 @@
   ],
   [
    "text",
-   "Add to cart"
-  ],
-  [
-   "text",
    "Hemen tasarla"
-  ],
-  [
-   "text",
-   "Ready-made designs"
   ],
   [
    "text",
@@ -464,14 +384,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -504,14 +416,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -527,24 +431,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -555,44 +443,16 @@
    "Dili Türkçe yap"
   ],
   [
-   "aria-label",
-   "Menu"
-  ],
-  [
    "alt",
    "Ağır pamuk tişört giyen kadın ve erkek modeller"
-  ],
-  [
-   "aria-label",
-   "Categories"
-  ],
-  [
-   "aria-label",
-   "Babamın Kızı · Çocuk Tişört details"
   ],
   [
    "alt",
    "Babamın Kızı · Çocuk Tişört"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Babamın Oğlu · Çocuk Tişört details"
-  ],
-  [
    "alt",
    "Babamın Oğlu · Çocuk Tişört"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Tanrı Haldi · Fotoğraflı Kadın Tişört details"
   ],
   [
    "alt",
@@ -600,19 +460,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -623,32 +471,12 @@
    "Safir mavi"
   ],
   [
-   "aria-label",
-   "6 Fotoğraf Kolaj · Fotoğraflı Kupa details"
-  ],
-  [
    "alt",
    "6 Fotoğraf Kolaj · Fotoğraflı Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "alt",
-   "T-shirt"
-  ],
-  [
-   "alt",
-   "Mug"
-  ],
-  [
    "alt",
    "Canvas tablo"
-  ],
-  [
-   "alt",
-   "Sweatshirt"
   ],
   [
    "alt",
@@ -657,6 +485,10 @@
   [
    "aria-label",
    "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -669,10 +501,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "hazir-giyim": [
@@ -686,19 +514,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -710,23 +526,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -766,31 +570,11 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
-   "Canvas"
-  ],
-  [
-   "text",
    "Jewelry"
   ],
   [
    "text",
    "Tümü"
-  ],
-  [
-   "text",
-   "Men"
-  ],
-  [
-   "text",
-   "Women"
-  ],
-  [
-   "text",
-   "Kids"
   ],
   [
    "text",
@@ -802,19 +586,11 @@
   ],
   [
    "text",
-   "STANDARD"
-  ],
-  [
-   "text",
    "Babamın Oğlu"
   ],
   [
    "text",
    "Çocuk Tişört"
-  ],
-  [
-   "text",
-   "STANDARD"
   ],
   [
    "text",
@@ -1078,14 +854,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -1118,14 +886,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -1141,24 +901,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -1169,40 +913,16 @@
    "Dili Türkçe yap"
   ],
   [
-   "aria-label",
-   "Menu"
-  ],
-  [
    "placeholder",
    "Ara: kurt, Atatürk, kupa, İzmir…"
-  ],
-  [
-   "aria-label",
-   "Babamın Kızı · Çocuk Tişört details"
   ],
   [
    "alt",
    "Babamın Kızı · Çocuk Tişört"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Babamın Oğlu · Çocuk Tişört details"
-  ],
-  [
    "alt",
    "Babamın Oğlu · Çocuk Tişört"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Tanrı Haldi · Fotoğraflı Kadın Tişört details"
   ],
   [
    "alt",
@@ -1210,19 +930,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1231,10 +939,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "My King · Kadın Tişört details"
   ],
   [
    "alt",
@@ -1242,19 +946,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1263,10 +955,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Yüzük Tarih · Kadın Tişört details"
   ],
   [
    "alt",
@@ -1274,19 +962,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1295,10 +971,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Yakalık Tarih · Kadın Tişört details"
   ],
   [
    "alt",
@@ -1306,19 +978,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1327,10 +987,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Kral Avda · Kadın Tişört details"
   ],
   [
    "alt",
@@ -1338,19 +994,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1359,10 +1003,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Aslan Bileklik · Erkek Tişört details"
   ],
   [
    "alt",
@@ -1370,19 +1010,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1391,10 +1019,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Urartu Kalkan · Erkek Tişört details"
   ],
   [
    "alt",
@@ -1402,19 +1026,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1423,10 +1035,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Urartu Tuşba · Fotoğraflı Erkek Tişört details"
   ],
   [
    "alt",
@@ -1434,19 +1042,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1455,10 +1051,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Tuşba Urartu Tuşba · Fotoğraflı Erkek Tişört details"
   ],
   [
    "alt",
@@ -1466,19 +1058,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1489,20 +1069,8 @@
    "Safir mavi"
   ],
   [
-   "aria-label",
-   "Lider Bağımsız Korkusuz · Fotoğraflı Erkek Sweatshirt details"
-  ],
-  [
    "alt",
    "Lider Bağımsız Korkusuz · Fotoğraflı Erkek Sweatshirt"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Wolf Lano Pembe Plaka · Fotoğraflı Kadın Sweatshirt details"
   ],
   [
    "alt",
@@ -1510,31 +1078,11 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
   ],
   [
    "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Navy"
-  ],
-  [
-   "aria-label",
-   "Black"
-  ],
-  [
-   "aria-label",
    "Adaçayı yeşili"
-  ],
-  [
-   "aria-label",
-   "Wolf Lano Mavi Plaka · Fotoğraflı Kadın Sweatshirt details"
   ],
   [
    "alt",
@@ -1542,31 +1090,11 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
   ],
   [
    "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Navy"
-  ],
-  [
-   "aria-label",
-   "Black"
-  ],
-  [
-   "aria-label",
    "Adaçayı yeşili"
-  ],
-  [
-   "aria-label",
-   "I Love You · Kadın Tişört details"
   ],
   [
    "alt",
@@ -1574,19 +1102,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1595,10 +1111,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Wolflano · Fotoğraflı Erkek Tişört details"
   ],
   [
    "alt",
@@ -1606,19 +1118,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1627,10 +1127,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Kurt Başlı Wolflano · Erkek Tişört details"
   ],
   [
    "alt",
@@ -1638,19 +1134,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1659,10 +1143,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Wolf · Kadın Tişört details"
   ],
   [
    "alt",
@@ -1670,19 +1150,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1691,10 +1159,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Wolflano Lider · Erkek Tişört details"
   ],
   [
    "alt",
@@ -1702,19 +1166,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1725,28 +1177,12 @@
    "Safir mavi"
   ],
   [
-   "aria-label",
-   "Wolflano Lider Asil Sessiz Güç · Kadın Tişört details"
-  ],
-  [
    "alt",
    "Wolflano Lider Asil Sessiz Güç · Kadın Tişört"
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -1762,6 +1198,10 @@
   ],
   [
    "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
    "Kapat"
   ],
   [
@@ -1771,10 +1211,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "hazir-kupa": [
@@ -1788,19 +1224,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -1812,23 +1236,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -1852,27 +1264,11 @@
   ],
   [
    "text",
-   "Write your idea and let Wolf design it, or design it yourself with your photo."
-  ],
-  [
-   "text",
-   "Your own photo · Ready graphics · Templates · What you see is what we print"
-  ],
-  [
-   "text",
    "Mağazada ara"
   ],
   [
    "text",
    "Giyim"
-  ],
-  [
-   "text",
-   "Mug"
-  ],
-  [
-   "text",
-   "Canvas"
   ],
   [
    "text",
@@ -1948,10 +1344,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Beyaz iç ve kulp"
   ],
   [
@@ -1961,10 +1353,6 @@
   [
    "text",
    "Kalp Ritmi"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -2016,10 +1404,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Beyaz iç ve kulp"
   ],
   [
@@ -2028,19 +1412,11 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Beyaz iç ve kulp"
   ],
   [
    "text",
    "Yılbaşı Krem Altın"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -2060,10 +1436,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Kırmızı iç ve kulp"
   ],
   [
@@ -2073,10 +1445,6 @@
   [
    "text",
    "My King 1 Fotoğraf"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -2108,10 +1476,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Beyaz iç ve kulp"
   ],
   [
@@ -2124,10 +1488,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Pembe iç ve kulp"
   ],
   [
@@ -2137,10 +1497,6 @@
   [
    "text",
    "Bursa İskender"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -2196,14 +1552,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -2236,14 +1584,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -2259,24 +1599,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -2287,244 +1611,84 @@
    "Dili Türkçe yap"
   ],
   [
-   "aria-label",
-   "Menu"
-  ],
-  [
    "placeholder",
    "Ara: kurt, Atatürk, kupa, İzmir…"
-  ],
-  [
-   "aria-label",
-   "6 Fotoğraf Kolaj · Fotoğraflı Kupa details"
   ],
   [
    "alt",
    "6 Fotoğraf Kolaj · Fotoğraflı Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Birlikte Büyüdük · Fotoğraflı Kupa details"
-  ],
-  [
    "alt",
    "Birlikte Büyüdük · Fotoğraflı Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Yılbaşı · Fotoğraflı Kupa details"
   ],
   [
    "alt",
    "Yılbaşı · Fotoğraflı Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Hoş Geldin 2027 · Fotoğraflı Kupa details"
-  ],
-  [
    "alt",
    "Hoş Geldin 2027 · Fotoğraflı Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "2027 · Fotoğraflı Renkli Kupa details"
   ],
   [
    "alt",
    "2027 · Fotoğraflı Renkli Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Güllü Harf · Kupa details"
-  ],
-  [
    "alt",
    "Güllü Harf · Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Kalp Ritmi · Kupa details"
   ],
   [
    "alt",
    "Kalp Ritmi · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Anneler Günü · Fotoğraflı Kupa details"
-  ],
-  [
    "alt",
    "Anneler Günü · Fotoğraflı Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "3 Kolaj · Fotoğraflı Kupa details"
   ],
   [
    "alt",
    "3 Kolaj · Fotoğraflı Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Seninle Her Yer Ev · Kalp Kulplu Kupa details"
-  ],
-  [
    "alt",
    "Seninle Her Yer Ev · Kalp Kulplu Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Birlikte Daha Güzel · Kupa details"
   ],
   [
    "alt",
    "Birlikte Daha Güzel · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Ev Senin Olabilir · Kupa details"
-  ],
-  [
    "alt",
    "Ev Senin Olabilir · Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Yılbaşı Krem Altın · Kupa details"
   ],
   [
    "alt",
    "Yılbaşı Krem Altın · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Hoşçakal 2026 · Fotoğraflı Kupa details"
-  ],
-  [
    "alt",
    "Hoşçakal 2026 · Fotoğraflı Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "2027 · Kupa details"
   ],
   [
    "alt",
    "2027 · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "My King 1 Fotoğraf · Kupa details"
-  ],
-  [
    "alt",
    "My King 1 Fotoğraf · Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "My King Kerem Kerem · Fotoğraflı Renkli Kupa details"
   ],
   [
    "alt",
    "My King Kerem Kerem · Fotoğraflı Renkli Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Renkli Kediler · Kupa details"
-  ],
-  [
    "alt",
    "Renkli Kediler · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Neyse N · Kupa details"
-  ],
-  [
    "alt",
    "Neyse N · Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Bursa İskender · Kupa details"
   ],
   [
    "alt",
@@ -2532,11 +1696,11 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
+   "Instagram"
   ],
   [
    "aria-label",
-   "Instagram"
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -2549,10 +1713,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "hazir-kanvas": [
@@ -2566,19 +1726,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -2590,23 +1738,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -2630,27 +1766,11 @@
   ],
   [
    "text",
-   "Write your idea and let Wolf design it, or design it yourself with your photo."
-  ],
-  [
-   "text",
-   "Your own photo · Ready graphics · Templates · What you see is what we print"
-  ],
-  [
-   "text",
    "Mağazada ara"
   ],
   [
    "text",
    "Giyim"
-  ],
-  [
-   "text",
-   "Mug"
-  ],
-  [
-   "text",
-   "Canvas"
   ],
   [
    "text",
@@ -3026,14 +2146,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -3066,14 +2178,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -3089,24 +2193,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -3117,244 +2205,84 @@
    "Dili Türkçe yap"
   ],
   [
-   "aria-label",
-   "Menu"
-  ],
-  [
    "placeholder",
    "Ara: kurt, Atatürk, kupa, İzmir…"
-  ],
-  [
-   "aria-label",
-   "İzmir Asansör · Kanvas Tablo details"
   ],
   [
    "alt",
    "İzmir Asansör · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Çeşme Kalesi · Kanvas Tablo details"
-  ],
-  [
    "alt",
    "Çeşme Kalesi · Kanvas Tablo"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Kızılelma ve Kurt · Kanvas Tablo details"
   ],
   [
    "alt",
    "Kızılelma ve Kurt · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Van Akdamar Adası · Kanvas Tablo details"
-  ],
-  [
    "alt",
    "Van Akdamar Adası · Kanvas Tablo"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Van Kalesi ve Kurt · Kanvas Tablo details"
   ],
   [
    "alt",
    "Van Kalesi ve Kurt · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Odunpazarı Evleri · Kanvas Tablo details"
-  ],
-  [
    "alt",
    "Odunpazarı Evleri · Kanvas Tablo"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Osmanlı Ordusu ve Kurt · Kanvas Tablo details"
   ],
   [
    "alt",
    "Osmanlı Ordusu ve Kurt · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Cengiz Han ve Kurt · Kanvas Tablo details"
-  ],
-  [
    "alt",
    "Cengiz Han ve Kurt · Kanvas Tablo"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Pelerinli Kurt Komutan · Kanvas Tablo details"
   ],
   [
    "alt",
    "Pelerinli Kurt Komutan · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Balıkçılar ve Kurt · Kanvas Tablo details"
-  ],
-  [
    "alt",
    "Balıkçılar ve Kurt · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "İzmir Saat Kulesi · Kanvas Tablo details"
+   "alt",
+   "İzmir Saat Kulesi · Kanvas Tablo"
   ],
   [
    "alt",
    "İzmir Saat Kulesi · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "İzmir Saat Kulesi · Kanvas Tablo details"
-  ],
-  [
    "alt",
-   "İzmir Saat Kulesi · Kanvas Tablo"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Alaçatı Sokakları · Kanvas Tablo details"
+   "Alaçatı Sokakları · Kanvas Tablo"
   ],
   [
    "alt",
    "Alaçatı Sokakları · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Alaçatı Sokakları · Kanvas Tablo details"
-  ],
-  [
-   "alt",
-   "Alaçatı Sokakları · Kanvas Tablo"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Yağlı Boya Kurt Portresi · Kanvas Tablo details"
-  ],
-  [
    "alt",
    "Yağlı Boya Kurt Portresi · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Yağlı Boya Kurt Portresi · Kanvas Tablo details"
-  ],
-  [
    "alt",
    "Yağlı Boya Kurt Portresi · Kanvas Tablo"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Fotoğraf Kolajı Simetrik · Kanvas Tablo details"
   ],
   [
    "alt",
    "Fotoğraf Kolajı Simetrik · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Fotoğraf Kolajı Serbest · Kanvas Tablo details"
-  ],
-  [
    "alt",
    "Fotoğraf Kolajı Serbest · Kanvas Tablo"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Fotoğraf Kolajı · Kanvas Tablo details"
-  ],
-  [
    "alt",
    "Fotoğraf Kolajı · Kanvas Tablo"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Bozkırda Akıncılar · Kanvas Tablo details"
   ],
   [
    "alt",
@@ -3362,11 +2290,11 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
+   "Instagram"
   ],
   [
    "aria-label",
-   "Instagram"
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -3379,10 +2307,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "sartlar": [
@@ -3396,19 +2320,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -3420,23 +2332,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -3548,14 +2448,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -3588,14 +2480,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -3611,24 +2495,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -3640,11 +2508,11 @@
   ],
   [
    "aria-label",
-   "Menu"
+   "Instagram"
   ],
   [
    "aria-label",
-   "Instagram"
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -3657,10 +2525,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "mesafeli": [
@@ -3674,19 +2538,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -3698,23 +2550,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -3926,14 +2766,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -3966,14 +2798,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -3989,24 +2813,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -4018,11 +2826,11 @@
   ],
   [
    "aria-label",
-   "Menu"
+   "Instagram"
   ],
   [
    "aria-label",
-   "Instagram"
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -4035,10 +2843,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "iade": [
@@ -4052,19 +2856,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -4076,23 +2868,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -4216,14 +2996,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -4256,14 +3028,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -4279,24 +3043,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -4308,11 +3056,11 @@
   ],
   [
    "aria-label",
-   "Menu"
+   "Instagram"
   ],
   [
    "aria-label",
-   "Instagram"
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -4325,10 +3073,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "kvkk": [
@@ -4342,19 +3086,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -4366,23 +3098,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -4574,14 +3294,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -4614,14 +3326,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -4637,24 +3341,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -4666,11 +3354,11 @@
   ],
   [
    "aria-label",
-   "Menu"
+   "Instagram"
   ],
   [
    "aria-label",
-   "Instagram"
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -4683,10 +3371,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "teslim": [
@@ -4700,19 +3384,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -4724,23 +3396,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -4884,15 +3544,7 @@
   ],
   [
    "text",
-   "Soon"
-  ],
-  [
-   "text",
    "Bornova Küçükpark"
-  ],
-  [
-   "text",
-   "Soon"
   ],
   [
    "text",
@@ -4900,15 +3552,7 @@
   ],
   [
    "text",
-   "Soon"
-  ],
-  [
-   "text",
    "Karşıyaka Alaybey"
-  ],
-  [
-   "text",
-   "Soon"
   ],
   [
    "text",
@@ -4916,15 +3560,7 @@
   ],
   [
    "text",
-   "Soon"
-  ],
-  [
-   "text",
    "Karşıyaka Mavişehir"
-  ],
-  [
-   "text",
-   "Soon"
   ],
   [
    "text",
@@ -4932,15 +3568,7 @@
   ],
   [
    "text",
-   "Soon"
-  ],
-  [
-   "text",
    "Konak Basmane"
-  ],
-  [
-   "text",
-   "Soon"
   ],
   [
    "text",
@@ -4948,23 +3576,11 @@
   ],
   [
    "text",
-   "Soon"
-  ],
-  [
-   "text",
    "Şirinyer Pazaryeri"
   ],
   [
    "text",
-   "Soon"
-  ],
-  [
-   "text",
    "Buca Üniversite karşısı"
-  ],
-  [
-   "text",
-   "Soon"
   ],
   [
    "text",
@@ -5060,14 +3676,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -5100,14 +3708,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -5123,24 +3723,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -5149,10 +3733,6 @@
   [
    "aria-label",
    "Dili Türkçe yap"
-  ],
-  [
-   "aria-label",
-   "Menu"
   ],
   [
    "aria-label",
@@ -5184,6 +3764,10 @@
   ],
   [
    "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
    "Kapat"
   ],
   [
@@ -5193,10 +3777,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "iletisim": [
@@ -5210,19 +3790,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -5234,23 +3802,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -5270,31 +3826,11 @@
   ],
   [
    "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Sipariş, baskı ve toplu sipariş için bize ulaş. En hızlı yanıtı WhatsApp'tan veririz."
   ],
   [
    "text",
-   "Phone"
-  ],
-  [
-   "text",
-   "WhatsApp"
-  ],
-  [
-   "text",
-   "E-mail"
-  ],
-  [
-   "text",
    "info@wolflano.com.tr"
-  ],
-  [
-   "text",
-   "Address"
   ],
   [
    "text",
@@ -5402,14 +3938,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -5442,14 +3970,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -5465,24 +3985,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -5494,15 +3998,7 @@
   ],
   [
    "aria-label",
-   "Menu"
-  ],
-  [
-   "aria-label",
    "Instagram"
-  ],
-  [
-   "aria-label",
-   "WhatsApp"
   ],
   [
    "aria-label",
@@ -5511,6 +4007,10 @@
   [
    "aria-label",
    "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -5523,10 +4023,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "yorumlar": [
@@ -5540,19 +4036,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -5564,23 +4048,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -5629,10 +4101,6 @@
   [
    "text",
    "· İzmir"
-  ],
-  [
-   "text",
-   "T-shirt"
   ],
   [
    "text",
@@ -5688,14 +4156,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -5728,14 +4188,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -5751,24 +4203,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -5777,10 +4213,6 @@
   [
    "aria-label",
    "Dili Türkçe yap"
-  ],
-  [
-   "aria-label",
-   "Menu"
   ],
   [
    "aria-label",
@@ -5844,6 +4276,10 @@
   ],
   [
    "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
    "Kapat"
   ],
   [
@@ -5853,10 +4289,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "atolye": [
@@ -5870,19 +4302,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -5894,23 +4314,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -6178,14 +4586,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -6218,14 +4618,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -6241,24 +4633,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -6267,10 +4643,6 @@
   [
    "aria-label",
    "Dili Türkçe yap"
-  ],
-  [
-   "aria-label",
-   "Menu"
   ],
   [
    "alt",
@@ -6294,6 +4666,10 @@
   ],
   [
    "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
    "Kapat"
   ],
   [
@@ -6303,10 +4679,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "kurumsal": [
@@ -6320,19 +4692,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -6344,23 +4704,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -6397,10 +4745,6 @@
   [
    "text",
    "Logonu stüdyoda tişört üstünde dene"
-  ],
-  [
-   "text",
-   "From 100 pcs"
   ],
   [
    "text",
@@ -6712,23 +5056,7 @@
   ],
   [
    "text",
-   "E-mail"
-  ],
-  [
-   "text",
-   "Phone"
-  ],
-  [
-   "text",
-   "Product"
-  ],
-  [
-   "text",
    "Toplam adet (en az 100)"
-  ],
-  [
-   "text",
-   "Colors"
   ],
   [
    "text",
@@ -6776,14 +5104,6 @@
   ],
   [
    "text",
-   "Front"
-  ],
-  [
-   "text",
-   "Back"
-  ],
-  [
-   "text",
    "Kol"
   ],
   [
@@ -6821,10 +5141,6 @@
   [
    "text",
    "Notunuz"
-  ],
-  [
-   "text",
-   "Website"
   ],
   [
    "text",
@@ -6888,14 +5204,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -6928,14 +5236,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -6951,24 +5251,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -6977,10 +5261,6 @@
   [
    "aria-label",
    "Dili Türkçe yap"
-  ],
-  [
-   "aria-label",
-   "Menu"
   ],
   [
    "alt",
@@ -7012,6 +5292,10 @@
   ],
   [
    "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
    "Kapat"
   ],
   [
@@ -7021,10 +5305,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "koleksiyon": [
@@ -7038,19 +5318,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -7062,23 +5330,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -7115,10 +5371,6 @@
   [
    "text",
    "Toptan teklif iste"
-  ],
-  [
-   "text",
-   "Categories"
   ],
   [
    "text",
@@ -7179,18 +5431,6 @@
   [
    "text",
    "Hepsi"
-  ],
-  [
-   "text",
-   "Women"
-  ],
-  [
-   "text",
-   "Men"
-  ],
-  [
-   "text",
-   "Kids"
   ],
   [
    "text",
@@ -8906,10 +7146,6 @@
   ],
   [
    "text",
-   "Choose a personal product"
-  ],
-  [
-   "text",
    "WOLF"
   ],
   [
@@ -8946,14 +7182,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -8986,14 +7214,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -9009,24 +7229,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -9035,10 +7239,6 @@
   [
    "aria-label",
    "Dili Türkçe yap"
-  ],
-  [
-   "aria-label",
-   "Menu"
   ],
   [
    "aria-label",
@@ -9314,6 +7514,10 @@
   ],
   [
    "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
    "Kapat"
   ],
   [
@@ -9323,10 +7527,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "kurdun": [
@@ -9340,19 +7540,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -9364,23 +7552,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -9444,10 +7620,6 @@
   ],
   [
    "text",
-   "Explore the collection"
-  ],
-  [
-   "text",
    "03 · Simge"
   ],
   [
@@ -9481,10 +7653,6 @@
   [
    "text",
    "Börkün uzunluğu ve süsü sahibinin makamını gösterirdi. Wolflano'nun \"logoya değil, kumaşa para öde\" anlayışı da aynı yerden gelir: Önce dayanıklılık, rahatlık ve sade bir duruş."
-  ],
-  [
-   "text",
-   "Explore the collection"
   ],
   [
    "text",
@@ -9568,14 +7736,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -9608,14 +7768,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -9631,24 +7783,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -9657,10 +7793,6 @@
   [
    "aria-label",
    "Dili Türkçe yap"
-  ],
-  [
-   "aria-label",
-   "Menu"
   ],
   [
    "alt",
@@ -9692,6 +7824,10 @@
   ],
   [
    "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
    "Kapat"
   ],
   [
@@ -9701,10 +7837,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "hakkimizda": [
@@ -9718,19 +7850,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -9742,23 +7862,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -9771,10 +7879,6 @@
   [
    "text",
    "Ana sayfa"
-  ],
-  [
-   "text",
-   "Roots & Spirit"
   ],
   [
    "text",
@@ -9818,10 +7922,6 @@
   ],
   [
    "text",
-   "Patience"
-  ],
-  [
-   "text",
    "Doğru an, bekleyenindir. Acele etmeden, emin adımlarla."
   ],
   [
@@ -9830,19 +7930,11 @@
   ],
   [
    "text",
-   "Justice"
-  ],
-  [
-   "text",
    "Güç, hakkı koruyanındır. Her müşteriye aynı özen, aynı kalite."
   ],
   [
    "text",
    "III"
-  ],
-  [
-   "text",
-   "Loyalty"
   ],
   [
    "text",
@@ -9879,10 +7971,6 @@
   [
    "text",
    "Gerçek güç, zorluklar veya haksızlıklar karşısında sesini yükseltmek değil; kaliteni, duruşunu ve adalete olan inancını en üst seviyeye çıkarmaktır. Hayatın acı tecrübelerinden ve yaşanmışlıklarından süzülüp gelen bu vizyon, her detayında İtalyan tasarım anlayışının inceliğini, zamansız stilini ve güçlendirilmiş dikiş kalitesini barındırır."
-  ],
-  [
-   "text",
-   "Our promise"
   ],
   [
    "text",
@@ -9970,14 +8058,6 @@
   ],
   [
    "text",
-   "Explore the collection"
-  ],
-  [
-   "text",
-   "Design it yourself"
-  ],
-  [
-   "text",
    "WOLF"
   ],
   [
@@ -10014,14 +8094,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -10054,14 +8126,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -10077,24 +8141,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -10106,11 +8154,11 @@
   ],
   [
    "aria-label",
-   "Menu"
+   "Instagram"
   ],
   [
    "aria-label",
-   "Instagram"
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -10123,10 +8171,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "tasarla": [
@@ -10140,19 +8184,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -10164,23 +8196,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -10196,10 +8216,6 @@
   ],
   [
    "text",
-   "Design it yourself"
-  ],
-  [
-   "text",
    "1. Adım"
   ],
   [
@@ -10208,43 +8224,11 @@
   ],
   [
    "text",
-   "Choose a personal product"
-  ],
-  [
-   "text",
-   "Single item · design it yourself"
-  ],
-  [
-   "text",
-   "Choose a wholesale product"
-  ],
-  [
-   "text",
-   "For companies · from 100 pcs"
-  ],
-  [
-   "text",
    "Baskı teknolojimiz"
   ],
   [
    "text",
    "Tümü"
-  ],
-  [
-   "text",
-   "Women"
-  ],
-  [
-   "text",
-   "Men"
-  ],
-  [
-   "text",
-   "Kids"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -10277,10 +8261,6 @@
   [
    "text",
    "Kadın Ağır Fermuarlı Kapüşonlu 440g"
-  ],
-  [
-   "text",
-   "Women's Cropped Scuba Half-Zip"
   ],
   [
    "text",
@@ -10416,14 +8396,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -10456,14 +8428,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -10479,24 +8443,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -10508,31 +8456,15 @@
   ],
   [
    "aria-label",
-   "Menu"
-  ],
-  [
-   "aria-label",
    "Ürün türü"
   ],
   [
-   "aria-label",
-   "Erkek Boxy Tişört 240g details"
-  ],
-  [
    "alt",
-   "Erkek Boxy Tişört 240g – Melanj gri baskıya uygun"
+   "Erkek Boxy Tişört 240g – Safir mavi baskıya uygun"
   ],
   [
    "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -10563,24 +8495,12 @@
    "Çimen yeşili"
   ],
   [
-   "aria-label",
-   "Kadın Boxy Tişört 240g details"
-  ],
-  [
    "alt",
-   "Kadın Boxy Tişört 240g – Çimen yeşili baskıya uygun"
+   "Kadın Boxy Tişört 240g – Siyah baskıya uygun"
   ],
   [
    "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -10611,24 +8531,12 @@
    "Çimen yeşili"
   ],
   [
-   "aria-label",
-   "Erkek Boxy Tişört 280g details"
-  ],
-  [
    "alt",
-   "Erkek Boxy Tişört 280g – Koyu kahve baskıya uygun"
+   "Erkek Boxy Tişört 280g – Koyu orman yeşili baskıya uygun"
   ],
   [
    "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -10655,28 +8563,12 @@
    "Toz mavi"
   ],
   [
-   "aria-label",
-   "Terracotta"
-  ],
-  [
-   "aria-label",
-   "Kadın Boxy Tişört 280g details"
-  ],
-  [
    "alt",
-   "Kadın Boxy Tişört 280g – Siyah baskıya uygun"
+   "Kadın Boxy Tişört 280g – Toz mavi baskıya uygun"
   ],
   [
    "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -10707,14 +8599,6 @@
    "Toz mavi"
   ],
   [
-   "aria-label",
-   "Terracotta"
-  ],
-  [
-   "aria-label",
-   "Erkek Ağır Fermuarlı Kapüşonlu 440g details"
-  ],
-  [
    "alt",
    "Erkek Ağır Fermuarlı Kapüşonlu 440g – Gri mavi baskıya uygun"
   ],
@@ -10723,48 +8607,12 @@
    "Renk"
   ],
   [
-   "aria-label",
-   "Light grey"
-  ],
-  [
-   "aria-label",
-   "Grey blue"
-  ],
-  [
-   "aria-label",
-   "Dark red"
-  ],
-  [
-   "aria-label",
-   "Kadın Ağır Fermuarlı Kapüşonlu 440g details"
-  ],
-  [
    "alt",
-   "Kadın Ağır Fermuarlı Kapüşonlu 440g – Gri mavi baskıya uygun"
+   "Kadın Ağır Fermuarlı Kapüşonlu 440g – Koyu kırmızı baskıya uygun"
   ],
   [
    "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "Pink"
-  ],
-  [
-   "aria-label",
-   "Light grey"
-  ],
-  [
-   "aria-label",
-   "Grey blue"
-  ],
-  [
-   "aria-label",
-   "Dark red"
-  ],
-  [
-   "aria-label",
-   "Women's Cropped Scuba Half-Zip details"
   ],
   [
    "alt",
@@ -10775,44 +8623,12 @@
    "Renk"
   ],
   [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
-  ],
-  [
-   "aria-label",
-   "Pink"
-  ],
-  [
-   "aria-label",
-   "Dark navy"
-  ],
-  [
-   "aria-label",
-   "Erkek Ağır Sweatshirt 370g details"
-  ],
-  [
    "alt",
-   "Erkek Ağır Sweatshirt 370g – Siyah baskıya uygun"
+   "Erkek Ağır Sweatshirt 370g – Melanj gri baskıya uygun"
   ],
   [
    "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Navy"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -10831,28 +8647,12 @@
    "Kayısı"
   ],
   [
-   "aria-label",
-   "Kadın Ağır Sweatshirt 370g details"
-  ],
-  [
    "alt",
-   "Kadın Ağır Sweatshirt 370g – Melanj gri baskıya uygun"
+   "Kadın Ağır Sweatshirt 370g – Lacivert baskıya uygun"
   ],
   [
    "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Navy"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -10875,20 +8675,12 @@
    "Leylak"
   ],
   [
-   "aria-label",
-   "Erkek Oversize Polo 240g details"
-  ],
-  [
    "alt",
-   "Erkek Oversize Polo 240g – Açık haki baskıya uygun"
+   "Erkek Oversize Polo 240g – Antrasit baskıya uygun"
   ],
   [
    "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
   ],
   [
    "aria-label",
@@ -10901,10 +8693,6 @@
   [
    "aria-label",
    "Antrasit"
-  ],
-  [
-   "aria-label",
-   "Kadın Oversize Polo 240g details"
   ],
   [
    "alt",
@@ -10916,10 +8704,6 @@
   ],
   [
    "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
    "Bej"
   ],
   [
@@ -10931,88 +8715,44 @@
    "Antrasit"
   ],
   [
-   "aria-label",
-   "Süblimasyon kupa details"
-  ],
-  [
    "alt",
    "Süblimasyon kupa – Beyaz baskıya uygun"
-  ],
-  [
-   "aria-label",
-   "Renkli kupa details"
   ],
   [
    "alt",
    "Renkli kupa – Siyah baskıya uygun"
   ],
   [
-   "aria-label",
-   "Renkli kupa details"
-  ],
-  [
    "alt",
    "Renkli kupa – Açık mavi baskıya uygun"
-  ],
-  [
-   "aria-label",
-   "Renkli kupa details"
   ],
   [
    "alt",
    "Renkli kupa – Kırmızı baskıya uygun"
   ],
   [
-   "aria-label",
-   "Renkli kupa details"
-  ],
-  [
    "alt",
    "Renkli kupa – Sarı baskıya uygun"
-  ],
-  [
-   "aria-label",
-   "Renkli kupa details"
   ],
   [
    "alt",
    "Renkli kupa – Pembe baskıya uygun"
   ],
   [
-   "aria-label",
-   "Kalp kulplu kupa details"
-  ],
-  [
    "alt",
    "Kalp kulplu kupa – Kırmızı baskıya uygun"
-  ],
-  [
-   "aria-label",
-   "Siyah panelli kupa details"
   ],
   [
    "alt",
    "Siyah panelli kupa – Siyah baskıya uygun"
   ],
   [
-   "aria-label",
-   "Sihirli kupa details"
-  ],
-  [
    "alt",
    "Sihirli kupa – Siyah baskıya uygun"
   ],
   [
-   "aria-label",
-   "Canvas tablo 35 × 50 details"
-  ],
-  [
    "alt",
    "Canvas tablo 35 × 50 baskıya uygun"
-  ],
-  [
-   "aria-label",
-   "Canvas tablo 50 × 70 details"
   ],
   [
    "alt",
@@ -11021,6 +8761,10 @@
   [
    "aria-label",
    "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -11033,10 +8777,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "hediye": [
@@ -11050,19 +8790,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -11074,23 +8802,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -11114,27 +8830,11 @@
   ],
   [
    "text",
-   "Write your idea and let Wolf design it, or design it yourself with your photo."
-  ],
-  [
-   "text",
-   "Your own photo · Ready graphics · Templates · What you see is what we print"
-  ],
-  [
-   "text",
    "Mağazada ara"
   ],
   [
    "text",
    "Giyim"
-  ],
-  [
-   "text",
-   "Mug"
-  ],
-  [
-   "text",
-   "Canvas"
   ],
   [
    "text",
@@ -11210,10 +8910,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Beyaz iç ve kulp"
   ],
   [
@@ -11223,10 +8919,6 @@
   [
    "text",
    "Kalp Ritmi"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -11278,10 +8970,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Beyaz iç ve kulp"
   ],
   [
@@ -11290,19 +8978,11 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Beyaz iç ve kulp"
   ],
   [
    "text",
    "Yılbaşı Krem Altın"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -11322,10 +9002,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Kırmızı iç ve kulp"
   ],
   [
@@ -11335,10 +9011,6 @@
   [
    "text",
    "My King 1 Fotoğraf"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -11370,10 +9042,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Beyaz iç ve kulp"
   ],
   [
@@ -11386,10 +9054,6 @@
   ],
   [
    "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Pembe iç ve kulp"
   ],
   [
@@ -11399,10 +9063,6 @@
   [
    "text",
    "Bursa İskender"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -11458,14 +9118,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -11498,14 +9150,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -11521,24 +9165,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -11549,244 +9177,84 @@
    "Dili Türkçe yap"
   ],
   [
-   "aria-label",
-   "Menu"
-  ],
-  [
    "placeholder",
    "Ara: kurt, Atatürk, kupa, İzmir…"
-  ],
-  [
-   "aria-label",
-   "6 Fotoğraf Kolaj · Fotoğraflı Kupa details"
   ],
   [
    "alt",
    "6 Fotoğraf Kolaj · Fotoğraflı Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Birlikte Büyüdük · Fotoğraflı Kupa details"
-  ],
-  [
    "alt",
    "Birlikte Büyüdük · Fotoğraflı Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Yılbaşı · Fotoğraflı Kupa details"
   ],
   [
    "alt",
    "Yılbaşı · Fotoğraflı Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Hoş Geldin 2027 · Fotoğraflı Kupa details"
-  ],
-  [
    "alt",
    "Hoş Geldin 2027 · Fotoğraflı Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "2027 · Fotoğraflı Renkli Kupa details"
   ],
   [
    "alt",
    "2027 · Fotoğraflı Renkli Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Güllü Harf · Kupa details"
-  ],
-  [
    "alt",
    "Güllü Harf · Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Kalp Ritmi · Kupa details"
   ],
   [
    "alt",
    "Kalp Ritmi · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Anneler Günü · Fotoğraflı Kupa details"
-  ],
-  [
    "alt",
    "Anneler Günü · Fotoğraflı Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "3 Kolaj · Fotoğraflı Kupa details"
   ],
   [
    "alt",
    "3 Kolaj · Fotoğraflı Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Seninle Her Yer Ev · Kalp Kulplu Kupa details"
-  ],
-  [
    "alt",
    "Seninle Her Yer Ev · Kalp Kulplu Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Birlikte Daha Güzel · Kupa details"
   ],
   [
    "alt",
    "Birlikte Daha Güzel · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Ev Senin Olabilir · Kupa details"
-  ],
-  [
    "alt",
    "Ev Senin Olabilir · Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Yılbaşı Krem Altın · Kupa details"
   ],
   [
    "alt",
    "Yılbaşı Krem Altın · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Hoşçakal 2026 · Fotoğraflı Kupa details"
-  ],
-  [
    "alt",
    "Hoşçakal 2026 · Fotoğraflı Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "2027 · Kupa details"
   ],
   [
    "alt",
    "2027 · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "My King 1 Fotoğraf · Kupa details"
-  ],
-  [
    "alt",
    "My King 1 Fotoğraf · Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "My King Kerem Kerem · Fotoğraflı Renkli Kupa details"
   ],
   [
    "alt",
    "My King Kerem Kerem · Fotoğraflı Renkli Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Renkli Kediler · Kupa details"
-  ],
-  [
    "alt",
    "Renkli Kediler · Kupa"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Neyse N · Kupa details"
-  ],
-  [
    "alt",
    "Neyse N · Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Bursa İskender · Kupa details"
   ],
   [
    "alt",
@@ -11794,11 +9262,11 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
+   "Instagram"
   ],
   [
    "aria-label",
-   "Instagram"
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -11811,10 +9279,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "sepet": [
@@ -11837,10 +9301,6 @@
   [
    "text",
    "En çok tercih edilen modellere göz at."
-  ],
-  [
-   "text",
-   "Start shopping"
   ],
   [
    "text",
@@ -11948,14 +9408,6 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
-  ],
-  [
-   "text",
-   "Contact"
-  ],
-  [
-   "text",
    "Teslim noktaları"
   ],
   [
@@ -11988,14 +9440,6 @@
   ],
   [
    "text",
-   "Admin"
-  ],
-  [
-   "text",
-   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
-  ],
-  [
-   "text",
    "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
   ],
   [
@@ -12011,24 +9455,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -12039,32 +9467,12 @@
    "Dili Türkçe yap"
   ],
   [
-   "aria-label",
-   "Menu"
-  ],
-  [
-   "aria-label",
-   "Wolflano Wolf Emekli · Kadın Tişört details"
-  ],
-  [
    "alt",
    "Wolflano Wolf Emekli · Kadın Tişört"
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -12093,10 +9501,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Wolflano Wolf · Kadın Tişört details"
   ],
   [
    "alt",
@@ -12104,19 +9508,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -12145,10 +9537,6 @@
   [
    "aria-label",
    "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "Wolflano NİNOVA · Kadın Tişört details"
   ],
   [
    "alt",
@@ -12156,19 +9544,7 @@
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -12199,28 +9575,12 @@
    "Safir mavi"
   ],
   [
-   "aria-label",
-   "Wolflano A · Kadın Tişört details"
-  ],
-  [
    "alt",
    "Wolflano A · Kadın Tişört"
   ],
   [
    "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
    "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
   ],
   [
    "aria-label",
@@ -12256,6 +9616,10 @@
   ],
   [
    "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
    "Kapat"
   ],
   [
@@ -12265,10 +9629,6 @@
   [
    "aria-label",
    "Aybüke: yardım"
-  ],
-  [
-   "aria-label",
-   "Çerez tercihi"
   ]
  ],
  "hesap": [
@@ -12282,19 +9642,7 @@
   ],
   [
    "text",
-   "Home"
-  ],
-  [
-   "text",
    "Jewelry"
-  ],
-  [
-   "text",
-   "Store"
-  ],
-  [
-   "text",
-   "Design it yourself"
   ],
   [
    "text",
@@ -12306,23 +9654,11 @@
   ],
   [
    "text",
-   "Wholesale Collection"
-  ],
-  [
-   "text",
    "Teslimat noktaları"
   ],
   [
    "text",
    "Kurdun İzinde"
-  ],
-  [
-   "text",
-   "About us"
-  ],
-  [
-   "text",
-   "Contact"
   ],
   [
    "text",
@@ -12398,18 +9734,6 @@
   ],
   [
    "text",
-   "T-shirt"
-  ],
-  [
-   "text",
-   "Sweatshirt"
-  ],
-  [
-   "text",
-   "Mug"
-  ],
-  [
-   "text",
    "Canvas"
   ],
   [
@@ -12470,10 +9794,6 @@
   ],
   [
    "text",
-   "Bank transfer / EFT"
-  ],
-  [
-   "text",
    "ile güvenli ödeme"
   ],
   [
@@ -12483,10 +9803,6 @@
   [
    "text",
    "siparişe özel üretim"
-  ],
-  [
-   "text",
-   "Why Wolflano?"
   ],
   [
    "text",
@@ -12542,14 +9858,6 @@
   ],
   [
    "text",
-   "Featured"
-  ],
-  [
-   "text",
-   "See all"
-  ],
-  [
-   "text",
    "Babamın Kızı"
   ],
   [
@@ -12558,19 +9866,11 @@
   ],
   [
    "text",
-   "STANDARD"
-  ],
-  [
-   "text",
    "Babamın Oğlu"
   ],
   [
    "text",
    "Çocuk Tişört"
-  ],
-  [
-   "text",
-   "STANDARD"
   ],
   [
    "text",
@@ -12606,15 +9906,7 @@
   ],
   [
    "text",
-   "T-shirt"
-  ],
-  [
-   "text",
    "Kadın, erkek, çocuk"
-  ],
-  [
-   "text",
-   "Mug"
   ],
   [
    "text",
@@ -12627,10 +9919,6 @@
   [
    "text",
    "35×50 ve 50×70"
-  ],
-  [
-   "text",
-   "Sweatshirt"
   ],
   [
    "text",
@@ -12650,15 +9938,7 @@
   ],
   [
    "text",
-   "Add to cart"
-  ],
-  [
-   "text",
    "Hemen tasarla"
-  ],
-  [
-   "text",
-   "Ready-made designs"
   ],
   [
    "text",
@@ -12730,11 +10010,473 @@
   ],
   [
    "text",
-   "© 2026 WOLFLANO. All rights reserved."
+   "Teslim noktaları"
   ],
   [
    "text",
-   "Contact"
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Bayi girişi"
+  ],
+  [
+   "text",
+   "Yorumlar"
+  ],
+  [
+   "text",
+   "Kullanım şartları"
+  ],
+  [
+   "text",
+   "Mesafeli satış"
+  ],
+  [
+   "text",
+   "İade"
+  ],
+  [
+   "text",
+   "KVKK"
+  ],
+  [
+   "text",
+   "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
+  ],
+  [
+   "text",
+   "Ayrıntılar"
+  ],
+  [
+   "text",
+   "Kabul et"
+  ],
+  [
+   "text",
+   "Reddet"
+  ],
+  [
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
+  ],
+  [
+   "title",
+   "Türkçe"
+  ],
+  [
+   "aria-label",
+   "Dili Türkçe yap"
+  ],
+  [
+   "alt",
+   "Ağır pamuk tişört giyen kadın ve erkek modeller"
+  ],
+  [
+   "alt",
+   "Babamın Kızı · Çocuk Tişört"
+  ],
+  [
+   "alt",
+   "Babamın Oğlu · Çocuk Tişört"
+  ],
+  [
+   "alt",
+   "Tanrı Haldi · Fotoğraflı Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "6 Fotoğraf Kolaj · Fotoğraflı Kupa"
+  ],
+  [
+   "alt",
+   "Canvas tablo"
+  ],
+  [
+   "alt",
+   "Elde tutulan Trabzon Hamsi baskılı kupa"
+  ],
+  [
+   "aria-label",
+   "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
+   "Kapat"
+  ],
+  [
+   "aria-label",
+   "Aybüke"
+  ],
+  [
+   "aria-label",
+   "Aybüke: yardım"
+  ]
+ ],
+ "hazir": [
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Jewelry"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Kurumsal"
+  ],
+  [
+   "text",
+   "Teslimat noktaları"
+  ],
+  [
+   "text",
+   "Kurdun İzinde"
+  ],
+  [
+   "text",
+   "TR"
+  ],
+  [
+   "text",
+   "Siparişler 1-2 iş gününde kargoya verilir"
+  ],
+  [
+   "text",
+   "Ana sayfa"
+  ],
+  [
+   "text",
+   "STORE"
+  ],
+  [
+   "text",
+   "Paranı savurma, logo algısına değil kumaşa öde."
+  ],
+  [
+   "text",
+   "240 gr tişört · 240 gr polo · 370 gr sweatshirt"
+  ],
+  [
+   "text",
+   "İtalyan estetiği · Wolflano karakteri"
+  ],
+  [
+   "text",
+   "Mağazada ara"
+  ],
+  [
+   "text",
+   "Giyim"
+  ],
+  [
+   "text",
+   "Jewelry"
+  ],
+  [
+   "text",
+   "Tümü"
+  ],
+  [
+   "text",
+   "Babamın Kızı"
+  ],
+  [
+   "text",
+   "Çocuk Tişört"
+  ],
+  [
+   "text",
+   "Babamın Oğlu"
+  ],
+  [
+   "text",
+   "Çocuk Tişört"
+  ],
+  [
+   "text",
+   "Tanrı Haldi"
+  ],
+  [
+   "text",
+   "Fotoğraflı Kadın Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "My King"
+  ],
+  [
+   "text",
+   "Kadın Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Yüzük Tarih"
+  ],
+  [
+   "text",
+   "Kadın Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Yakalık Tarih"
+  ],
+  [
+   "text",
+   "Kadın Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Kral Avda"
+  ],
+  [
+   "text",
+   "Kadın Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Aslan Bileklik"
+  ],
+  [
+   "text",
+   "Erkek Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Urartu Kalkan"
+  ],
+  [
+   "text",
+   "Erkek Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Urartu Tuşba"
+  ],
+  [
+   "text",
+   "Fotoğraflı Erkek Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Tuşba Urartu Tuşba"
+  ],
+  [
+   "text",
+   "Fotoğraflı Erkek Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Lider Bağımsız Korkusuz"
+  ],
+  [
+   "text",
+   "Fotoğraflı Erkek Sweatshirt"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Wolf Lano Pembe Plaka"
+  ],
+  [
+   "text",
+   "Fotoğraflı Kadın Sweatshirt"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Wolf Lano Mavi Plaka"
+  ],
+  [
+   "text",
+   "Fotoğraflı Kadın Sweatshirt"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "I Love You"
+  ],
+  [
+   "text",
+   "Kadın Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Wolflano"
+  ],
+  [
+   "text",
+   "Fotoğraflı Erkek Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Kurt Başlı Wolflano"
+  ],
+  [
+   "text",
+   "Erkek Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Wolf"
+  ],
+  [
+   "text",
+   "Kadın Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Wolflano Lider"
+  ],
+  [
+   "text",
+   "Erkek Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Wolflano Lider Asil Sessiz Güç"
+  ],
+  [
+   "text",
+   "Kadın Tişört"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Daha fazla göster"
+  ],
+  [
+   "text",
+   "(153 ürün daha)"
+  ],
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Uygulamayı telefonuna ekle"
+  ],
+  [
+   "text",
+   "info@wolflano.com.tr"
+  ],
+  [
+   "text",
+   "Mansuroğlu Mah. 273/2 Sok. No: 4 Daire: 20 · Bayraklı İzmir, Türkiye"
+  ],
+  [
+   "text",
+   "Güvenli bağlantı (SSL)"
+  ],
+  [
+   "text",
+   "Ödeme: Havale / EFT"
+  ],
+  [
+   "text",
+   "Hatalı üretimde ücretsiz yenileme ·"
+  ],
+  [
+   "text",
+   "iade koşulları"
   ],
   [
    "text",
@@ -12770,11 +10512,665 @@
   ],
   [
    "text",
-   "Admin"
+   "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
+  ],
+  [
+   "text",
+   "Ayrıntılar"
+  ],
+  [
+   "text",
+   "Kabul et"
+  ],
+  [
+   "text",
+   "Reddet"
   ],
   [
    "text",
    "Ben Aybüke. Size nasıl yardımcı olabilirim?"
+  ],
+  [
+   "title",
+   "Türkçe"
+  ],
+  [
+   "aria-label",
+   "Dili Türkçe yap"
+  ],
+  [
+   "placeholder",
+   "Ara: kurt, Atatürk, kupa, İzmir…"
+  ],
+  [
+   "alt",
+   "Babamın Kızı · Çocuk Tişört"
+  ],
+  [
+   "alt",
+   "Babamın Oğlu · Çocuk Tişört"
+  ],
+  [
+   "alt",
+   "Tanrı Haldi · Fotoğraflı Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "My King · Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Yüzük Tarih · Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Yakalık Tarih · Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Kral Avda · Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Aslan Bileklik · Erkek Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Urartu Kalkan · Erkek Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Urartu Tuşba · Fotoğraflı Erkek Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Tuşba Urartu Tuşba · Fotoğraflı Erkek Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Lider Bağımsız Korkusuz · Fotoğraflı Erkek Sweatshirt"
+  ],
+  [
+   "alt",
+   "Wolf Lano Pembe Plaka · Fotoğraflı Kadın Sweatshirt"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Adaçayı yeşili"
+  ],
+  [
+   "alt",
+   "Wolf Lano Mavi Plaka · Fotoğraflı Kadın Sweatshirt"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Adaçayı yeşili"
+  ],
+  [
+   "alt",
+   "I Love You · Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Wolflano · Fotoğraflı Erkek Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Kurt Başlı Wolflano · Erkek Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Wolf · Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Wolflano Lider · Erkek Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "alt",
+   "Wolflano Lider Asil Sessiz Güç · Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "aria-label",
+   "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
+   "Kapat"
+  ],
+  [
+   "aria-label",
+   "Aybüke"
+  ],
+  [
+   "aria-label",
+   "Aybüke: yardım"
+  ]
+ ],
+ "p-smwm5mn2xvqo": [
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Jewelry"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Kurumsal"
+  ],
+  [
+   "text",
+   "Teslimat noktaları"
+  ],
+  [
+   "text",
+   "Kurdun İzinde"
+  ],
+  [
+   "text",
+   "TR"
+  ],
+  [
+   "text",
+   "Siparişler 1-2 iş gününde kargoya verilir"
+  ],
+  [
+   "text",
+   "Ana sayfa"
+  ],
+  [
+   "text",
+   "Wolflano teslimat"
+  ],
+  [
+   "text",
+   "Teslim noktaları"
+  ],
+  [
+   "text",
+   "Üretim ve tasarım süreçlerimizi kendi atölyemizden çevrim içi yürütüyoruz; mağazamız yok. Kargo gönderiminin yanı sıra siparişini İzmir'deki anlaşmalı teslim noktalarımızdan elden teslim alabilirsin."
+  ],
+  [
+   "text",
+   "How does it work?"
+  ],
+  [
+   "text",
+   "Siparişini ver, teslim noktanı seç"
+  ],
+  [
+   "text",
+   "Ödeme sırasında sana en yakın noktayı seçersin; adres yazman gerekmez."
+  ],
+  [
+   "text",
+   "Hazır olunca haber veririz"
+  ],
+  [
+   "text",
+   "Paketin noktaya ulaştığında e-postayla bildiririz: noktanın adresi, çalışma saatleri ve sipariş numaran."
+  ],
+  [
+   "text",
+   "Gel, kontrol et, teslim al"
+  ],
+  [
+   "text",
+   "Sipariş numaranı söylemen yeterli. Nokta ücreti ürün başına ₺25; teslim alırken noktaya ödenir, sipariş tutarına eklenmez."
+  ],
+  [
+   "text",
+   "Gelemiyor musun?"
+  ],
+  [
+   "text",
+   "Noktayı ara, kuryeyle kapına getirsin. Kurye ücreti teslimde noktaya ödenir."
+  ],
+  [
+   "text",
+   "Teslim aldım"
+  ],
+  [
+   "text",
+   "Ürünü kontrol edip e-postadaki"
+  ],
+  [
+   "text",
+   "Teslim aldım"
+  ],
+  [
+   "text",
+   "düğmesine bas. Bir sorun varsa basmadan önce bize yaz."
+  ],
+  [
+   "text",
+   "Pazar günleri teslimat yapılmaz."
+  ],
+  [
+   "text",
+   "Anlaşmalı teslim noktalarımız"
+  ],
+  [
+   "text",
+   "Bayraklı · Atlas İletişim"
+  ],
+  [
+   "text",
+   "Manavkuyu Mah. Mustafa Kemal Cad. No: 145/A · Bayraklı"
+  ],
+  [
+   "text",
+   "Pazartesi–Cumartesi 10.00–20.00"
+  ],
+  [
+   "text",
+   "Yol tarifi"
+  ],
+  [
+   "text",
+   "Ara"
+  ],
+  [
+   "text",
+   "Harita"
+  ],
+  [
+   "text",
+   "Bayraklı-Turpa Enes Emlak"
+  ],
+  [
+   "text",
+   "Manavkuyu mah. 245 sok. Derya Sitesi · Bayraklı"
+  ],
+  [
+   "text",
+   "Hafta içi ve cumartesi 09:30 - 17:30"
+  ],
+  [
+   "text",
+   "Yol tarifi"
+  ],
+  [
+   "text",
+   "Ara"
+  ],
+  [
+   "text",
+   "Harita"
+  ],
+  [
+   "text",
+   "Yakında açılacak teslim noktaları"
+  ],
+  [
+   "text",
+   "Bornova Merkez"
+  ],
+  [
+   "text",
+   "Bornova Küçükpark"
+  ],
+  [
+   "text",
+   "Bayraklı Adliye karşısı"
+  ],
+  [
+   "text",
+   "Karşıyaka Alaybey"
+  ],
+  [
+   "text",
+   "Karşıyaka Bostanlı"
+  ],
+  [
+   "text",
+   "Karşıyaka Mavişehir"
+  ],
+  [
+   "text",
+   "Alsancak Kordon"
+  ],
+  [
+   "text",
+   "Konak Basmane"
+  ],
+  [
+   "text",
+   "Gaziemir Merkez"
+  ],
+  [
+   "text",
+   "Şirinyer Pazaryeri"
+  ],
+  [
+   "text",
+   "Buca Üniversite karşısı"
+  ],
+  [
+   "text",
+   "Bu semtlerde anlaşmalarımız sürüyor. O zamana kadar en yakın açık noktadan teslim alabilirsin."
+  ],
+  [
+   "text",
+   "Teslim noktamız olmak ister misin?"
+  ],
+  [
+   "text",
+   "Telefoncu, fotoğrafçı ya da benzeri bir dükkânın varsa Wolflano teslim noktası olabilirsin: paketleri saklar, müşteriye verirsin; nokta ücreti ve kurye ücreti senindir."
+  ],
+  [
+   "text",
+   "Teslimat Noktası Başvuru Formu"
+  ],
+  [
+   "text",
+   "Siparişlerimizin müşterilerimize güvenle ulaşması için iş ortağımız olmak ister misiniz? Formu doldurun, ekibimiz WhatsApp üzerinden sizinle iletişime geçsin."
+  ],
+  [
+   "text",
+   "İşletme / Dükkan Adı *"
+  ],
+  [
+   "text",
+   "Yetkili Adı Soyadı *"
+  ],
+  [
+   "text",
+   "Telefon Numarası (WhatsApp) *"
+  ],
+  [
+   "text",
+   "Faaliyet Alanı *"
+  ],
+  [
+   "text",
+   "İlçe ve Mahalle *"
+  ],
+  [
+   "text",
+   "Açık Adres *"
+  ],
+  [
+   "text",
+   "Çalışma Gün ve Saatleri *"
+  ],
+  [
+   "text",
+   "Eklemek İstedikleriniz (İsteğe Bağlı)"
+  ],
+  [
+   "text",
+   "Başvuruyu Gönder"
+  ],
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Uygulamayı telefonuna ekle"
+  ],
+  [
+   "text",
+   "info@wolflano.com.tr"
+  ],
+  [
+   "text",
+   "Mansuroğlu Mah. 273/2 Sok. No: 4 Daire: 20 · Bayraklı İzmir, Türkiye"
+  ],
+  [
+   "text",
+   "Güvenli bağlantı (SSL)"
+  ],
+  [
+   "text",
+   "Ödeme: Havale / EFT"
+  ],
+  [
+   "text",
+   "Hatalı üretimde ücretsiz yenileme ·"
+  ],
+  [
+   "text",
+   "iade koşulları"
+  ],
+  [
+   "text",
+   "Teslim noktaları"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Bayi girişi"
+  ],
+  [
+   "text",
+   "Yorumlar"
+  ],
+  [
+   "text",
+   "Kullanım şartları"
+  ],
+  [
+   "text",
+   "Mesafeli satış"
+  ],
+  [
+   "text",
+   "İade"
+  ],
+  [
+   "text",
+   "KVKK"
   ],
   [
    "text",
@@ -12793,24 +11189,8 @@
    "Reddet"
   ],
   [
-   "aria-label",
-   "Wolflano home"
-  ],
-  [
-   "aria-label",
-   "Main menu"
-  ],
-  [
-   "aria-label",
-   "Favorites"
-  ],
-  [
-   "aria-label",
-   "My account"
-  ],
-  [
-   "aria-label",
-   "Cart"
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
   ],
   [
    "title",
@@ -12822,107 +11202,35 @@
   ],
   [
    "aria-label",
-   "Menu"
+   "Bayraklı · Atlas İletişim fotoğrafını büyüt"
   ],
   [
-   "alt",
-   "Ağır pamuk tişört giyen kadın ve erkek modeller"
+   "placeholder",
+   "Örn: Atlas İletişim"
   ],
   [
-   "aria-label",
-   "Categories"
+   "placeholder",
+   "05XX XXX XX XX"
   ],
   [
-   "aria-label",
-   "Babamın Kızı · Çocuk Tişört details"
+   "placeholder",
+   "Örn: Bayraklı / Manavkuyu"
   ],
   [
-   "alt",
-   "Babamın Kızı · Çocuk Tişört"
+   "placeholder",
+   "Örn: Pazartesi–Cumartesi 10:00–20:00"
   ],
   [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Babamın Oğlu · Çocuk Tişört details"
-  ],
-  [
-   "alt",
-   "Babamın Oğlu · Çocuk Tişört"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Tanrı Haldi · Fotoğraflı Kadın Tişört details"
-  ],
-  [
-   "alt",
-   "Tanrı Haldi · Fotoğraflı Kadın Tişört"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "aria-label",
-   "Renk"
-  ],
-  [
-   "aria-label",
-   "White"
-  ],
-  [
-   "aria-label",
-   "Black"
-  ],
-  [
-   "aria-label",
-   "Koyu orman yeşili"
-  ],
-  [
-   "aria-label",
-   "Safir mavi"
-  ],
-  [
-   "aria-label",
-   "6 Fotoğraf Kolaj · Fotoğraflı Kupa details"
-  ],
-  [
-   "alt",
-   "6 Fotoğraf Kolaj · Fotoğraflı Kupa"
-  ],
-  [
-   "aria-label",
-   "Add to favorites"
-  ],
-  [
-   "alt",
-   "T-shirt"
-  ],
-  [
-   "alt",
-   "Mug"
-  ],
-  [
-   "alt",
-   "Canvas tablo"
-  ],
-  [
-   "alt",
-   "Sweatshirt"
-  ],
-  [
-   "alt",
-   "Elde tutulan Trabzon Hamsi baskılı kupa"
+   "placeholder",
+   "Dükkan konumu veya paket alanı hakkında kısa bilgi..."
   ],
   [
    "aria-label",
    "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
   ],
   [
    "aria-label",
@@ -12935,10 +11243,1464 @@
   [
    "aria-label",
    "Aybüke: yardım"
+  ]
+ ],
+ "urun-nmxmehwnh36kxw": [
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Jewelry"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Kurumsal"
+  ],
+  [
+   "text",
+   "Teslimat noktaları"
+  ],
+  [
+   "text",
+   "Kurdun İzinde"
+  ],
+  [
+   "text",
+   "TR"
+  ],
+  [
+   "text",
+   "Siparişler 1-2 iş gününde kargoya verilir"
+  ],
+  [
+   "text",
+   "Ana sayfa"
+  ],
+  [
+   "text",
+   "← Geri"
+  ],
+  [
+   "text",
+   "Detay"
+  ],
+  [
+   "text",
+   "Detay"
+  ],
+  [
+   "text",
+   "Renk:"
+  ],
+  [
+   "text",
+   "Babamın Kızı · Çocuk Tişört"
+  ],
+  [
+   "text",
+   "K01"
+  ],
+  [
+   "text",
+   "Ürün kodu: BT-986"
+  ],
+  [
+   "text",
+   "KDV dahil"
+  ],
+  [
+   "text",
+   "Beden:"
+  ],
+  [
+   "text",
+   "Seç"
+  ],
+  [
+   "text",
+   "3-4 yaş"
+  ],
+  [
+   "text",
+   "5-6 yaş"
+  ],
+  [
+   "text",
+   "7-8 yaş"
+  ],
+  [
+   "text",
+   "9-10 yaş"
+  ],
+  [
+   "text",
+   "11-12 yaş"
+  ],
+  [
+   "text",
+   "13-14 yaş"
+  ],
+  [
+   "text",
+   "Beden tablosu (cm)"
+  ],
+  [
+   "text",
+   "Beden"
+  ],
+  [
+   "text",
+   "En"
+  ],
+  [
+   "text",
+   "Boy"
+  ],
+  [
+   "text",
+   "3-4 yaş"
+  ],
+  [
+   "text",
+   "5-6 yaş"
+  ],
+  [
+   "text",
+   "7-8 yaş"
+  ],
+  [
+   "text",
+   "9-10 yaş"
+  ],
+  [
+   "text",
+   "11-12 yaş"
+  ],
+  [
+   "text",
+   "13-14 yaş"
+  ],
+  [
+   "text",
+   "En: koltuk altından koltuk altına düz ölçülen göğüs genişliği. Boy: omuz dikişinden etek ucuna. Avrupa standart kalıp; ±1-2 cm fark olabilir."
+  ],
+  [
+   "text",
+   "Bu ürünü aldın mı? Yorum yaz"
+  ],
+  [
+   "text",
+   "Ürün açıklaması"
+  ],
+  [
+   "text",
+   "Standart Wolflano tişört: %100 penye pamuk, 30/2 süprem, 180 g. Kumaşı penye (taranmış) pamuktan, ring iplikle örülür ve OEKO-TEX® Standard 100 belgelidir; yıkamada en fazla %5 çeker, renk haslığı 4 ve üzeridir. Hafif ve nefes alan dokusuyla günlük kullanım için ideal; baskı DTG ile doğrudan pamuk liflerine işlenir, çatlamaz ve yıkamalara dayanır. İçinde polyester yok."
+  ],
+  [
+   "text",
+   "Japon Brother® GTX DTG ile, OEKO-TEX® sertifikalı su bazlı mürekkeple doğrudan kumaşa basılır. Ekran ve ışık farkından dolayı renk tonunda hafif değişim olabilir."
+  ],
+  [
+   "text",
+   "Bu parça, yoğun gramajlı üst kalite kumaşı ve zamansız kesimiyle sadece günlük şıklığınızı değil, dış dünyaya karşı sarsılmaz duruşunuzu temsil etmek üzere tasarlandı."
+  ],
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Uygulamayı telefonuna ekle"
+  ],
+  [
+   "text",
+   "info@wolflano.com.tr"
+  ],
+  [
+   "text",
+   "Mansuroğlu Mah. 273/2 Sok. No: 4 Daire: 20 · Bayraklı İzmir, Türkiye"
+  ],
+  [
+   "text",
+   "Güvenli bağlantı (SSL)"
+  ],
+  [
+   "text",
+   "Ödeme: Havale / EFT"
+  ],
+  [
+   "text",
+   "Hatalı üretimde ücretsiz yenileme ·"
+  ],
+  [
+   "text",
+   "iade koşulları"
+  ],
+  [
+   "text",
+   "Teslim noktaları"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Bayi girişi"
+  ],
+  [
+   "text",
+   "Yorumlar"
+  ],
+  [
+   "text",
+   "Kullanım şartları"
+  ],
+  [
+   "text",
+   "Mesafeli satış"
+  ],
+  [
+   "text",
+   "İade"
+  ],
+  [
+   "text",
+   "KVKK"
+  ],
+  [
+   "text",
+   "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
+  ],
+  [
+   "text",
+   "Ayrıntılar"
+  ],
+  [
+   "text",
+   "Kabul et"
+  ],
+  [
+   "text",
+   "Reddet"
+  ],
+  [
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
+  ],
+  [
+   "title",
+   "Türkçe"
+  ],
+  [
+   "aria-label",
+   "Dili Türkçe yap"
+  ],
+  [
+   "alt",
+   "Babamın Kızı · Çocuk Tişört"
+  ],
+  [
+   "aria-label",
+   "Video"
+  ],
+  [
+   "aria-label",
+   "Beden"
+  ],
+  [
+   "aria-label",
+   "Instagram"
   ],
   [
    "aria-label",
    "Çerez tercihi"
+  ],
+  [
+   "aria-label",
+   "Kapat"
+  ],
+  [
+   "aria-label",
+   "Aybüke"
+  ],
+  [
+   "aria-label",
+   "Aybüke: yardım"
+  ]
+ ],
+ "urun-nmxmecc9aqar8d": [
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Jewelry"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Kurumsal"
+  ],
+  [
+   "text",
+   "Teslimat noktaları"
+  ],
+  [
+   "text",
+   "Kurdun İzinde"
+  ],
+  [
+   "text",
+   "TR"
+  ],
+  [
+   "text",
+   "Siparişler 1-2 iş gününde kargoya verilir"
+  ],
+  [
+   "text",
+   "Ana sayfa"
+  ],
+  [
+   "text",
+   "← Geri"
+  ],
+  [
+   "text",
+   "Detay"
+  ],
+  [
+   "text",
+   "Detay"
+  ],
+  [
+   "text",
+   "Renk:"
+  ],
+  [
+   "text",
+   "Babamın Oğlu · Çocuk Tişört"
+  ],
+  [
+   "text",
+   "K01"
+  ],
+  [
+   "text",
+   "Ürün kodu: BT-985"
+  ],
+  [
+   "text",
+   "KDV dahil"
+  ],
+  [
+   "text",
+   "Beden:"
+  ],
+  [
+   "text",
+   "Seç"
+  ],
+  [
+   "text",
+   "3-4 yaş"
+  ],
+  [
+   "text",
+   "5-6 yaş"
+  ],
+  [
+   "text",
+   "7-8 yaş"
+  ],
+  [
+   "text",
+   "9-10 yaş"
+  ],
+  [
+   "text",
+   "11-12 yaş"
+  ],
+  [
+   "text",
+   "13-14 yaş"
+  ],
+  [
+   "text",
+   "Beden tablosu (cm)"
+  ],
+  [
+   "text",
+   "Beden"
+  ],
+  [
+   "text",
+   "En"
+  ],
+  [
+   "text",
+   "Boy"
+  ],
+  [
+   "text",
+   "3-4 yaş"
+  ],
+  [
+   "text",
+   "5-6 yaş"
+  ],
+  [
+   "text",
+   "7-8 yaş"
+  ],
+  [
+   "text",
+   "9-10 yaş"
+  ],
+  [
+   "text",
+   "11-12 yaş"
+  ],
+  [
+   "text",
+   "13-14 yaş"
+  ],
+  [
+   "text",
+   "En: koltuk altından koltuk altına düz ölçülen göğüs genişliği. Boy: omuz dikişinden etek ucuna. Avrupa standart kalıp; ±1-2 cm fark olabilir."
+  ],
+  [
+   "text",
+   "Bu ürünü aldın mı? Yorum yaz"
+  ],
+  [
+   "text",
+   "Ürün açıklaması"
+  ],
+  [
+   "text",
+   "Standart Wolflano tişört: %100 penye pamuk, 30/2 süprem, 180 g. Kumaşı penye (taranmış) pamuktan, ring iplikle örülür ve OEKO-TEX® Standard 100 belgelidir; yıkamada en fazla %5 çeker, renk haslığı 4 ve üzeridir. Hafif ve nefes alan dokusuyla günlük kullanım için ideal; baskı DTG ile doğrudan pamuk liflerine işlenir, çatlamaz ve yıkamalara dayanır. İçinde polyester yok."
+  ],
+  [
+   "text",
+   "Japon Brother® GTX DTG ile, OEKO-TEX® sertifikalı su bazlı mürekkeple doğrudan kumaşa basılır. Ekran ve ışık farkından dolayı renk tonunda hafif değişim olabilir."
+  ],
+  [
+   "text",
+   "Bu parça, yoğun gramajlı üst kalite kumaşı ve zamansız kesimiyle sadece günlük şıklığınızı değil, dış dünyaya karşı sarsılmaz duruşunuzu temsil etmek üzere tasarlandı."
+  ],
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Uygulamayı telefonuna ekle"
+  ],
+  [
+   "text",
+   "info@wolflano.com.tr"
+  ],
+  [
+   "text",
+   "Mansuroğlu Mah. 273/2 Sok. No: 4 Daire: 20 · Bayraklı İzmir, Türkiye"
+  ],
+  [
+   "text",
+   "Güvenli bağlantı (SSL)"
+  ],
+  [
+   "text",
+   "Ödeme: Havale / EFT"
+  ],
+  [
+   "text",
+   "Hatalı üretimde ücretsiz yenileme ·"
+  ],
+  [
+   "text",
+   "iade koşulları"
+  ],
+  [
+   "text",
+   "Teslim noktaları"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Bayi girişi"
+  ],
+  [
+   "text",
+   "Yorumlar"
+  ],
+  [
+   "text",
+   "Kullanım şartları"
+  ],
+  [
+   "text",
+   "Mesafeli satış"
+  ],
+  [
+   "text",
+   "İade"
+  ],
+  [
+   "text",
+   "KVKK"
+  ],
+  [
+   "text",
+   "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
+  ],
+  [
+   "text",
+   "Ayrıntılar"
+  ],
+  [
+   "text",
+   "Kabul et"
+  ],
+  [
+   "text",
+   "Reddet"
+  ],
+  [
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
+  ],
+  [
+   "title",
+   "Türkçe"
+  ],
+  [
+   "aria-label",
+   "Dili Türkçe yap"
+  ],
+  [
+   "alt",
+   "Babamın Oğlu · Çocuk Tişört"
+  ],
+  [
+   "aria-label",
+   "Video"
+  ],
+  [
+   "aria-label",
+   "Beden"
+  ],
+  [
+   "aria-label",
+   "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
+   "Kapat"
+  ],
+  [
+   "aria-label",
+   "Aybüke"
+  ],
+  [
+   "aria-label",
+   "Aybüke: yardım"
+  ]
+ ],
+ "urun-nmx6hvnja308nd": [
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Jewelry"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Kurumsal"
+  ],
+  [
+   "text",
+   "Teslimat noktaları"
+  ],
+  [
+   "text",
+   "Kurdun İzinde"
+  ],
+  [
+   "text",
+   "TR"
+  ],
+  [
+   "text",
+   "Siparişler 1-2 iş gününde kargoya verilir"
+  ],
+  [
+   "text",
+   "Ana sayfa"
+  ],
+  [
+   "text",
+   "← Geri"
+  ],
+  [
+   "text",
+   "Renk:"
+  ],
+  [
+   "text",
+   "PREMIUM"
+  ],
+  [
+   "text",
+   "Tanrı Haldi · Fotoğraflı Kadın Tişört"
+  ],
+  [
+   "text",
+   "K03"
+  ],
+  [
+   "text",
+   "Ürün kodu: ST-959"
+  ],
+  [
+   "text",
+   "KDV dahil"
+  ],
+  [
+   "text",
+   "Beden:"
+  ],
+  [
+   "text",
+   "Seç"
+  ],
+  [
+   "text",
+   "S"
+  ],
+  [
+   "text",
+   "M"
+  ],
+  [
+   "text",
+   "L"
+  ],
+  [
+   "text",
+   "XL"
+  ],
+  [
+   "text",
+   "2XL"
+  ],
+  [
+   "text",
+   "Beden tablosu (cm)"
+  ],
+  [
+   "text",
+   "Beden"
+  ],
+  [
+   "text",
+   "En"
+  ],
+  [
+   "text",
+   "Boy"
+  ],
+  [
+   "text",
+   "S"
+  ],
+  [
+   "text",
+   "M"
+  ],
+  [
+   "text",
+   "L"
+  ],
+  [
+   "text",
+   "XL"
+  ],
+  [
+   "text",
+   "2XL"
+  ],
+  [
+   "text",
+   "En: koltuk altından koltuk altına düz ölçülen göğüs genişliği. Boy: omuz dikişinden etek ucuna. Avrupa standart kalıp; ±1-2 cm fark olabilir."
+  ],
+  [
+   "text",
+   "Bu ürünü aldın mı? Yorum yaz"
+  ],
+  [
+   "text",
+   "Ürün açıklaması"
+  ],
+  [
+   "text",
+   "Kalın, dökümlü bol kesim (boxy) tişört: %100 penye pamuk, 240 g/m² kumaş. Kumaş önceden çektirilmiş ve reaktif boyalıdır; yıkamada çekmez, rengi uzun süre canlı kalır. Tasarımın DTG baskıyla doğrudan kumaşa basılır. Boxy kesim normal tişörtten daha geniş ve kısa durur; ölçüler için beden tablosuna bakın. Bakım: ters çevirip en çok 30 °C'de yıkayın, çamaşır suyu kullanmayın. Ürün kodu: WL-KB01. Bol kesimdir; daha oturan görünüm için bir beden küçük seçebilirsin."
+  ],
+  [
+   "text",
+   "Japon Brother® GTX DTG ile, OEKO-TEX® sertifikalı su bazlı mürekkeple doğrudan kumaşa basılır. Ekran ve ışık farkından dolayı renk tonunda hafif değişim olabilir."
+  ],
+  [
+   "text",
+   "Bu parça, yoğun gramajlı üst kalite kumaşı ve zamansız kesimiyle sadece günlük şıklığınızı değil, dış dünyaya karşı sarsılmaz duruşunuzu temsil etmek üzere tasarlandı."
+  ],
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Uygulamayı telefonuna ekle"
+  ],
+  [
+   "text",
+   "info@wolflano.com.tr"
+  ],
+  [
+   "text",
+   "Mansuroğlu Mah. 273/2 Sok. No: 4 Daire: 20 · Bayraklı İzmir, Türkiye"
+  ],
+  [
+   "text",
+   "Güvenli bağlantı (SSL)"
+  ],
+  [
+   "text",
+   "Ödeme: Havale / EFT"
+  ],
+  [
+   "text",
+   "Hatalı üretimde ücretsiz yenileme ·"
+  ],
+  [
+   "text",
+   "iade koşulları"
+  ],
+  [
+   "text",
+   "Teslim noktaları"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Bayi girişi"
+  ],
+  [
+   "text",
+   "Yorumlar"
+  ],
+  [
+   "text",
+   "Kullanım şartları"
+  ],
+  [
+   "text",
+   "Mesafeli satış"
+  ],
+  [
+   "text",
+   "İade"
+  ],
+  [
+   "text",
+   "KVKK"
+  ],
+  [
+   "text",
+   "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
+  ],
+  [
+   "text",
+   "Ayrıntılar"
+  ],
+  [
+   "text",
+   "Kabul et"
+  ],
+  [
+   "text",
+   "Reddet"
+  ],
+  [
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
+  ],
+  [
+   "title",
+   "Türkçe"
+  ],
+  [
+   "aria-label",
+   "Dili Türkçe yap"
+  ],
+  [
+   "alt",
+   "Tanrı Haldi · Fotoğraflı Kadın Tişört"
+  ],
+  [
+   "aria-label",
+   "Video"
+  ],
+  [
+   "aria-label",
+   "Renk"
+  ],
+  [
+   "aria-label",
+   "Koyu orman yeşili"
+  ],
+  [
+   "aria-label",
+   "Safir mavi"
+  ],
+  [
+   "aria-label",
+   "Beden"
+  ],
+  [
+   "aria-label",
+   "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
+   "Kapat"
+  ],
+  [
+   "aria-label",
+   "Aybüke"
+  ],
+  [
+   "aria-label",
+   "Aybüke: yardım"
+  ]
+ ],
+ "urun-nmz6kolajbeyz1": [
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Jewelry"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Kurumsal"
+  ],
+  [
+   "text",
+   "Teslimat noktaları"
+  ],
+  [
+   "text",
+   "Kurdun İzinde"
+  ],
+  [
+   "text",
+   "TR"
+  ],
+  [
+   "text",
+   "Siparişler 1-2 iş gününde kargoya verilir"
+  ],
+  [
+   "text",
+   "Ana sayfa"
+  ],
+  [
+   "text",
+   "← Geri"
+  ],
+  [
+   "text",
+   "Renk:"
+  ],
+  [
+   "text",
+   "KİŞİYE ÖZEL TASARLANABİLİR"
+  ],
+  [
+   "text",
+   "6 Fotoğraf Kolaj · Fotoğraflı Kupa"
+  ],
+  [
+   "text",
+   "K01"
+  ],
+  [
+   "text",
+   "Ürün kodu: BK-973"
+  ],
+  [
+   "text",
+   "KDV dahil"
+  ],
+  [
+   "text",
+   "Fotoğrafını ekle"
+  ],
+  [
+   "text",
+   "Bu ürünü aldın mı? Yorum yaz"
+  ],
+  [
+   "text",
+   "1–2 iş gününde kargoda"
+  ],
+  [
+   "text",
+   "Özenle paketlenir, kargo takip bilgisi gönderilir"
+  ],
+  [
+   "text",
+   "Kişiye özel üretim"
+  ],
+  [
+   "text",
+   "Ekranda gördüğün tasarım basılır"
+  ],
+  [
+   "text",
+   "Havale / EFT ile ödeme"
+  ],
+  [
+   "text",
+   "Banka bilgileri sipariş onayında gönderilir"
+  ],
+  [
+   "text",
+   "Ürün açıklaması"
+  ],
+  [
+   "text",
+   "Wolflano tasarımıyla baskılı kupa; canlı renkli, kalıcı baskı. Kişiye özel bir hediye, ofiste ve evde her gün hatırlatan bir detay. İstersen aynı kupayı kendi tasarımınla da yaptırabilirsin."
+  ],
+  [
+   "text",
+   "Süblimasyon baskı tekniği ile basılır, ısı transferinden dolayı renk tonunda hafif değişim olabilir."
+  ],
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Uygulamayı telefonuna ekle"
+  ],
+  [
+   "text",
+   "info@wolflano.com.tr"
+  ],
+  [
+   "text",
+   "Mansuroğlu Mah. 273/2 Sok. No: 4 Daire: 20 · Bayraklı İzmir, Türkiye"
+  ],
+  [
+   "text",
+   "Güvenli bağlantı (SSL)"
+  ],
+  [
+   "text",
+   "Ödeme: Havale / EFT"
+  ],
+  [
+   "text",
+   "Hatalı üretimde ücretsiz yenileme ·"
+  ],
+  [
+   "text",
+   "iade koşulları"
+  ],
+  [
+   "text",
+   "Teslim noktaları"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Bayi girişi"
+  ],
+  [
+   "text",
+   "Yorumlar"
+  ],
+  [
+   "text",
+   "Kullanım şartları"
+  ],
+  [
+   "text",
+   "Mesafeli satış"
+  ],
+  [
+   "text",
+   "İade"
+  ],
+  [
+   "text",
+   "KVKK"
+  ],
+  [
+   "text",
+   "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
+  ],
+  [
+   "text",
+   "Ayrıntılar"
+  ],
+  [
+   "text",
+   "Kabul et"
+  ],
+  [
+   "text",
+   "Reddet"
+  ],
+  [
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
+  ],
+  [
+   "title",
+   "Türkçe"
+  ],
+  [
+   "aria-label",
+   "Dili Türkçe yap"
+  ],
+  [
+   "alt",
+   "6 Fotoğraf Kolaj · Fotoğraflı Kupa"
+  ],
+  [
+   "aria-label",
+   "Video"
+  ],
+  [
+   "aria-label",
+   "Ürün bilgileri"
+  ],
+  [
+   "aria-label",
+   "Kupa kalitesi (büyük aç)"
+  ],
+  [
+   "alt",
+   "Kupa kalitesi"
+  ],
+  [
+   "aria-label",
+   "3 adımda tasarla (büyük aç)"
+  ],
+  [
+   "alt",
+   "3 adımda tasarla"
+  ],
+  [
+   "aria-label",
+   "Kupa baskı alanı (büyük aç)"
+  ],
+  [
+   "alt",
+   "Kupa baskı alanı"
+  ],
+  [
+   "aria-label",
+   "Sipariş ve kargo (büyük aç)"
+  ],
+  [
+   "alt",
+   "Sipariş ve kargo"
+  ],
+  [
+   "aria-label",
+   "Hediyeye hazır (büyük aç)"
+  ],
+  [
+   "alt",
+   "Hediyeye hazır"
+  ],
+  [
+   "aria-label",
+   "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
+   "Kapat"
+  ],
+  [
+   "aria-label",
+   "Aybüke"
+  ],
+  [
+   "aria-label",
+   "Aybüke: yardım"
+  ]
+ ],
+ "urun-nmwsdbuukffaj5": [
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Jewelry"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Kurumsal"
+  ],
+  [
+   "text",
+   "Teslimat noktaları"
+  ],
+  [
+   "text",
+   "Kurdun İzinde"
+  ],
+  [
+   "text",
+   "TR"
+  ],
+  [
+   "text",
+   "Siparişler 1-2 iş gününde kargoya verilir"
+  ],
+  [
+   "text",
+   "Ana sayfa"
+  ],
+  [
+   "text",
+   "← Geri"
+  ],
+  [
+   "text",
+   "Renk:"
+  ],
+  [
+   "text",
+   "KİŞİYE ÖZEL TASARLANABİLİR"
+  ],
+  [
+   "text",
+   "Birlikte Büyüdük · Fotoğraflı Kupa"
+  ],
+  [
+   "text",
+   "K01"
+  ],
+  [
+   "text",
+   "Ürün kodu: BK-707"
+  ],
+  [
+   "text",
+   "KDV dahil"
+  ],
+  [
+   "text",
+   "Fotoğrafını ekle"
+  ],
+  [
+   "text",
+   "Bu ürünü aldın mı? Yorum yaz"
+  ],
+  [
+   "text",
+   "1–2 iş gününde kargoda"
+  ],
+  [
+   "text",
+   "Özenle paketlenir, kargo takip bilgisi gönderilir"
+  ],
+  [
+   "text",
+   "Kişiye özel üretim"
+  ],
+  [
+   "text",
+   "Ekranda gördüğün tasarım basılır"
+  ],
+  [
+   "text",
+   "Havale / EFT ile ödeme"
+  ],
+  [
+   "text",
+   "Banka bilgileri sipariş onayında gönderilir"
+  ],
+  [
+   "text",
+   "Ürün açıklaması"
+  ],
+  [
+   "text",
+   "Wolflano tasarımıyla baskılı kupa; canlı renkli, kalıcı baskı. Kişiye özel bir hediye, ofiste ve evde her gün hatırlatan bir detay. İstersen aynı kupayı kendi tasarımınla da yaptırabilirsin."
+  ],
+  [
+   "text",
+   "Süblimasyon baskı tekniği ile basılır, ısı transferinden dolayı renk tonunda hafif değişim olabilir."
+  ],
+  [
+   "text",
+   "WOLF"
+  ],
+  [
+   "text",
+   "LANO"
+  ],
+  [
+   "text",
+   "Uygulamayı telefonuna ekle"
+  ],
+  [
+   "text",
+   "info@wolflano.com.tr"
+  ],
+  [
+   "text",
+   "Mansuroğlu Mah. 273/2 Sok. No: 4 Daire: 20 · Bayraklı İzmir, Türkiye"
+  ],
+  [
+   "text",
+   "Güvenli bağlantı (SSL)"
+  ],
+  [
+   "text",
+   "Ödeme: Havale / EFT"
+  ],
+  [
+   "text",
+   "Hatalı üretimde ücretsiz yenileme ·"
+  ],
+  [
+   "text",
+   "iade koşulları"
+  ],
+  [
+   "text",
+   "Teslim noktaları"
+  ],
+  [
+   "text",
+   "Baskı Teknolojimiz"
+  ],
+  [
+   "text",
+   "Bayi girişi"
+  ],
+  [
+   "text",
+   "Yorumlar"
+  ],
+  [
+   "text",
+   "Kullanım şartları"
+  ],
+  [
+   "text",
+   "Mesafeli satış"
+  ],
+  [
+   "text",
+   "İade"
+  ],
+  [
+   "text",
+   "KVKK"
+  ],
+  [
+   "text",
+   "Siteyi geliştirmek için Google Analytics, Google Ads, Meta (Facebook/Instagram) Pixel ve Microsoft Clarity çerezleriyle ziyaret, reklam ve kullanım istatistiği tutmak istiyoruz."
+  ],
+  [
+   "text",
+   "Ayrıntılar"
+  ],
+  [
+   "text",
+   "Kabul et"
+  ],
+  [
+   "text",
+   "Reddet"
+  ],
+  [
+   "text",
+   "Ben Aybüke. Size nasıl yardımcı olabilirim?"
+  ],
+  [
+   "title",
+   "Türkçe"
+  ],
+  [
+   "aria-label",
+   "Dili Türkçe yap"
+  ],
+  [
+   "alt",
+   "Birlikte Büyüdük · Fotoğraflı Kupa"
+  ],
+  [
+   "aria-label",
+   "Video"
+  ],
+  [
+   "aria-label",
+   "Ürün bilgileri"
+  ],
+  [
+   "aria-label",
+   "Kupa kalitesi (büyük aç)"
+  ],
+  [
+   "alt",
+   "Kupa kalitesi"
+  ],
+  [
+   "aria-label",
+   "3 adımda tasarla (büyük aç)"
+  ],
+  [
+   "alt",
+   "3 adımda tasarla"
+  ],
+  [
+   "aria-label",
+   "Kupa baskı alanı (büyük aç)"
+  ],
+  [
+   "alt",
+   "Kupa baskı alanı"
+  ],
+  [
+   "aria-label",
+   "Sipariş ve kargo (büyük aç)"
+  ],
+  [
+   "alt",
+   "Sipariş ve kargo"
+  ],
+  [
+   "aria-label",
+   "Hediyeye hazır (büyük aç)"
+  ],
+  [
+   "alt",
+   "Hediyeye hazır"
+  ],
+  [
+   "aria-label",
+   "Instagram"
+  ],
+  [
+   "aria-label",
+   "Çerez tercihi"
+  ],
+  [
+   "aria-label",
+   "Kapat"
+  ],
+  [
+   "aria-label",
+   "Aybüke"
+  ],
+  [
+   "aria-label",
+   "Aybüke: yardım"
   ]
  ],
  "__products": []
