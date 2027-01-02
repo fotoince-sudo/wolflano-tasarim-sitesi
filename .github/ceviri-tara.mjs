@@ -34,6 +34,6 @@ for (const r of routes) {
 }
 // all product names/types (data) separately
 out.__products = await page.evaluate(() => (window.PRODUCTS || []).map(p => [p.id, p.name || p.title || '', p.cat || p.type || '', (p.desc || p.description || '').slice(0, 300)]));
-fs.writeFileSync('ceviri/tarama.json', JSON.stringify(out, null, 1));
+fs.mkdirSync('ceviri',{recursive:true});fs.writeFileSync('ceviri/tarama.json', JSON.stringify(out, null, 1));
 await b.close();
 console.log('ok', Object.keys(out).length);
