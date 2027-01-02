@@ -6401,6 +6401,7 @@ function jwtrCss(){return '<style>.jw-soon{display:inline-block;background:var(-
 function jwtrTabs(){return '<nav class="jw-tabs" aria-label="Mağaza"><a href="#hazir-giyim">Giyim</a><a href="#hazir-kupa" data-hdgo="sub">Kupa</a><a href="#hazir-kanvas" data-hdgo="canvas">Kanvas</a><a class="jw-on" href="#jewelry" aria-current="page">Takı</a></nav>';}
 function jwtrWait(){return JW.err?'<p class="jw-empty" style="text-align:center;padding:40px 0">Koleksiyon yüklenemedi. Sayfayı yenileyin.</p>':'<p class="jw-note" style="text-align:center;padding:40px 0">Yükleniyor…</p>';}
 if(!WF_US){
+try{var jwtrSt=document.createElement('style');jwtrSt.textContent='.mgt:has(>:nth-child(4)){grid-template-columns:repeat(4,1fr)}@media(max-width:560px){.mgt:has(>:nth-child(4)) button{font-size:13px;gap:4px;padding:0 4px}.mgt:has(>:nth-child(4)) button svg{width:16px;height:16px}}';document.head.appendChild(jwtrSt);}catch(_){}
 VIEWS.jewelry=function(){jwFont();jwLoad();if(!JW.d)return jwCss()+'<div class="jwp">'+jwtrWait()+'</div>';
   var d=JW.d,T=[''].concat((d.types||[])),ft=JW.t||'';
   var chips='<div class="jw-f" role="group" aria-label="Filtre">'+T.map(function(t){return '<button type="button" data-jwt="'+esc(t)+'"'+(t===ft?' class="jw-on" aria-pressed="true"':' aria-pressed="false"')+'>'+(t?esc(jwtrTip(t)):'Tümü')+'</button>';}).join('')+'</div>';
