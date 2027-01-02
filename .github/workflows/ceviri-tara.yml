@@ -1,0 +1,29 @@
+# wolflano.com çeviri taraması (yalnız okur): çevrilmemiş metinleri ceviri/tarama.json'a yazar.
+name: Çeviri taraması
+on:
+  push:
+    branches: [ceviri-tarama]
+    paths: ['.github/ceviri-tara.mjs', '.github/workflows/ceviri-tara.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          npm i --no-save playwright@1.48.2 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - run: node .github/ceviri-tara.mjs
+      - name: Kaydet
+        run: |
+          git config user.name "fotoince-sudo"
+          git config user.email "fotoince@gmail.com"
+          git add ceviri/tarama.json
+          git commit -q -m "Çeviri taraması sonucu" || exit 0
+          git push -q origin HEAD:${GITHUB_REF_NAME}
