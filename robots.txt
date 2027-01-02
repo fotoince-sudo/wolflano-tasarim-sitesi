@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /supabase/
+Disallow: /rest/
+Disallow: /auth/
+Disallow: /storage/
+Disallow: /functions/
+
+Sitemap: https://wolflano.com.tr/sitemap.xml

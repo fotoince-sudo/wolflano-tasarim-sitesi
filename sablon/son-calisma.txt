@@ -1,0 +1,7 @@
+sirt-yol-benim alfa kaynak (1081, 1536) -> 3508 x 4961
+sirt-yol-benim-koyu alfa kaynak (1087, 1536) -> 3508 x 4961
+sirt-izmir alfa kaynak (1031, 1536) -> 3508 x 4961
+sirt-isigin-kendinde alfa kaynak (996, 1536) -> 3508 x 4961
+sirt-uyan-cay-ic alfa kaynak (881, 1536) -> 3508 x 4961
+sirt-kendin-ol alfa kaynak (973, 1536) -> 3508 x 4961
+sirt-biraz-uzaklastim alfa kaynak (1081, 1536) -> 3508 x 4961

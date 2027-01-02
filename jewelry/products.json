@@ -1,0 +1,323 @@
+{
+ "setSize": 3,
+ "setPrice": 34.99,
+ "perks": [
+  "Any 3 pieces for $34.99",
+  "Free duty-paid shipping to the US",
+  "Delivered in 8–12 days"
+ ],
+ "types": [
+  "Necklaces",
+  "Earrings",
+  "Bracelets",
+  "Rings",
+  "Sets"
+ ],
+ "material": "Gold-plated stainless steel",
+ "shipping": "Free duty-paid shipping to the US · 8–12 days",
+ "returns": "Arrived damaged or wrong? Contact us within 14 days of delivery and we'll replace it free.",
+ "setNote": "Mix necklaces, earrings, bracelets and rings any way you like.",
+ "slogan": "Pay for the piece, not the logo. WOLFLANO · LEADER • INDEPENDENT • FEARLESS",
+ "checkout": false,
+ "items": [
+  {
+   "id": "D506120891",
+   "name": "Bow Pendant Necklace",
+   "type": "Necklaces",
+   "img": [
+    "jewelry/img/D506120891-1.webp",
+    "jewelry/img/D506120891-3.webp",
+    "jewelry/img/D506120891-4.webp"
+   ],
+   "desc": "A small bow with a sparkle of zircon on a fine chain. Easy to wear every day.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506113405",
+   "name": "Pearl Heart Pendant Necklace",
+   "type": "Necklaces",
+   "img": [
+    "jewelry/img/D506113405-1.webp",
+    "jewelry/img/D506113405-3.webp",
+    "jewelry/img/D506113405-4.webp"
+   ],
+   "desc": "A soft pearl-look heart framed in gold on a delicate chain.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506112556",
+   "name": "Gold Bead Lariat Necklace",
+   "type": "Necklaces",
+   "img": [
+    "jewelry/img/D506112556-1.webp",
+    "jewelry/img/D506112556-3.webp",
+    "jewelry/img/D506112556-4.webp"
+   ],
+   "desc": "A sliding lariat with a polished gold bead. Adjust it to the length you like.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506119824",
+   "name": "Heart Drop Lariat Necklace",
+   "type": "Necklaces",
+   "img": [
+    "jewelry/img/D506119824-1.webp",
+    "jewelry/img/D506119824-3.webp",
+    "jewelry/img/D506119824-4.webp"
+   ],
+   "desc": "Two puffed gold hearts on a fine Y-shaped chain.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506123359",
+   "name": "Colored Stone Dainty Necklace",
+   "type": "Necklaces",
+   "img": [
+    "jewelry/img/D506123359-1.webp",
+    "jewelry/img/D506123359-3.webp",
+    "jewelry/img/D506123359-4.webp"
+   ],
+   "desc": "Tiny colored zircon stones spaced along a thin gold chain.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506114936",
+   "name": "Cross & Heart Y Necklace",
+   "type": "Necklaces",
+   "img": [
+    "jewelry/img/D506114936-1.webp",
+    "jewelry/img/D506114936-4.webp",
+    "jewelry/img/D506114936-3.webp"
+   ],
+   "desc": "A long Y-necklace with a small cross and heart. Made for open necklines.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506121858",
+   "name": "Dainty Coin Satellite Necklace",
+   "type": "Necklaces",
+   "img": [
+    "jewelry/img/D506121858-1.webp",
+    "jewelry/img/D506121858-3.webp",
+    "jewelry/img/D506121858-4.webp"
+   ],
+   "desc": "A fine satellite chain with a tiny coin charm at the center.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506122279",
+   "name": "Open Heart Necklace",
+   "type": "Necklaces",
+   "img": [
+    "jewelry/img/D506122279-1.webp",
+    "jewelry/img/D506122279-3.webp",
+    "jewelry/img/D506122279-4.webp"
+   ],
+   "desc": "A clean open heart on a fine chain. Simple and timeless.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506119777",
+   "name": "Heart Lariat Cuban Chain Necklace",
+   "type": "Necklaces",
+   "img": [
+    "jewelry/img/D506119777-3.webp",
+    "jewelry/img/D506119777-1.webp",
+    "jewelry/img/D506119777-4.webp"
+   ],
+   "desc": "A bold curb chain with a heart lariat drop. Strong and easy to style.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506120895",
+   "name": "Crystal Tassel Drop Earrings",
+   "type": "Earrings",
+   "img": [
+    "jewelry/img/D506120895-1.webp",
+    "jewelry/img/D506120895-3.webp",
+    "jewelry/img/D506120895-4.webp"
+   ],
+   "desc": "Long gold tassels with a colored crystal at the top. Pieces that move with you.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506113922",
+   "name": "Huggie Hoop Earrings",
+   "type": "Earrings",
+   "img": [
+    "jewelry/img/D506113922-3.webp",
+    "jewelry/img/D506113922-1.webp",
+    "jewelry/img/D506113922-4.webp"
+   ],
+   "desc": "Small hoops that hug the ear. Wear one pair or stack a few.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506115606",
+   "name": "Ribbed Heart Stud Earrings",
+   "type": "Earrings",
+   "img": [
+    "jewelry/img/D506115606-1.webp",
+    "jewelry/img/D506115606-3.webp",
+    "jewelry/img/D506115606-4.webp"
+   ],
+   "desc": "Puffed heart studs with a ribbed texture that catches the light.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506114192",
+   "name": "Sculpted Wing Earrings",
+   "type": "Earrings",
+   "img": [
+    "jewelry/img/D506114192-1.webp",
+    "jewelry/img/D506114192-3.webp",
+    "jewelry/img/D506114192-4.webp"
+   ],
+   "desc": "Layered gold wings with a modern, sculpted shape.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506120666",
+   "name": "Twisted Hoop Earrings",
+   "type": "Earrings",
+   "img": [
+    "jewelry/img/D506120666-1.webp",
+    "jewelry/img/D506120666-3.webp",
+    "jewelry/img/D506120666-4.webp"
+   ],
+   "desc": "Twisted gold hoops in a classic size.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506119238",
+   "name": "Bow Cuff Bracelet",
+   "type": "Bracelets",
+   "img": [
+    "jewelry/img/D506119238-1.webp",
+    "jewelry/img/D506119238-3.webp",
+    "jewelry/img/D506119238-4.webp"
+   ],
+   "desc": "An open cuff finished with a polished gold bow.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506120403",
+   "name": "Teardrop Open Bangle",
+   "type": "Bracelets",
+   "img": [
+    "jewelry/img/D506120403-1.webp",
+    "jewelry/img/D506120403-4.webp",
+    "jewelry/img/D506120403-3.webp"
+   ],
+   "desc": "A smooth open bangle with two bold teardrop ends.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506123035",
+   "name": "Star & Pearl Bracelet",
+   "type": "Bracelets",
+   "img": [
+    "jewelry/img/D506123035-1.webp",
+    "jewelry/img/D506123035-3.webp",
+    "jewelry/img/D506123035-4.webp"
+   ],
+   "desc": "Gold stars and pearl-look beads on a fine chain.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506114983",
+   "name": "Sideways Cross Bracelet",
+   "type": "Bracelets",
+   "img": [
+    "jewelry/img/D506114983-3.webp",
+    "jewelry/img/D506114983-1.webp",
+    "jewelry/img/D506114983-4.webp"
+   ],
+   "desc": "A sideways cross on a box chain.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506110520",
+   "name": "Double Chain Heart Bracelet",
+   "type": "Bracelets",
+   "img": [
+    "jewelry/img/D506110520-4.webp",
+    "jewelry/img/D506110520-3.webp",
+    "jewelry/img/D506110520-1.webp"
+   ],
+   "desc": "Two layered chains with a heart charm and a pearl-look drop.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506115766",
+   "name": "Hand Chain Bracelet",
+   "type": "Bracelets",
+   "img": [
+    "jewelry/img/D506115766-1.webp",
+    "jewelry/img/D506115766-3.webp",
+    "jewelry/img/D506115766-4.webp"
+   ],
+   "desc": "A fine chain that links the wrist to the finger.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506121747",
+   "name": "Crystal Open Heart Ring",
+   "type": "Rings",
+   "img": [
+    "jewelry/img/D506121747-3.webp",
+    "jewelry/img/D506121747-1.webp",
+    "jewelry/img/D506121747-4.webp"
+   ],
+   "desc": "An open heart outlined in small crystals.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506121608",
+   "name": "Glossy Wrap Ring",
+   "type": "Rings",
+   "img": [
+    "jewelry/img/D506121608-4.webp",
+    "jewelry/img/D506121608-1.webp",
+    "jewelry/img/D506121608-3.webp"
+   ],
+   "desc": "A smooth, glossy wrap band with a modern curve.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  },
+  {
+   "id": "D506113991",
+   "name": "Sunflower Necklace & Earrings Set",
+   "type": "Sets",
+   "img": [
+    "jewelry/img/D506113991-3.webp",
+    "jewelry/img/D506113991-4.webp",
+    "jewelry/img/D506113991-1.webp"
+   ],
+   "desc": "A sunflower pendant with matching stud earrings. Counts as one piece in your set.",
+   "material": "Gold-plated stainless steel",
+   "size": ""
+  }
+ ]
+}

@@ -1,0 +1,5513 @@
+{
+"WL-T01": {
+"k": "WL-T01",
+"g": 180,
+"sz": "S–6XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Klasik normal kesim",
+"f_en": "100% cotton",
+"sil_en": "Classic regular fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Klassische Regular-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Haki yeşil",
+"Army Green",
+"#4B5320"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Antrasit",
+"Charcoal Gray",
+"#333333"
+],
+[
+"Matcha yeşili",
+"Matcha Green",
+"#87A96B"
+],
+[
+"Bordo",
+"Burgundy",
+"#800020"
+],
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+],
+[
+"Açık mavi",
+"Light Blue",
+"#93C5FD"
+],
+[
+"Saks mavisi",
+"Royal Blue",
+"#1D4ED8"
+],
+[
+"Spor gri",
+"Sport Gray",
+"#C4C4C4"
+],
+[
+"Kiraz çiçeği pembe",
+"Cherry Blossom Pink",
+"#FFB7C5"
+],
+[
+"Papatya sarısı",
+"Daisy Yellow",
+"#FDE047"
+],
+[
+"Turuncu",
+"Orange",
+"#F97316"
+],
+[
+"Kum",
+"Sand",
+"#C2B280"
+],
+[
+"Aurora moru",
+"Aurora Purple",
+"#7E57C2"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL",
+"5XL",
+"6XL"
+],
+"r": [
+[
+"Length",
+"65",
+"68",
+"71",
+"73",
+"75",
+"78",
+"81",
+"84",
+"86"
+],
+[
+"1/2Chest",
+"46",
+"49",
+"52",
+"55",
+"58",
+"62",
+"65",
+"68",
+"71"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t01-2.webp",
+"img/katalog/wl-t01-3.webp",
+"img/katalog/wl-t01-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": [
+"size6",
+"rib"
+]
+},
+"WL-T02": {
+"k": "WL-T02",
+"g": 200,
+"sz": "S–4XL",
+"f_tr": "%65 pamuk, %35 polyester",
+"sil_tr": "Oversize kesim",
+"f_en": "65% cotton, 35% polyester",
+"sil_en": "Oversized fit",
+"f_de": "65% Baumwolle, 35% Polyester",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Lotus pembe",
+"Lotus Pink",
+"#F472B6"
+],
+[
+"Orman yeşili",
+"Forest Green",
+"#1E4620"
+],
+[
+"Haki yeşil",
+"Army Green",
+"#4B5320"
+],
+[
+"Matcha yeşili",
+"Matcha Green",
+"#87A96B"
+],
+[
+"Martı grisi",
+"Seagull Gray",
+"#9E9E9E"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Klasik mavi",
+"Claire Blue",
+"#2563EB"
+],
+[
+"Grimsi mavi",
+"Grayish Blue",
+"#8FA3B8"
+],
+[
+"Mandalina",
+"Tangerine",
+"#F28500"
+],
+[
+"Akçaağaç kırmızısı",
+"Maple Red",
+"#A3272A"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"r": [
+[
+"Length",
+"64",
+"66",
+"68",
+"70",
+"72",
+"74",
+"76"
+],
+[
+"1/2Chest",
+"48",
+"50",
+"52",
+"54",
+"56",
+"58",
+"60"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t02-2.webp",
+"img/katalog/wl-t02-3.webp",
+"img/katalog/wl-t02-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T03": {
+"k": "WL-T03",
+"g": 210,
+"sz": "S–4XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Koyu yeşil",
+"Dark Green",
+"#1B4D3E"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Askeri yeşil",
+"Military Green",
+"#556B2F"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Sis grisi",
+"Misty Gray",
+"#9E9E9E"
+],
+[
+"Açık yeşil",
+"Light Green",
+"#90EE90"
+],
+[
+"Akçaağaç kırmızısı",
+"Maple Leaves Red",
+"#DC2626"
+],
+[
+"Leylak grisi",
+"Lilac Gray",
+"#A9A3B0"
+],
+[
+"Martı grisi",
+"Haiou Grey",
+"#B8B8B0"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Haki yeşil",
+"Army Green",
+"#4B5320"
+],
+[
+"Kaya külü",
+"Rock Ash",
+"#8A8D8F"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"r": [
+[
+"Length",
+"66",
+"68",
+"70",
+"72",
+"74",
+"76",
+"78"
+],
+[
+"1/2Chest",
+"48",
+"50",
+"52",
+"54",
+"56",
+"58",
+"60"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t03-2.webp",
+"img/katalog/wl-t03-3.webp",
+"img/katalog/wl-t03-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T04": {
+"k": "WL-T04",
+"g": 210,
+"sz": "S–3XL",
+"f_tr": "%65 pamuk, %35 polyester",
+"sil_tr": "Boxy kesim",
+"f_en": "65% cotton, 35% polyester",
+"sil_en": "Boxy fit",
+"f_de": "65% Baumwolle, 35% Polyester",
+"sil_de": "Boxy-Passform",
+"col": [
+[
+"Koyu yeşil",
+"Dark Green",
+"#1B4D3E"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Açık yeşil",
+"Light Green",
+"#90EE90"
+],
+[
+"Açık sarı",
+"Light Yellow",
+"#FFFFE0"
+],
+[
+"Beyaz kül",
+"White Ash",
+"#E5E7EB"
+],
+[
+"Demir grisi",
+"Iron Gray",
+"#555555"
+],
+[
+"Fildişi beyaz",
+"Ivory White",
+"#FFFFF0"
+],
+[
+"Koyu mor",
+"Deep Purple",
+"#581C87"
+],
+[
+"Yumuşak açık gri",
+"Soft Light Gray",
+"#D1D5DB"
+],
+[
+"Siyah",
+"Active Black",
+"#1A1A1A"
+],
+[
+"Gri yeşil",
+"Grey Green",
+"#5F7565"
+],
+[
+"Turuncu",
+"Orange",
+"#F97316"
+],
+[
+"Koyu mavi",
+"Dark Blue",
+"#1B263B"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"r": [
+[
+"Length",
+"62",
+"64",
+"66",
+"68",
+"70",
+"72"
+],
+[
+"1/2Chest",
+"61",
+"63",
+"65",
+"67",
+"69",
+"72"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t04-2.webp",
+"img/katalog/wl-t04-3.webp",
+"img/katalog/wl-t04-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T05": {
+"k": "WL-T05",
+"g": 240,
+"sz": "S–4XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Orman yeşili",
+"Forest Green",
+"#1E4620"
+],
+[
+"Akçaağaç kırmızısı",
+"Maple Red",
+"#A3272A"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Kahve",
+"Coffee Brown",
+"#5C4033"
+],
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"r": [
+[
+"Length",
+"68",
+"70",
+"72",
+"74",
+"76",
+"78",
+"80"
+],
+[
+"1/2Chest",
+"52",
+"54",
+"56",
+"58",
+"60",
+"62",
+"64"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t05-2.webp",
+"img/katalog/wl-t05-3.webp",
+"img/katalog/wl-t05-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T06": {
+"k": "WL-T06",
+"g": 230,
+"sz": "S–5XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Şarap kırmızısı",
+"Wine Red",
+"#800020"
+],
+[
+"Barbie pembe",
+"Barbie Pink",
+"#E0218A"
+],
+[
+"Haki yeşil",
+"Army Green",
+"#4B5320"
+],
+[
+"Açık yeşil",
+"Light Green",
+"#90EE90"
+],
+[
+"Koyu yeşil",
+"Deep Green",
+"#1B4D3E"
+],
+[
+"Gri melanj",
+"Heather Gray",
+"#B0B0B0"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL",
+"5XL"
+],
+"r": [
+[
+"Length",
+"67",
+"69",
+"71",
+"73",
+"75",
+"77",
+"79",
+"81"
+],
+[
+"1/2Chest",
+"50",
+"52",
+"54",
+"56",
+"58",
+"60",
+"62",
+"64"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t06-2.webp",
+"img/katalog/wl-t06-3.webp",
+"img/katalog/wl-t06-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T07": {
+"k": "WL-T07",
+"g": 230,
+"sz": "S–3XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Boxy kesim",
+"f_en": "100% cotton",
+"sil_en": "Boxy fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Boxy-Passform",
+"col": [
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Gök mavisi",
+"Azure",
+"#007FFF"
+],
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+],
+[
+"Kahverengi",
+"Brown",
+"#5C4033"
+],
+[
+"Parlak mavi",
+"Bright Blue",
+"#1D4ED8"
+],
+[
+"Grimsi yeşil",
+"Grayish Green",
+"#5F7565"
+],
+[
+"Gri kayısı",
+"Gray Apricot",
+"#C8B9A6"
+],
+[
+"Şarap kırmızısı",
+"Wine Red",
+"#800020"
+],
+[
+"Kahve",
+"Coffee",
+"#38261F"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Haki yeşil",
+"Army Green",
+"#4B5320"
+],
+[
+"Açık sarı",
+"Light Yellow",
+"#FFFFE0"
+],
+[
+"Açık gri",
+"Light Gray",
+"#D6D6D6"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"r": [
+[
+"Length",
+"64",
+"65",
+"66",
+"67",
+"68",
+"69"
+],
+[
+"1/2Chest",
+"60",
+"62",
+"64",
+"66",
+"68",
+"70"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t07-2.webp",
+"img/katalog/wl-t07-3.webp",
+"img/katalog/wl-t07-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T08": {
+"k": "WL-T08",
+"g": 250,
+"sz": "S–3XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Koyu kırmızı",
+"Ancora Red",
+"#991B1B"
+],
+[
+"Haki bej",
+"Khaki",
+"#C3B091"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Açık gri",
+"Light Gray",
+"#D6D6D6"
+],
+[
+"Koyu kahve",
+"Dark Coffee",
+"#4B3621"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"r": [
+[
+"Length",
+"72",
+"74",
+"76",
+"78",
+"80",
+"82"
+],
+[
+"1/2Chest",
+"55",
+"57",
+"59",
+"61",
+"63",
+"65"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t08-2.webp",
+"img/katalog/wl-t08-3.webp",
+"img/katalog/wl-t08-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T09": {
+"k": "WL-T09",
+"g": 260,
+"sz": "S–5XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "",
+"f_en": "100% cotton",
+"sil_en": "",
+"f_de": "100% Baumwolle",
+"sil_de": "",
+"col": [],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL",
+"5XL"
+],
+"r": [
+[
+"Length",
+"65",
+"67",
+"69",
+"71",
+"73",
+"75",
+"77",
+"79"
+],
+[
+"1/2Chest",
+"48",
+"50",
+"52",
+"54",
+"56",
+"58",
+"60",
+"62"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t09-2.webp",
+"img/katalog/wl-t09-3.webp",
+"img/katalog/wl-t09-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": false,
+"ex": []
+},
+"WL-T10": {
+"k": "WL-T10",
+"g": 260,
+"sz": "S–6XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Bej",
+"Beige",
+"#F5F5DC"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Haki bej",
+"Khaki",
+"#C3B091"
+],
+[
+"Grimsi yeşil",
+"Grayish Green",
+"#8A9A86"
+],
+[
+"Tuğla kırmızısı",
+"Brick Red",
+"#CB4154"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Koyu yeşil",
+"Dark Green",
+"#1B4D3E"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL",
+"5XL",
+"6XL"
+],
+"r": [
+[
+"Length",
+"71",
+"74",
+"76",
+"78",
+"81",
+"83",
+"83",
+"84",
+"86"
+],
+[
+"1/2Chest",
+"56",
+"58",
+"60",
+"62",
+"64",
+"67",
+"70",
+"73",
+"77"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t10-2.webp",
+"img/katalog/wl-t10-3.webp",
+"img/katalog/wl-t10-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T11": {
+"k": "WL-T11",
+"g": 280,
+"sz": "S–3XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+],
+[
+"Martı grisi",
+"Haiou Grey",
+"#B8B8B0"
+],
+[
+"Orman yeşili",
+"Forest Green",
+"#1E4620"
+],
+[
+"Askeri yeşil",
+"Military Green",
+"#556B2F"
+],
+[
+"Kahverengi",
+"Brown",
+"#5C4033"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"r": [
+[
+"Length",
+"65",
+"68",
+"71",
+"73",
+"75",
+"77"
+],
+[
+"1/2Chest",
+"52",
+"55",
+"58",
+"61",
+"64",
+"67"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t11-2.webp",
+"img/katalog/wl-t11-3.webp",
+"img/katalog/wl-t11-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T12": {
+"k": "WL-T12",
+"g": 280,
+"sz": "S–3XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "",
+"f_en": "100% cotton",
+"sil_en": "",
+"f_de": "100% Baumwolle",
+"sil_de": "",
+"col": [],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"r": [
+[
+"Length",
+"66",
+"68",
+"70",
+"72",
+"74",
+"76"
+],
+[
+"1/2Chest",
+"50",
+"52",
+"54",
+"56",
+"58",
+"58"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t12-2.webp",
+"img/katalog/wl-t12-3.webp",
+"img/katalog/wl-t12-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": false,
+"ex": []
+},
+"WL-T13": {
+"k": "WL-T13",
+"g": 300,
+"sz": "S–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "",
+"f_en": "100% cotton",
+"sil_en": "",
+"f_de": "100% Baumwolle",
+"sil_de": "",
+"col": [],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"69",
+"71",
+"73",
+"75",
+"77"
+],
+[
+"1/2Chest",
+"53",
+"56",
+"59",
+"62",
+"65"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t13-2.webp",
+"img/katalog/wl-t13-3.webp",
+"img/katalog/wl-t13-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": false,
+"ex": []
+},
+"WL-T14": {
+"k": "WL-T14",
+"g": 320,
+"sz": "S–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Antrasit",
+"Charcoal Gray",
+"#374151"
+],
+[
+"Orman yeşili",
+"Forest Green",
+"#1E4620"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"70",
+"72",
+"74",
+"76",
+"78"
+],
+[
+"1/2Chest",
+"54",
+"56",
+"58",
+"60",
+"62"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t14-2.webp",
+"img/katalog/wl-t14-3.webp",
+"img/katalog/wl-t14-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T15": {
+"k": "WL-T15",
+"g": 300,
+"sz": "S–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Boxy kesim",
+"f_en": "100% cotton",
+"sil_en": "Boxy fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Boxy-Passform",
+"col": [
+[
+"Lacivert",
+"Navy",
+"#1B263B"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Krem kayısı",
+"Cream Apricot",
+"#FBCEB1"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"60",
+"62",
+"64",
+"66",
+"68"
+],
+[
+"1/2Chest",
+"58",
+"60",
+"62",
+"64",
+"66"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t15-3.webp",
+"img/katalog/wl-t15-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T16": {
+"k": "WL-T16",
+"g": 305,
+"sz": "XS–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Fildişi",
+"Ivory",
+"#FFFFF0"
+],
+[
+"Yulaf grisi",
+"Oatmeal Gray",
+"#B8B2A7"
+],
+[
+"Sütlü çay beyazı",
+"Milk Tea White",
+"#F3EBDD"
+],
+[
+"Gri kayısı",
+"Gray Apricot",
+"#C8B9A6"
+],
+[
+"Bebek mavisi",
+"Baby Blue",
+"#89CFF0"
+],
+[
+"Gri melanj",
+"Heather Gray",
+"#B0B0B0"
+],
+[
+"Hale yeşili",
+"Halo Green",
+"#16A34A"
+],
+[
+"Kum",
+"Sand",
+"#C2B280"
+],
+[
+"Sarı",
+"Yellow",
+"#FACC15"
+],
+[
+"Karpuz kırmızısı",
+"Watermelon Red",
+"#E8505B"
+],
+[
+"Pus mavisi",
+"Haze Blue",
+"#7A9CC6"
+],
+[
+"Saks mavisi",
+"Royal Blue",
+"#1D4ED8"
+],
+[
+"Gri deve tüyü",
+"Gray Camel",
+"#A89A86"
+],
+[
+"Gri yeşil",
+"Gray Green",
+"#8A9A86"
+],
+[
+"Antrasit",
+"Charcoal Gray",
+"#333333"
+],
+[
+"Koyu yeşil",
+"Dark Green",
+"#1B4D3E"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Kahverengi",
+"Brown",
+"#5C4033"
+],
+[
+"Erik moru",
+"FG Plum Purple",
+"#9333EA"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"XS",
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"72",
+"74",
+"76",
+"78",
+"80",
+"82"
+],
+[
+"1/2Chest",
+"56",
+"58",
+"60",
+"62",
+"64",
+"66"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t16-2.webp",
+"img/katalog/wl-t16-3.webp",
+"img/katalog/wl-t16-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T17": {
+"k": "WL-T17",
+"g": 425,
+"sz": "XS–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Bej",
+"Beige",
+"#F5F5DC"
+],
+[
+"Vintage gri",
+"Vintage Gray",
+"#6B7280"
+],
+[
+"Zeytin yeşili",
+"Olive Green",
+"#556B2F"
+],
+[
+"Kahve",
+"Coffee",
+"#38261F"
+]
+],
+"ch": {
+"h": [
+"XS",
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"72",
+"74",
+"76",
+"78",
+"80",
+"82"
+],
+[
+"1/2Chest",
+"56",
+"58",
+"60",
+"62",
+"64",
+"66"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t17-2.webp",
+"img/katalog/wl-t17-3.webp",
+"img/katalog/wl-t17-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T18": {
+"k": "WL-T18",
+"g": 280,
+"sz": "S–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Kahve gövde, lacivert kol",
+"Coffee Body Navy Sleeve",
+"#38261F"
+],
+[
+"Bej gövde, koyu gri kol",
+"Beige Body Dark Gray Sleeve",
+"#F5F5DC"
+],
+[
+"Gri gövde, lacivert kol",
+"Gray Body Navy Sleeve",
+"#9E9E9E"
+],
+[
+"Gri gövde, orman yeşili kol",
+"Gray Body Forest Green Sleeve",
+"#808080"
+],
+[
+"Beyaz gövde, siyah kol",
+"White Body Black Sleeve",
+"#FFFFFF"
+],
+[
+"Bej gövde, kahve kol",
+"Beige Body Coffee Sleeve",
+"#EEDC82"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"67",
+"70",
+"73",
+"75",
+"78"
+],
+[
+"1/2Chest",
+"54",
+"57",
+"60",
+"64",
+"68"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t18-2.webp",
+"img/katalog/wl-t18-3.webp",
+"img/katalog/wl-t18-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T19": {
+"k": "WL-T19",
+"g": 180,
+"sz": "S–4XL",
+"f_tr": "%100 polyester",
+"sil_tr": "Oversize kesim",
+"f_en": "100% polyester",
+"sil_en": "Oversized fit",
+"f_de": "100% Polyester",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Sisli mavi",
+"Foggy Blue",
+"#778899"
+],
+[
+"Haki bej",
+"Khaki",
+"#C3B091"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Matcha yeşili",
+"Matcha Green",
+"#87A96B"
+],
+[
+"Gök mavisi",
+"Sky Blue",
+"#38BDF8"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"r": [
+[
+"Length",
+"64",
+"66",
+"68",
+"70",
+"72",
+"74",
+"76"
+],
+[
+"1/2Chest",
+"49",
+"51",
+"53",
+"55",
+"57",
+"59",
+"61"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t19-2.webp",
+"img/katalog/wl-t19-3.webp",
+"img/katalog/wl-t19-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-T20": {
+"k": "WL-T20",
+"g": 180,
+"sz": "S–2XL",
+"f_tr": "%100 polyester",
+"sil_tr": "Boxy kesim",
+"f_en": "100% polyester",
+"sil_en": "Boxy fit",
+"f_de": "100% Polyester",
+"sil_de": "Boxy-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Lacivert",
+"Navy",
+"#1E3A8A"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Saks mavisi",
+"Royal Blue",
+"#1D4ED8"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"68",
+"70",
+"72",
+"74",
+"76"
+],
+[
+"1/2Chest",
+"62",
+"64",
+"66",
+"68",
+"70"
+]
+]
+},
+"gl": [
+"img/katalog/wl-t20-2.webp",
+"img/katalog/wl-t20-3.webp",
+"img/katalog/wl-t20-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-Y01": {
+"k": "WL-Y01",
+"g": 260,
+"sz": "S–4XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Kahve",
+"Coffee Brown",
+"#4A3728"
+],
+[
+"Açık kayısı",
+"Light Apricot",
+"#FBCEB1"
+],
+[
+"Açık pembe",
+"Light Pink",
+"#FFB6C1"
+],
+[
+"Mor",
+"Purple",
+"#9333EA"
+],
+[
+"Kırık beyaz",
+"Off-White",
+"#F5F5DC"
+],
+[
+"Bordo",
+"Burgundy",
+"#800020"
+],
+[
+"Saks mavisi",
+"Royal Blue",
+"#1D4ED8"
+],
+[
+"Vintage yeşil",
+"Vintage Green",
+"#2E5B3D"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"r": [
+[
+"Length",
+"66",
+"68",
+"70",
+"72",
+"74",
+"76",
+"78"
+],
+[
+"Chest",
+"54",
+"56",
+"58",
+"60",
+"62",
+"64",
+"66"
+]
+]
+},
+"gl": [
+"img/katalog/wl-y01-2.webp",
+"img/katalog/wl-y01-3.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-Y02": {
+"k": "WL-Y02",
+"g": 230,
+"sz": "S–5XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Asit gri",
+"Acid Grey",
+"#6B7280"
+],
+[
+"Haki bej",
+"Khaki",
+"#C3B091"
+],
+[
+"Yıkamalı siyah",
+"Washed Black",
+"#2B2B2B"
+],
+[
+"Yıkamalı kahve",
+"Washed Coffee",
+"#4A3728"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL",
+"5XL"
+],
+"r": [
+[
+"Length",
+"68",
+"71",
+"74",
+"77",
+"80",
+"83",
+"86",
+"89"
+],
+[
+"1/2Chest",
+"53",
+"56",
+"59",
+"62",
+"65",
+"68",
+"71",
+"74"
+]
+]
+},
+"gl": [
+"img/katalog/wl-y02-2.webp",
+"img/katalog/wl-y02-3.webp",
+"img/katalog/wl-y02-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-Y03": {
+"k": "WL-Y03",
+"g": 260,
+"sz": "S–5XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Gradyan kahve",
+"Gradient Coffee",
+"#4A3728"
+],
+[
+"Gradyan gri",
+"Gradient Gray",
+"#6B7280"
+],
+[
+"Gradyan haki yeşil",
+"Gradient Army Green",
+"#4B5320"
+],
+[
+"Gradyan turuncu",
+"Gradient Orange",
+"#EA580C"
+],
+[
+"Gradyan mor",
+"Gradient Purple",
+"#7E22CE"
+],
+[
+"Gradyan gül kırmızısı",
+"Gradient Rose Red",
+"#BE123C"
+],
+[
+"Gradyan siyah",
+"Gradient Black",
+"#1A1A1A"
+],
+[
+"Gradyan saks mavisi",
+"Gradient Royal Blue",
+"#1D4ED8"
+],
+[
+"Gradyan haki bej",
+"Gradient Khaki",
+"#B59F7E"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL",
+"5XL"
+],
+"r": [
+[
+"Length",
+"68",
+"71",
+"74",
+"77",
+"80",
+"83",
+"86",
+"89"
+],
+[
+"1/2Chest",
+"53",
+"56",
+"59",
+"62",
+"65",
+"68",
+"71",
+"74"
+]
+]
+},
+"gl": [
+"img/katalog/wl-y03-2.webp",
+"img/katalog/wl-y03-3.webp",
+"img/katalog/wl-y03-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-Y04": {
+"k": "WL-Y04",
+"g": 250,
+"sz": "S–5XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Canlı boyalı gri",
+"Vibrant Dyed Gray",
+"#9E9E9E"
+],
+[
+"Canlı boyalı siyah",
+"Vibrant Dyed Black",
+"#1A1A1A"
+],
+[
+"Canlı boyalı beyaz",
+"Vibrant Dyed White",
+"#FFFFFF"
+],
+[
+"Canlı boyalı haki bej",
+"Vibrant Dyed Khaki",
+"#C3B091"
+],
+[
+"Canlı boyalı lacivert",
+"Vibrant Dyed Navy Blue",
+"#1B263B"
+],
+[
+"Canlı boyalı haki yeşil",
+"Vibrant Dyed Army Green",
+"#4B5320"
+],
+[
+"Canlı boyalı mor",
+"Vibrant Dyed Purple",
+"#9333EA"
+],
+[
+"Canlı boyalı açık pembe",
+"Vibrant Dyed Light Pink",
+"#F472B6"
+],
+[
+"Canlı boyalı bordo kırmızı",
+"Vibrant Dyed Angora Red",
+"#B91C1C"
+],
+[
+"Canlı boyalı kahve",
+"Vibrant Dyed Coffee",
+"#4A3728"
+],
+[
+"Canlı boyalı karpuz kırmızısı",
+"Vibrant Dyed Watermelon Red",
+"#E8505B"
+],
+[
+"Canlı boyalı denim mavisi",
+"Vibrant Dyed Denim Blue",
+"#2563EB"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL",
+"5XL"
+],
+"r": [
+[
+"Length",
+"68",
+"71",
+"74",
+"77",
+"80",
+"83",
+"86",
+"89"
+],
+[
+"1/2Chest",
+"53",
+"56",
+"59",
+"62",
+"65",
+"68",
+"71",
+"74"
+]
+]
+},
+"gl": [
+"img/katalog/wl-y04-2.webp",
+"img/katalog/wl-y04-3.webp",
+"img/katalog/wl-y04-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-Y05": {
+"k": "WL-Y05",
+"g": 300,
+"sz": "S–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Boxy kesim",
+"f_en": "100% cotton",
+"sil_en": "Boxy fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Boxy-Passform",
+"col": [
+[
+"Vintage orta gri",
+"Vintage Medium Grey",
+"#6B7280"
+],
+[
+"Yıkamalı haki bej",
+"Washed Khaki",
+"#C3B091"
+],
+[
+"Vintage şeftali",
+"Vintage Peach Powder",
+"#E8A598"
+],
+[
+"Vintage erik moru",
+"Vintage Plum Purple",
+"#5D4B69"
+],
+[
+"Vintage koyu gri",
+"Vintage Dark Grey",
+"#374151"
+],
+[
+"Vintage kahverengi",
+"Vintage Brown",
+"#5C4033"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"65",
+"67",
+"69",
+"71",
+"73"
+],
+[
+"1/2Chest",
+"61",
+"63",
+"65",
+"67",
+"69"
+]
+]
+},
+"gl": [
+"img/katalog/wl-y05-2.webp",
+"img/katalog/wl-y05-3.webp",
+"img/katalog/wl-y05-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-Y06": {
+"k": "WL-Y06",
+"g": 265,
+"sz": "XS–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Fildişi beyaz",
+"Ivory White",
+"#FFFFF0"
+],
+[
+"Haki bej",
+"Khaki",
+"#C3B091"
+],
+[
+"Gök mavisi",
+"Sky Blue",
+"#38BDF8"
+],
+[
+"Sakura pembe",
+"Sakura Pink",
+"#F472B6"
+],
+[
+"Vintage kırmızı",
+"Vintage Red",
+"#B91C1C"
+],
+[
+"Mor",
+"Purple",
+"#9333EA"
+],
+[
+"Siyah melanj",
+"Heather Black",
+"#2E2E2E"
+],
+[
+"Saks mavisi",
+"Royal Blue",
+"#1D4ED8"
+],
+[
+"Zeytin yeşili",
+"Olive Green",
+"#556B2F"
+],
+[
+"Kahve",
+"Coffee Brown",
+"#5C4033"
+],
+[
+"Orta gri",
+"Medium Gray",
+"#9E9E9E"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+]
+],
+"ch": {
+"h": [
+"XS",
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"72",
+"74",
+"76",
+"78",
+"80",
+"82"
+],
+[
+"1/2Chest",
+"56",
+"58",
+"60",
+"62",
+"64",
+"66"
+]
+]
+},
+"gl": [
+"img/katalog/wl-y06-2.webp",
+"img/katalog/wl-y06-3.webp",
+"img/katalog/wl-y06-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-Y07": {
+"k": "WL-Y07",
+"g": 250,
+"sz": "S–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Kum rengi",
+"Sand Color",
+"#C2B280"
+],
+[
+"Koyu gri",
+"Dark Grey",
+"#424242"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Mavi",
+"Blue",
+"#2563EB"
+],
+[
+"Açık gri",
+"Light Grey",
+"#D6D6D6"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"71",
+"73",
+"75",
+"77",
+"79"
+],
+[
+"1/2Chest",
+"61.5",
+"63.5",
+"65.5",
+"67.5",
+"69.5"
+]
+]
+},
+"gl": [
+"img/katalog/wl-y07-2.webp",
+"img/katalog/wl-y07-3.webp",
+"img/katalog/wl-y07-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-Y08": {
+"k": "WL-Y08",
+"g": 270,
+"sz": "XS–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Orta gri",
+"Medium Grey",
+"#9E9E9E"
+],
+[
+"Kahverengi",
+"Brown",
+"#5C4033"
+],
+[
+"Vintage kırmızı",
+"Vintage Red",
+"#A32626"
+],
+[
+"Saks mavisi",
+"Royal Blue",
+"#1D4ED8"
+],
+[
+"Koyu gri",
+"Dark Grey",
+"#424242"
+],
+[
+"Kar tanesi",
+"Fried Snowflake",
+"#7A8B99"
+]
+],
+"ch": {
+"h": [
+"XS",
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"72",
+"74",
+"76",
+"78",
+"80",
+"82"
+],
+[
+"1/2Chest",
+"56",
+"58",
+"60",
+"62",
+"64",
+"66"
+]
+]
+},
+"gl": [
+"img/katalog/wl-y08-2.webp",
+"img/katalog/wl-y08-3.webp",
+"img/katalog/wl-y08-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-U01": {
+"k": "WL-U01",
+"g": 240,
+"sz": "S–4XL",
+"f_tr": "%70 pamuk, %30 polyester",
+"sil_tr": "Oversize kesim",
+"f_en": "70% cotton, 30% polyester",
+"sil_en": "Oversized fit",
+"f_de": "70% Baumwolle, 30% Polyester",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Antrasit",
+"Charcoal",
+"#374151"
+],
+[
+"Haki yeşil",
+"Army Green",
+"#4B5320"
+],
+[
+"Haki bej",
+"Khaki",
+"#C3B091"
+],
+[
+"Lacivert",
+"Navy",
+"#1B263B"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"r": [
+[
+"Length",
+"65",
+"67",
+"69",
+"71",
+"73",
+"74",
+"75"
+],
+[
+"1/2Chest",
+"49",
+"51",
+"53",
+"55.5",
+"58",
+"60.5",
+"63"
+]
+]
+},
+"gl": [
+"img/katalog/wl-u01-2.webp",
+"img/katalog/wl-u01-3.webp",
+"img/katalog/wl-u01-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-U02": {
+"k": "WL-U02",
+"g": 240,
+"sz": "S–4XL",
+"f_tr": "%70 pamuk, %30 polyester",
+"sil_tr": "Oversize kesim",
+"f_en": "70% cotton, 30% polyester",
+"sil_en": "Oversized fit",
+"f_de": "70% Baumwolle, 30% Polyester",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Akçaağaç kırmızısı",
+"Maple Red",
+"#C93B2B"
+],
+[
+"Kahve",
+"Coffee",
+"#38261F"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"r": [
+[
+"Length",
+"65",
+"67",
+"69",
+"71",
+"73",
+"74",
+"75"
+],
+[
+"1/2Chest",
+"49",
+"51",
+"53",
+"55.5",
+"58",
+"60.5",
+"63"
+]
+]
+},
+"gl": [
+"img/katalog/wl-u02-2.webp",
+"img/katalog/wl-u02-3.webp",
+"img/katalog/wl-u02-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-U03": {
+"k": "WL-U03",
+"g": 250,
+"sz": "S–4XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Beyaz gövde, siyah kol",
+"White Body Black Sleeve",
+"#FFFFFF"
+],
+[
+"Gök mavisi gövde, siyah kol",
+"Sky Blue Body Black Sleeve",
+"#38BDF8"
+],
+[
+"Açık gri melanj gövde, lacivert kol",
+"Light Heather Gray Body Navy Sleeve",
+"#D1D5DB"
+],
+[
+"Açık gri melanj gövde, siyah kol",
+"Light Heather Gray Body Black Sleeve",
+"#D1D5DB"
+],
+[
+"Koyu gri gövde, siyah kol",
+"Dark Gray Body Black Sleeve",
+"#424242"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"r": [
+[
+"Length",
+"65",
+"67",
+"69",
+"71",
+"73",
+"75",
+"77"
+],
+[
+"1/2Chest",
+"50",
+"51",
+"53",
+"55",
+"57.5",
+"60",
+"62.5"
+]
+]
+},
+"gl": [
+"img/katalog/wl-u03-2.webp",
+"img/katalog/wl-u03-3.webp",
+"img/katalog/wl-u03-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-U04": {
+"k": "WL-U04",
+"g": 260,
+"sz": "S–4XL",
+"f_tr": "%50 pamuk, %50 polyester",
+"sil_tr": "Oversize kesim",
+"f_en": "50% cotton, 50% polyester",
+"sil_en": "Oversized fit",
+"f_de": "50% Baumwolle, 50% Polyester",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Açık gri melanj",
+"Light Heather Gray",
+"#C4C4C4"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Gri kahve",
+"Gray Coffee",
+"#8B7D6B"
+],
+[
+"Bej",
+"Beige",
+"#F5F5DC"
+],
+[
+"Kehribar turuncu",
+"Amber Orange",
+"#F97316"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL"
+],
+"r": [
+[
+"Length",
+"65.5",
+"67.5",
+"69.5",
+"71.5",
+"73.5",
+"75.5",
+"77.5"
+],
+[
+"1/2Chest",
+"48.5",
+"51",
+"53.5",
+"56",
+"58.5",
+"61",
+"63.5"
+]
+]
+},
+"gl": [
+"img/katalog/wl-u04-2.webp",
+"img/katalog/wl-u04-3.webp",
+"img/katalog/wl-u04-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-U05": {
+"k": "WL-U05",
+"g": 280,
+"sz": "S–4XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Bej",
+"Beige",
+"#F5F5DC"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Orman yeşili",
+"Forest Green",
+"#1E4620"
+],
+[
+"Koyu kahverengi",
+"Dark Brown",
+"#5C4033"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"r": [
+[
+"Length",
+"63",
+"66",
+"69",
+"72",
+"75",
+"78"
+],
+[
+"1/2Chest",
+"48",
+"51",
+"54",
+"57",
+"61",
+"65"
+]
+]
+},
+"gl": [
+"img/katalog/wl-u05-2.webp",
+"img/katalog/wl-u05-3.webp",
+"img/katalog/wl-u05-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-U06": {
+"k": "WL-U06",
+"g": 230,
+"sz": "S–3XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Mavi",
+"Blue",
+"#2563EB"
+],
+[
+"Gri",
+"Gray",
+"#9E9E9E"
+]
+],
+"ch": {
+"h": [
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"r": [
+[
+"Length",
+"68",
+"71",
+"74",
+"77",
+"80"
+],
+[
+"1/2Chest",
+"53",
+"56",
+"59",
+"62",
+"65"
+]
+]
+},
+"gl": [
+"img/katalog/wl-u06-2.webp",
+"img/katalog/wl-u06-3.webp",
+"img/katalog/wl-u06-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-P01": {
+"k": "WL-P01",
+"g": 250,
+"sz": "XS–2XL",
+"f_tr": "%80 pamuk, %20 polyester",
+"sil_tr": "Oversize kesim",
+"f_en": "80% cotton, 20% polyester",
+"sil_en": "Oversized fit",
+"f_de": "80% Baumwolle, 20% Polyester",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Toprak",
+"Outdoor Earth",
+"#786C58"
+],
+[
+"Yıkamalı demir grisi",
+"Washed Iron Gray",
+"#4F565C"
+],
+[
+"Gece mavisi yıkamalı",
+"Midnight Washed Blue",
+"#223843"
+],
+[
+"Yıkamalı haki bej",
+"Washed Khaki",
+"#BFA98A"
+],
+[
+"Yıkamalı siyah",
+"Washed Black",
+"#222222"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"69.5",
+"71.5",
+"73.5",
+"75.5",
+"77.5"
+],
+[
+"1/2Chest",
+"58",
+"60",
+"62",
+"64",
+"66"
+]
+]
+},
+"gl": [
+"img/katalog/wl-p01-2.webp",
+"img/katalog/wl-p01-3.webp",
+"img/katalog/wl-p01-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-A01": {
+"k": "WL-A01",
+"g": 240,
+"sz": "S–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Gök mavisi",
+"Sky Blue",
+"#38BDF8"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Haki yeşil",
+"Army Green",
+"#4B5320"
+],
+[
+"Pas kırmızısı",
+"Rust Red",
+"#B7410E"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Orman yeşili",
+"Forest Green",
+"#1E4620"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"68",
+"70",
+"72",
+"74",
+"76"
+],
+[
+"1/2Chest",
+"53",
+"55",
+"57",
+"59",
+"61"
+]
+]
+},
+"gl": [
+"img/katalog/wl-a01-2.webp",
+"img/katalog/wl-a01-3.webp",
+"img/katalog/wl-a01-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-A02": {
+"k": "WL-A02",
+"g": 260,
+"sz": "S–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Yıkamalı siyah",
+"Washed Black",
+"#262626"
+],
+[
+"Yıkamalı gri",
+"Washed Gray",
+"#6B7280"
+],
+[
+"Yıkamalı yeşil",
+"Washed Green",
+"#3F6212"
+],
+[
+"Yıkamalı lacivert",
+"Washed Navy",
+"#1E3A8A"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"68",
+"71",
+"74",
+"77",
+"80"
+],
+[
+"1/2Chest",
+"53",
+"56",
+"59",
+"62",
+"65"
+]
+]
+},
+"gl": [
+"img/katalog/wl-a02-2.webp",
+"img/katalog/wl-a02-3.webp",
+"img/katalog/wl-a02-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-S01": {
+"k": "WL-S01",
+"g": 250,
+"sz": "S–3XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "",
+"f_en": "100% cotton",
+"sil_en": "",
+"f_de": "100% Baumwolle",
+"sil_de": "",
+"col": [],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"r": [
+[
+"Length",
+"49",
+"50.5",
+"52",
+"53.5",
+"55",
+"57"
+],
+[
+"1/2Waist",
+"32",
+"34",
+"36",
+"38",
+"40",
+"42"
+]
+]
+},
+"gl": [
+"img/katalog/wl-s01-2.webp",
+"img/katalog/wl-s01-3.webp",
+"img/katalog/wl-s01-4.webp"
+],
+"szimg": [],
+"grp": "a",
+"site": false,
+"ex": []
+},
+"WL-S02": {
+"k": "WL-S02",
+"g": 260,
+"sz": "S–5XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "",
+"f_en": "100% cotton",
+"sil_en": "",
+"f_de": "100% Baumwolle",
+"sil_de": "",
+"col": [],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"50",
+"51.5",
+"53",
+"54.5",
+"56"
+],
+[
+"1/2Waist",
+"32",
+"34",
+"36",
+"38",
+"40"
+]
+]
+},
+"gl": [],
+"szimg": [],
+"grp": "a",
+"site": false,
+"ex": []
+},
+"WL-S03": {
+"k": "WL-S03",
+"g": 320,
+"sz": "S–5XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Parlak gri",
+"Dazzling Gray",
+"#707070"
+],
+[
+"Parlak siyah",
+"Dazzling Black",
+"#2B2B2B"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#243447"
+],
+[
+"Bordo kırmızı",
+"Encore Red",
+"#991B1B"
+],
+[
+"Denim mavisi",
+"Denim Blue",
+"#4A6984"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL",
+"5XL"
+],
+"r": [
+[
+"Length",
+"50",
+"51.5",
+"53",
+"54.5",
+"56",
+"56",
+"56",
+"56"
+],
+[
+"1/2Waist",
+"32",
+"34",
+"36",
+"38",
+"40",
+"42",
+"44",
+"46"
+]
+]
+},
+"gl": [],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-S04": {
+"k": "WL-S04",
+"g": 440,
+"sz": "XS–2XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Oversize kesim",
+"f_en": "100% cotton",
+"sil_en": "Oversized fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Oversized-Passform",
+"col": [
+[
+"Fildişi",
+"Ivory",
+"#FFFFF0"
+],
+[
+"Yulaf grisi",
+"Oatmeal Gray",
+"#B8B2A7"
+],
+[
+"Gri kayısı",
+"Gray Apricot",
+"#C8B9A6"
+],
+[
+"Kum",
+"Sand",
+"#C2B280"
+],
+[
+"Pus mavisi",
+"Haze Blue",
+"#7A9CC6"
+],
+[
+"Sütlü çay beyazı",
+"Milk Tea White",
+"#F3EBDD"
+],
+[
+"Gri deve tüyü",
+"Gray Camel",
+"#A89A86"
+],
+[
+"Gri yeşil",
+"Gray Green",
+"#8A9A86"
+],
+[
+"Kahverengi",
+"Brown",
+"#5C4033"
+],
+[
+"Saks mavisi",
+"Royal Blue",
+"#1D4ED8"
+],
+[
+"Sarı",
+"Yellow",
+"#FACC15"
+],
+[
+"Karpuz kırmızısı",
+"Watermelon Red",
+"#E8505B"
+],
+[
+"Koyu yeşil",
+"Dark Green",
+"#1B4D3E"
+],
+[
+"Erik moru",
+"FG Plum Purple",
+"#9333EA"
+],
+[
+"Gri melanj",
+"Heather Gray",
+"#B0B0B0"
+],
+[
+"Bebek mavisi",
+"Baby Blue",
+"#89CFF0"
+],
+[
+"Lacivert",
+"Navy Blue",
+"#1B263B"
+],
+[
+"Antrasit",
+"Charcoal Gray",
+"#333333"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"XS",
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"43.5",
+"45",
+"46.5",
+"48",
+"49.5",
+"51"
+],
+[
+"1/2Waist",
+"32",
+"34",
+"36",
+"38",
+"40",
+"42"
+]
+]
+},
+"gl": [],
+"szimg": [],
+"grp": "a",
+"site": true,
+"ex": []
+},
+"WL-S05": {
+"k": "WL-S05",
+"g": 250,
+"sz": "XS–2XL",
+"f_tr": "%80 pamuk, %20 polyester",
+"sil_tr": "",
+"f_en": "80% cotton, 20% polyester",
+"sil_en": "",
+"f_de": "80% Baumwolle, 20% Polyester",
+"sil_de": "",
+"col": [],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"47",
+"48.5",
+"50",
+"51.5",
+"53"
+],
+[
+"1/2Waist",
+"30",
+"32",
+"34",
+"36",
+"38"
+]
+]
+},
+"gl": [],
+"szimg": [],
+"grp": "a",
+"site": false,
+"ex": []
+},
+"WL-K01": {
+"k": "WL-K01",
+"g": 230,
+"sz": "110–150",
+"f_tr": "%100 pamuk",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% cotton",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Gül pembe",
+"Rose Pink",
+"#E11D48"
+],
+[
+"Kahve",
+"Coffee Brown",
+"#4A3728"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Haki yeşil",
+"Army Green",
+"#4B5320"
+],
+[
+"Mavi",
+"Blue",
+"#2563EB"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#424242"
+],
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+]
+],
+"ch": {
+"h": [
+"110",
+"120",
+"130",
+"140",
+"150"
+],
+"r": [
+[
+"Length",
+"46",
+"52.5",
+"56",
+"61",
+"64.5"
+],
+[
+"Chest",
+"37",
+"42",
+"43.5",
+"49",
+"51"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k01-2.webp",
+"img/katalog/wl-k01-3.webp",
+"img/katalog/wl-k01-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K02": {
+"k": "WL-K02",
+"g": 180,
+"sz": "100–160",
+"f_tr": "%100 pamuk",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% cotton",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Taze yeşil",
+"Fresh Green",
+"#7CFC00"
+],
+[
+"Neon yeşil",
+"Neon Green",
+"#39FF14"
+],
+[
+"Açık mor",
+"Light Purple",
+"#C084FC"
+],
+[
+"Puding mavisi",
+"Pudding Blue",
+"#5B84B1"
+],
+[
+"Turuncu kırmızı",
+"Orange Red",
+"#FF4500"
+],
+[
+"Açık pembe",
+"Light Pink",
+"#FFB6C1"
+],
+[
+"Şeftali pembe",
+"Peach Pink",
+"#FF9EAA"
+],
+[
+"Gül kırmızısı",
+"Rose Red",
+"#E11D48"
+],
+[
+"Safir mavisi",
+"Sapphire Blue",
+"#0F52BA"
+],
+[
+"Çimen yeşili",
+"Grass Green",
+"#4F7942"
+],
+[
+"Koyu mor",
+"Deep Purple",
+"#581C87"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"100",
+"110",
+"120",
+"130",
+"140",
+"150",
+"160"
+],
+"r": [
+[
+"Length",
+"42",
+"45",
+"48",
+"51",
+"54",
+"57",
+"60"
+],
+[
+"1/2Chest",
+"32",
+"34",
+"36",
+"38",
+"40",
+"42",
+"44"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k02-2.webp",
+"img/katalog/wl-k02-3.webp",
+"img/katalog/wl-k02-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K03": {
+"k": "WL-K03",
+"g": 180,
+"sz": "100–150",
+"f_tr": "%65 pamuk, %35 polyester",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "65% cotton, 35% polyester",
+"sil_en": "Kids relaxed fit",
+"f_de": "65% Baumwolle, 35% Polyester",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Turuncu",
+"Orange",
+"#F97316"
+],
+[
+"Mor",
+"Purple",
+"#9333EA"
+],
+[
+"Koyu mavi",
+"Dark Blue",
+"#1E3A8A"
+],
+[
+"Çimen yeşili",
+"Grass Green",
+"#4F7942"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Sarı",
+"Yellow",
+"#FACC15"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Taro moru",
+"Taro Purple",
+"#B39DDB"
+],
+[
+"Tiffany mavisi",
+"Tiffany Blue",
+"#0ABAB5"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+]
+],
+"ch": {
+"h": [
+"100",
+"110",
+"120",
+"130",
+"140",
+"150"
+],
+"r": [
+[
+"Length",
+"42",
+"45",
+"48",
+"51",
+"54",
+"57"
+],
+[
+"1/2Chest",
+"32",
+"34",
+"36",
+"38",
+"40",
+"42"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k03-2.webp",
+"img/katalog/wl-k03-3.webp",
+"img/katalog/wl-k03-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K04": {
+"k": "WL-K04",
+"g": 210,
+"sz": "L–5XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% cotton",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Sarı",
+"Yellow",
+"#FACC15"
+],
+[
+"Turuncu",
+"Orange",
+"#F97316"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Yeşil",
+"Green",
+"#16A34A"
+],
+[
+"Mavi",
+"Blue",
+"#2563EB"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"L",
+"XL",
+"2XL",
+"3XL",
+"4XL",
+"5XL"
+],
+"r": [
+[
+"Length",
+"49",
+"51",
+"53",
+"55",
+"57",
+"59"
+],
+[
+"1/2Chest",
+"36",
+"38",
+"40",
+"42",
+"44",
+"46"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k04-2.webp",
+"img/katalog/wl-k04-3.webp",
+"img/katalog/wl-k04-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K05": {
+"k": "WL-K05",
+"g": 220,
+"sz": "100–160",
+"f_tr": "%100 pamuk",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% cotton",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Gri",
+"Gray",
+"#9E9E9E"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Sarı",
+"Yellow",
+"#FACC15"
+],
+[
+"Gök mavisi",
+"Sky Blue",
+"#38BDF8"
+]
+],
+"ch": {
+"h": [
+"100",
+"110",
+"120",
+"130",
+"140",
+"150",
+"160"
+],
+"r": [
+[
+"Length",
+"42",
+"45",
+"48",
+"51",
+"54",
+"57",
+"60"
+],
+[
+"1/2Chest",
+"32",
+"34",
+"36",
+"38",
+"40",
+"42",
+"44"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k05-2.webp",
+"img/katalog/wl-k05-3.webp",
+"img/katalog/wl-k05-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K06": {
+"k": "WL-K06",
+"g": 240,
+"sz": "S–3XL",
+"f_tr": "%100 pamuk",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% cotton",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Matcha yeşili",
+"Matcha Green",
+"#87A96B"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Saks mavisi",
+"Royal Blue",
+"#1D4ED8"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL",
+"3XL"
+],
+"r": [
+[
+"Length",
+"41",
+"46",
+"51",
+"56",
+"61",
+"64"
+],
+[
+"1/2Chest",
+"33",
+"36",
+"39.5",
+"43",
+"46.5",
+"50"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k06-2.webp",
+"img/katalog/wl-k06-3.webp",
+"img/katalog/wl-k06-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K07": {
+"k": "WL-K07",
+"g": 180,
+"sz": "120–150",
+"f_tr": "%100 polyester",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% polyester",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Polyester",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Tiffany mavisi",
+"Tiffany Blue",
+"#0ABAB5"
+],
+[
+"Nane yeşili",
+"Mint Green",
+"#98FF98"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Açık mavi",
+"Light Blue",
+"#93C5FD"
+],
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"120",
+"130",
+"140",
+"150"
+],
+"r": [
+[
+"Length",
+"52",
+"54",
+"56",
+"58"
+],
+[
+"1/2Chest",
+"37",
+"39",
+"41",
+"43"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k07-2.webp",
+"img/katalog/wl-k07-3.webp",
+"img/katalog/wl-k07-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K08": {
+"k": "WL-K08",
+"g": 320,
+"sz": "110–160",
+"f_tr": "%65 pamuk, %35 polyester",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "65% cotton, 35% polyester",
+"sil_en": "Kids relaxed fit",
+"f_de": "65% Baumwolle, 35% Polyester",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Mor",
+"Purple",
+"#9333EA"
+],
+[
+"Sarı",
+"Yellow",
+"#FACC15"
+],
+[
+"Mavi",
+"Blue",
+"#2563EB"
+],
+[
+"Turuncu",
+"Orange",
+"#F97316"
+]
+],
+"ch": {
+"h": [
+"110",
+"120",
+"130",
+"140",
+"150",
+"160"
+],
+"r": [
+[
+"Length",
+"43",
+"46.5",
+"50",
+"53",
+"56",
+"60"
+],
+[
+"1/2Chest",
+"37",
+"39",
+"42",
+"44",
+"46",
+"48"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k08-2.webp",
+"img/katalog/wl-k08-3.webp",
+"img/katalog/wl-k08-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K09": {
+"k": "WL-K09",
+"g": 350,
+"sz": "100–160",
+"f_tr": "%100 pamuk",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% cotton",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Sarı",
+"Yellow",
+"#FACC15"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Turuncu",
+"Orange",
+"#F97316"
+],
+[
+"Mor",
+"Purple",
+"#9333EA"
+],
+[
+"Gri melanj",
+"Heather Gray",
+"#B0B0B0"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"100",
+"110",
+"120",
+"130",
+"140",
+"150",
+"160"
+],
+"r": [
+[
+"Length",
+"41",
+"44",
+"47",
+"50",
+"53",
+"57",
+"62"
+],
+[
+"1/2Chest",
+"34",
+"36.5",
+"38.5",
+"40.5",
+"42.5",
+"42",
+"48"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k09-2.webp",
+"img/katalog/wl-k09-3.webp",
+"img/katalog/wl-k09-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K10": {
+"k": "WL-K10",
+"g": 400,
+"sz": "110–160",
+"f_tr": "%100 pamuk",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% cotton",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Sarı",
+"Yellow",
+"#FACC15"
+],
+[
+"Mor",
+"Purple",
+"#9333EA"
+],
+[
+"Mavi",
+"Blue",
+"#2563EB"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Turuncu",
+"Orange",
+"#F97316"
+],
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+]
+],
+"ch": {
+"h": [
+"110",
+"120",
+"130",
+"140",
+"150",
+"160"
+],
+"r": [
+[
+"Length",
+"43",
+"46.5",
+"50",
+"53",
+"56",
+"60"
+],
+[
+"1/2Chest",
+"37",
+"39",
+"42",
+"44",
+"46",
+"48"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k10-2.webp",
+"img/katalog/wl-k10-3.webp",
+"img/katalog/wl-k10-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K11": {
+"k": "WL-K11",
+"g": 320,
+"sz": "110–160",
+"f_tr": "%100 pamuk",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% cotton",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Mor",
+"Purple",
+"#9333EA"
+],
+[
+"Mavi",
+"Blue",
+"#2563EB"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Turuncu",
+"Orange",
+"#F97316"
+],
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+]
+],
+"ch": {
+"h": [
+"110",
+"120",
+"130",
+"140",
+"150",
+"160"
+],
+"r": [
+[
+"Length",
+"43",
+"46.5",
+"50",
+"53",
+"56",
+"60"
+],
+[
+"1/2Chest",
+"37",
+"39",
+"42",
+"44",
+"46",
+"48"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k11-2.webp",
+"img/katalog/wl-k11-3.webp",
+"img/katalog/wl-k11-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-K12": {
+"k": "WL-K12",
+"g": 400,
+"sz": "110–160",
+"f_tr": "%100 pamuk",
+"sil_tr": "Çocuk rahat kesim",
+"f_en": "100% cotton",
+"sil_en": "Kids relaxed fit",
+"f_de": "100% Baumwolle",
+"sil_de": "Lockere Kinder-Passform",
+"col": [
+[
+"Beyaz",
+"White",
+"#FFFFFF"
+],
+[
+"Siyah",
+"Black",
+"#1A1A1A"
+],
+[
+"Kırmızı",
+"Red",
+"#DC2626"
+],
+[
+"Mor",
+"Purple",
+"#9333EA"
+],
+[
+"Mavi",
+"Blue",
+"#2563EB"
+],
+[
+"Pembe",
+"Pink",
+"#F472B6"
+],
+[
+"Turuncu",
+"Orange",
+"#F97316"
+],
+[
+"Kayısı",
+"Apricot",
+"#FBCEB1"
+]
+],
+"ch": {
+"h": [
+"110",
+"120",
+"130",
+"140",
+"150",
+"160"
+],
+"r": [
+[
+"Length",
+"43",
+"46.5",
+"50",
+"53",
+"56",
+"60"
+],
+[
+"1/2Chest",
+"37",
+"39",
+"42",
+"44",
+"46",
+"48"
+]
+]
+},
+"gl": [
+"img/katalog/wl-k12-2.webp",
+"img/katalog/wl-k12-3.webp",
+"img/katalog/wl-k12-4.webp"
+],
+"szimg": [],
+"grp": "k",
+"site": true,
+"ex": []
+},
+"WL-J01": {
+"k": "WL-J01",
+"g": null,
+"sz": "S–3XL",
+"f_tr": "Pijama kumaşı, %65 polyester · %30 pamuk",
+"sil_tr": "",
+"f_en": null,
+"sil_en": "",
+"f_de": null,
+"sil_de": "",
+"col": [],
+"ch": null,
+"gl": [
+"img/katalog/wl-j01-2.webp"
+],
+"szimg": [
+"img/katalog/wl-j01-3.webp",
+"img/katalog/wl-j01-4.webp"
+],
+"grp": "p",
+"site": false,
+"ex": []
+},
+"WL-J02": {
+"k": "WL-J02",
+"g": null,
+"sz": "S–3XL",
+"f_tr": "Pijama kumaşı, %65 polyester · %30 pamuk",
+"sil_tr": "",
+"f_en": null,
+"sil_en": "",
+"f_de": null,
+"sil_de": "",
+"col": [],
+"ch": null,
+"gl": [
+"img/katalog/wl-j02-2.webp"
+],
+"szimg": [
+"img/katalog/wl-j02-3.webp",
+"img/katalog/wl-j02-4.webp"
+],
+"grp": "p",
+"site": false,
+"ex": []
+},
+"WL-J03": {
+"k": "WL-J03",
+"g": null,
+"sz": "S–3XL",
+"f_tr": "%65 polyester, %30 pamuk, %5 elastan",
+"sil_tr": "",
+"f_en": null,
+"sil_en": "",
+"f_de": null,
+"sil_de": "",
+"col": [],
+"ch": null,
+"gl": [
+"img/katalog/wl-j03-2.webp"
+],
+"szimg": [
+"img/katalog/wl-j03-3.webp",
+"img/katalog/wl-j03-4.webp"
+],
+"grp": "p",
+"site": false,
+"ex": []
+},
+"WL-J04": {
+"k": "WL-J04",
+"g": null,
+"sz": "S–3XL",
+"f_tr": "%65 polyester, %30 pamuk, %5 elastan",
+"sil_tr": "",
+"f_en": null,
+"sil_en": "",
+"f_de": null,
+"sil_de": "",
+"col": [],
+"ch": null,
+"gl": [
+"img/katalog/wl-j04-2.webp"
+],
+"szimg": [
+"img/katalog/wl-j04-3.webp",
+"img/katalog/wl-j04-4.webp"
+],
+"grp": "p",
+"site": false,
+"ex": []
+},
+"WL-G01": {
+"k": "WL-G01",
+"g": null,
+"sz": "S–3XL",
+"f_tr": "Keten görünümlü dokuma",
+"sil_tr": "",
+"f_en": null,
+"sil_en": "",
+"f_de": null,
+"sil_de": "",
+"col": [],
+"ch": null,
+"gl": [
+"img/katalog/wl-g01-3.webp",
+"img/katalog/wl-g01-4.webp"
+],
+"szimg": [
+"img/katalog/wl-g01-2.webp"
+],
+"grp": "p",
+"site": false,
+"ex": []
+},
+"WL-S06": {
+"k": "WL-S06",
+"g": null,
+"sz": "S–3XL",
+"f_tr": "Dört yöne esnek dokuma",
+"sil_tr": "",
+"f_en": null,
+"sil_en": "",
+"f_de": null,
+"sil_de": "",
+"col": [],
+"ch": null,
+"gl": [
+"img/katalog/wl-s06-4.webp"
+],
+"szimg": [
+"img/katalog/wl-s06-2.webp",
+"img/katalog/wl-s06-3.webp"
+],
+"grp": "p",
+"site": false,
+"ex": []
+},
+"WL-P02": {
+"k": "WL-P02",
+"g": null,
+"sz": "S–3XL",
+"f_tr": "Pike, %85 polyester · %15 pamuk",
+"sil_tr": "",
+"f_en": null,
+"sil_en": "",
+"f_de": null,
+"sil_de": "",
+"col": [],
+"ch": null,
+"gl": [
+"img/katalog/wl-p02-4.webp"
+],
+"szimg": [
+"img/katalog/wl-p02-2.webp",
+"img/katalog/wl-p02-3.webp"
+],
+"grp": "p",
+"site": false,
+"ex": []
+},
+"WL-H01": {
+"k": "WL-H01",
+"g": null,
+"sz": "S–3XL",
+"f_tr": "Örme, %85 polyester · %15 pamuk",
+"sil_tr": "",
+"f_en": null,
+"sil_en": "",
+"f_de": null,
+"sil_de": "",
+"col": [],
+"ch": null,
+"gl": [
+"img/katalog/wl-h01-4.webp"
+],
+"szimg": [
+"img/katalog/wl-h01-2.webp",
+"img/katalog/wl-h01-3.webp"
+],
+"grp": "p",
+"site": false,
+"ex": []
+},
+"WL-C01": {
+"k": "WL-C01",
+"g": null,
+"sz": "S–3XL",
+"f_tr": "İçi şardonlu örme, %85 polyester",
+"sil_tr": "",
+"f_en": null,
+"sil_en": "",
+"f_de": null,
+"sil_de": "",
+"col": [],
+"ch": null,
+"gl": [
+"img/katalog/wl-c01-4.webp"
+],
+"szimg": [
+"img/katalog/wl-c01-2.webp",
+"img/katalog/wl-c01-3.webp"
+],
+"grp": "p",
+"site": false,
+"ex": []
+},
+"WL-W01": {
+"k": "WL-W01",
+"g": 365,
+"sz": "S–XL",
+"f_tr": "%80 pamuk, %20 polyester polar",
+"sil_tr": "Kısa boy rahat kesim",
+"f_en": "80% cotton, 20% polyester fleece",
+"sil_en": "Cropped relaxed fit",
+"f_de": "80% Baumwolle, 20% Polyester Fleece",
+"sil_de": "Kurze, lockere Passform",
+"col": [
+[
+"Yulaf külü",
+"Oat Ash",
+"#C5C1BC"
+],
+[
+"Beyaz",
+"White",
+"#DFDFDF"
+],
+[
+"Çiçek grisi",
+"Flower Gray",
+"#B4B8BF"
+],
+[
+"Gri kayısı",
+"Gray Apricot",
+"#BAB4A6"
+],
+[
+"Haki bej",
+"Khaki",
+"#B9AE9D"
+],
+[
+"Orta mavi",
+"Medium Blue",
+"#799BBA"
+],
+[
+"Kahverengi",
+"Brown",
+"#867967"
+],
+[
+"Gül pembe",
+"Rose Pink",
+"#C988AF"
+],
+[
+"Gri pembe",
+"Grey-Pink",
+"#B4A39C"
+],
+[
+"Siyah",
+"Black",
+"#1F1F23"
+],
+[
+"Gri yeşil",
+"Gray-Green",
+"#8B9382"
+],
+[
+"Vizon",
+"Taupe",
+"#4B4B47"
+],
+[
+"Koyu gri",
+"Dark Gray",
+"#33373A"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL"
+],
+"r": [
+[
+"Length",
+"44",
+"45",
+"47",
+"48"
+],
+[
+"1/2Bust",
+"27",
+"28",
+"29",
+"30"
+]
+]
+},
+"gl": [],
+"szimg": [],
+"grp": "w",
+"site": true,
+"ex": [],
+"ncol": 13
+},
+"WL-W02": {
+"k": "WL-W02",
+"g": 350,
+"sz": "S–XL",
+"f_tr": "%50 pamuk, %50 polyester spor örme",
+"sil_tr": "Kısa boy, tam fermuarlı",
+"f_en": "50% cotton, 50% polyester sport knit",
+"sil_en": "Cropped full-zip fit",
+"f_de": "50% Baumwolle, 50% Polyester Sportstrick",
+"sil_de": "Kurz, durchgehender Reißverschluss",
+"col": [
+[
+"Karbon gri",
+"Carbon Gray",
+"#3E3D42"
+],
+[
+"Bordo",
+"Burgundy",
+"#3D2431"
+],
+[
+"Siyah",
+"Black",
+"#222125"
+],
+[
+"Gri melanj",
+"Heather Gray",
+"#A2A2A4"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL"
+],
+"r": [
+[
+"1/2Bust",
+"45",
+"47",
+"49",
+"51"
+],
+[
+"Shoulder",
+"46",
+"48",
+"50",
+"52"
+],
+[
+"Sleeve",
+"63",
+"64",
+"65",
+"66"
+],
+[
+"Length",
+"46",
+"47.5",
+"49",
+"50.5"
+],
+[
+"Height (cm)",
+"155-165",
+"165-170",
+"170-175",
+"175-185"
+],
+[
+"Weight (kg)",
+"45-55",
+"55-65",
+"65-75",
+"75-85"
+]
+]
+},
+"gl": [],
+"szimg": [],
+"grp": "w",
+"site": true,
+"ex": [
+"set:WL-W04"
+],
+"ncol": 4
+},
+"WL-W03": {
+"k": "WL-W03",
+"g": 365,
+"sz": "S–2XL",
+"f_tr": "%80 pamuk, %20 polyester polar",
+"sil_tr": "Yüksek bel, manşetli jogger",
+"f_en": "80% cotton, 20% polyester fleece",
+"sil_en": "High-waist cuffed jogger fit",
+"f_de": "80% Baumwolle, 20% Polyester Fleece",
+"sil_de": "Hoher Bund, Jogger mit Bündchen",
+"col": [
+[
+"Mor",
+"Purple",
+"#6E5683"
+],
+[
+"Mavi",
+"Blue",
+"#94AEC2"
+],
+[
+"Matcha yeşili",
+"Matcha Green",
+"#A3B092"
+],
+[
+"Haki bej",
+"Khaki",
+"#C8BCAB"
+],
+[
+"Siyah",
+"Black",
+"#312F2F"
+],
+[
+"Gri melanj",
+"Heather Gray",
+"#C9CACE"
+],
+[
+"Krem",
+"Cream",
+"#E4DED1"
+],
+[
+"Tozlu menekşe",
+"Dusty Violet",
+"#AA97A0"
+],
+[
+"Beyaz",
+"White",
+"#E7E7E6"
+],
+[
+"Pus mavisi",
+"Haze Blue",
+"#62717D"
+],
+[
+"Çam yeşili",
+"Pine",
+"#47594B"
+],
+[
+"Koyu gri",
+"Dark Grey",
+"#515152"
+],
+[
+"Orta gri",
+"Mid Grey",
+"#6C6C70"
+],
+[
+"Adaçayı",
+"Sage",
+"#9CA295"
+],
+[
+"Kahverengi",
+"Brown",
+"#7B6C59"
+],
+[
+"Açık gri",
+"Light Grey",
+"#B3B2B6"
+],
+[
+"Petrol",
+"Teal",
+"#4B5965"
+],
+[
+"Yeşil",
+"Green",
+"#81A7A4"
+],
+[
+"Gül pembe",
+"Rose Pink",
+"#CC99B7"
+],
+[
+"Pas",
+"Rust",
+"#6E444D"
+],
+[
+"Koyu kayısı",
+"Deep Apricot",
+"#D0C8BD"
+],
+[
+"Kül pembe",
+"Ash Pink",
+"#C1B1A7"
+],
+[
+"Mavi gri",
+"Blue Grey",
+"#757F80"
+],
+[
+"Pus menekşe",
+"Haze Violet",
+"#826F76"
+],
+[
+"Vizon",
+"Taupe",
+"#565551"
+],
+[
+"Koyu kahverengi",
+"Dark Brown",
+"#5E5043"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL",
+"2XL"
+],
+"r": [
+[
+"Length",
+"99",
+"101",
+"103",
+"105",
+"107"
+],
+[
+"1/2Waist",
+"34",
+"36",
+"38",
+"40",
+"42"
+]
+]
+},
+"gl": [],
+"szimg": [],
+"grp": "w",
+"site": true,
+"ex": [],
+"ncol": 26
+},
+"WL-W04": {
+"k": "WL-W04",
+"g": 350,
+"sz": "S–XL",
+"f_tr": "%50 pamuk, %50 polyester spor örme",
+"sil_tr": "Katlanır bel, balon paça",
+"f_en": "50% cotton, 50% polyester sport knit",
+"sil_en": "Fold-over waist balloon fit",
+"f_de": "50% Baumwolle, 50% Polyester Sportstrick",
+"sil_de": "Umschlagbund, Ballon-Passform",
+"col": [
+[
+"Karbon gri",
+"Carbon Gray",
+"#4D4A51"
+],
+[
+"Bordo",
+"Burgundy",
+"#513C48"
+],
+[
+"Siyah",
+"Black",
+"#2F2E30"
+],
+[
+"Gri melanj",
+"Heather Gray",
+"#C4C6CA"
+],
+[
+"Koyu kahverengi",
+"Dark Brown",
+"#574544"
+],
+[
+"Safir mavisi",
+"Sapphire Blue",
+"#393F55"
+]
+],
+"ch": {
+"h": [
+"S",
+"M",
+"L",
+"XL"
+],
+"r": [
+[
+"1/2Waist",
+"33",
+"34.5",
+"36",
+"37.5"
+],
+[
+"1/2Hip",
+"53",
+"55",
+"57",
+"59"
+],
+[
+"Hem",
+"25",
+"26",
+"27",
+"28"
+],
+[
+"Length",
+"97",
+"99",
+"101",
+"103"
+],
+[
+"Height (cm)",
+"155-165",
+"165-170",
+"170-175",
+"175-185"
+],
+[
+"Weight (kg)",
+"45-55",
+"55-65",
+"65-75",
+"75-85"
+]
+]
+},
+"gl": [],
+"szimg": [],
+"grp": "w",
+"site": true,
+"ex": [
+"set:WL-W02"
+],
+"ncol": 6
+}
+}
